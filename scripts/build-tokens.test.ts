@@ -16,11 +16,19 @@ describe("buildSemanticCss", () => {
     expect(css.match(/--ring: #6B97FF;/g)).toHaveLength(1);
     expect(rootBlock).toContain("--primary: #6B97FF;");
     expect(rootBlock).toContain("--ring: #6B97FF;");
-    expect(css).not.toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)\b/);
+    expect(css).not.toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)\s*:/);
     expect(css).toContain("--primary-foreground: #000000;");
   });
   it("re-declares theme colours on .light and .dark so subtrees can flip", () => {
     expect(css).toMatch(/:root,\s*\.light,\s*\.dark \{[^}]*--surface-1: light-dark/);
+  });
+  it("emits shadcn's sidebar tokens like every other token, referencing existing ones", () => {
+    expect(css).toContain("--sidebar: var(--surface-2);");
+    expect(css).toContain("--sidebar-primary: var(--primary);");
+    expect(css).toContain("--sidebar-ring: var(--ring);");
+    for (const n of ["sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground", "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring"])
+      expect(css).toContain(`--color-${n}: var(--${n});`);
+    expect(rootBlock).not.toContain("--sidebar");
   });
   it("derives brand tokens from values.brand", () => {
     const out = buildSemanticCss({ colors, brand: "#1e40af" });

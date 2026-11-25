@@ -32,6 +32,16 @@ export const colors: Record<string, ColorPair> = {
   input: { light: "#e5e5e5", dark: "#404040" },
   // `--overlay` is the ink colour that hover/selected tints are built from.
   overlay: { light: "rgb(0 0 0)", dark: "rgb(255 255 255)" },
+  // shadcn's sidebar tokens. Starting values; Phase 4 tunes them. Brand-derived ones read `--primary`/`--ring`
+  // from `:root`, which `.light`/`.dark` islands inherit.
+  sidebar: same("var(--surface-2)"),
+  "sidebar-foreground": same("var(--foreground)"),
+  "sidebar-primary": same("var(--primary)"),
+  "sidebar-primary-foreground": same("var(--primary-foreground)"),
+  "sidebar-accent": same("var(--accent)"),
+  "sidebar-accent-foreground": same("var(--accent-foreground)"),
+  "sidebar-border": same("var(--border)"),
+  "sidebar-ring": same("var(--ring)"),
   hover: { light: "rgb(0 0 0 / 4%)", dark: "rgb(255 255 255 / 6%)" },
   selected: { light: "rgb(0 0 0 / 7%)", dark: "rgb(255 255 255 / 10%)" },
 }

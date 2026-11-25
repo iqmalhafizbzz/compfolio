@@ -178,4 +178,30 @@ test.describe("style.css", () => {
     await page.locator('[data-size-option="default"]').click();
     await expect.poll(height).toBe(36);
   });
+
+  test("dark: utilities do not apply inside a .light island on a dark page", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/c/input");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    // .cn-input carries `dark:bg-input/30`; the same element is measured on the dark page and in a .light box.
+    const bg = await page.evaluate(() => {
+      const make = (parent: Element) => {
+        const el = document.createElement("input");
+        el.className = "cn-input";
+        parent.append(el);
+        return el;
+      };
+      const island = document.createElement("div");
+      island.className = "light";
+      document.body.append(island);
+      const outside = make(document.body);
+      const inside = make(island);
+      const out = { dark: getComputedStyle(outside).backgroundColor, light: getComputedStyle(inside).backgroundColor };
+      outside.remove();
+      island.remove();
+      return out;
+    });
+    expect(bg.dark).not.toBe("rgba(0, 0, 0, 0)"); // dark:bg-input/30 applies on the dark page
+    expect(bg.light).toBe("rgba(0, 0, 0, 0)"); // bg-transparent in the .light island
+  });
 });

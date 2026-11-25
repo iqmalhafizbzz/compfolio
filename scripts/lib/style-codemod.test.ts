@@ -1,9 +1,54 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONTROL_HOOKS, ROW_HOOKS, buildStyleCss, mapSizeUtilities, unwrapStyle } from "./style-codemod";
+import { CONTROL_HOOKS, ROW_HOOKS, buildStyleCss, mapSizeUtilities, tokeniseColours, unwrapStyle } from "./style-codemod";
 
 const hooks = { ...CONTROL_HOOKS, ...ROW_HOOKS };
 const map = (css: string) => mapSizeUtilities(css, hooks);
+
+const PALETTE = "black|white|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
+const LITERALS: [string, RegExp][] = [
+  ["hex", /#[0-9a-fA-F]{3,8}\b/],
+  ["colour function with numeric args", /\b(?:rgba?|hsla?|lab|lch|oklab|oklch)\(\s*[-+.\d]/],
+  ["color() with numeric args", /\bcolor\(\s*[a-z-]+\s+[-+.\d]/],
+  ["palette utility", new RegExp(`(?<![\\w-])(?:bg|text|border|ring|outline|fill|stroke|shadow|from|via|to|divide|decoration|accent|caret|placeholder)-(?:${PALETTE})(?:-\\d+)?(?:/\\d+)?(?![\\w-])`)],
+];
+/** Colour literals in any form outside comments; relative colours built only from var(...) pass. */
+export function colourLiterals(css: string): string[] {
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const hits: string[] = [];
+  for (const line of code.split("\n"))
+    for (const [name, re] of LITERALS) if (re.test(line)) hits.push(`${name}: ${line.trim().slice(0, 120)}`);
+  return hits;
+}
+
+describe("colour literal guard", () => {
+  it("catches every literal form", () => {
+    for (const bad of [
+      "a { color: #fff; }",
+      "a { color: rgb(0 0 0 / 10%); }",
+      "a { color: rgba(0,0,0,.1); }",
+      "a { color: hsl(10 20% 30%); }",
+      "a { color: oklch(0.5 0.1 20); }",
+      "a { color: lab(50 1 1); }",
+      "a { color: color(srgb 1 0 0); }",
+      "a { @apply bg-black/10; }",
+      "a { @apply text-white; }",
+      "a { @apply dark:hover:bg-red-500; }",
+      "a { @apply border-neutral-200/50; }",
+    ])
+      expect(colourLiterals(bad), bad).not.toEqual([]);
+  });
+
+  it("allows relative colours built from var() and token utilities", () => {
+    for (const ok of [
+      "a { @apply bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] bg-foreground/10 text-primary-foreground; }",
+      "a { color: color-mix(in oklab, var(--foreground) 12%, transparent); }",
+      "a { @apply bg-(--color-neutral-950)/10 border-input ring-ring/50; }",
+      "/* bg-black/10 #fff */ a { color: red; }",
+    ])
+      expect(colourLiterals(ok), ok).toEqual([]);
+  });
+});
 
 describe("unwrapStyle", () => {
   it("removes the .style-vega wrapper and style-<name>: variants", () => {
@@ -44,6 +89,25 @@ describe("mapSizeUtilities", () => {
     );
   });
 
+  it("leaves zero values alone and does not report them", () => {
+    const src = ".cn-input { @apply px-0 py-0 gap-0; }";
+    expect(map(src)).toEqual({ css: src, unmapped: [] });
+    const row = ".cn-select-item { @apply px-0 py-0 gap-0; }";
+    expect(map(row)).toEqual({ css: row, unmapped: [] });
+  });
+
+  it("pins h-8 in a listed hook to unmapped (only h-9 is the control height)", () => {
+    const { css, unmapped } = map(".cn-input { @apply h-8; }");
+    expect(css).toBe(".cn-input { @apply h-8; }");
+    expect(unmapped).toEqual([{ hook: "cn-input", utility: "h-8" }]);
+  });
+
+  it("rewrites black/white utilities onto neutral primitives, keeping variants and alpha", () => {
+    expect(tokeniseColours(".cn-x { @apply bg-black/10 dark:text-white border-white/20 bg-white; }")).toBe(
+      ".cn-x { @apply bg-(--color-neutral-950)/10 dark:text-(--color-neutral-50) border-(--color-neutral-50)/20 bg-(--color-neutral-50); }",
+    );
+  });
+
   it("leaves unlisted hooks untouched and unreported", () => {
     const src = ".cn-card { @apply p-6; }";
     expect(map(src)).toEqual({ css: src, unmapped: [] });
@@ -69,10 +133,19 @@ describe("buildStyleCss", () => {
     expect(css).not.toMatch(/\bstyle-[a-z]+:/);
   });
 
-  it("introduces no hex or oklch colour literals outside comments", () => {
+  it("introduces no colour literals or palette colour utilities outside comments", () => {
+    expect(colourLiterals(css)).toEqual([]);
+  });
+
+  it("defines no theme colours: no @theme block, no --color-* declarations", () => {
     const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(code).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-    expect(code).not.toMatch(/oklch\(\s*[\d.]/);
+    expect(code).not.toMatch(/@theme/);
+    expect(code).not.toMatch(/--color-[a-z-]+\s*:/);
+    expect(code).not.toMatch(/sidebar-(foreground|accent|border|ring|primary)\s*:/);
+  });
+
+  it("excludes .light islands from the dark variant", () => {
+    expect(css).toContain("@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *));");
   });
 
   it("maps the control and row hooks onto size tokens", () => {
@@ -83,6 +156,14 @@ describe("buildStyleCss", () => {
   it("lists mapped and Phase 4 hooks in the report", () => {
     expect(report).toContain("# style.css report");
     expect(report).toContain("cn-button-size-default");
+  });
+
+  it("counts only hooks that carry raw size utilities, and lists the accordion Radix item", () => {
+    const m = report.match(/(\d+) hooks still carry raw size\/spacing utilities/);
+    expect(m).not.toBeNull();
+    const listed = report.split("\n").filter((l) => /^- `cn-[a-z0-9-]+`/.test(l)).length;
+    expect(Number(m![1])).toBe(listed);
+    expect(report).toMatch(/accordion[^\n]*(Radix|height variable)/i);
   });
 });
 

@@ -27,19 +27,6 @@ export const ROW_HOOKS: Record<string, HookKind> = Object.fromEntries(
   ].map((h) => [h, "row" as const]),
 );
 
-/** Index of the last `:` outside brackets/parens, or -1. */
-function lastTopLevelColon(token: string): number {
-  let depth = 0;
-  let idx = -1;
-  for (let i = 0; i < token.length; i++) {
-    const c = token[i];
-    if (c === "[" || c === "(") depth++;
-    else if (c === "]" || c === ")") depth--;
-    else if (c === ":" && depth === 0) idx = i;
-  }
-  return idx;
-}
-
 function splitVariants(token: string): { variants: string[]; utility: string } {
   const variants: string[] = [];
   let rest = token;
@@ -95,6 +82,7 @@ const RADIUS = /^rounded(-|$)/;
 /** Classifies the utility part of a token as a size/spacing/type-size or radius utility. */
 export function sizeKind(token: string): "size" | "radius" | null {
   const utility = splitVariants(token).utility.replace(/!$/, "");
+  if (/-0$/.test(utility) && SIZE_PROP.test(utility)) return null; // zero is not a size to tokenise
   if (SIZE_PROP.test(utility) || TEXT_SIZE.test(utility)) return "size";
   if (RADIUS.test(utility)) return "radius";
   return null;
@@ -111,6 +99,7 @@ function mapToken(token: string, kind: HookKind): string | null {
   const out = (s: string) => `${prefix}${s}${important}`;
   const svgVariant = variants.some((v) => v.includes("svg"));
 
+  if (/-0$/.test(u)) return null;
   if (/^h-9$/.test(u)) return out("h-(--control)");
   if (/^size-9$/.test(u) && !svgVariant) return out("size-(--control)");
   if (new RegExp(`^size-${NUM}$`).test(u) && svgVariant) return out("size-(--icon)");
@@ -120,6 +109,8 @@ function mapToken(token: string, kind: HookKind): string | null {
   if (/^text-(xs|sm|base)$/.test(u)) return `${prefix}text-(length:--fs-body)${important} ${prefix}leading-(--lh-body)${important}`;
   return null;
 }
+
+const LISTED_HOOKS: Record<string, HookKind> = { ...CONTROL_HOOKS, ...ROW_HOOKS };
 
 const HOOK_BLOCK = /(\.cn-[a-z0-9-]+)(\s*\{)([^{}]*)(\})/g;
 
@@ -151,22 +142,27 @@ export function mapSizeUtilities(
   return { css: out, unmapped };
 }
 
+const COLOUR_PROP = "bg|text|border|ring|outline|fill|stroke|shadow|from|via|to|divide|decoration|accent|caret|placeholder";
+const BLACK_WHITE = new RegExp(`(?<![\\w-])((?:[^\\s:]+:)*!?(?:${COLOUR_PROP}))-(black|white)(/\\d+)?(!?)(?![\\w-])`, "g");
+
+/**
+ * Rewrites Tailwind's literal black/white utilities onto the neutral primitives the semantic tokens
+ * already use (black is neutral-950, white is neutral-50), keeping variants and alpha. These are
+ * fixed ink colours (backdrop dim, slider thumb) that must not flip with the theme, so a theme
+ * token such as `--overlay` or `--foreground` (which invert in dark) would change their meaning.
+ */
+export function tokeniseColours(css: string): string {
+  return css.replace(APPLY, (_m, body: string) =>
+    `@apply ${body.replace(BLACK_WHITE, (_x, pre: string, c: string, alpha = "", bang = "") =>
+      `${pre}-(--color-neutral-${c === "black" ? "950" : "50"})${alpha}${bang}`)};`);
+}
+
 /** Utilities Vega applies that neither Tailwind nor tw-animate-css provide (Ruling I); none are dropped. */
 export const DEFINED_UTILITIES: Record<string, { css: string; why: string }> = {
   "no-scrollbar": {
     css: "  -ms-overflow-style: none;\n  scrollbar-width: none;\n  &::-webkit-scrollbar {\n    display: none;\n  }",
     why: "shadcn app-only utility used by scrolling lists (combobox, command, tabs); hides the scrollbar, plain CSS.",
   },
-};
-
-/** shadcn's sidebar colour names, aliased onto Compfolio tokens that exist (no new colour values). */
-export const SIDEBAR_ALIASES: Record<string, string> = {
-  sidebar: "background",
-  "sidebar-foreground": "foreground",
-  "sidebar-accent": "accent",
-  "sidebar-accent-foreground": "accent-foreground",
-  "sidebar-border": "border",
-  "sidebar-ring": "ring",
 };
 
 const HEADER = `/*
@@ -189,19 +185,14 @@ export function hookTokens(css: string): Record<string, string[]> {
 }
 
 export function buildStyleCss(vega: string): { css: string; report: string } {
-  const unwrapped = unwrapStyle(vega);
-  const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, { ...CONTROL_HOOKS, ...ROW_HOOKS });
+  const unwrapped = tokeniseColours(unwrapStyle(vega));
+  const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, LISTED_HOOKS);
   const extras = Object.entries(DEFINED_UTILITIES).map(([name, { css }]) => `@utility ${name} {\n${css}\n}`);
   const css = [
     HEADER.trimEnd(),
     "",
-    "/* `dark:` follows the `.dark` class the docs shell and apps set, not the OS preference alone. */",
-    "@custom-variant dark (&:is(.dark, .dark *));",
-    "",
-    "/* semantic.css has no sidebar tokens yet: alias shadcn's sidebar names onto existing ones. */",
-    "@theme inline {",
-    ...Object.entries(SIDEBAR_ALIASES).map(([k, v]) => `  --color-${k}: var(--${v});`),
-    "}",
+    "/* `dark:` follows the `.dark` class the docs shell and apps set, not the OS preference alone; a `.light` island inside `.dark` is excluded. */",
+    "@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *));",
     "",
     ...extras.flatMap((e) => [e, ""]),
     mapped.trim(),
@@ -210,34 +201,43 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
 
   // Report: leftover size/spacing/radius utilities per hook (the Phase 4 to-do list).
   const tokens = hookTokens(css);
-  const mappedHooks = Object.keys({ ...CONTROL_HOOKS, ...ROW_HOOKS }).filter((h) => h in tokens);
+  const mappedHooks = Object.keys(LISTED_HOOKS).filter((h) => h in tokens);
+  const leftoverOf = (hook: string) => [...new Set(tokens[hook].filter((t) => sizeKind(t)))];
+  const leftover = Object.keys(tokens).sort().filter((h) => leftoverOf(h).length > 0);
   const lines: string[] = [
     "# style.css report",
     "",
     "Generated by `scripts/build-style.ts`. Do not edit.",
     "",
     `Hooks in style.css: ${Object.keys(tokens).length}. Mapped onto size tokens: ${mappedHooks.length} (${mappedHooks.join(", ")}).`,
-    `The other ${Object.keys(tokens).length - mappedHooks.length} keep Vega's raw sizes until Phase 4.`,
+    `${leftover.length} hooks still carry raw size/spacing utilities (Phase 4); the list is below.`,
     "",
     "## Ruling I: utilities Vega applies that Tailwind and tw-animate-css do not provide",
     "",
     ...Object.entries(DEFINED_UTILITIES).map(([n, { why }]) => `- defined \`${n}\`: ${why}`),
     "- dropped: none.",
     "",
-    "## Custom variants and token aliases",
+    "## Custom variants",
     "",
-    "- `@custom-variant dark (&:is(.dark, .dark *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference.",
-    `- Sidebar colours (${Object.keys(SIDEBAR_ALIASES).join(", ")}) are aliased onto existing tokens in an \`@theme inline\` block because semantic.css defines no sidebar tokens.`,
+    "- `@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and a `.light` island nested in `.dark` uses the light values.",
+    "- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` and `bg-white` are rewritten onto `--color-neutral-950` / `--color-neutral-50`.",
     "- Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.",
     "",
     "## Size, spacing and radius utilities left per hook (Phase 4)",
     "",
   ];
-  for (const hook of Object.keys(tokens).sort()) {
-    const left = [...new Set(tokens[hook].filter((t) => sizeKind(t)))];
-    if (left.length === 0) continue;
-    lines.push(`- \`${hook}\`${hook in { ...CONTROL_HOOKS, ...ROW_HOOKS } ? " (mapped)" : ""}: ${left.map((t) => `\`${t}\``).join(" ")}`);
+  for (const hook of leftover) {
+    const left = leftoverOf(hook);
+    lines.push(`- \`${hook}\`${hook in LISTED_HOOKS ? " (mapped)" : ""}: ${left.map((t) => `\`${t}\``).join(" ")}`);
   }
-  lines.push("", `Unmapped in listed hooks: ${unmapped.length}.`, "");
+  lines.push(
+    "",
+    `Unmapped in listed hooks: ${unmapped.length}.`,
+    "",
+    "## Other Phase 4 items",
+    "",
+    "- Accordion height animation: `animate-accordion-down`/`-up` (tw-animate-css) read Radix's `--radix-accordion-content-height`; Base UI exposes `--accordion-panel-height`, so the height animation needs rewiring.",
+    "",
+  );
   return { css, report: lines.join("\n") };
 }
