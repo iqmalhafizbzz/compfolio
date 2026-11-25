@@ -73,7 +73,7 @@
 </div>
 
 <script>
-  const UPDATED = "2026-11-26, all Phase 3 tasks done; final review running";
+  const UPDATED = "2026-11-26, Phase 3 complete; planning Phase 5";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
@@ -99,10 +99,10 @@
     { col: "done", title: "P3 Task 3 · Motion rule", note: "Only spring tiers; no ease-in or transition-all. Review clean.", tag: "Phase 3" },
     { col: "done", title: "P3 Task 4 · Stylelint", note: "No raw colours or timings in authored CSS; generated token files exempt. Review clean.", tag: "Phase 3" },
     { col: "done", title: "P3 Task 5 · check, hook, CI", note: "pnpm check (catches stale and missing generated files), stock lint report, pre-commit hook, CI workflow. One fix round.", tag: "Phase 3" },
-    { col: "doing", title: "Phase 3 final review", note: "Whole-branch review, with a planted-violation check.", tag: "Review" },
+    { col: "done", title: "Phase 3 final review", note: "Planted violations caught end to end; one fix wave. Phase 3 complete.", tag: "Review" },
+    { col: "doing", title: "Phase 5 plan · Registry + MCP", note: "Started before Phase 4: non-visual; Phase 4 styling waits for you.", tag: "Planning" },
 
-    { col: "later", title: "Phase 4 · Personalise", note: "Fluid hover, scrollbars, reveal; components onto the System.", tag: "Phase 4" },
-    { col: "later", title: "Phase 5 · Registry + MCP", note: "shadcn registry, MCP server, rule overrides.", tag: "Phase 5" },
+    { col: "later", title: "Phase 4 · Personalise (waiting for you)", note: "Styling pass: fluid hover, scrollbars, reveal, components onto the System. You direct the look.", tag: "Phase 4" },
     { col: "later", title: "Phase 6 · Code → Figma", note: "Variables, components, Code Connect. Spike first.", tag: "Phase 6" },
     { col: "later", title: "Phase 7 · Figma → code", note: "Create composites from a Figma link.", tag: "Phase 7" },
     { col: "later", title: "Themes per project", note: "Override-only theme files, export from Make it yours.", tag: "Later" },

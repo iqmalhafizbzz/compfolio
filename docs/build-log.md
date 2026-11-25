@@ -4,10 +4,28 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 ## Open questions for you
 
-1. **Merge into `main`?** Phase 1 is on branch `phase-1`; Phase 2 is on `phase-2`, branched from it (so `phase-2` contains both). Nothing has been merged.
+1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` (so `phase-3` contains all three). Nothing has been merged.
+5. **Phase 4 (personalising components) waits for you.** It's the styling pass — fluid hover, scrollbars, reveal, applying the System to every component — and you said you'll direct the styling. I moved on to Phase 5 (registry + MCP, non-visual) instead. Tell me how you want Phase 4 run.
 2. **A backdrop colour token?** Dialog/sheet/drawer backdrops use a literal `bg-black/10` and the slider thumb a literal `bg-white`, because neither shadcn nor Fluid has a token name for them. Do you want a token (and what name), or keep the two documented exceptions?
 3. **Chart colours.** `chart-1…5` are interim: `chart-1` is your brand colour and `chart-2…5` rotate its hue by 72° steps. Pick a real palette in Phase 4.
 4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
+
+## Phase 3 — Checks (complete)
+
+Branch `phase-3`, commits `559d314..9145959`. 813 unit tests, 195 browser checks; `pnpm check` passes from a clean checkout.
+
+- Shared lint package (`packages/lint`): strict (errors) on code we've written or personalised, warnings on stock shadcn pieces; layer rules (system < ui < composites); accessibility; React hooks.
+- Class rules with messages that name the fix: raw sizes, font sizes, palette colours, arbitrary values, fixed surfaces in ui, borders and shadows, text opacity, focus rings, hand-written durations.
+- A motion rule (only the three spring speeds; no ease-in or `transition-all`) and CSS linting (no raw colours or timings in hand-written CSS).
+- `pnpm check` runs everything (incl. "generated files match their sources"); `docs/lint-report.md` lists the remaining stock warnings per piece, split into source and examples — the Phase 4 to-do; a pre-commit hook; a CI workflow (validated locally — there's no remote yet).
+
+### Decisions I made (Phase 3)
+
+- Removing Tailwind's default colour/size classes is deferred to Phase 4, because stock components still use them; lint enforces the same rules meanwhile. — Defaults still exist until Phase 4.
+- The six System pieces we wrote ourselves (motion, sizes, surfaces, tokens, typography, utils) are marked `personalised`, so their rules are strict. Example files are demo scaffolding: sizing rules only warn there; colour, motion and accessibility stay strict. — Example rules can be tightened later.
+- ESLint 9 instead of 10 (the accessibility plugin doesn't support 10 yet). — An upgrade later.
+- Deferred: JSX-aware "no border on a Card", reading `lintExempt` from meta.json, popups forwarding size. — Later phases.
+- Phase 5 next instead of Phase 4 (see open question 5). — Phases swap order.
 
 ## Phase 2 — Docs site, stock look (complete)
 
