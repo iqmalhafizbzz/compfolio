@@ -1,0 +1,71 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { SearchIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Kbd } from "@/components/ui/kbd";
+import type { NavSlice } from "./nav-slice";
+
+export function SiteSearch({ groups }: { groups: NavSlice }) {
+  const [open, setOpen] = React.useState(false);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const router = useRouter();
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setOpen((o) => !o);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  function onOpenChange(next: boolean) {
+    setOpen(next);
+    if (!next) requestAnimationFrame(() => trigger.current?.focus());
+  }
+
+  function go(href: string) {
+    setOpen(false);
+    router.push(href);
+  }
+
+  return (
+    <>
+      <Button ref={trigger} variant="outline" onClick={() => setOpen(true)} aria-label="Search">
+        <SearchIcon />
+        <span className="hidden sm:inline">Search</span>
+        <Kbd>⌘K</Kbd>
+      </Button>
+      <CommandDialog open={open} onOpenChange={onOpenChange} title="Search" description="Search every page">
+        <Command>
+          <CommandInput placeholder="Search pages..." />
+          <CommandList>
+            <CommandEmpty>No results.</CommandEmpty>
+            <CommandGroup heading="Pages">
+              <CommandItem value="Introduction" onSelect={() => go("/")}>
+                Introduction
+              </CommandItem>
+              <CommandItem value="Changelog" onSelect={() => go("/changelog")}>
+                Changelog
+              </CommandItem>
+            </CommandGroup>
+            {groups.map((group) => (
+              <CommandGroup key={group.layer} heading={group.label}>
+                {group.items.map((item) => (
+                  <CommandItem key={item.name} value={`${item.title} ${item.name}`} onSelect={() => go(`/c/${item.name}`)}>
+                    {item.title}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            ))}
+          </CommandList>
+        </Command>
+      </CommandDialog>
+    </>
+  );
+}
