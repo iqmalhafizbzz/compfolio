@@ -1,0 +1,100 @@
+import js from "@eslint/js";
+import boundaries from "eslint-plugin-boundaries";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import reactHooks from "eslint-plugin-react-hooks";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import type { Linter } from "eslint";
+import { fileURLToPath } from "node:url";
+import { lintScope } from "./scope";
+
+export { lintScope } from "./scope";
+export type { LintScope } from "./scope";
+
+const SOURCE = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
+
+/** Turn every rule a config sets into a warning (stock pieces are not yet personalised). */
+function asWarnings(configs: Linter.Config[]): Linter.Config {
+  const levels = new Map<string, boolean>(); // later configs win, so a rule switched off stays off
+  for (const config of configs) {
+    for (const [name, entry] of Object.entries(config.rules ?? {})) {
+      const level = Array.isArray(entry) ? entry[0] : entry;
+      levels.set(name, !(level === "off" || level === 0));
+    }
+  }
+  const rules: Linter.RulesRecord = {};
+  for (const [name, on] of levels) if (on) rules[name] = "warn";
+  return { rules };
+}
+
+/**
+ * The shared Compfolio ESLint config. Strictness follows each piece's `meta.json.status`:
+ * `stock` pieces report warnings, everything else reports errors.
+ */
+export function compfolioConfig(root: string): Linter.Config[] {
+  const scope = lintScope(root);
+  const base = [
+    { ...js.configs.recommended, files: SOURCE },
+    ...(tseslint.configs.recommended as Linter.Config[]).map((c) => ({ ...c, files: c.files ?? SOURCE })),
+    { ...reactHooks.configs.flat.recommended, files: SOURCE },
+    { ...jsxA11y.flatConfigs.recommended, files: SOURCE },
+  ] as Linter.Config[];
+  // Rule options shared by every status, added to `base` so the stock block also sees them.
+  base.push({
+    files: SOURCE,
+    rules: {
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }],
+      // React Compiler rules bundled in react-hooks 7: advice for compiler-ready code, not correctness.
+      // Existing docs components set state in effects on purpose (mount flags); keep them as warnings.
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/static-components": "warn",
+    },
+  });
+
+  return [
+    { ignores: scope.ignored },
+    { files: SOURCE, languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+    ...base,
+    { files: ["**/*.cjs"], rules: { "@typescript-eslint/no-require-imports": "off" } },
+    {
+      // Layers (spec §4.3): system < ui < composites. A lower layer never imports a higher one.
+      files: SOURCE,
+      plugins: { boundaries },
+      settings: {
+        "import/resolver": { [fileURLToPath(new URL("./resolver.cjs", import.meta.url))]: { root } },
+        "boundaries/root-path": root,
+        "boundaries/elements": [
+          { type: "system", pattern: "system/**" },
+          { type: "ui", pattern: "ui/**" },
+          { type: "composites", pattern: "composites/**" },
+        ],
+      },
+      rules: {
+        "boundaries/dependencies": [
+          "error",
+          {
+            default: "allow",
+            policies: [
+              {
+                from: { element: { type: "system" } },
+                disallow: { to: { element: { types: ["ui", "composites"] } } },
+                message:
+                  "`system` is the lowest layer and may not import `ui` or `composites`. Move the shared code into `system/`, or pass it in as a prop.",
+              },
+              {
+                from: { element: { type: "ui" } },
+                disallow: { to: { element: { type: "composites" } } },
+                message:
+                  "`ui` may not import `composites`. Composites build on ui, not the other way round: move the shared part into `ui/` or `system/`.",
+              },
+            ],
+          },
+        ],
+      },
+    },
+    // Stock pieces: every rule above reports as a warning.
+    { ...asWarnings(base), files: scope.stock },
+  ];
+}
+
+export default compfolioConfig;

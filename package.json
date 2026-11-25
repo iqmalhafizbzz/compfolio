@@ -18,11 +18,16 @@
     "gen:props": "tsx scripts/gen-props.ts",
     "gen:llms": "tsx scripts/build-llms.ts",
     "gen": "pnpm gen:paths && pnpm gen:examples && pnpm gen:docs && pnpm gen:props && pnpm gen:llms",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "lint": "eslint .",
+    "lint:report": "eslint . -f json -o .superpowers/lint-report.json || true"
   },
   "devDependencies": {
+    "@compfolio/lint": "workspace:*",
     "@playwright/test": "1.65.1",
     "@types/node": "^24.0.0",
+    "eslint": "9.39.5",
+    "jiti": "2.7.0",
     "marked": "18.3.0",
     "ts-morph": "28.0.0",
     "tsx": "~4.23.0",

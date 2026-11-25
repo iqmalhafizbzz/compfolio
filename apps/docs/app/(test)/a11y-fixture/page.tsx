@@ -8,7 +8,7 @@ export default function A11yFixture() {
   return (
     <main className="flex flex-col gap-6 p-6">
       <ExampleBlock exampleName="Broken" title="Broken" code="<img />">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- deliberately broken: the axe badge test needs a violation */}
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width={16} height={16} />
       </ExampleBlock>
       <ExampleBlock exampleName="Clean" title="Clean" code="<p />">
