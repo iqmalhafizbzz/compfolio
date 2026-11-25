@@ -1,0 +1,15 @@
+import { notFound } from "next/navigation";
+import { ExampleBlock } from "../../../components/example-block";
+
+// Test-only route (not in nav or docs-data): renders something axe flags inside the real preview and badge.
+export default function A11yFixture() {
+  if (process.env.NODE_ENV === "production") notFound();
+  return (
+    <main className="p-6">
+      <ExampleBlock exampleName="Broken" title="Broken" code="<img />">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width={16} height={16} />
+      </ExampleBlock>
+    </main>
+  );
+}

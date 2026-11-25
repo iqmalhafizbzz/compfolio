@@ -115,3 +115,57 @@ test.describe("piece page", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("preview tools", () => {
+  const first = pieces["button"].examples[0];
+  const section = (page: import("@playwright/test").Page) => page.locator(`section[data-example="${first.name}"]`);
+
+  test("the mobile toggle makes the preview container 375px wide", async ({ page }) => {
+    await page.goto("/c/button");
+    const sec = section(page);
+    await sec.getByRole("button", { name: "Mobile" }).click();
+    await expect.poll(() => sec.locator("[data-preview]").first().evaluate((el) => el.getBoundingClientRect().width)).toBe(375);
+    await sec.getByRole("button", { name: "Full width" }).click();
+    await expect.poll(() => sec.locator("[data-preview]").first().evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(375);
+  });
+
+  test("Light + dark renders two previews with different backgrounds", async ({ page }) => {
+    await page.goto("/c/button");
+    const sec = section(page);
+    await expect(sec.locator("[data-preview]")).toHaveCount(1);
+    await sec.getByRole("button", { name: "Light + dark" }).click();
+    const previews = sec.locator("[data-preview]");
+    await expect(previews).toHaveCount(2);
+    const bg = (i: number) => previews.nth(i).evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(await bg(0)).not.toBe(await bg(1));
+    await expect(sec.locator("[data-preview].light")).toHaveCount(1);
+    await expect(sec.locator("[data-preview].dark")).toHaveCount(1);
+  });
+
+  test("size matrix shows the first example at 36px and 28px", async ({ page }) => {
+    await page.goto("/c/button");
+    const matrix = page.locator("#size-matrix");
+    await expect(matrix.getByText("default", { exact: true })).toBeVisible();
+    await expect(matrix.getByText("compact", { exact: true })).toBeVisible();
+    const h = (size: string) =>
+      matrix.locator(`[data-size="${size}"]`).first().locator(".cn-button-size-default").first().evaluate((el) => el.getBoundingClientRect().height);
+    expect(await h("default")).toBe(36);
+    expect(await h("compact")).toBe(28);
+  });
+
+  test("every example shows an a11y badge", async ({ page }) => {
+    await page.goto("/c/button");
+    const sections = page.locator("section[data-example]");
+    for (const s of await sections.all()) {
+      await expect(s.locator("[data-a11y-badge]")).toHaveText(/^a11y (✓|\d+)$/);
+    }
+  });
+
+  test("a flagged fixture shows a count and lists the rule id", async ({ page }) => {
+    await page.goto("/a11y-fixture");
+    const badge = page.locator("[data-a11y-badge]").first();
+    await expect(badge).toHaveText(/^a11y [1-9]\d*$/);
+    await badge.click();
+    await expect(page.getByRole("dialog").getByText("image-alt")).toBeVisible();
+  });
+});

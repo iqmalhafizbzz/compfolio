@@ -1,7 +1,9 @@
+import * as React from "react";
 import { notFound } from "next/navigation";
 import { ExampleBlock } from "../../../components/example-block";
 import { InstallBlock } from "../../../components/install-block";
 import { PieceHeader } from "../../../components/piece-header";
+import { SizeMatrix } from "../../../components/size-matrix";
 import { pieces } from "../../../lib/generated/docs-data";
 import { examples } from "../../../lib/examples-index";
 
@@ -39,6 +41,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
           </ExampleBlock>
         );
       })}
+      {piece.layer === "ui" && piece.examples.length > 0 ? (
+        <SizeMatrix>{React.createElement(mod[piece.examples[0].name])}</SizeMatrix>
+      ) : null}
       <section id="agent-rules" className="flex flex-col gap-2">
         <h2 className="text-lg font-medium">Agent rules</h2>
         <div

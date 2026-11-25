@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "4.3.5",
+    "axe-core": "4.14.1",
     "lucide-react": "1.79.0",
     "marked": "18.3.0",
     "motion": "14.14.0",
