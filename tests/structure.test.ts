@@ -34,6 +34,18 @@ describe("structure", () => {
     expect(dirs.length).toBeGreaterThan(60);
   });
 
+  it("has unique piece folder names across system/, ui/ and composites/", () => {
+    const seen = new Map<string, string>();
+    const dupes: string[] = [];
+    for (const dir of dirs) {
+      const name = basename(dir);
+      const prev = seen.get(name);
+      if (prev) dupes.push(`${name}: ${prev} and ${dir}`);
+      else seen.set(name, dir);
+    }
+    expect(dupes).toEqual([]);
+  });
+
   for (const dir of dirs) {
     const name = basename(dir);
     const layerFolder = basename(dirname(dir));

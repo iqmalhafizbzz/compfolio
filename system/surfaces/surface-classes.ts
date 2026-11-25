@@ -1,4 +1,10 @@
-import { clampLevel } from "@/lib/surface-context"
+export const MAX_SURFACE = 8
+
+/** Rounds and clamps a level to 1..MAX_SURFACE; +Infinity is the top level, -Infinity and NaN become 1. */
+export function clampLevel(level: number): number {
+  if (Number.isNaN(level)) return 1
+  return Math.min(Math.max(Math.round(level), 1), MAX_SURFACE)
+}
 
 // Literal class names, so Tailwind can find every one of them.
 const bg = [

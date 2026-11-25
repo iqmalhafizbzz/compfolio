@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { clampLevel, SurfaceProvider, useSurface } from "@/lib/surface-context"
-import { surfaceClasses } from "@/lib/surface-classes"
+import { SurfaceProvider, useSurface } from "@/lib/surface-context"
+import { clampLevel, surfaceClasses } from "@/lib/surface-classes"
 
 type ElevatedProps = React.ComponentProps<"div"> & {
   /** Levels above whatever this sits on: +2 for menus, +4 for dialogs. */

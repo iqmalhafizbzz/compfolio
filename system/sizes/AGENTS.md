@@ -14,4 +14,5 @@ API (`size-context.tsx`):
 Rules:
 - One control height: every interactive control is `--control` tall (36 default, 28 compact). Never invent per-component heights.
 - A row's vertical padding is derived, not a token: `(control - body line height) / 2` (8 default, 5 compact).
+- Components emit `data-size` only when the size is explicit (a `size` prop) or resolved through `resolveSize` (Phase 4). Provider wrappers are the elements that carry `data-size="default"` without a `data-slot`, which is what resets a default region nested in a compact one; a shadcn part with `data-slot` never resets.
 - Keep `sizeValues` in `size-context.tsx` and `sizes.css` in step; the test checks the CSS values.

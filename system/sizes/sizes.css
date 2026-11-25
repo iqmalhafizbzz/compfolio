@@ -1,5 +1,8 @@
 /* Hand-written size variables. Names match useSize() keys in size-context.tsx. */
-:root {
+/* Provider wrappers carry data-size="default" and no data-slot; shadcn parts always carry data-slot, so they never reset.
+   Custom properties inherit, so redeclaring the defaults on the wrapper resets a default region nested in a compact one. */
+:root,
+[data-size="default"]:not([data-slot]) {
   --control: 36px;
   --px: 12px;
   --item-px: 8px;

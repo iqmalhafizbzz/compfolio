@@ -2,13 +2,6 @@
 
 import * as React from "react"
 
-export const MAX_SURFACE = 8
-
-/** Rounds and clamps a level to 1..MAX_SURFACE; anything non-finite becomes 1. */
-export function clampLevel(level: number): number {
-  return Number.isFinite(level) ? Math.min(Math.max(Math.round(level), 1), MAX_SURFACE) : 1
-}
-
 const SurfaceContext = React.createContext(1)
 
 /** Tells everything below which surface level it sits on. */

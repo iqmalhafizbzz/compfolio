@@ -13,7 +13,9 @@ export class FetchError extends Error {
 
 /** Fetch a file from shadcn-ui/ui at the pinned commit. `path` is relative to the repository root. */
 export async function fetchShadcn(path: string): Promise<string> {
-  const res = await fetch(`https://raw.githubusercontent.com/shadcn-ui/ui/${SHADCN_SHA}/${path}`);
+  const res = await fetch(`https://raw.githubusercontent.com/shadcn-ui/ui/${SHADCN_SHA}/${path}`, {
+    signal: AbortSignal.timeout(30_000),
+  });
   if (res.status !== 200) throw new FetchError(path, res.status);
   return res.text();
 }

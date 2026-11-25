@@ -28,7 +28,7 @@ describe("type scale", () => {
   it("emits defaults on :root and compact values inside the fine-pointer media block", () => {
     const root = css.slice(0, compactIdx);
     const compact = css.slice(compactIdx);
-    expect(root).toMatch(/:root \{[^}]*--fs-body: 13px;[^}]*--lh-body: 20px;/);
+    expect(root).toMatch(/:root,\s*\[data-size="default"\]:not\(\[data-slot\]\) \{[^}]*--fs-body: 13px;[^}]*--lh-body: 20px;/);
     expect(compactIdx).toBeGreaterThan(-1);
     expect(compact).toMatch(/\[data-size="compact"\] \{[^}]*--fs-body: 12px;[^}]*--lh-body: 18px;/);
     expect(root).not.toContain("--fs-body: 12px");

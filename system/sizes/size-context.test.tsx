@@ -178,6 +178,11 @@ describe("sizes.css", () => {
     }
   });
 
+  it("re-declares the default values on provider wrappers only, so a default region nested in compact resets", () => {
+    const root = css.slice(0, mediaIdx);
+    expect(root).toMatch(/:root,\s*\[data-size="default"\]:not\(\[data-slot\]\) \{/);
+  });
+
   it("keeps the compact values inside the fine-pointer media block only", () => {
     expect(mediaIdx).toBeGreaterThan(-1);
     const compact = css.slice(mediaIdx);

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { genExamplesIndex } from "./gen-examples-index";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { EXAMPLES_INDEX_PATH, examplePieces, genExamplesIndex } from "./gen-examples-index";
 import type { Meta } from "./lib/meta";
 
 function piece(dir: string, layer: Meta["layer"], status: Meta["status"]) {
@@ -39,5 +42,12 @@ describe("genExamplesIndex", () => {
     const a = genExamplesIndex([piece("ui/b", "ui", "stock"), piece("ui/a", "ui", "stock")]);
     const b = genExamplesIndex([piece("ui/a", "ui", "stock"), piece("ui/b", "ui", "stock")]);
     expect(a).toBe(b);
+  });
+});
+
+describe("committed examples index", () => {
+  it("equals genExamplesIndex over the pieces", () => {
+    const root = resolve(fileURLToPath(import.meta.url), "../..");
+    expect(readFileSync(resolve(root, EXAMPLES_INDEX_PATH), "utf8")).toBe(genExamplesIndex(examplePieces(root)));
   });
 });

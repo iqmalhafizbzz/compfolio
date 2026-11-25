@@ -31,11 +31,18 @@ export function genExamplesIndex(pieces: { dir: string; meta: Meta }[]): string 
   ].join("\n");
 }
 
-function main() {
-  const root = resolve(fileURLToPath(import.meta.url), "../..");
-  const pieces = listPieceDirs(root)
+/** The pieces (with an examples file) the index is built from, for the repo at `root`. */
+export function examplePieces(root: string) {
+  return listPieceDirs(root)
     .map((abs) => ({ abs, dir: relative(root, abs).split("\\").join("/"), meta: readMeta(abs) }))
     .filter(({ abs, meta }) => existsSync(resolve(abs, `${meta.name}.examples.tsx`)));
+}
+
+export const EXAMPLES_INDEX_PATH = OUT;
+
+function main() {
+  const root = resolve(fileURLToPath(import.meta.url), "../..");
+  const pieces = examplePieces(root);
   const out = resolve(root, OUT);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, genExamplesIndex(pieces));

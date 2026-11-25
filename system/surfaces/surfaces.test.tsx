@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildSurfacesCss } from "../../scripts/lib/surfaces-css";
 import { Elevated } from "./elevated";
 import { nestedRadius } from "./shape";
-import { surfaceClasses } from "./surface-classes";
+import { clampLevel, MAX_SURFACE, surfaceClasses } from "./surface-classes";
 import { SurfaceProvider, useSurface } from "./surface-context";
 
 afterEach(cleanup);
@@ -177,5 +178,38 @@ describe("surfaces.css", () => {
   });
   it("matches the committed surfaces.css", () => {
     expect(readFileSync(resolve(__dirname, "surfaces.css"), "utf8")).toBe(css);
+  });
+});
+
+describe("surface-classes.ts is usable from Server Components", () => {
+  const dir = dirname(fileURLToPath(import.meta.url));
+  const IMPORT = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
+  const alias = (spec: string) => (spec.startsWith("@/lib/") ? `./${spec.slice("@/lib/".length)}` : spec);
+
+  function closure(file: string, seen = new Set<string>()): Set<string> {
+    if (seen.has(file)) return seen;
+    seen.add(file);
+    const src = readFileSync(file, "utf8");
+    for (const [, spec] of src.matchAll(IMPORT)) {
+      const rel = alias(spec);
+      if (!rel.startsWith(".")) continue;
+      const base = resolve(dirname(file), rel);
+      const hit = [".ts", ".tsx"].map((e) => base + e).find((f) => existsSync(f));
+      if (hit) closure(hit, seen);
+    }
+    return seen;
+  }
+
+  it("neither it nor anything it imports carries a use client directive", () => {
+    const files = [...closure(resolve(dir, "surface-classes.ts"))];
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(readFileSync(f, "utf8"), f).not.toMatch(/^\s*["']use client["']/m);
+  });
+
+  it("clamps non-finite levels: +Infinity to the top, -Infinity and NaN to 1", () => {
+    expect(clampLevel(Infinity)).toBe(MAX_SURFACE);
+    expect(clampLevel(-Infinity)).toBe(1);
+    expect(clampLevel(Number.NaN)).toBe(1);
+    expect(surfaceClasses(Infinity)).toBe("bg-surface-8 shadow-surface-8");
   });
 });

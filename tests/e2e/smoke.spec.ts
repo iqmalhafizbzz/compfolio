@@ -62,6 +62,10 @@ test.describe("tokens", () => {
         lightDestructive: fg(light, "--destructive"),
         darkForeground: fg(dark, "--foreground"),
         darkDestructive: fg(dark, "--destructive"),
+        lightChart1: fg(light, "--chart-1"),
+        lightChart3: fg(light, "--chart-3"),
+        darkChart1: fg(dark, "--chart-1"),
+        darkChart3: fg(dark, "--chart-3"),
         missing: fg(light, "--no-such-token"),
       });
       light.remove();
@@ -71,16 +75,27 @@ test.describe("tokens", () => {
 
     // Sentinel proves the probe can fail: an undefined token yields rgb(1, 2, 3).
     expect(probe.missing).toBe("rgb(1, 2, 3)");
-    for (const key of ["lightForeground", "lightDestructive", "darkForeground", "darkDestructive"]) {
+    for (const key of ["lightForeground", "lightDestructive", "darkForeground", "darkDestructive", "lightChart1", "lightChart3", "darkChart1", "darkChart3"]) {
       expect(probe[key], key).not.toBe("rgb(1, 2, 3)");
       expect(probe[key], key).toMatch(/^(rgb|oklch|oklab|lab|lch|color)\(/);
     }
     expect(probe.lightForeground).not.toBe(probe.darkForeground);
+    expect(probe.lightChart3).not.toBe(probe.lightChart1); // hue-rotated from the brand, not a copy of it
     expect(probe.lightBg).toBe("rgb(250, 250, 250)"); // #fafafa
     expect(probe.lightPrimary).toBe("rgb(107, 151, 255)"); // #6B97FF
     expect(probe.ring).toBe("rgb(107, 151, 255)");
     expect(probe.darkBg).toBe("rgb(23, 23, 23)"); // #171717
     expect(probe.darkPrimary).toBe("rgb(107, 151, 255)");
+  });
+});
+
+test.describe("charts", () => {
+  test("a bar or area on /c/chart paints with a real fill, not black or none", async ({ page }) => {
+    await page.goto("/c/chart");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    const shape = page.locator("[data-slot=chart] .recharts-bar-rectangle path, [data-slot=chart] .recharts-area-area").first();
+    await expect(shape).toBeAttached();
+    await expect.poll(() => shape.evaluate((el) => getComputedStyle(el).fill)).not.toMatch(/^(none|rgb\(0, 0, 0\))$/);
   });
 });
 
@@ -118,6 +133,25 @@ test.describe("sizes", () => {
 
     await page.locator('[data-size-option="default"]').click();
     await expect.poll(control).toBe("36px");
+  });
+});
+
+test.describe("nested sizes", () => {
+  test("a default SizeProvider region inside a compact shell resets, a sibling compact region stays compact", async ({ page }) => {
+    await page.goto("/c/sizes");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await page.locator('[data-size-option="compact"]').click();
+
+    const measure = (region: string) =>
+      page.locator(`[data-region="${region}"]`).evaluate((el) => {
+        const box = el.lastElementChild as HTMLElement;
+        const s = getComputedStyle(box);
+        return { control: s.getPropertyValue("--control").trim(), height: box.getBoundingClientRect().height, fontSize: s.fontSize };
+      });
+
+    await expect.poll(async () => (await measure("compact")).control).toBe("28px");
+    expect(await measure("compact")).toEqual({ control: "28px", height: 28, fontSize: "12px" });
+    expect(await measure("default")).toEqual({ control: "36px", height: 36, fontSize: "13px" });
   });
 });
 
@@ -177,6 +211,26 @@ test.describe("style.css", () => {
 
     await page.locator('[data-size-option="default"]').click();
     await expect.poll(height).toBe(36);
+  });
+
+  test.describe("on touch", () => {
+    test.use({ hasTouch: true });
+
+    test("an input's text is 16px so iOS does not zoom on focus", async ({ page }) => {
+      await page.goto("/c/input");
+      await expect(page.locator("[data-example]").first()).toBeVisible();
+      expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
+      const input = page.locator("[data-example] .cn-input").first();
+      await expect(input).toBeVisible();
+      expect(await input.evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px");
+    });
+  });
+
+  test("an input's text is the 13px body size with a fine pointer", async ({ page }) => {
+    await page.goto("/c/input");
+    const input = page.locator("[data-example] .cn-input").first();
+    await expect(input).toBeVisible();
+    expect(await input.evaluate((el) => getComputedStyle(el).fontSize)).toBe("13px");
   });
 
   test("dark: utilities do not apply inside a .light island on a dark page", async ({ page }) => {

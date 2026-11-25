@@ -142,6 +142,22 @@ export function mapSizeUtilities(
   return { css: out, unmapped };
 }
 
+/**
+ * Editable fields (text inputs, textareas, native selects, OTP slots). iOS Safari zooms the page on focus when a
+ * field's text is under 16px, and the size tokens set body text to 13px, so on touch these hooks get 16px.
+ * The select and combobox triggers are buttons, which iOS does not zoom, so they stay on the body size.
+ */
+export const TOUCH_FIELD_HOOKS = [
+  "cn-input",
+  "cn-textarea",
+  "cn-native-select",
+  "cn-input-group-input",
+  "cn-input-group-textarea",
+  "cn-input-otp-slot",
+  "cn-command-input",
+  "cn-questionnaire-input",
+];
+
 /** Utilities Vega applies that neither Tailwind nor tw-animate-css provide (Ruling I); none are dropped. */
 export const DEFINED_UTILITIES: Record<string, { css: string; why: string }> = {
   "no-scrollbar": {
@@ -182,6 +198,13 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
     ...extras.flatMap((e) => [e, ""]),
     mapped.trim(),
     "",
+    "/* Touch: editable fields stay at 16px so iOS does not zoom on focus. Last in the file so it wins over the body-size text utilities above. */",
+    "@media (pointer: coarse) {",
+    `  ${TOUCH_FIELD_HOOKS.map((h) => `.${h}`).join(",\n  ")} {`,
+    "    font-size: 16px;",
+    "  }",
+    "}",
+    "",
   ].join("\n");
 
   // Report: leftover size/spacing/radius utilities per hook (the Phase 4 to-do list).
@@ -206,6 +229,7 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
     "",
     "- `@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and a `.light` island nested in `.dark` uses the light values.",
     "- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` (overlay backdrops) and `bg-white` (slider thumb) are kept: no shadcn or Fluid token exists for a theme-independent scrim or thumb, and the test guard allow-lists exactly those two.",
+    `- Touch (\`@media (pointer: coarse)\`): editable fields (${TOUCH_FIELD_HOOKS.map((h) => `\`${h}\``).join(", ")}) are set to a plain 16px at the end of style.css, because the body size (13px) would make iOS zoom on focus. The select and combobox triggers are buttons, not fields, and stay on the body size.`,
     "- Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.",
     "",
     "## Size, spacing and radius utilities left per hook (Phase 4)",

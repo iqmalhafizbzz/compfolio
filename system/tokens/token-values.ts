@@ -42,6 +42,13 @@ export const colors: Record<string, ColorPair> = {
   "sidebar-accent-foreground": same("var(--accent-foreground)"),
   "sidebar-border": same("var(--border)"),
   "sidebar-ring": same("var(--ring)"),
+  // Interim chart palette, derived from the brand; tune in Phase 4. Hue steps of 72 degrees spread five series
+  // around the wheel. They read `--primary` from `:root`, which `.light`/`.dark` islands inherit.
+  "chart-1": same("var(--primary)"),
+  "chart-2": same("oklch(from var(--primary) l c calc(h + 72))"),
+  "chart-3": same("oklch(from var(--primary) l c calc(h + 144))"),
+  "chart-4": same("oklch(from var(--primary) l c calc(h + 216))"),
+  "chart-5": same("oklch(from var(--primary) l c calc(h + 288))"),
   hover: { light: "rgb(0 0 0 / 4%)", dark: "rgb(255 255 255 / 6%)" },
   selected: { light: "rgb(0 0 0 / 7%)", dark: "rgb(255 255 255 / 10%)" },
 }

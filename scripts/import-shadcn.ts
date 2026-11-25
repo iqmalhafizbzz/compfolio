@@ -78,6 +78,10 @@ export function writeDirsAtomically(entries: Map<string, Files>, root: string): 
   }
 }
 
+/**
+ * Evaluates shadcn's `ui/_registry.ts` with `new Function`. This is only safe because the source always comes from
+ * `fetchShadcn`, which fetches a file at the pinned commit SHA; never pass it anything fetched from a moving ref.
+ */
 function parseRegistry(source: string): RegistryItem[] {
   const code = source
     .replace(/^import [^\n]*"shadcn\/schema"[^\n]*\n/m, "")

@@ -5,7 +5,7 @@ Library-wide rules for anyone (human or agent) writing or changing Compfolio com
 ## Where things stand
 
 - Every component under `ui/` is `status: "stock"` until Phase 4. Stock means shadcn's Base UI source, styled from Compfolio's tokens through `system/tokens/style.css`, but not yet personalised in behaviour. Do not assume motion tiers, fluid hover, sizes or `Elevated` are wired in a stock component; check its `meta.json` and `AGENTS.md`.
-- The colour guard allows exactly two literal colours in `ui/`: `bg-black/10` (dialog and sheet backdrops) and `bg-white` (the slider thumb). Every other colour must be a semantic token. A new literal needs an explicit allow-list entry and a reason, not a quiet exception.
+- The colour guard scans `system/tokens/style.css` and allows exactly two literal colours there: `bg-black/10` (dialog and sheet backdrops) and `bg-white` (the slider thumb). Every other colour must be a semantic token. A new literal needs an explicit allow-list entry and a reason, not a quiet exception.
 
 ## Naming
 
@@ -73,4 +73,4 @@ Library-wide rules for anyone (human or agent) writing or changing Compfolio com
 - `ui/` imports only `@/components/ui/*`, `@/lib/*`, `@/hooks/*` and bare packages (examples may also use `@/components/example`), and `system/` never imports `ui/`, to keep layers one-directional.
 - Every local import must appear in the piece's `registryDeps` as a bare folder name, so installing a piece pulls in what it needs.
 - `meta.json.status` goes from `stock` to `personalised` as soon as you edit a stock piece, which also stops the importer from overwriting it.
-- Generated files (`motion.css`, `typography.css`, `surfaces.css`, `semantic.css`, `tsconfig.paths.json`, the examples index) are never edited by hand; change the source and rerun the generator.
+- Generated files (`motion.css`, `typography.css`, `surfaces.css`, `semantic.css`, `style.css`, `style-report.md`, `tsconfig.paths.json`, the examples index) are never edited by hand; change the source and rerun the generator.

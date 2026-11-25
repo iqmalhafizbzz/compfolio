@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { genPaths } from "./gen-paths";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildPathsFile, genPaths } from "./gen-paths";
 import type { Meta } from "./lib/meta";
 
 function piece(dir: string, files: { path: string; target: string }[]) {
@@ -51,5 +54,12 @@ describe("genPaths", () => {
     expect(() =>
       genPaths([piece("ui/a", [{ path: "utils.ts", target: "lib/utils.ts" }])], { "@/lib/utils": ["./x.ts"] }),
     ).toThrow(/duplicate alias @\/lib\/utils/);
+  });
+});
+
+describe("committed tsconfig.paths.json", () => {
+  it("equals genPaths over the pieces plus paths.extra.json", () => {
+    const root = resolve(fileURLToPath(import.meta.url), "../..");
+    expect(readFileSync(resolve(root, "tsconfig.paths.json"), "utf8")).toBe(buildPathsFile(root).text);
   });
 });

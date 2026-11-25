@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONTROL_HOOKS, ROW_HOOKS, buildStyleCss, mapSizeUtilities, unwrapStyle } from "./style-codemod";
+import { CONTROL_HOOKS, ROW_HOOKS, TOUCH_FIELD_HOOKS, buildStyleCss, mapSizeUtilities, unwrapStyle } from "./style-codemod";
 
 const hooks = { ...CONTROL_HOOKS, ...ROW_HOOKS };
 const map = (css: string) => mapSizeUtilities(css, hooks);
@@ -21,8 +21,9 @@ const LITERALS: [string, RegExp][] = [
 /** Colour literals in any form outside comments; relative colours built only from var(...) pass. */
 export function colourLiterals(css: string): string[] {
   let code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  // Only a bare utility (no `variant:` prefix) is allowed: `dark:bg-white` or `md:bg-black/10` still count as literals.
   for (const allowed of Object.keys(ALLOWED_PALETTE_UTILITIES))
-    code = code.replace(new RegExp(`(?<![\\w-])${allowed.replace(/[/.]/g, "\\$&")}(?![\\w/-])`, "g"), "");
+    code = code.replace(new RegExp(`(?<![\\w:-])${allowed.replace(/[/.]/g, "\\$&")}(?![\\w/-])`, "g"), "");
   const hits: string[] = [];
   for (const line of code.split("\n"))
     for (const [name, re] of LITERALS) if (re.test(line)) hits.push(`${name}: ${line.trim().slice(0, 120)}`);
@@ -45,6 +46,9 @@ describe("colour literal guard", () => {
       "a { @apply border-neutral-200/50; }",
       "a { @apply bg-black/20; }",
       "a { @apply dark:bg-white/10; }",
+      "a { @apply dark:bg-white; }",
+      "a { @apply md:bg-black/10; }",
+      "a { @apply hover:bg-white; }",
       "a { @apply border-t-white ring-offset-black inset-ring-white drop-shadow-red-500; }",
     ])
       expect(colourLiterals(bad), bad).not.toEqual([]);
@@ -157,6 +161,21 @@ describe("buildStyleCss", () => {
   it("maps the control and row hooks onto size tokens", () => {
     expect(css).toMatch(/\.cn-button-size-default \{\s*@apply h-\(--control\)/);
     expect(css).toMatch(/\.cn-dropdown-menu-item \{[^}]*px-\(--item-px\)/);
+  });
+
+  it("keeps editable fields at 16px on touch, in a block after every hook rule", () => {
+    const start = css.indexOf("@media (pointer: coarse)");
+    expect(start).toBeGreaterThan(-1);
+    const block = css.slice(start, css.indexOf("\n}\n", start));
+    for (const hook of TOUCH_FIELD_HOOKS) {
+      expect(css, hook).toMatch(new RegExp(`\\.${hook} \\{`));
+      expect(block, hook).toContain(`.${hook}`);
+    }
+    expect(block).toMatch(/font-size: 16px;/);
+    expect(TOUCH_FIELD_HOOKS).toEqual(expect.arrayContaining(["cn-input", "cn-textarea", "cn-native-select", "cn-input-group-input", "cn-input-otp-slot"]));
+    expect(TOUCH_FIELD_HOOKS).not.toContain("cn-select-trigger");
+    expect(start).toBeGreaterThan(css.lastIndexOf("@apply")); // later source order wins at equal specificity
+    expect(report).toContain("pointer: coarse");
   });
 
   it("lists mapped and Phase 4 hooks in the report", () => {

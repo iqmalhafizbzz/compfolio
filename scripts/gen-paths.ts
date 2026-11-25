@@ -22,8 +22,8 @@ export function genPaths(
   return paths;
 }
 
-function main() {
-  const root = resolve(fileURLToPath(import.meta.url), "../..");
+/** The full text of tsconfig.paths.json for the repo at `root`. */
+export function buildPathsFile(root: string): { text: string; count: number } {
   const pieces = listPieceDirs(root).map((abs) => ({
     dir: relative(root, abs).split("\\").join("/"),
     meta: readMeta(abs),
@@ -31,8 +31,14 @@ function main() {
   const extraFile = resolve(root, "paths.extra.json");
   const extra = existsSync(extraFile) ? JSON.parse(readFileSync(extraFile, "utf8")) : {};
   const config = { compilerOptions: { paths: genPaths(pieces, extra) } };
-  writeFileSync(resolve(root, "tsconfig.paths.json"), JSON.stringify(config, null, 2) + "\n");
-  console.log(`tsconfig.paths.json: ${Object.keys(config.compilerOptions.paths).length} aliases`);
+  return { text: JSON.stringify(config, null, 2) + "\n", count: Object.keys(config.compilerOptions.paths).length };
+}
+
+function main() {
+  const root = resolve(fileURLToPath(import.meta.url), "../..");
+  const { text, count } = buildPathsFile(root);
+  writeFileSync(resolve(root, "tsconfig.paths.json"), text);
+  console.log(`tsconfig.paths.json: ${count} aliases`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

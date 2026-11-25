@@ -1839,3 +1839,17 @@
 .cn-dropdown-menu-sub-content-aria {
   @apply ring-foreground/10 bg-popover text-popover-foreground min-w-[96px] rounded-md p-1 shadow-lg ring-1 duration-100;
 }
+
+/* Touch: editable fields stay at 16px so iOS does not zoom on focus. Last in the file so it wins over the body-size text utilities above. */
+@media (pointer: coarse) {
+  .cn-input,
+  .cn-textarea,
+  .cn-native-select,
+  .cn-input-group-input,
+  .cn-input-group-textarea,
+  .cn-input-otp-slot,
+  .cn-command-input,
+  .cn-questionnaire-input {
+    font-size: 16px;
+  }
+}
