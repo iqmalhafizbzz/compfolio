@@ -10,6 +10,12 @@
       "@/styles/motion": [
         "./system/motion/motion.css"
       ],
+      "@/lib/size-context": [
+        "./system/sizes/size-context.tsx"
+      ],
+      "@/styles/sizes": [
+        "./system/sizes/sizes.css"
+      ],
       "@/styles/primitives": [
         "./system/tokens/primitives.css"
       ],

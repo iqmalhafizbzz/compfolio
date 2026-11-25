@@ -61,6 +61,7 @@ export const examples: Record<string, ExampleEntry> = {
   "separator": { layer: "ui", status: "stock", load: () => import("../../../ui/separator/separator.examples") },
   "sheet": { layer: "ui", status: "stock", load: () => import("../../../ui/sheet/sheet.examples") },
   "sidebar": { layer: "ui", status: "stock", load: () => import("../../../ui/sidebar/sidebar.examples") },
+  "sizes": { layer: "system", status: "stock", load: () => import("../../../system/sizes/sizes.examples") },
   "skeleton": { layer: "ui", status: "stock", load: () => import("../../../ui/skeleton/skeleton.examples") },
   "slider": { layer: "ui", status: "stock", load: () => import("../../../ui/slider/slider.examples") },
   "sonner": { layer: "ui", status: "stock", load: () => import("../../../ui/sonner/sonner.examples") },

@@ -1,0 +1,19 @@
+/* Hand-written size variables. Names match useSize() keys in size-context.tsx. */
+:root {
+  --control: 36px;
+  --px: 12px;
+  --item-px: 8px;
+  --gap: 8px;
+  --icon: 16px;
+}
+
+/* Compact applies to fine pointers only; touch keeps the default size. */
+@media not (pointer: coarse) {
+  [data-size="compact"] {
+    --control: 28px;
+    --px: 10px;
+    --item-px: 6px;
+    --gap: 4px;
+    --icon: 14px;
+  }
+}

@@ -2,6 +2,7 @@
 @import "../../../system/tokens/semantic.css";
 @import "../../../system/motion/motion.css";
 @import "../../../system/typography/typography.css";
+@import "../../../system/sizes/sizes.css";
 
 @source "../../../system";
 @source "../../../ui";

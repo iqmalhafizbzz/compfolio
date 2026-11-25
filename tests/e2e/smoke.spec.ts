@@ -101,3 +101,22 @@ test.describe("typography", () => {
     expect(await size("body")).toEqual(["13px", "20px"]);
   });
 });
+
+test.describe("sizes", () => {
+  test("switching to compact changes --control inside the content without a reload", async ({ page }) => {
+    await page.goto("/c/sizes");
+    const content = page.locator("[data-example]").first();
+    await expect(content).toBeVisible();
+    const control = () => content.evaluate((el) => getComputedStyle(el).getPropertyValue("--control").trim());
+
+    await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
+    expect(await control()).toBe("36px");
+
+    await page.locator('[data-size-option="compact"]').click();
+    await expect.poll(control).toBe("28px");
+    expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
+
+    await page.locator('[data-size-option="default"]').click();
+    await expect.poll(control).toBe("36px");
+  });
+});
