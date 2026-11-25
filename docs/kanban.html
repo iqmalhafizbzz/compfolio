@@ -73,7 +73,7 @@
 </div>
 
 <script>
-  const UPDATED = "2026-11-26, Phase 2 complete; planning Phase 3";
+  const UPDATED = "2026-11-26, Phase 3 Task 1 started";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
@@ -93,7 +93,12 @@
     { col: "done", title: "P2 Task 6 · Make it yours", note: "Theme, brand, radius, size in the right panel; saved, applied before paint, versioned. One fix round.", tag: "Phase 2" },
     { col: "done", title: "P2 Task 7 · .md + llms.txt", note: ".md for all 73 pages, llms.txt, llms-full.txt, View as Markdown link. Review clean.", tag: "Phase 2" },
     { col: "done", title: "Phase 2 final review", note: "Production build verified; one fix wave (page titles, static pages, Sheet API label, install prompt). Phase 2 complete.", tag: "Review" },
-    { col: "doing", title: "Phase 3 plan · Checks", note: "Lint rules, token bans, CI, pre-commit.", tag: "Planning" },
+    { col: "done", title: "Phase 3 plan · Checks", note: "5 tasks; lint strict on non-stock code, warnings on stock (Phase 4 to-do).", tag: "Planning" },
+    { col: "doing", title: "P3 Task 1 · Lint package", note: "Shared ESLint config, strictness by status, layers, a11y.", tag: "Phase 3" },
+    { col: "next", title: "P3 Task 2 · Token + class rules", note: "Raw sizing, font sizes, palette, arbitrary values, surfaces, text opacity.", tag: "Phase 3" },
+    { col: "next", title: "P3 Task 3 · Motion rule", note: "Only spring tiers; no ease-in or transition-all.", tag: "Phase 3" },
+    { col: "next", title: "P3 Task 4 · Stylelint", note: "No raw colours or timings in authored CSS.", tag: "Phase 3" },
+    { col: "next", title: "P3 Task 5 · check, hook, CI", note: "pnpm check, stock lint report, pre-commit, CI workflow.", tag: "Phase 3" },
 
     { col: "later", title: "Phase 4 · Personalise", note: "Fluid hover, scrollbars, reveal; components onto the System.", tag: "Phase 4" },
     { col: "later", title: "Phase 5 · Registry + MCP", note: "shadcn registry, MCP server, rule overrides.", tag: "Phase 5" },
@@ -126,9 +131,9 @@
     col.appendChild(list);
     board.appendChild(col);
   }
-  const p1 = cards.filter(k => k.tag === "Phase 2");
+  const p1 = cards.filter(k => k.tag === "Phase 3");
   const p1done = p1.filter(k => k.col === "done").length;
-  document.getElementById("pct").textContent = `Phase 2: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("pct").textContent = `Phase 3: ${p1done} of ${p1.length} tasks done`;
   document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
   document.getElementById("updated").textContent = `Updated ${UPDATED}`;
 </script>
