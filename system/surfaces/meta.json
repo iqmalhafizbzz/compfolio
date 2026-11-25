@@ -1,0 +1,19 @@
+{
+  "name": "surfaces",
+  "layer": "system",
+  "status": "stock",
+  "description": "Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.",
+  "deps": [],
+  "registryDeps": ["utils", "tokens"],
+  "upstream": null,
+  "files": [
+    { "path": "surface-context.tsx", "type": "registry:lib", "target": "lib/surface-context.tsx" },
+    { "path": "elevated.tsx", "type": "registry:lib", "target": "lib/elevated.tsx" },
+    { "path": "surface-classes.ts", "type": "registry:lib", "target": "lib/surface-classes.ts" },
+    { "path": "shape.ts", "type": "registry:lib", "target": "lib/shape.ts" },
+    { "path": "surfaces.css", "type": "registry:style", "target": "styles/surfaces.css" }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

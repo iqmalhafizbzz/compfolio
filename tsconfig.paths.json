@@ -16,6 +16,21 @@
       "@/styles/sizes": [
         "./system/sizes/sizes.css"
       ],
+      "@/lib/surface-context": [
+        "./system/surfaces/surface-context.tsx"
+      ],
+      "@/lib/elevated": [
+        "./system/surfaces/elevated.tsx"
+      ],
+      "@/lib/surface-classes": [
+        "./system/surfaces/surface-classes.ts"
+      ],
+      "@/lib/shape": [
+        "./system/surfaces/shape.ts"
+      ],
+      "@/styles/surfaces": [
+        "./system/surfaces/surfaces.css"
+      ],
       "@/styles/primitives": [
         "./system/tokens/primitives.css"
       ],

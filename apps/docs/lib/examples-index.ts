@@ -66,6 +66,7 @@ export const examples: Record<string, ExampleEntry> = {
   "slider": { layer: "ui", status: "stock", load: () => import("../../../ui/slider/slider.examples") },
   "sonner": { layer: "ui", status: "stock", load: () => import("../../../ui/sonner/sonner.examples") },
   "spinner": { layer: "ui", status: "stock", load: () => import("../../../ui/spinner/spinner.examples") },
+  "surfaces": { layer: "system", status: "stock", load: () => import("../../../system/surfaces/surfaces.examples") },
   "switch": { layer: "ui", status: "stock", load: () => import("../../../ui/switch/switch.examples") },
   "table": { layer: "ui", status: "stock", load: () => import("../../../ui/table/table.examples") },
   "tabs": { layer: "ui", status: "stock", load: () => import("../../../ui/tabs/tabs.examples") },

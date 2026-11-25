@@ -3,6 +3,7 @@
 @import "../../../system/motion/motion.css";
 @import "../../../system/typography/typography.css";
 @import "../../../system/sizes/sizes.css";
+@import "../../../system/surfaces/surfaces.css";
 
 @source "../../../system";
 @source "../../../ui";

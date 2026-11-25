@@ -120,3 +120,36 @@ test.describe("sizes", () => {
     await expect.poll(control).toBe("36px");
   });
 });
+
+test.describe("surfaces", () => {
+  // Shadows hold both themes' layers via light-dark(), so they follow forced-theme subtrees like colours do.
+  const shadowIn = (page: import("@playwright/test").Page, boxClass: string) =>
+    page.evaluate((cls) => {
+      const box = document.createElement("div");
+      box.className = cls;
+      box.innerHTML = '<div style="box-shadow: var(--shadow-3)"></div>';
+      document.body.append(box);
+      const value = getComputedStyle(box.firstElementChild!).boxShadow;
+      box.remove();
+      return value;
+    }, boxClass);
+
+  test("a .dark box on a light page gets the dark inner ring", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/c/surfaces");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    const dark = await shadowIn(page, "dark");
+    expect(dark).toContain("rgba(255, 255, 255, 0.02)");
+    expect(dark).toContain("rgba(0, 0, 0, 0.12)");
+    expect(dark).not.toContain("rgba(0, 0, 0, 0.06)");
+  });
+
+  test("a .light box on a dark page gets the light shadow colour", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/c/surfaces");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    const light = await shadowIn(page, "light");
+    expect(light).toContain("rgba(0, 0, 0, 0.06)");
+    expect(light).not.toContain("rgba(255, 255, 255, 0.02)");
+  });
+});

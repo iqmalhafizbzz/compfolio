@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildMotionCss } from "./lib/spring-css";
+import { buildSurfacesCss } from "./lib/surfaces-css";
 import { buildTypographyCss } from "./lib/typography-css";
 import { brandColors, radius, zIndex, type ColorPair } from "../system/tokens/token-values";
 
@@ -50,6 +51,7 @@ async function main() {
   const root = resolve(fileURLToPath(import.meta.url), "../..");
   writeFileSync(resolve(root, "system/motion/motion.css"), buildMotionCss());
   writeFileSync(resolve(root, "system/typography/typography.css"), buildTypographyCss());
+  writeFileSync(resolve(root, "system/surfaces/surfaces.css"), buildSurfacesCss());
   console.log(`semantic.css: ${Object.keys(colors).length + Object.keys(brandColors(brand)).length} colour tokens`);
 }
 
