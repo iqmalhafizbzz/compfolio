@@ -1,0 +1,139 @@
+<title>Compfolio Build Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,550&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Layout: a header strip, then four status columns that stack on phones. */
+  :root {
+    --bg: #f6f7f9;
+    --panel: #eceef2;
+    --card: #ffffff;
+    --fg: #16181d;
+    --muted: #626875;
+    --line: rgb(22 24 29 / 10%);
+    --brand: #4f7cf0;
+    --done: #2f8a5b;
+    --doing: #4f7cf0;
+    --next: #a06a12;
+    --later: #7a7f8c;
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121418; --panel: #1a1d22; --card: #22262d; --fg: #eef0f4; --muted: #9aa1ad;
+      --line: rgb(255 255 255 / 9%); --brand: #7ea1ff; --done: #5cc08c; --doing: #7ea1ff; --next: #e0a64a; --later: #8d93a0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121418; --panel: #1a1d22; --card: #22262d; --fg: #eef0f4; --muted: #9aa1ad;
+    --line: rgb(255 255 255 / 9%); --brand: #7ea1ff; --done: #5cc08c; --doing: #7ea1ff; --next: #e0a64a; --later: #8d93a0;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-block: 28px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 4px 0 0; max-width: 62ch; }
+  .meta { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; display: grid; gap: 2px; justify-items: end; }
+  .progress { display: flex; align-items: center; gap: 10px; }
+  .bar { width: 160px; height: 6px; border-radius: 99px; background: var(--panel); overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--done); }
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  @media (max-width: 980px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .board { grid-template-columns: minmax(0, 1fr); } .meta { justify-items: start; } }
+  .col { background: var(--panel); border-radius: 12px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+  .col h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+  .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+  .cards { display: grid; gap: 8px; }
+  .card { background: var(--card); border-radius: 9px; padding: 10px 12px; box-shadow: 0 0 0 1px var(--line); display: grid; gap: 4px; min-width: 0; }
+  .card.doing { box-shadow: 0 0 0 1.5px var(--doing); }
+  .card h3 { margin: 0; font-size: 13.5px; font-weight: 550; overflow-wrap: anywhere; }
+  .card p { margin: 0; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+  .tag { justify-self: start; font-size: 11px; color: var(--muted); border-radius: 5px; padding: 1px 6px; background: var(--panel); }
+  .empty { color: var(--muted); font-size: 12.5px; padding: 6px 2px; }
+  code { font-size: 12px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Compfolio build board</h1>
+      <p class="sub">What I'm working on, what's next, and what's parked for later phases. I update this page at each step.</p>
+    </div>
+    <div class="meta">
+      <div class="progress"><span id="pct"></span><div class="bar" aria-hidden="true"><i id="fill"></i></div></div>
+      <span id="updated"></span>
+    </div>
+  </header>
+  <main class="board" id="board"></main>
+</div>
+
+<script>
+  const UPDATED = "2026-11-25, Phase 1 about to start";
+  const columns = [
+    { id: "done", title: "Done", color: "var(--done)" },
+    { id: "doing", title: "Working on", color: "var(--doing)" },
+    { id: "next", title: "Up next · Phase 1", color: "var(--next)" },
+    { id: "later", title: "Later phases", color: "var(--later)" },
+  ];
+  const cards = [
+    { col: "done", title: "Design spec approved", note: "Tokens, sizes, surfaces, borders, motion, agent rules, phases.", tag: "Design" },
+    { col: "done", title: "Phase 1 plan written", note: "9 tasks, import-first order, subagent-driven.", tag: "Planning" },
+    { col: "done", title: "Figma access checked", note: "Read and write work on your two Full-seat teams.", tag: "Setup" },
+    { col: "done", title: "This board", note: "Published as a private page.", tag: "Setup" },
+
+    { col: "doing", title: "Task 1 · Repo setup", note: "git init, pnpm + Turborepo, meta.json schema, @/ path aliases.", tag: "Phase 1" },
+
+    { col: "next", title: "Task 2 · Import shadcn components", note: "~65 Base UI components into ui/, stock, with examples.", tag: "Phase 1" },
+    { col: "next", title: "Task 3 · Bare docs shell", note: "Renders every example. Unstyled until Task 8.", tag: "Phase 1" },
+    { col: "next", title: "Task 4 · Tokens", note: "shadcn names, brand on primary + ring, light/dark.", tag: "Phase 1" },
+    { col: "next", title: "Task 5 · Motion + type scale", note: "Three spring tiers, six type roles.", tag: "Phase 1" },
+    { col: "next", title: "Task 6 · Sizes", note: "default / compact, popup-ready.", tag: "Phase 1" },
+    { col: "next", title: "Task 7 · Surfaces", note: "Relative ladder, Elevated, shadow recipes.", tag: "Phase 1" },
+    { col: "next", title: "Task 8 · style.css", note: "Our fill for shadcn's cn-* hooks; first styled look.", tag: "Phase 1" },
+    { col: "next", title: "Task 9 · Rules + structure test", note: "global.md, motion.md, agent notes, folder checks.", tag: "Phase 1" },
+    { col: "next", title: "Your review", note: "Phase 1 stops here for you to check.", tag: "Review" },
+
+    { col: "later", title: "Phase 2 · Docs site", note: "Sidebar, playground, Make it yours, a11y, .md + llms.txt.", tag: "Phase 2" },
+    { col: "later", title: "Phase 3 · Checks", note: "Lint rules, token bans, CI, pre-commit.", tag: "Phase 3" },
+    { col: "later", title: "Phase 4 · Personalise", note: "Fluid hover, scrollbars, reveal; components onto the System.", tag: "Phase 4" },
+    { col: "later", title: "Phase 5 · Registry + MCP", note: "shadcn registry, MCP server, rule overrides.", tag: "Phase 5" },
+    { col: "later", title: "Phase 6 · Code → Figma", note: "Variables, components, Code Connect. Spike first.", tag: "Phase 6" },
+    { col: "later", title: "Phase 7 · Figma → code", note: "Create composites from a Figma link.", tag: "Phase 7" },
+    { col: "later", title: "Themes per project", note: "Override-only theme files, export from Make it yours.", tag: "Later" },
+    { col: "later", title: "Auth", note: "Per-user themes once accounts exist.", tag: "Later" },
+  ];
+
+  const board = document.getElementById("board");
+  for (const c of columns) {
+    const items = cards.filter(k => k.col === c.id);
+    const col = document.createElement("section");
+    col.className = "col";
+    col.setAttribute("aria-label", c.title);
+    col.style.setProperty("--c", c.color);
+    col.innerHTML = `<h2><span class="dot"></span>${c.title}<span class="count">${items.length}</span></h2>`;
+    const list = document.createElement("div");
+    list.className = "cards";
+    if (!items.length) list.innerHTML = `<div class="empty">Nothing here right now.</div>`;
+    for (const k of items) {
+      const el = document.createElement("article");
+      el.className = "card" + (c.id === "doing" ? " doing" : "");
+      el.innerHTML = `<h3></h3><p></p><span class="tag"></span>`;
+      el.querySelector("h3").textContent = k.title;
+      el.querySelector("p").textContent = k.note;
+      el.querySelector(".tag").textContent = k.tag;
+      list.appendChild(el);
+    }
+    col.appendChild(list);
+    board.appendChild(col);
+  }
+  const p1 = cards.filter(k => k.tag === "Phase 1");
+  const p1done = p1.filter(k => k.col === "done").length;
+  document.getElementById("pct").textContent = `Phase 1: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
+  document.getElementById("updated").textContent = `Updated ${UPDATED}`;
+</script>
