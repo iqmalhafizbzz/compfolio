@@ -1,7 +1,7 @@
 {
   "name": "tokens",
   "layer": "system",
-  "status": "stock",
+  "status": "personalised",
   "description": "Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.",
   "deps": ["tailwindcss", "tw-animate-css"],
   "registryDeps": [],

@@ -1,7 +1,7 @@
 {
   "name": "motion",
   "layer": "system",
-  "status": "stock",
+  "status": "personalised",
   "description": "Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.",
   "deps": ["motion"],
   "registryDeps": [],

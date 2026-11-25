@@ -51,6 +51,18 @@ describe("stylelint config", () => {
     }
   });
 
+  it("accepts spring tokens, and keyframe names that contain a duration-like word", async () => {
+    const a = await lint("a { transition: opacity var(--spring-fast-duration) var(--spring-fast-ease); }");
+    const b = await lint("a { animation: fade-2s var(--spring-slow-duration); }");
+    expect(a.messages).toEqual([]);
+    expect(b.messages).toEqual([]);
+  });
+
+  it.each(["linear", "step-start", "step-end", "ease-in-out"])("rejects bare timing keyword %s", async (kw) => {
+    const { messages } = await lint(`a { transition-timing-function: ${kw}; }`);
+    expect(messages.length).toBeGreaterThan(0);
+  });
+
   it("accepts Tailwind v4 at-rules", async () => {
     const { messages } = await lint(
       '@import "tailwindcss";\n@plugin "x";\n@source "../x";\n@custom-variant dark (&:is(.dark *));\n@theme inline { --color-a: var(--b); }\n@utility foo { color: var(--foreground); }\n@layer base { a { @apply text-foreground; } }\n@reference "x";',

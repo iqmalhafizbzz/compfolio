@@ -2,7 +2,7 @@
 
 Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.
 
-Status: stock
+Status: personalised
 
 ## Install
 

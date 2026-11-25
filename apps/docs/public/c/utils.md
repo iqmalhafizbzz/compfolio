@@ -2,7 +2,7 @@
 
 cn(): merge class names with clsx and tailwind-merge.
 
-Status: stock
+Status: personalised
 
 ## Install
 

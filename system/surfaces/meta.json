@@ -1,7 +1,7 @@
 {
   "name": "surfaces",
   "layer": "system",
-  "status": "stock",
+  "status": "personalised",
   "description": "Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.",
   "deps": [],
   "registryDeps": ["utils", "tokens"],

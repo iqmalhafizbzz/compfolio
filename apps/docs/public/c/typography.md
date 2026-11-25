@@ -2,7 +2,7 @@
 
 Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.
 
-Status: stock
+Status: personalised
 
 ## Install
 

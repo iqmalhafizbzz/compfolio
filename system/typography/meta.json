@@ -1,7 +1,7 @@
 {
   "name": "typography",
   "layer": "system",
-  "status": "stock",
+  "status": "personalised",
   "description": "Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.",
   "deps": [],
   "registryDeps": [],

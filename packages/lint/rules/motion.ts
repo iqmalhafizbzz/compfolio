@@ -15,6 +15,8 @@ function keyName(prop: { key: AnyNode; computed?: boolean }): string | undefined
   return undefined;
 }
 
+const TS_WRAPPERS = new Set(["TSAsExpression", "TSSatisfiesExpression", "TSNonNullExpression"]);
+
 const isEaseIn = (v: AnyNode) => v.type === "Literal" && (v.value === "easeIn" || v.value === "ease-in");
 
 export const motion: Rule.RuleModule = {
@@ -53,6 +55,7 @@ export const motion: Rule.RuleModule = {
 
     function checkTransition(expr: AnyNode | null | undefined) {
       if (!expr) return;
+      if (TS_WRAPPERS.has(expr.type)) return checkTransition(expr.expression as AnyNode); // `{…} as T`, `{…} satisfies T`, `{…}!`
       if (expr.type === "ObjectExpression") checkObject(expr as never);
       else if (expr.type === "ConditionalExpression") {
         checkTransition(expr.consequent as AnyNode);
@@ -64,7 +67,7 @@ export const motion: Rule.RuleModule = {
 
     function* classIds(text: string) {
       for (const raw of text.split(/\s+/)) {
-        const token = raw.slice(raw.lastIndexOf(":") + 1).replace(/^!/, "");
+        const token = raw.slice(raw.lastIndexOf(":") + 1).replace(/^!/, "").replace(/!$/, "");
         if (token === "ease-in") yield "easeInClass";
         if (token === "transition-all") yield "transitionAll";
       }

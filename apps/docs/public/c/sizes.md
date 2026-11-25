@@ -2,7 +2,7 @@
 
 Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.
 
-Status: stock
+Status: personalised
 
 ## Install
 

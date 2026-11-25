@@ -62,9 +62,9 @@ const config = {
     "declaration-property-value-disallowed-list": [
       {
         "/^(-webkit-)?(transition|animation)(-timing-function)?$/": [
-          "/\\b(ease|ease-in|ease-out|ease-in-out)\\b/",
+          "/(?<![\\w-])(ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)(?![\\w-])/",
         ],
-        "/^(transition|animation)(-duration)?$/": ["/\\b\\d*\\.?\\d+m?s\\b/"],
+        "/^(transition|animation)(-duration)?$/": ["/(?<![\\w-])\\d*\\.?\\d+m?s\\b/"],
       },
       { message: motionFix },
     ],

@@ -102,3 +102,18 @@ export function C() {
     }
   });
 });
+
+describe("compfolioConfig with no stock piece", () => {
+  it("builds and lints when every piece is personalised", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "compfolio-nostock-"));
+    try {
+      mkdirSync(join(dir, "ui/only"), { recursive: true });
+      writeFileSync(join(dir, "ui/only/meta.json"), meta("only", "personalised"));
+      const e = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: compfolioConfig(dir) });
+      const [res] = await e.lintText(img, { filePath: join(dir, "ui/only/img.tsx") });
+      expect(res.messages.find((x) => x.ruleId === "jsx-a11y/alt-text")?.severity).toBe(2);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

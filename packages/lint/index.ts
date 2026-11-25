@@ -8,7 +8,7 @@ import type { Linter } from "eslint";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import betterTailwind from "eslint-plugin-better-tailwindcss";
-import { classRules, surfaceClassRule } from "./class-rules";
+import { classRules, surfaceClassRule, toRestrict, type ClassRule } from "./class-rules";
 import { motion } from "./rules/motion";
 import { lintScope } from "./scope";
 
@@ -53,7 +53,7 @@ export function compfolioConfig(root: string): Linter.Config[] {
     },
   });
 
-  const tailwind = (restrict: typeof classRules): Linter.Config => ({
+  const tailwind = (restrict: ClassRule[]): Linter.Config => ({
     files: SOURCE,
     plugins: { "better-tailwindcss": betterTailwind as never },
     settings: { "better-tailwindcss": { cwd: fileURLToPath(new URL(".", import.meta.url)), entryPoint: join(root, "apps/docs/app/globals.css") } },
@@ -61,14 +61,32 @@ export function compfolioConfig(root: string): Linter.Config[] {
       // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index; `style-*:` are stock shadcn style variants.
       "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-", "^style-"] }],
       "better-tailwindcss/no-conflicting-classes": "warn",
-      ...(restrict.length ? { "better-tailwindcss/no-restricted-classes": ["error", { restrict }] } : {}),
+      ...(restrict.length ? { "better-tailwindcss/no-restricted-classes": ["error", { restrict: toRestrict(restrict) }] } : {}),
     },
   });
   // Class rules: pieces and composites get the full set; `ui/` also forbids hard-coded surfaces.
+  // Drop shadows are the surfaces piece's own business, so it alone may write them.
+  const shadows = (r: ClassRule) => r.pattern.includes("shadow-(?:");
   const classBlocks: Linter.Config[] = [
     { ...tailwind(classRules), files: ["system/**", "composites/**"] },
+    { ...tailwind(classRules.filter((r) => !shadows(r))), files: ["system/surfaces/**"] },
     { ...tailwind([...classRules, surfaceClassRule]), files: ["ui/**"] },
     { ...tailwind([]), files: ["apps/docs/**"] },
+  ];
+  // Demo scaffolding (`*.examples.tsx`) of authored pieces: scale/size rules warn, colour/surface rules stay errors.
+  // The same plugin is registered a second time so one file can carry the rule at two severities.
+  const examples = (files: string[], rules: ClassRule[]): Linter.Config => ({
+    files,
+    ...(scope.stock.length ? { ignores: scope.stock } : {}),
+    plugins: { "better-tailwindcss-examples": betterTailwind as never },
+    rules: {
+      "better-tailwindcss/no-restricted-classes": ["error", { restrict: toRestrict(rules.filter((r) => !r.softInExamples)) }],
+      "better-tailwindcss-examples/no-restricted-classes": ["warn", { restrict: toRestrict(rules.filter((r) => r.softInExamples)) }],
+    },
+  });
+  const exampleBlocks: Linter.Config[] = [
+    examples(["system/**/*.examples.tsx", "composites/**/*.examples.tsx"], classRules),
+    examples(["ui/**/*.examples.tsx"], [...classRules, surfaceClassRule]),
   ];
 
   // Motion (spec §6.1–6.2): spring tiers only, no ease-in, no `transition-all`.
@@ -125,9 +143,10 @@ export function compfolioConfig(root: string): Linter.Config[] {
       },
     },
     ...classBlocks,
+    ...exampleBlocks,
     motionBlock,
-    // Stock pieces: every rule above reports as a warning.
-    { ...asWarnings([...base, ...classBlocks, motionBlock]), files: scope.stock },
+    // Stock pieces: every rule above reports as a warning (a config with no stock piece has nothing to add).
+    ...(scope.stock.length ? [{ ...asWarnings([...base, ...classBlocks, motionBlock]), files: scope.stock }] : []),
   ];
 }
 

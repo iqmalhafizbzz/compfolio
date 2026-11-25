@@ -1,7 +1,7 @@
 {
   "name": "utils",
   "layer": "system",
-  "status": "stock",
+  "status": "personalised",
   "description": "cn(): merge class names with clsx and tailwind-merge.",
   "deps": ["clsx", "tailwind-merge"],
   "registryDeps": [],

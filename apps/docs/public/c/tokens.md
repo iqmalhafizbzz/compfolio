@@ -2,7 +2,7 @@
 
 Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.
 
-Status: stock
+Status: personalised
 
 ## Install
 

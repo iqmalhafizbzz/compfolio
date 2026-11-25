@@ -7,7 +7,7 @@ export interface Step {
   commands: string[][];
 }
 
-/** Outputs of `build:tokens`, `build:style` and `gen`; any diff here means someone forgot to regenerate. */
+/** Outputs of `build:tokens`, `build:style` and `gen`. */
 export const GENERATED_PATHS = [
   "tsconfig.paths.json",
   "apps/docs/lib/examples-index.ts",
@@ -24,20 +24,23 @@ export const GENERATED_PATHS = [
   "system/surfaces/surfaces.css",
 ];
 
-/** `git status` always exits 0, so this wrapper fails on any output: new untracked generated files (and stray " 2." copies) count. */
-export const UNTRACKED_GUARD = `out=$(git status --porcelain --untracked-files=all -- ${GENERATED_PATHS.join(" ")}); if [ -n "$out" ]; then echo "$out"; exit 1; fi`;
+/** CI only: a clean checkout regenerates from committed sources, so any change here means generated files were not committed. `git status` always exits 0, so this fails on any output. */
+export const CI_GUARD = `out=$(git status --porcelain --untracked-files=all -- ${GENERATED_PATHS.join(" ")}); if [ -n "$out" ]; then echo "$out"; exit 1; fi`;
+
+const SNAPSHOT = ["pnpm", "exec", "tsx", "scripts/lib/generated-snapshot.ts"];
 
 /** The ordered checks behind `pnpm check` (E2E stays a separate `pnpm e2e`). */
-export function steps(): Step[] {
+export function steps(env: Record<string, string | undefined> = process.env): Step[] {
   return [
     {
-      heading: "Generated files are up to date (working tree vs HEAD + index)",
+      heading: "Generated files match their sources",
       commands: [
+        [...SNAPSHOT, "before"],
         ["pnpm", "build:tokens"],
         ["pnpm", "build:style"],
         ["pnpm", "gen"],
-        ["git", "diff", "--exit-code", "--", ...GENERATED_PATHS],
-        ["sh", "-c", UNTRACKED_GUARD],
+        [...SNAPSHOT, "compare"],
+        ...(env.CI ? [["sh", "-c", CI_GUARD]] : []),
       ],
     },
     { heading: "Typecheck", commands: [["pnpm", "typecheck"]] },
@@ -54,7 +57,7 @@ function main() {
     for (const [cmd, ...args] of step.commands) {
       const { status, error } = spawnSync(cmd, args, { cwd, stdio: "inherit" });
       if (status !== 0) {
-        const hint = step.commands.length > 1 && (cmd === "git" || cmd === "sh") ? " (generated files differ from what is committed: run `pnpm build:tokens && pnpm build:style && pnpm gen`, then commit the regenerated files)" : "";
+        const hint = step.commands.length > 1 ? " (generated files are out of date or uncommitted: run `pnpm build:tokens && pnpm build:style && pnpm gen`, then commit the regenerated files)" : "";
         console.error(`\nFAILED: ${step.heading}${hint}`);
         if (error) console.error(`Could not run \`${[cmd, ...args].join(" ")}\`: ${error.message}`);
         process.exit(status ?? 1);

@@ -2,7 +2,7 @@
 
 Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.
 
-Status: stock
+Status: personalised
 
 ## Install
 

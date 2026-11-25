@@ -104,5 +104,12 @@ Rule flags (error strict / warn stock), each message naming `spring.fast|moderat
 ## Phase 3 done when
 
 - `pnpm check` and `pnpm e2e` pass from a clean checkout; the CI workflow's steps pass locally.
-- Every §7.3 lint row (except "Remove Tailwind defaults", ruled to Phase 4, and "Popups forward size" — Phase 4 with the popup work) is enforced and tested; messages name the fix.
-- `docs/lint-report.md` lists the stock warnings per piece for Phase 4.
+- Every §7.3 lint row is enforced and tested, except the items deferred below; messages name the fix.
+- `docs/lint-report.md` lists the lint warnings per piece (source and examples apart) for Phase 4.
+
+### Deferred (not part of Phase 3)
+
+- **Remove Tailwind defaults** (R1): ruled to Phase 4.
+- **Popups forward size**: Phase 4, with the popup work.
+- **JSX-aware "no border on Card"**: the Borders row's "a border added to `Card`" needs JSX-aware linting; only the class-level border colour check ships now.
+- **`lintExempt` reading**: `meta.json.lintExempt` is not read by the lint config yet.

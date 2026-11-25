@@ -48,7 +48,7 @@ export const pieces: Record<string, PieceDoc> = {
     "name": "motion",
     "title": "Motion",
     "layer": "system",
-    "status": "stock",
+    "status": "personalised",
     "description": "Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.",
     "links": {},
     "figmaUrl": null,
@@ -69,7 +69,7 @@ export const pieces: Record<string, PieceDoc> = {
     "name": "sizes",
     "title": "Sizes",
     "layer": "system",
-    "status": "stock",
+    "status": "personalised",
     "description": "Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.",
     "links": {},
     "figmaUrl": null,
@@ -92,7 +92,7 @@ export const pieces: Record<string, PieceDoc> = {
     "name": "surfaces",
     "title": "Surfaces",
     "layer": "system",
-    "status": "stock",
+    "status": "personalised",
     "description": "Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.",
     "links": {},
     "figmaUrl": null,
@@ -121,7 +121,7 @@ export const pieces: Record<string, PieceDoc> = {
     "name": "tokens",
     "title": "Tokens",
     "layer": "system",
-    "status": "stock",
+    "status": "personalised",
     "description": "Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.",
     "links": {},
     "figmaUrl": null,
@@ -147,7 +147,7 @@ export const pieces: Record<string, PieceDoc> = {
     "name": "typography",
     "title": "Typography",
     "layer": "system",
-    "status": "stock",
+    "status": "personalised",
     "description": "Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.",
     "links": {},
     "figmaUrl": null,
@@ -212,7 +212,7 @@ export const pieces: Record<string, PieceDoc> = {
     "name": "utils",
     "title": "Utils",
     "layer": "system",
-    "status": "stock",
+    "status": "personalised",
     "description": "cn(): merge class names with clsx and tailwind-merge.",
     "links": {},
     "figmaUrl": null,
@@ -4046,27 +4046,27 @@ export const nav: NavGroup[] = [
       {
         "name": "motion",
         "title": "Motion",
-        "status": "stock"
+        "status": "personalised"
       },
       {
         "name": "sizes",
         "title": "Sizes",
-        "status": "stock"
+        "status": "personalised"
       },
       {
         "name": "surfaces",
         "title": "Surfaces",
-        "status": "stock"
+        "status": "personalised"
       },
       {
         "name": "tokens",
         "title": "Tokens",
-        "status": "stock"
+        "status": "personalised"
       },
       {
         "name": "typography",
         "title": "Typography",
-        "status": "stock"
+        "status": "personalised"
       },
       {
         "name": "use-highlighted-code",
@@ -4081,7 +4081,7 @@ export const nav: NavGroup[] = [
       {
         "name": "utils",
         "title": "Utils",
-        "status": "stock"
+        "status": "personalised"
       }
     ]
   },
