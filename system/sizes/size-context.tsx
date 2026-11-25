@@ -32,9 +32,10 @@ export function SizeProvider({
   children?: React.ReactNode
 }) {
   const parent = useSizeContext().size
-  // An uncontrolled provider with no defaultSize inherits from its parent.
-  const [internal, setInternal] = React.useState<SizeVariant>(defaultSize ?? parent)
-  const resolved = resolveSize(size, internal)
+  // Undefined until defaultSize or setSize gives this provider a size of its own;
+  // until then it follows the parent's current value rather than copying it.
+  const [internal, setInternal] = React.useState<SizeVariant | undefined>(defaultSize)
+  const resolved = size ?? internal ?? parent
   const setSize = React.useCallback(
     (next: SizeVariant) => {
       if (size === undefined) setInternal(next)

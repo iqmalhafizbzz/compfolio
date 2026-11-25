@@ -72,6 +72,48 @@ describe("SizeProvider", () => {
     expect(read().control).toBe(28);
   });
 
+  it("follows a changing parent until it has a size of its own", () => {
+    const tree = (parent: "default" | "compact") => (
+      <SizeProvider size={parent}>
+        <SizeProvider>
+          <Probe />
+        </SizeProvider>
+      </SizeProvider>
+    );
+    const { rerender } = render(tree("compact"));
+    expect(read().control).toBe(28);
+    rerender(tree("default"));
+    expect(read().control).toBe(36);
+    rerender(tree("compact"));
+    expect(read().control).toBe(28);
+  });
+
+  it("keeps its own size after setSize when the parent changes", () => {
+    function Pick() {
+      const { setSize } = useSizeContext();
+      return (
+        <button type="button" onClick={() => setSize("default")}>
+          pick
+        </button>
+      );
+    }
+    const tree = (parent: "default" | "compact") => (
+      <SizeProvider size={parent}>
+        <SizeProvider>
+          <Probe />
+          <Pick />
+        </SizeProvider>
+      </SizeProvider>
+    );
+    const { rerender } = render(tree("compact"));
+    fireEvent.click(screen.getByRole("button"));
+    expect(read().control).toBe(36);
+    rerender(tree("compact"));
+    rerender(tree("default"));
+    rerender(tree("compact"));
+    expect(read().control).toBe(36);
+  });
+
   it("flips data-size when an uncontrolled provider's setSize is called", () => {
     function Toggle() {
       const { size, setSize } = useSizeContext();
