@@ -5,6 +5,7 @@ import { PreviewControls } from "../components/preview-controls";
 import { RightPanel, RightPanelProvider } from "../components/right-panel";
 import { MobileSidebar, SiteSidebar } from "../components/site-sidebar";
 import { SiteSearch } from "../components/site-search";
+import type { NavSlice } from "../components/nav-slice";
 import { nav } from "../lib/generated/docs-data";
 import "./globals.css";
 
@@ -16,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     layer: g.layer,
     label: g.label,
     items: g.items.map(({ name, title, status }) => ({ name, title, status })),
-  }));
+  })) satisfies NavSlice;
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-background text-foreground min-h-screen antialiased">

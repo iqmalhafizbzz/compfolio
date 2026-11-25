@@ -1,11 +1,14 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+
+export const dynamic = "force-static";
 
 export const metadata = { title: "Changelog" };
 
 export default async function Changelog() {
-  const md = await readFile(path.join(process.cwd(), "../../CHANGELOG.md"), "utf8");
+  const md = await readFile(resolve(dirname(fileURLToPath(import.meta.url)), "../../../../CHANGELOG.md"), "utf8");
   const html = await marked.parse(md);
   return (
     <main
