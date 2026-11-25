@@ -4,10 +4,26 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 ## Open questions for you
 
-1. **Merge Phase 1 into `main`?** Phase 1 sits on branch `phase-1` (Phase 2 continues on `phase-2`, branched from it). Nothing has been merged.
+1. **Merge into `main`?** Phase 1 is on branch `phase-1`; Phase 2 is on `phase-2`, branched from it (so `phase-2` contains both). Nothing has been merged.
 2. **A backdrop colour token?** Dialog/sheet/drawer backdrops use a literal `bg-black/10` and the slider thumb a literal `bg-white`, because neither shadcn nor Fluid has a token name for them. Do you want a token (and what name), or keep the two documented exceptions?
 3. **Chart colours.** `chart-1…5` are interim: `chart-1` is your brand colour and `chart-2…5` rotate its hue by 72° steps. Pick a real palette in Phase 4.
 4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
+
+## Phase 2 — Docs site, stock look (complete)
+
+Branch `phase-2`, commits `cfcbce1..d6c1685`. 628 unit tests, 195 browser checks, typecheck clean; `next build` pre-renders all 73 piece pages; verified in a production build (no page errors, heavy page data never reaches the browser).
+
+- Generated page data from the folders: titles, nav, prev/next, the exact code of each example, agent notes; extracted prop types; `.md` for every page, `llms.txt`, `llms-full.txt`.
+- Three-column site: sidebar from folders, ⌘K/Ctrl+K search, Introduction, Changelog.
+- Piece pages: header, install block (registry goes live in Phase 5), Preview/Code examples, viewport and light+dark side-by-side toggles, a default/compact size matrix (pieces with a `size` prop), accessibility badges that re-check on every toggle, API table, props playground with controls in the right panel.
+- "Make it yours": theme, brand colour (→ `primary`/`ring`, readable text colour picked automatically), radius, size; saved, versioned, applied before the page paints; Copy tokens, Copy install prompt, Reset.
+
+### Decisions I made (Phase 2)
+
+- Generators run in one `pnpm gen` command; page data stays on the server and only small slices reach the browser. — Prop plumbing.
+- A test-only accessibility fixture page exists in development and returns 404 in production. — One tiny route.
+- The `dark:` styling rule now picks the nearest light/dark container, so a dark preview on a light page works (a dark→light→dark triple nest stays light). — One selector.
+- Deferred to Phase 4 (cheap §8 items were built now): a playground that runs the real examples with live props and Preview/Code tabs, controls grouped into props/state, popups opened in the size matrix, and the compact size flashing default before the page loads. — These land in Phase 4.
 
 ## Phase 1 — Scaffold, shadcn import, System foundations (complete)
 
