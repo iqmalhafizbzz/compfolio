@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { order } from "../../apps/docs/lib/generated/docs-data";
+import { order, pieces } from "../../apps/docs/lib/generated/docs-data";
 
 const sidebar = 'nav[aria-label="Sidebar"]';
 
@@ -52,5 +52,59 @@ test.describe("docs shell", () => {
     await dialog.locator('a[href="/c/button"]').click();
     await expect(page).toHaveURL(/\/c\/button$/);
     await expect(dialog).toBeHidden();
+  });
+});
+
+test.describe("piece page", () => {
+  test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+
+  test("header, neighbours, install block and agent rules", async ({ page }) => {
+    const piece = pieces["button"];
+    await page.goto("/c/button");
+    await expect(page.getByRole("heading", { level: 1, name: "Button" })).toBeVisible();
+    await expect(page.locator('main [data-slot="badge"]', { hasText: /^stock$/ })).toBeVisible();
+    await expect(page.locator('main a[href="/c/' + piece.prev + '"]')).toBeVisible();
+    await expect(page.locator('main a[href="/c/' + piece.next + '"]')).toBeVisible();
+    await expect(page.getByText("npx shadcn@latest add @compfolio/button")).toBeVisible();
+    await expect(page.getByText(/registry goes live in Phase 5/i)).toBeVisible();
+    const rules = page.locator("#agent-rules");
+    await expect(rules.getByRole("heading", { name: "Button", level: 3 })).toBeVisible();
+  });
+
+  test("Copy prompt shows Copied and writes the prompt", async ({ page }) => {
+    await page.goto("/c/button");
+    await page.getByRole("button", { name: "Copy prompt" }).click();
+    await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "Add the Compfolio Button component (@compfolio/button) to this project and follow its agent rules.",
+    );
+  });
+
+  test("each example has Preview and Code tabs; Code shows only that export", async ({ page }) => {
+    const [first, second] = pieces["button"].examples;
+    await page.goto("/c/button");
+    const sections = page.locator("section[data-example]");
+    await expect(sections).toHaveCount(pieces["button"].examples.length);
+    for (const s of await sections.all()) {
+      await expect(s.getByRole("tab", { name: "Preview" })).toBeVisible();
+      await expect(s.getByRole("tab", { name: "Code" })).toBeVisible();
+    }
+    const sec = page.locator(`section[data-example="${first.name}"]`);
+    await sec.getByRole("tab", { name: "Code" }).click();
+    const code = sec.locator("pre code");
+    await expect(code).toBeVisible();
+    const text = (await code.textContent()) ?? "";
+    expect(text.startsWith("export function")).toBe(true);
+    expect(text).toContain(first.name);
+    expect(text).not.toContain(second.name);
+  });
+
+  test("/c/direction renders without errors", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/c/direction");
+    await expect(page.getByRole("heading", { level: 1, name: "Direction" })).toBeVisible();
+    await expect(page.locator('section[data-example="Default"]')).toBeVisible();
+    expect(errors).toEqual([]);
   });
 });
