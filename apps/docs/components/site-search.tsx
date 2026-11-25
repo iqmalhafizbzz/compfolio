@@ -10,6 +10,7 @@ import type { NavSlice } from "./nav-slice";
 
 export function SiteSearch({ groups }: { groups: NavSlice }) {
   const [open, setOpen] = React.useState(false);
+  const [ready, setReady] = React.useState(false);
   const trigger = React.useRef<HTMLButtonElement>(null);
   const router = useRouter();
 
@@ -21,6 +22,7 @@ export function SiteSearch({ groups }: { groups: NavSlice }) {
       }
     };
     document.addEventListener("keydown", onKey);
+    setReady(true);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
@@ -36,7 +38,7 @@ export function SiteSearch({ groups }: { groups: NavSlice }) {
 
   return (
     <>
-      <Button ref={trigger} variant="outline" onClick={() => setOpen(true)} aria-label="Search">
+      <Button ref={trigger} variant="outline" onClick={() => setOpen(true)} aria-label="Search" data-ready={ready ? "true" : undefined}>
         <SearchIcon />
         <span className="hidden sm:inline">Search</span>
         <Kbd>⌘K</Kbd>

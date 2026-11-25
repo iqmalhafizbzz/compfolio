@@ -21,6 +21,7 @@ test.describe("docs shell", () => {
   test("search: Ctrl+K, type, Enter navigates, Escape returns focus to the trigger", async ({ page }) => {
     await page.goto("/");
     const trigger = page.getByRole("button", { name: /search/i });
+    await expect(trigger).toHaveAttribute("data-ready", "true");
     await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
@@ -97,6 +98,12 @@ test.describe("piece page", () => {
     expect(text.startsWith("export function")).toBe(true);
     expect(text).toContain(first.name);
     expect(text).not.toContain(second.name);
+  });
+
+  test("examples render in pieces.button.examples order", async ({ page }) => {
+    await page.goto("/c/button");
+    const names = await page.locator("section[data-example]").evaluateAll((els) => els.map((e) => e.getAttribute("data-example")));
+    expect(names).toEqual(pieces["button"].examples.map((e) => e.name));
   });
 
   test("/c/direction renders without errors", async ({ page }) => {

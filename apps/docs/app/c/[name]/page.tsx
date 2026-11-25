@@ -11,6 +11,12 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
   const piece = Object.hasOwn(pieces, name) ? pieces[name] : undefined;
   if (!entry || !piece) notFound();
   const mod = await entry.load();
+  const dataNames = piece.examples.map((e) => e.name);
+  const missing = dataNames.filter((n) => !Object.hasOwn(mod, n));
+  const extra = Object.keys(mod).filter((n) => !dataNames.includes(n));
+  if (missing.length || extra.length) {
+    throw new Error(`Examples mismatch for ${name}: no export for [${missing}], no docs data for [${extra}]`);
+  }
   const neighbour = (n: string | null) => (n ? { name: n, title: pieces[n].title } : null);
   return (
     <main className="flex flex-col gap-10 p-6">
@@ -25,10 +31,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         next={neighbour(piece.next)}
       />
       <InstallBlock name={piece.name} title={piece.title} />
-      {Object.entries(mod).map(([exportName, Component]) => {
-        const ex = piece.examples.find((e) => e.name === exportName);
+      {piece.examples.map((ex) => {
+        const Component = mod[ex.name];
         return (
-          <ExampleBlock key={exportName} exampleName={exportName} title={ex?.title ?? exportName} code={ex?.code ?? ""}>
+          <ExampleBlock key={ex.name} exampleName={ex.name} title={ex.title} code={ex.code}>
             <Component />
           </ExampleBlock>
         );
