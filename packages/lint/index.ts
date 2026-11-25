@@ -44,10 +44,6 @@ export function compfolioConfig(root: string): Linter.Config[] {
     files: SOURCE,
     rules: {
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }],
-      // React Compiler rules bundled in react-hooks 7: advice for compiler-ready code, not correctness.
-      // Existing docs components set state in effects on purpose (mount flags); keep them as warnings.
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/static-components": "warn",
     },
   });
 
@@ -55,6 +51,11 @@ export function compfolioConfig(root: string): Linter.Config[] {
     { ignores: scope.ignored },
     { files: SOURCE, languageOptions: { globals: { ...globals.browser, ...globals.node } } },
     ...base,
+    {
+      // Existing docs components set state in effects on purpose (mount flags); everywhere else these stay errors.
+      files: ["apps/docs/**"],
+      rules: { "react-hooks/set-state-in-effect": "warn", "react-hooks/static-components": "warn" },
+    },
     { files: ["**/*.cjs"], rules: { "@typescript-eslint/no-require-imports": "off" } },
     {
       // Layers (spec §4.3): system < ui < composites. A lower layer never imports a higher one.

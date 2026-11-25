@@ -7,17 +7,26 @@ const { dirname, join, resolve } = require("node:path");
 const EXTENSIONS = ["", ".ts", ".tsx", ".js", ".jsx", "/index.ts", "/index.tsx"];
 const cache = new Map();
 
+// Only exact aliases listed in tsconfig.paths.json resolve; an unlisted alias stays unclassified
+// (`pnpm gen:paths` lists every piece). The cache follows the file's mtime so a long-lived ESLint
+// (editor) picks up regenerated aliases.
 function aliases(root) {
-  if (!cache.has(root)) {
+  let mtime = 0;
+  try {
+    mtime = statSync(join(root, "tsconfig.paths.json")).mtimeMs;
+  } catch {
+    // missing file
+  }
+  if (cache.get(root)?.mtime !== mtime) {
     let paths = {};
     try {
       paths = JSON.parse(readFileSync(join(root, "tsconfig.paths.json"), "utf8")).compilerOptions.paths ?? {};
     } catch {
       // no alias file: only relative imports resolve
     }
-    cache.set(root, paths);
+    cache.set(root, { mtime, paths });
   }
-  return cache.get(root);
+  return cache.get(root).paths;
 }
 
 function firstFile(base) {

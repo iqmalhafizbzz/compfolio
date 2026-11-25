@@ -79,6 +79,23 @@ describe("compfolioConfig", () => {
     }
   });
 
+  it("React Compiler rules error in composites and warn in apps/docs", async () => {
+    const code = `import { useEffect, useState } from "react";
+export function C() {
+  const [r, setR] = useState(false);
+  useEffect(() => { setR(true); }, []);
+  const Inner = () => <div />;
+  return <Inner key={String(r)} />;
+}
+`;
+    for (const [file, severity] of [["composites/y/c.tsx", 2], ["apps/docs/components/c.tsx", 1]] as const) {
+      const m = await lint(file, code);
+      for (const rule of ["react-hooks/set-state-in-effect", "react-hooks/static-components"]) {
+        expect(m.find((x) => x.ruleId === rule)?.severity, `${file} ${rule}`).toBe(severity);
+      }
+    }
+  });
+
   it("never lints generated or vendored files", async () => {
     for (const file of ["apps/docs/lib/generated/g.tsx", "apps/docs/lib/foo-index.ts", "scripts/fixtures/a/b.tsx"]) {
       expect(await eslint.isPathIgnored(join(root, file)), file).toBe(true);
