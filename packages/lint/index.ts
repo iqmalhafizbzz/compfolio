@@ -9,11 +9,13 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import betterTailwind from "eslint-plugin-better-tailwindcss";
 import { classRules, surfaceClassRule } from "./class-rules";
+import { motion } from "./rules/motion";
 import { lintScope } from "./scope";
 
 export { lintScope } from "./scope";
 export type { LintScope } from "./scope";
 export { classRules, surfaceClassRule } from "./class-rules";
+export { motion } from "./rules/motion";
 
 const SOURCE = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -69,6 +71,13 @@ export function compfolioConfig(root: string): Linter.Config[] {
     { ...tailwind([]), files: ["apps/docs/**"] },
   ];
 
+  // Motion (spec §6.1–6.2): spring tiers only, no ease-in, no `transition-all`.
+  const motionBlock: Linter.Config = {
+    files: ["system/**", "ui/**", "composites/**", "apps/docs/**"],
+    plugins: { compfolio: { rules: { motion } } },
+    rules: { "compfolio/motion": "error" },
+  };
+
   return [
     { ignores: scope.ignored },
     { files: SOURCE, languageOptions: { globals: { ...globals.browser, ...globals.node } } },
@@ -116,8 +125,9 @@ export function compfolioConfig(root: string): Linter.Config[] {
       },
     },
     ...classBlocks,
+    motionBlock,
     // Stock pieces: every rule above reports as a warning.
-    { ...asWarnings([...base, ...classBlocks]), files: scope.stock },
+    { ...asWarnings([...base, ...classBlocks, motionBlock]), files: scope.stock },
   ];
 }
 
