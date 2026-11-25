@@ -10,9 +10,9 @@ export interface ClassRule {
 
 const V = String.raw`^(?:[^:\s]+:)*!?`; // optional variants (`hover:`, `data-[state=open]:`) and important marker
 const PALETTE =
-  "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
-const COLOR_UTILS = "bg|text|border|ring|ring-offset|fill|stroke|outline|decoration|divide|from|via|to|shadow|accent|caret|placeholder";
-const NONZERO = String.raw`(?!0+(?:\.0+)?$)\d+(?:\.\d+)?$`; // a number that is not zero
+  "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|mauve|olive|mist|taupe";
+const COLOR_UTILS = "bg|text|border(?:-[xytblrse])?|ring|ring-offset|fill|stroke|outline|decoration|divide|from|via|to|shadow|accent|caret|placeholder";
+const NONZERO = String.raw`(?!0+(?:\.0+)?!?$)\d+(?:\.\d+)?!?$`; // a number that is not zero
 
 export const classRules: ClassRule[] = [
   {
@@ -37,17 +37,17 @@ export const classRules: ClassRule[] = [
     message: "Raw gap `$0` bypasses the size tokens. Use `gap-(--gap)` (the gap token) instead.",
   },
   {
-    pattern: `${V}text-(?:xs|sm|base|lg|xl|\\dxl)$`,
+    pattern: `${V}text-(?:xs|sm|base|lg|xl|\\dxl)(?:/[\\w.\\[\\]%-]+)?!?$`,
     message:
       "Font size `$0` is not a type role. Use `typeClass()` or `text-(length:--fs-<role>) leading-(--lh-<role>)` with a role from the type scale.",
   },
   {
-    pattern: `${V}(?:${COLOR_UTILS})-(?:black|white|(?:${PALETTE})-\\d+)(?:/\\d+)?$`,
+    pattern: `${V}(?:${COLOR_UTILS})-(?:black|white|(?:${PALETTE})-\\d+)(?:/[\\w.\\[\\]%-]+)?!?$`,
     message:
       "Palette colour `$0` is not a semantic token. Use a semantic token such as `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border` or `ring-ring`.",
   },
   {
-    pattern: `${V}text-(?:foreground|muted-foreground)/\\d+$`,
+    pattern: `${V}text-(?:foreground|muted-foreground)/[\\d.\\[\\]%]+!?$`,
     message: "Do not dim text with opacity (`$0`). Use `text-muted-foreground` for secondary text and `text-foreground` otherwise.",
   },
   {
@@ -57,7 +57,7 @@ export const classRules: ClassRule[] = [
   },
   {
     // Skips `[--custom-property]` values and `var(...)` forms, which are how size tokens are consumed.
-    pattern: `${V}[\\w-]+-\\[(?!--)(?![^\\]]*var\\()[^\\]]+\\](?:/[\\w.%-]+)?$`, // must end the class, so `data-[state=open]:` variants do not match
+    pattern: `${V}[\\w-]+-\\[(?!--)(?![^\\]]*var\\()[^\\]]+\\](?:/[\\w.%-]+)?!?$`, // must end the class, so `data-[state=open]:` variants do not match
     message:
       "Arbitrary value `$0` is not a named token. Add or use a named token (a size, type or colour token) instead of a one-off value.",
   },

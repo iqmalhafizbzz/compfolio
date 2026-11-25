@@ -80,6 +80,17 @@ const table: [string, keyof typeof FILES, 0 | 1 | 2, string?][] = [
   ["focus-visible:ring-2", "ui", 2, "ring"],
   ["focus-visible:ring-[3px]", "ui", 2, "ring"],
   ["ring-1 ring-border", "ui", 0],
+  ["text-sm/6", "ui", 2, "typeClass()"],
+  ["text-xl/[1.2]", "ui", 2, "typeClass()"],
+  ["h-9!", "ui", 2, "h-(--control)"],
+  ["text-sm!", "ui", 2, "typeClass()"],
+  ["hover:px-3!", "ui", 2, "px-(--px)"],
+  ["text-foreground/[0.6]", "ui", 2, "muted-foreground"],
+  ["bg-mauve-500", "ui", 2, "semantic token"],
+  ["border-t-red-500", "ui", 2, "semantic token"],
+  ["divide-gray-200", "ui", 2, "semantic token"],
+  ["bg-blue-500!", "ui", 2, "semantic token"],
+  ["text-(length:--fs-body)/6", "ui", 0],
 ];
 
 describe("classRules", () => {

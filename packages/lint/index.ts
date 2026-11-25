@@ -56,8 +56,8 @@ export function compfolioConfig(root: string): Linter.Config[] {
     plugins: { "better-tailwindcss": betterTailwind as never },
     settings: { "better-tailwindcss": { cwd: fileURLToPath(new URL(".", import.meta.url)), entryPoint: join(root, "apps/docs/app/globals.css") } },
     rules: {
-      // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index.
-      "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-"] }],
+      // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index; `style-*:` are stock shadcn style variants.
+      "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-", "^style-"] }],
       "better-tailwindcss/no-conflicting-classes": "warn",
       ...(restrict.length ? { "better-tailwindcss/no-restricted-classes": ["error", { restrict }] } : {}),
     },
