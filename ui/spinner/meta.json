@@ -1,0 +1,29 @@
+{
+  "name": "spinner",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Spinner from shadcn/ui (Base UI).",
+  "deps": [
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "494f71fd2733709d0e43be44e3353d9df215b370137af0195251cbdfdcc9e17b"
+  },
+  "files": [
+    {
+      "path": "spinner.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/spinner.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/spinner",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/spinner-example.tsx"
+  }
+}

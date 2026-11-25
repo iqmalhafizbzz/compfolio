@@ -1,0 +1,33 @@
+{
+  "name": "dialog",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Dialog from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff"
+  },
+  "files": [
+    {
+      "path": "dialog.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dialog.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/dialog",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/dialog-example.tsx",
+    "api": "https://base-ui.com/react/components/dialog.md"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "switch",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Switch from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3"
+  },
+  "files": [
+    {
+      "path": "switch.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/switch.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/switch",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/switch-example.tsx",
+    "api": "https://base-ui.com/react/components/switch.md"
+  }
+}

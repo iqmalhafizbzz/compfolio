@@ -1,0 +1,30 @@
+{
+  "name": "collapsible",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Collapsible from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+  },
+  "files": [
+    {
+      "path": "collapsible.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/collapsible",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/collapsible-example.tsx",
+    "api": "https://base-ui.com/react/components/collapsible.md"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "kbd",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Kbd from shadcn/ui (Base UI).",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "f04fe8ce9c10023fa4d9907030ec5e26a4c714e5377e6b3864cb03548bd0a56f"
+  },
+  "files": [
+    {
+      "path": "kbd.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/kbd.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/kbd",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/kbd-example.tsx"
+  }
+}

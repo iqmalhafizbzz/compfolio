@@ -1,0 +1,29 @@
+{
+  "name": "native-select",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Native Select from shadcn/ui (Base UI).",
+  "deps": [
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875"
+  },
+  "files": [
+    {
+      "path": "native-select.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/native-select.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/native-select",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/native-select-example.tsx"
+  }
+}

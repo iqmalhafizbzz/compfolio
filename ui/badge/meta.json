@@ -1,0 +1,30 @@
+{
+  "name": "badge",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Badge from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "cad65ac68df79093dc7e9655a94cc60011a2f82b45fc42a0ad74a6e6323c4389"
+  },
+  "files": [
+    {
+      "path": "badge.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/badge.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/badge",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/badge-example.tsx"
+  }
+}

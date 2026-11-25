@@ -1,0 +1,13 @@
+{
+  "name": "utils",
+  "layer": "system",
+  "status": "stock",
+  "description": "cn(): merge class names with clsx and tailwind-merge.",
+  "deps": ["clsx", "tailwind-merge"],
+  "registryDeps": [],
+  "upstream": null,
+  "files": [{ "path": "utils.ts", "type": "registry:lib", "target": "lib/utils.ts" }],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

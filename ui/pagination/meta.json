@@ -1,0 +1,31 @@
+{
+  "name": "pagination",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Pagination from shadcn/ui (Base UI).",
+  "deps": [
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "71bc2c0a87e62898ddb261af9b9f66959dbd806dd231704c4b54c7452fc725c7"
+  },
+  "files": [
+    {
+      "path": "pagination.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/pagination.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/pagination",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/pagination-example.tsx"
+  }
+}

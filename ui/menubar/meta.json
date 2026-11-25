@@ -1,0 +1,33 @@
+{
+  "name": "menubar",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Menubar from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "dropdown-menu"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "0abe1b7b30525404044f1bf693e2a31f624260aec61a6d19271ac1c21f9cc26d"
+  },
+  "files": [
+    {
+      "path": "menubar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/menubar.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/menubar",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/menubar-example.tsx",
+    "api": "https://base-ui.com/react/components/menubar.md"
+  }
+}

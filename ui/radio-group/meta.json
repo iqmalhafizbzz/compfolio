@@ -1,0 +1,30 @@
+{
+  "name": "radio-group",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Radio Group from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "c27fecb49f924d324d8c3d1354434508be0b59f202878d9713b8c1af1ebf5afa"
+  },
+  "files": [
+    {
+      "path": "radio-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/radio-group.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/radio-group",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/radio-group-example.tsx",
+    "api": "https://base-ui.com/react/components/radio-group.md"
+  }
+}

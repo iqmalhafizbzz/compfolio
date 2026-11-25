@@ -1,0 +1,30 @@
+{
+  "name": "popover",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Popover from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7"
+  },
+  "files": [
+    {
+      "path": "popover.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/popover.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/popover",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/popover-example.tsx",
+    "api": "https://base-ui.com/react/components/popover.md"
+  }
+}

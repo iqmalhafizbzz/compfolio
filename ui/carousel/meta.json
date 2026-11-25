@@ -1,0 +1,33 @@
+{
+  "name": "carousel",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Carousel from shadcn/ui (Base UI).",
+  "deps": [
+    "embla-carousel-react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "d2c33f0ae6b64f5d6ba8d6ad467322008008621fff6b09e9f6d8e21011849123"
+  },
+  "files": [
+    {
+      "path": "carousel.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/carousel.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/carousel",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/carousel-example.tsx",
+    "api": "https://www.embla-carousel.com/get-started/react"
+  }
+}

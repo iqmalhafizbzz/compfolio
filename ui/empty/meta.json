@@ -1,0 +1,29 @@
+{
+  "name": "empty",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Empty from shadcn/ui (Base UI).",
+  "deps": [
+    "class-variance-authority"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "05c419160ac0226973f6f00d7d8865dc46645a75ea0697138992cdbc736efec4"
+  },
+  "files": [
+    {
+      "path": "empty.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/empty.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/empty",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/empty-example.tsx"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "navigation-menu",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Navigation Menu from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65"
+  },
+  "files": [
+    {
+      "path": "navigation-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/navigation-menu.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/navigation-menu",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/navigation-menu-example.tsx",
+    "api": "https://base-ui.com/react/components/navigation-menu.md"
+  }
+}

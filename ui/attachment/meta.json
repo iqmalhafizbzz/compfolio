@@ -1,0 +1,29 @@
+{
+  "name": "attachment",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Attachment from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "8990c8ba1b1737acdbaf847aae6360ae544700beac7f3f53e559a57b04a48bfe"
+  },
+  "files": [
+    {
+      "path": "attachment.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/attachment.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {}
+}

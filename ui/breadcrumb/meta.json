@@ -1,0 +1,30 @@
+{
+  "name": "breadcrumb",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Breadcrumb from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "006bb74f110ce68ff5a0bc4846616561aada5f1df8dac042a2c8aef80d55ab73"
+  },
+  "files": [
+    {
+      "path": "breadcrumb.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/breadcrumb.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/breadcrumb",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/breadcrumb-example.tsx"
+  }
+}

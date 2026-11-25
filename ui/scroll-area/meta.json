@@ -1,0 +1,30 @@
+{
+  "name": "scroll-area",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Scroll Area from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2"
+  },
+  "files": [
+    {
+      "path": "scroll-area.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-area.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/scroll-area",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/scroll-area-example.tsx",
+    "api": "https://base-ui.com/react/components/scroll-area.md"
+  }
+}

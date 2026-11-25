@@ -1,0 +1,31 @@
+{
+  "name": "trace",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Trace from shadcn/ui (Base UI).",
+  "deps": [
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "collapsible"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "39aa939c4845029793d98bb9f4d9814686be0198ccee257cc198da276294ca79"
+  },
+  "files": [
+    {
+      "path": "trace.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/trace.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/trace",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/trace-example.tsx"
+  }
+}

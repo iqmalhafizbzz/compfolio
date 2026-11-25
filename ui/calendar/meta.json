@@ -1,0 +1,33 @@
+{
+  "name": "calendar",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Calendar from shadcn/ui (Base UI).",
+  "deps": [
+    "lucide-react",
+    "react-day-picker"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "0a492edf3888b88a5505786c48165159285cfde7e6c52eb5e4c2fdc44b09ba21"
+  },
+  "files": [
+    {
+      "path": "calendar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/calendar.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/calendar",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/calendar-example.tsx",
+    "api": "https://react-day-picker.js.org"
+  }
+}

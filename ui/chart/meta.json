@@ -1,0 +1,31 @@
+{
+  "name": "chart",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Chart from shadcn/ui (Base UI).",
+  "deps": [
+    "recharts"
+  ],
+  "registryDeps": [
+    "card"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "cdaa7c2e82aaf7b233c4764cf506cd9912aa1a49d5a02d4fd2f9a8c134687877"
+  },
+  "files": [
+    {
+      "path": "chart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/chart.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/chart",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/chart-example.tsx"
+  }
+}

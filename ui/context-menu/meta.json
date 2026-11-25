@@ -1,0 +1,31 @@
+{
+  "name": "context-menu",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Context Menu from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca"
+  },
+  "files": [
+    {
+      "path": "context-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/context-menu.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/context-menu",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/context-menu-example.tsx",
+    "api": "https://base-ui.com/react/components/context-menu.md"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "checkbox",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Checkbox from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a"
+  },
+  "files": [
+    {
+      "path": "checkbox.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/checkbox",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/checkbox-example.tsx",
+    "api": "https://base-ui.com/react/components/checkbox.md"
+  }
+}

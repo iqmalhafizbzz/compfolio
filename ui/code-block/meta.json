@@ -1,0 +1,33 @@
+{
+  "name": "code-block",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Code Block from shadcn/ui (Base UI).",
+  "deps": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button",
+    "use-highlighted-code"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a"
+  },
+  "files": [
+    {
+      "path": "code-block.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/code-block.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/code-block",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/code-block-example.tsx"
+  }
+}

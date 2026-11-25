@@ -1,0 +1,27 @@
+{
+  "name": "bubble",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Bubble from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0"
+  },
+  "files": [
+    {
+      "path": "bubble.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/bubble.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {}
+}

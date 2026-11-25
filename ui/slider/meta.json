@@ -1,0 +1,30 @@
+{
+  "name": "slider",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Slider from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712"
+  },
+  "files": [
+    {
+      "path": "slider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/slider.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/slider",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/slider-example.tsx",
+    "api": "https://base-ui.com/react/components/slider.md"
+  }
+}

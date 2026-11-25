@@ -1,0 +1,31 @@
+{
+  "name": "select",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Select from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110"
+  },
+  "files": [
+    {
+      "path": "select.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/select.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/select",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/select-example.tsx",
+    "api": "https://base-ui.com/react/components/select.md"
+  }
+}

@@ -1,5 +1,204 @@
 {
   "compilerOptions": {
-    "paths": {}
+    "paths": {
+      "@/hooks/use-mobile": [
+        "./system/use-mobile/use-mobile.ts"
+      ],
+      "@/lib/utils": [
+        "./system/utils/utils.ts"
+      ],
+      "@/components/ui/accordion": [
+        "./ui/accordion/accordion.tsx"
+      ],
+      "@/components/ui/alert": [
+        "./ui/alert/alert.tsx"
+      ],
+      "@/components/ui/alert-dialog": [
+        "./ui/alert-dialog/alert-dialog.tsx"
+      ],
+      "@/components/ui/aspect-ratio": [
+        "./ui/aspect-ratio/aspect-ratio.tsx"
+      ],
+      "@/components/ui/attachment": [
+        "./ui/attachment/attachment.tsx"
+      ],
+      "@/components/ui/avatar": [
+        "./ui/avatar/avatar.tsx"
+      ],
+      "@/components/ui/badge": [
+        "./ui/badge/badge.tsx"
+      ],
+      "@/components/ui/breadcrumb": [
+        "./ui/breadcrumb/breadcrumb.tsx"
+      ],
+      "@/components/ui/bubble": [
+        "./ui/bubble/bubble.tsx"
+      ],
+      "@/components/ui/button": [
+        "./ui/button/button.tsx"
+      ],
+      "@/components/ui/button-group": [
+        "./ui/button-group/button-group.tsx"
+      ],
+      "@/components/ui/calendar": [
+        "./ui/calendar/calendar.tsx"
+      ],
+      "@/components/ui/card": [
+        "./ui/card/card.tsx"
+      ],
+      "@/components/ui/carousel": [
+        "./ui/carousel/carousel.tsx"
+      ],
+      "@/components/ui/chart": [
+        "./ui/chart/chart.tsx"
+      ],
+      "@/components/ui/checkbox": [
+        "./ui/checkbox/checkbox.tsx"
+      ],
+      "@/components/ui/code-block": [
+        "./ui/code-block/code-block.tsx"
+      ],
+      "@/components/ui/collapsible": [
+        "./ui/collapsible/collapsible.tsx"
+      ],
+      "@/components/ui/combobox": [
+        "./ui/combobox/combobox.tsx"
+      ],
+      "@/components/ui/command": [
+        "./ui/command/command.tsx"
+      ],
+      "@/components/ui/context-menu": [
+        "./ui/context-menu/context-menu.tsx"
+      ],
+      "@/components/ui/dialog": [
+        "./ui/dialog/dialog.tsx"
+      ],
+      "@/components/ui/direction": [
+        "./ui/direction/direction.tsx"
+      ],
+      "@/components/ui/drawer": [
+        "./ui/drawer/drawer.tsx"
+      ],
+      "@/components/ui/dropdown-menu": [
+        "./ui/dropdown-menu/dropdown-menu.tsx"
+      ],
+      "@/components/ui/empty": [
+        "./ui/empty/empty.tsx"
+      ],
+      "@/components/ui/field": [
+        "./ui/field/field.tsx"
+      ],
+      "@/components/ui/hover-card": [
+        "./ui/hover-card/hover-card.tsx"
+      ],
+      "@/components/ui/input": [
+        "./ui/input/input.tsx"
+      ],
+      "@/components/ui/input-group": [
+        "./ui/input-group/input-group.tsx"
+      ],
+      "@/components/ui/input-otp": [
+        "./ui/input-otp/input-otp.tsx"
+      ],
+      "@/components/ui/item": [
+        "./ui/item/item.tsx"
+      ],
+      "@/components/ui/kbd": [
+        "./ui/kbd/kbd.tsx"
+      ],
+      "@/components/ui/label": [
+        "./ui/label/label.tsx"
+      ],
+      "@/components/ui/marker": [
+        "./ui/marker/marker.tsx"
+      ],
+      "@/components/ui/menubar": [
+        "./ui/menubar/menubar.tsx"
+      ],
+      "@/components/ui/message": [
+        "./ui/message/message.tsx"
+      ],
+      "@/components/ui/message-scroller": [
+        "./ui/message-scroller/message-scroller.tsx"
+      ],
+      "@/components/ui/native-select": [
+        "./ui/native-select/native-select.tsx"
+      ],
+      "@/components/ui/navigation-menu": [
+        "./ui/navigation-menu/navigation-menu.tsx"
+      ],
+      "@/components/ui/pagination": [
+        "./ui/pagination/pagination.tsx"
+      ],
+      "@/components/ui/popover": [
+        "./ui/popover/popover.tsx"
+      ],
+      "@/components/ui/progress": [
+        "./ui/progress/progress.tsx"
+      ],
+      "@/components/ui/questionnaire": [
+        "./ui/questionnaire/questionnaire.tsx"
+      ],
+      "@/components/ui/radio-group": [
+        "./ui/radio-group/radio-group.tsx"
+      ],
+      "@/components/ui/resizable": [
+        "./ui/resizable/resizable.tsx"
+      ],
+      "@/components/ui/scroll-area": [
+        "./ui/scroll-area/scroll-area.tsx"
+      ],
+      "@/components/ui/select": [
+        "./ui/select/select.tsx"
+      ],
+      "@/components/ui/separator": [
+        "./ui/separator/separator.tsx"
+      ],
+      "@/components/ui/sheet": [
+        "./ui/sheet/sheet.tsx"
+      ],
+      "@/components/ui/sidebar": [
+        "./ui/sidebar/sidebar.tsx"
+      ],
+      "@/components/ui/skeleton": [
+        "./ui/skeleton/skeleton.tsx"
+      ],
+      "@/components/ui/slider": [
+        "./ui/slider/slider.tsx"
+      ],
+      "@/components/ui/sonner": [
+        "./ui/sonner/sonner.tsx"
+      ],
+      "@/components/ui/spinner": [
+        "./ui/spinner/spinner.tsx"
+      ],
+      "@/components/ui/switch": [
+        "./ui/switch/switch.tsx"
+      ],
+      "@/components/ui/table": [
+        "./ui/table/table.tsx"
+      ],
+      "@/components/ui/tabs": [
+        "./ui/tabs/tabs.tsx"
+      ],
+      "@/components/ui/textarea": [
+        "./ui/textarea/textarea.tsx"
+      ],
+      "@/components/ui/toast": [
+        "./ui/toast/toast.tsx"
+      ],
+      "@/components/ui/toggle": [
+        "./ui/toggle/toggle.tsx"
+      ],
+      "@/components/ui/toggle-group": [
+        "./ui/toggle-group/toggle-group.tsx"
+      ],
+      "@/components/ui/tooltip": [
+        "./ui/tooltip/tooltip.tsx"
+      ],
+      "@/components/ui/trace": [
+        "./ui/trace/trace.tsx"
+      ]
+    }
   }
 }

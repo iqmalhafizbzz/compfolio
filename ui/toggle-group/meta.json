@@ -1,0 +1,33 @@
+{
+  "name": "toggle-group",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Toggle Group from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [
+    "toggle"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21"
+  },
+  "files": [
+    {
+      "path": "toggle-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/toggle-group",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/toggle-group-example.tsx",
+    "api": "https://base-ui.com/react/components/toggle-group.md"
+  }
+}

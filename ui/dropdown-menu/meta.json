@@ -1,0 +1,31 @@
+{
+  "name": "dropdown-menu",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Dropdown Menu from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503"
+  },
+  "files": [
+    {
+      "path": "dropdown-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dropdown-menu.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/dropdown-menu",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/dropdown-menu-example.tsx",
+    "api": "https://base-ui.com/react/components/menu.md"
+  }
+}

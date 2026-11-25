@@ -1,0 +1,32 @@
+{
+  "name": "sonner",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Sonner from shadcn/ui (Base UI).",
+  "deps": [
+    "lucide-react",
+    "next-themes",
+    "sonner"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "d5178ce4c7834d3f46d261698395b498b8f45fef29975585df7e26cb43aa3cc7"
+  },
+  "files": [
+    {
+      "path": "sonner.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sonner.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/sonner",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/sonner-example.tsx",
+    "api": "https://sonner.emilkowal.ski"
+  }
+}

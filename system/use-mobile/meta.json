@@ -1,0 +1,23 @@
+{
+  "name": "use-mobile",
+  "layer": "system",
+  "status": "stock",
+  "description": "shadcn hook use-mobile.",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b"
+  },
+  "files": [
+    {
+      "path": "use-mobile.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-mobile.ts"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

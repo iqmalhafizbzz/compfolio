@@ -1,0 +1,30 @@
+{
+  "name": "resizable",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Resizable from shadcn/ui (Base UI).",
+  "deps": [
+    "react-resizable-panels"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "7971b48619d5e322ca95e29b2a2ff72eacb95b730d1fcbdead94511dae056e83"
+  },
+  "files": [
+    {
+      "path": "resizable.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/resizable.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/resizable",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/resizable-example.tsx",
+    "api": "https://github.com/bvaughn/react-resizable-panels"
+  }
+}

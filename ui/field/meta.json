@@ -1,0 +1,32 @@
+{
+  "name": "field",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Field from shadcn/ui (Base UI).",
+  "deps": [
+    "class-variance-authority"
+  ],
+  "registryDeps": [
+    "label",
+    "separator"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9"
+  },
+  "files": [
+    {
+      "path": "field.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/field.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/field",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/field-example.tsx"
+  }
+}

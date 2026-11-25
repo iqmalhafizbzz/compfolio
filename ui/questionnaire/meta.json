@@ -1,0 +1,32 @@
+{
+  "name": "questionnaire",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Questionnaire from shadcn/ui (Base UI).",
+  "deps": [
+    "@shadcn/react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "8db2dcd740e76717774c62f0bd834f5f260c737c2c5d4f003364a9414cedd94d"
+  },
+  "files": [
+    {
+      "path": "questionnaire.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/questionnaire.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/questionnaire",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/questionnaire-example.tsx"
+  }
+}

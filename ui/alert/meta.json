@@ -1,0 +1,29 @@
+{
+  "name": "alert",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Alert from shadcn/ui (Base UI).",
+  "deps": [
+    "class-variance-authority"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "639c846b57885d8af4dbdf7ddab7b15fd4d392c051f7496c67e811154e7861d9"
+  },
+  "files": [
+    {
+      "path": "alert.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/alert.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/alert",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/alert-example.tsx"
+  }
+}

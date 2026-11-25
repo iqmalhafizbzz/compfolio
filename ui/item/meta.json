@@ -1,0 +1,32 @@
+{
+  "name": "item",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Item from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [
+    "separator"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "dcc8a3fbb7d58d32413b31b51d5ec636b9573c5ad3ebe258a3b4a03ec23670cc"
+  },
+  "files": [
+    {
+      "path": "item.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/item.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/item",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/item-example.tsx"
+  }
+}

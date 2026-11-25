@@ -1,0 +1,33 @@
+{
+  "name": "input-group",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Input Group from shadcn/ui (Base UI).",
+  "deps": [
+    "class-variance-authority"
+  ],
+  "registryDeps": [
+    "button",
+    "input",
+    "textarea"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe"
+  },
+  "files": [
+    {
+      "path": "input-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input-group.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/input-group",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/input-group-example.tsx"
+  }
+}

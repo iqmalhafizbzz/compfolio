@@ -1,0 +1,31 @@
+{
+  "name": "input-otp",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Input Otp from shadcn/ui (Base UI).",
+  "deps": [
+    "input-otp",
+    "lucide-react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922"
+  },
+  "files": [
+    {
+      "path": "input-otp.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input-otp.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/input-otp",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/input-otp-example.tsx",
+    "api": "https://input-otp.rodz.dev"
+  }
+}

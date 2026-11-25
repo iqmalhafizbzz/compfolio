@@ -1,0 +1,34 @@
+{
+  "name": "combobox",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Combobox from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button",
+    "input-group"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc"
+  },
+  "files": [
+    {
+      "path": "combobox.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/combobox.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/combobox",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/combobox-example.tsx",
+    "api": "https://base-ui.com/react/components/combobox.md"
+  }
+}

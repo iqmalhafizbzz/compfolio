@@ -1,0 +1,27 @@
+{
+  "name": "marker",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Marker from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "f7daf3c6f9ae5eee31820cd9576d6df3d30b7f348beb9fe4372704812e76384e"
+  },
+  "files": [
+    {
+      "path": "marker.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/marker.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {}
+}

@@ -1,0 +1,33 @@
+{
+  "name": "toast",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Toast from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "7109c9718288d39c49fe62e5a55a19a63a56ab60e950619df64d30d63564c0b9"
+  },
+  "files": [
+    {
+      "path": "toast.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toast.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/toast",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/toast-example.tsx",
+    "api": "https://base-ui.com/react/components/toast.md"
+  }
+}

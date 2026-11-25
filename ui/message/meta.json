@@ -1,0 +1,24 @@
+{
+  "name": "message",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Message from shadcn/ui (Base UI).",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "b57f3c9921ceb0695cb8164c7be8ce229519f2b485b95923bb980a5e39e11c72"
+  },
+  "files": [
+    {
+      "path": "message.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/message.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {}
+}

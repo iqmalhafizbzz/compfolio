@@ -1,0 +1,31 @@
+{
+  "name": "tabs",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Tabs from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6"
+  },
+  "files": [
+    {
+      "path": "tabs.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/tabs.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/tabs",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/tabs-example.tsx",
+    "api": "https://base-ui.com/react/components/tabs.md"
+  }
+}

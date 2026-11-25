@@ -1,0 +1,28 @@
+{
+  "name": "label",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Label from shadcn/ui (Base UI).",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704"
+  },
+  "files": [
+    {
+      "path": "label.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/label.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/label",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/label-example.tsx",
+    "api": "https://base-ui.com/react/components/label.md"
+  }
+}

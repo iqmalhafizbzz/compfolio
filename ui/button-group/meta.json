@@ -1,0 +1,32 @@
+{
+  "name": "button-group",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Button Group from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDeps": [
+    "separator"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f"
+  },
+  "files": [
+    {
+      "path": "button-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button-group.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/button-group",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/button-group-example.tsx"
+  }
+}

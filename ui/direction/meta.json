@@ -1,0 +1,29 @@
+{
+  "name": "direction",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Direction from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4"
+  },
+  "files": [
+    {
+      "path": "direction.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/direction.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/direction",
+    "api": "https://base-ui.com/react/utils/direction-provider.md"
+  }
+}

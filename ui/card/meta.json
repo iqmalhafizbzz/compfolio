@@ -1,0 +1,27 @@
+{
+  "name": "card",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Card from shadcn/ui (Base UI).",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0"
+  },
+  "files": [
+    {
+      "path": "card.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/card.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/card",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/card-example.tsx"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "message-scroller",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Message Scroller from shadcn/ui (Base UI).",
+  "deps": [
+    "@shadcn/react",
+    "lucide-react"
+  ],
+  "registryDeps": [
+    "button"
+  ],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0"
+  },
+  "files": [
+    {
+      "path": "message-scroller.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/message-scroller.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {}
+}

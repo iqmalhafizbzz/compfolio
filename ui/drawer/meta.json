@@ -1,0 +1,30 @@
+{
+  "name": "drawer",
+  "layer": "ui",
+  "status": "stock",
+  "description": "Drawer from shadcn/ui (Base UI).",
+  "deps": [
+    "@base-ui/react"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "7180299dff3cc1659ab75130f0521ba485e18b38625b904e1da4049f23479060"
+  },
+  "files": [
+    {
+      "path": "drawer.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/drawer.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null,
+  "links": {
+    "docs": "https://ui.shadcn.com/docs/components/base/drawer",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/drawer-example.tsx",
+    "api": "https://base-ui.com/react/components/drawer.md"
+  }
+}
