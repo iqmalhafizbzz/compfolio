@@ -16,8 +16,10 @@ describe("buildSemanticCss", () => {
     expect(css.match(/--ring: #6B97FF;/g)).toHaveLength(1);
     expect(rootBlock).toContain("--primary: #6B97FF;");
     expect(rootBlock).toContain("--ring: #6B97FF;");
-    expect(css).not.toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)\s*:/);
+    expect(css).not.toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)(-foreground)?\s*:/);
     expect(css).toContain("--primary-foreground: #000000;");
+    expect(".dark { --sidebar-primary: var(--primary); }").not.toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)(-foreground)?\s*:/);
+    expect(".dark { --primary-foreground: #000; }").toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)(-foreground)?\s*:/);
   });
   it("re-declares theme colours on .light and .dark so subtrees can flip", () => {
     expect(css).toMatch(/:root,\s*\.light,\s*\.dark \{[^}]*--surface-1: light-dark/);

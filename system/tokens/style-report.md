@@ -13,7 +13,7 @@ Hooks in style.css: 440. Mapped onto size tokens: 14 (cn-button-size-default, cn
 ## Custom variants
 
 - `@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and a `.light` island nested in `.dark` uses the light values.
-- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` and `bg-white` are rewritten onto `--color-neutral-950` / `--color-neutral-50`.
+- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` (overlay backdrops) and `bg-white` (slider thumb) are kept: no shadcn or Fluid token exists for a theme-independent scrim or thumb, and the test guard allow-lists exactly those two.
 - Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.
 
 ## Size, spacing and radius utilities left per hook (Phase 4)

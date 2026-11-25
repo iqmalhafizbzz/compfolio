@@ -142,21 +142,6 @@ export function mapSizeUtilities(
   return { css: out, unmapped };
 }
 
-const COLOUR_PROP = "bg|text|border|ring|outline|fill|stroke|shadow|from|via|to|divide|decoration|accent|caret|placeholder";
-const BLACK_WHITE = new RegExp(`(?<![\\w-])((?:[^\\s:]+:)*!?(?:${COLOUR_PROP}))-(black|white)(/\\d+)?(!?)(?![\\w-])`, "g");
-
-/**
- * Rewrites Tailwind's literal black/white utilities onto the neutral primitives the semantic tokens
- * already use (black is neutral-950, white is neutral-50), keeping variants and alpha. These are
- * fixed ink colours (backdrop dim, slider thumb) that must not flip with the theme, so a theme
- * token such as `--overlay` or `--foreground` (which invert in dark) would change their meaning.
- */
-export function tokeniseColours(css: string): string {
-  return css.replace(APPLY, (_m, body: string) =>
-    `@apply ${body.replace(BLACK_WHITE, (_x, pre: string, c: string, alpha = "", bang = "") =>
-      `${pre}-(--color-neutral-${c === "black" ? "950" : "50"})${alpha}${bang}`)};`);
-}
-
 /** Utilities Vega applies that neither Tailwind nor tw-animate-css provide (Ruling I); none are dropped. */
 export const DEFINED_UTILITIES: Record<string, { css: string; why: string }> = {
   "no-scrollbar": {
@@ -185,7 +170,7 @@ export function hookTokens(css: string): Record<string, string[]> {
 }
 
 export function buildStyleCss(vega: string): { css: string; report: string } {
-  const unwrapped = tokeniseColours(unwrapStyle(vega));
+  const unwrapped = unwrapStyle(vega);
   const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, LISTED_HOOKS);
   const extras = Object.entries(DEFINED_UTILITIES).map(([name, { css }]) => `@utility ${name} {\n${css}\n}`);
   const css = [
@@ -220,7 +205,7 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
     "## Custom variants",
     "",
     "- `@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and a `.light` island nested in `.dark` uses the light values.",
-    "- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` and `bg-white` are rewritten onto `--color-neutral-950` / `--color-neutral-50`.",
+    "- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` (overlay backdrops) and `bg-white` (slider thumb) are kept: no shadcn or Fluid token exists for a theme-independent scrim or thumb, and the test guard allow-lists exactly those two.",
     "- Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.",
     "",
     "## Size, spacing and radius utilities left per hook (Phase 4)",

@@ -1,20 +1,28 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONTROL_HOOKS, ROW_HOOKS, buildStyleCss, mapSizeUtilities, tokeniseColours, unwrapStyle } from "./style-codemod";
+import { CONTROL_HOOKS, ROW_HOOKS, buildStyleCss, mapSizeUtilities, unwrapStyle } from "./style-codemod";
 
 const hooks = { ...CONTROL_HOOKS, ...ROW_HOOKS };
 const map = (css: string) => mapSizeUtilities(css, hooks);
+
+/** Palette utilities Vega uses that stay literal on purpose. Anything else must fail the guard. */
+export const ALLOWED_PALETTE_UTILITIES: Record<string, string> = {
+  "bg-black/10": "overlay backdrops must dim in both themes; --overlay/--foreground invert in dark and no shadcn or Fluid token exists for a scrim",
+  "bg-white": "slider thumb stays white in both themes; no shadcn or Fluid token exists for it",
+};
 
 const PALETTE = "black|white|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
 const LITERALS: [string, RegExp][] = [
   ["hex", /#[0-9a-fA-F]{3,8}\b/],
   ["colour function with numeric args", /\b(?:rgba?|hsla?|lab|lch|oklab|oklch)\(\s*[-+.\d]/],
   ["color() with numeric args", /\bcolor\(\s*[a-z-]+\s+[-+.\d]/],
-  ["palette utility", new RegExp(`(?<![\\w-])(?:bg|text|border|ring|outline|fill|stroke|shadow|from|via|to|divide|decoration|accent|caret|placeholder)-(?:${PALETTE})(?:-\\d+)?(?:/\\d+)?(?![\\w-])`)],
+  ["palette utility", new RegExp(`(?<![\\w-])(?:bg|text|border|border-[xytblrse]|ring|ring-offset|inset-ring|inset-shadow|drop-shadow|text-shadow|outline|fill|stroke|shadow|from|via|to|divide|decoration|accent|caret|placeholder)-(?:${PALETTE})(?:-\\d+)?(?:/\\d+)?(?![\\w-])`)],
 ];
 /** Colour literals in any form outside comments; relative colours built only from var(...) pass. */
 export function colourLiterals(css: string): string[] {
-  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  let code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const allowed of Object.keys(ALLOWED_PALETTE_UTILITIES))
+    code = code.replace(new RegExp(`(?<![\\w-])${allowed.replace(/[/.]/g, "\\$&")}(?![\\w/-])`, "g"), "");
   const hits: string[] = [];
   for (const line of code.split("\n"))
     for (const [name, re] of LITERALS) if (re.test(line)) hits.push(`${name}: ${line.trim().slice(0, 120)}`);
@@ -31,10 +39,13 @@ describe("colour literal guard", () => {
       "a { color: oklch(0.5 0.1 20); }",
       "a { color: lab(50 1 1); }",
       "a { color: color(srgb 1 0 0); }",
-      "a { @apply bg-black/10; }",
+      "a { @apply bg-black/30; }",
       "a { @apply text-white; }",
       "a { @apply dark:hover:bg-red-500; }",
       "a { @apply border-neutral-200/50; }",
+      "a { @apply bg-black/20; }",
+      "a { @apply dark:bg-white/10; }",
+      "a { @apply border-t-white ring-offset-black inset-ring-white drop-shadow-red-500; }",
     ])
       expect(colourLiterals(bad), bad).not.toEqual([]);
   });
@@ -44,6 +55,7 @@ describe("colour literal guard", () => {
       "a { @apply bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] bg-foreground/10 text-primary-foreground; }",
       "a { color: color-mix(in oklab, var(--foreground) 12%, transparent); }",
       "a { @apply bg-(--color-neutral-950)/10 border-input ring-ring/50; }",
+      "a { @apply bg-black/10 bg-white; }",
       "/* bg-black/10 #fff */ a { color: red; }",
     ])
       expect(colourLiterals(ok), ok).toEqual([]);
@@ -100,12 +112,6 @@ describe("mapSizeUtilities", () => {
     const { css, unmapped } = map(".cn-input { @apply h-8; }");
     expect(css).toBe(".cn-input { @apply h-8; }");
     expect(unmapped).toEqual([{ hook: "cn-input", utility: "h-8" }]);
-  });
-
-  it("rewrites black/white utilities onto neutral primitives, keeping variants and alpha", () => {
-    expect(tokeniseColours(".cn-x { @apply bg-black/10 dark:text-white border-white/20 bg-white; }")).toBe(
-      ".cn-x { @apply bg-(--color-neutral-950)/10 dark:text-(--color-neutral-50) border-(--color-neutral-50)/20 bg-(--color-neutral-50); }",
-    );
   });
 
   it("leaves unlisted hooks untouched and unreported", () => {
