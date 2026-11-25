@@ -237,6 +237,7 @@ test.describe("style.css", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/c/input");
     await expect(page.locator("[data-example]").first()).toBeVisible();
+    await expect(page.locator("html")).toHaveClass(/dark/); // the docs shell applies .dark in an effect after hydration
     // .cn-input carries `dark:bg-input/30`; the same element is measured on the dark page and in a .light box.
     const bg = await page.evaluate(() => {
       const make = (parent: Element) => {
