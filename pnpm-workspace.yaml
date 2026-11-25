@@ -5,3 +5,4 @@ packages:
   - ui
 allowBuilds:
   esbuild: true
+  simple-git-hooks: false
