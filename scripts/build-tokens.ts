@@ -45,7 +45,7 @@ async function main() {
   const { colors, brand } = await import("../system/tokens/token-values");
   const out = resolve(fileURLToPath(import.meta.url), "../../system/tokens/semantic.css");
   writeFileSync(out, buildSemanticCss({ colors, brand }));
-  console.log(`semantic.css: ${Object.keys(colors).length + 3} colour tokens`);
+  console.log(`semantic.css: ${Object.keys(colors).length + Object.keys(brandColors(brand)).length} colour tokens`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

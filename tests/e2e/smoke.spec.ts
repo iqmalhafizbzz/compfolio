@@ -51,7 +51,7 @@ test.describe("tokens", () => {
       };
       const fg = (el: Element, prop: string) => {
         const probe = document.createElement("span");
-        probe.style.color = `var(${prop})`;
+        probe.style.color = `var(${prop}, rgb(1, 2, 3))`;
         el.append(probe);
         const c = getComputedStyle(probe).color;
         probe.remove();
@@ -62,13 +62,17 @@ test.describe("tokens", () => {
         lightDestructive: fg(light, "--destructive"),
         darkForeground: fg(dark, "--foreground"),
         darkDestructive: fg(dark, "--destructive"),
+        missing: fg(light, "--no-such-token"),
       });
       light.remove();
       dark.remove();
       return out as typeof out & Record<string, string>;
     });
 
+    // Sentinel proves the probe can fail: an undefined token yields rgb(1, 2, 3).
+    expect(probe.missing).toBe("rgb(1, 2, 3)");
     for (const key of ["lightForeground", "lightDestructive", "darkForeground", "darkDestructive"]) {
+      expect(probe[key], key).not.toBe("rgb(1, 2, 3)");
       expect(probe[key], key).toMatch(/^(rgb|oklch|oklab|lab|lch|color)\(/);
     }
     expect(probe.lightForeground).not.toBe(probe.darkForeground);
