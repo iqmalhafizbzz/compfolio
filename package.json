@@ -44,6 +44,6 @@
     "zod": "~4.1.0"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm exec tsx scripts/pre-commit.ts"
+    "pre-commit": "if [ ! -x node_modules/.bin/tsx ]; then echo 'run pnpm install to enable the pre-commit checks'; exit 0; fi; pnpm exec tsx scripts/pre-commit.ts"
   }
 }

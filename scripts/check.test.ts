@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { GENERATED_PATHS, steps } from "./check";
+import { GENERATED_PATHS, UNTRACKED_GUARD, steps } from "./check";
 
 describe("check steps", () => {
   it("runs drift, typecheck, lint, lint:css, test in that order", () => {
     expect(steps().map((s) => s.heading)).toEqual([
-      "Generated files are up to date",
+      "Generated files are up to date (working tree vs HEAD + index)",
       "Typecheck",
       "Lint (ESLint)",
       "Lint (Stylelint)",
@@ -19,7 +19,15 @@ describe("check steps", () => {
       ["pnpm", "build:style"],
       ["pnpm", "gen"],
       ["git", "diff", "--exit-code", "--", ...GENERATED_PATHS],
+      ["sh", "-c", UNTRACKED_GUARD],
     ]);
+  });
+
+  it("fails on untracked generated files, iCloud \" 2.\" copies included", () => {
+    expect(UNTRACKED_GUARD).toContain("git status --porcelain --untracked-files=all -- ");
+    for (const p of GENERATED_PATHS) expect(UNTRACKED_GUARD).toContain(p);
+    expect(UNTRACKED_GUARD).toContain("exit 1");
+    expect(UNTRACKED_GUARD).not.toMatch(/ 2\./);
   });
 
   it("maps the other steps to their package scripts", () => {

@@ -24,16 +24,20 @@ export const GENERATED_PATHS = [
   "system/surfaces/surfaces.css",
 ];
 
+/** `git status` always exits 0, so this wrapper fails on any output: new untracked generated files (and stray " 2." copies) count. */
+export const UNTRACKED_GUARD = `out=$(git status --porcelain --untracked-files=all -- ${GENERATED_PATHS.join(" ")}); if [ -n "$out" ]; then echo "$out"; exit 1; fi`;
+
 /** The ordered checks behind `pnpm check` (E2E stays a separate `pnpm e2e`). */
 export function steps(): Step[] {
   return [
     {
-      heading: "Generated files are up to date",
+      heading: "Generated files are up to date (working tree vs HEAD + index)",
       commands: [
         ["pnpm", "build:tokens"],
         ["pnpm", "build:style"],
         ["pnpm", "gen"],
         ["git", "diff", "--exit-code", "--", ...GENERATED_PATHS],
+        ["sh", "-c", UNTRACKED_GUARD],
       ],
     },
     { heading: "Typecheck", commands: [["pnpm", "typecheck"]] },
@@ -48,10 +52,11 @@ function main() {
   for (const step of steps()) {
     console.log(`\n=== ${step.heading} ===`);
     for (const [cmd, ...args] of step.commands) {
-      const { status } = spawnSync(cmd, args, { cwd, stdio: "inherit" });
+      const { status, error } = spawnSync(cmd, args, { cwd, stdio: "inherit" });
       if (status !== 0) {
-        const hint = cmd === "git" ? " (generated files are stale: run `pnpm build:tokens && pnpm build:style && pnpm gen` and commit the result)" : "";
+        const hint = step.commands.length > 1 && (cmd === "git" || cmd === "sh") ? " (generated files differ from what is committed: run `pnpm build:tokens && pnpm build:style && pnpm gen`, then commit the regenerated files)" : "";
         console.error(`\nFAILED: ${step.heading}${hint}`);
+        if (error) console.error(`Could not run \`${[cmd, ...args].join(" ")}\`: ${error.message}`);
         process.exit(status ?? 1);
       }
     }

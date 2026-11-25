@@ -27,6 +27,7 @@ function run(cwd: string, cmd: string, args: string[]): boolean {
   return spawnSync(cmd, args, { cwd, stdio: "inherit" }).status === 0;
 }
 
+// Note: ESLint/Stylelint read the working-tree content of staged files, not the staged blob (partial staging can differ).
 function main() {
   const cwd = resolve(fileURLToPath(import.meta.url), "../..");
   const staged = spawnSync("git", ["diff", "--cached", "--name-only", "--diff-filter=ACMR"], { cwd, encoding: "utf8" }).stdout.split("\n").filter(Boolean);
