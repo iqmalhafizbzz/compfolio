@@ -259,7 +259,7 @@ export function InputGroupWithButtons() {
   )
 }
 
-export function InputGroupWithTooltip({
+function InputGroupWithTooltip({
   country,
   setCountry,
 }: {

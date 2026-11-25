@@ -1,6 +1,12 @@
 {
   "compilerOptions": {
     "paths": {
+      "@/lib/highlighter": [
+        "./system/highlighter/highlighter.tsx"
+      ],
+      "@/hooks/use-highlighted-code": [
+        "./system/use-highlighted-code/use-highlighted-code.ts"
+      ],
       "@/hooks/use-mobile": [
         "./system/use-mobile/use-mobile.ts"
       ],
@@ -198,6 +204,9 @@
       ],
       "@/components/ui/trace": [
         "./ui/trace/trace.tsx"
+      ],
+      "@/components/example": [
+        "./apps/docs/components/example.tsx"
       ]
     }
   }

@@ -1,16 +1,23 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { listPieceDirs, readMeta, type Meta } from "./lib/meta";
 
-export function genPaths(pieces: { dir: string; meta: Meta }[]): Record<string, [string]> {
-  const paths: Record<string, [string]> = {};
+export function genPaths(
+  pieces: { dir: string; meta: Meta }[],
+  extra: Record<string, string[]> = {},
+): Record<string, string[]> {
+  const paths: Record<string, string[]> = {};
   for (const { dir, meta } of pieces) {
     for (const file of meta.files) {
       const alias = "@/" + file.target.replace(/\.[^./]+$/, "");
       if (alias in paths) throw new Error(`duplicate alias ${alias} (${dir} and ${paths[alias][0]})`);
       paths[alias] = [`./${dir}/${file.path}`];
     }
+  }
+  for (const [alias, target] of Object.entries(extra)) {
+    if (alias in paths) throw new Error(`duplicate alias ${alias} (paths.extra.json and ${paths[alias][0]})`);
+    paths[alias] = target;
   }
   return paths;
 }
@@ -21,7 +28,9 @@ function main() {
     dir: relative(root, abs).split("\\").join("/"),
     meta: readMeta(abs),
   }));
-  const config = { compilerOptions: { paths: genPaths(pieces) } };
+  const extraFile = resolve(root, "paths.extra.json");
+  const extra = existsSync(extraFile) ? JSON.parse(readFileSync(extraFile, "utf8")) : {};
+  const config = { compilerOptions: { paths: genPaths(pieces, extra) } };
   writeFileSync(resolve(root, "tsconfig.paths.json"), JSON.stringify(config, null, 2) + "\n");
   console.log(`tsconfig.paths.json: ${Object.keys(config.compilerOptions.paths).length} aliases`);
 }

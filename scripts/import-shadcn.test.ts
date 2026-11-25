@@ -10,7 +10,7 @@ vi.mock("./lib/fetch-pinned", async (importOriginal) => ({
 }));
 
 import { FetchError, SHADCN_BASE, SHADCN_SHA, fetchShadcn } from "./lib/fetch-pinned";
-import { NO_UPSTREAM_EXAMPLE, importShadcn, writeDirsAtomically } from "./import-shadcn";
+import { KEEP_LOCAL_EXAMPLE, NO_UPSTREAM_EXAMPLE, importShadcn, writeDirsAtomically } from "./import-shadcn";
 
 const item = (name: string, extra = "") => `  {
     name: "${name}",
@@ -130,12 +130,54 @@ describe("importShadcn", () => {
     await importShadcn({ root });
     expect(read("system/use-mobile/use-mobile.ts")).toContain("useIsMobile");
     expect(read("system/use-mobile/use-mobile.examples.tsx")).toContain("useIsMobile()");
+    expect(read("system/use-mobile/use-mobile.examples.tsx")).toMatch(/^"use client"/);
     expect(JSON.parse(read("system/use-mobile/meta.json"))).toMatchObject({
       layer: "system",
       status: "stock",
       files: [{ path: "use-mobile.ts", type: "registry:hook", target: "hooks/use-mobile.ts" }],
       upstream: { source: "shadcn" },
     });
+  });
+
+  it("creates a system folder for a hook that only an example imports, including its lib dependency", async () => {
+    files["examples/card-example.tsx"] = `import { useThing } from "@/registry/bases/base/hooks/use-thing"\n\nexport default function CardExample() {\n  return <A />\n}\n\nfunction A() {\n  return <p>{useThing()}</p>\n}\n`;
+    files["hooks/use-thing.ts"] = `import { helper } from "@/registry/bases/base/lib/helper"\nexport function useThing() { return helper() }\n`;
+    files["lib/helper.ts"] = `import { x } from "some-pkg"\nexport function helper() { return x }\n`;
+    const result = await importShadcn({ root });
+    expect(result.written).toEqual(["button", "card"]);
+    expect(read("system/use-thing/use-thing.ts")).toContain('from "@/lib/helper"');
+    expect(JSON.parse(read("system/helper/meta.json"))).toMatchObject({
+      layer: "system",
+      status: "stock",
+      deps: ["some-pkg"],
+      files: [{ path: "helper.ts", type: "registry:lib", target: "lib/helper.ts" }],
+    });
+    expect(read("system/use-thing/use-thing.examples.tsx")).toContain("useThing()");
+    expect(read("system/helper/AGENTS.md")).toMatch(/Status: stock/);
+    expect(read("system/helper/helper.examples.tsx")).toContain("export function Default()");
+  });
+
+  it("does not call a hook that requires arguments in its generated example", async () => {
+    files["ui/card.tsx"] = `import { useThing } from "@/registry/bases/base/hooks/use-thing"\nexport const Card = () => useThing("a")\n`;
+    files["hooks/use-thing.ts"] = `export function useThing(value: string) { return value }\n`;
+    await importShadcn({ root });
+    const example = read("system/use-thing/use-thing.examples.tsx");
+    expect(example).not.toContain("useThing(");
+    expect(example).toContain("useThing.name");
+  });
+
+  it("keeps a hand-written example for KEEP_LOCAL_EXAMPLE items and does not scan upstream for it", async () => {
+    expect(["message", "message-scroller", "trace"].every((n) => KEEP_LOCAL_EXAMPLE.has(n))).toBe(true);
+    files["ui/_registry.ts"] = registry(item("message"));
+    files["ui/message.tsx"] = BUTTON_SRC;
+    files["examples/message-example.tsx"] = `import { createChat } from "@/registry/bases/base/lib/ai"\n\nexport default function MessageExample() {\n  return <A />\n}\n\nfunction A() {\n  return null\n}\n`;
+    await expect(importShadcn({ root })).rejects.toThrow(/lib\/ai/);
+    mkdirSync(join(root, "ui/message"), { recursive: true });
+    const local = "export function Static() {\n  return null\n}\n";
+    writeFileSync(join(root, "ui/message/message.examples.tsx"), local);
+    await importShadcn({ root });
+    expect(read("ui/message/message.examples.tsx")).toBe(local);
+    expect(existsSync(join(root, "system/ai"))).toBe(false);
   });
 
   it("honours `only`", async () => {

@@ -578,7 +578,7 @@ export function SelectPlan() {
   )
 }
 
-export function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
+function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
   return (
     <Item size="xs" className="w-full p-0">
       <ItemContent className="gap-0 normal-case">

@@ -137,7 +137,7 @@ export function NavigationMenuBasic() {
   )
 }
 
-export function ListItem({
+function ListItem({
   title,
   children,
   href,

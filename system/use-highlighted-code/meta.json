@@ -1,0 +1,23 @@
+{
+  "name": "use-highlighted-code",
+  "layer": "system",
+  "status": "stock",
+  "description": "shadcn hook use-highlighted-code.",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "9b38f33a1d4ff92cc8bfccd171779a00d95567fdd479532771c8616f9203b3a0"
+  },
+  "files": [
+    {
+      "path": "use-highlighted-code.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-highlighted-code.ts"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

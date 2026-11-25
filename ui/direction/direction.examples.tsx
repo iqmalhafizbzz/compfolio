@@ -1,3 +1,5 @@
+"use client"
+
 import { DirectionProvider, useDirection } from "@/components/ui/direction"
 
 function CurrentDirection() {

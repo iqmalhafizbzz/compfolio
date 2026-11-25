@@ -472,7 +472,7 @@ export function CodeBlockWithActions() {
   )
 }
 
-export function download(code: string, filename: string) {
+function download(code: string, filename: string) {
   const url = URL.createObjectURL(new Blob([code], { type: "text/plain" }))
   const link = document.createElement("a")
   link.href = url
@@ -674,7 +674,7 @@ const files = [
   },
 ]
 
-export function Highlighted({
+function Highlighted({
   code,
   language,
   ...props
@@ -889,7 +889,7 @@ const streamedLength = streamed.reduce(
   0
 )
 
-export function StreamedBlock({
+function StreamedBlock({
   block,
   code,
 }: {
@@ -937,7 +937,7 @@ export function StreamedBlock({
   )
 }
 
-export function useStream(length: number) {
+function useStream(length: number) {
   const [position, setPosition] = React.useState(length)
 
   React.useEffect(() => {
@@ -982,7 +982,7 @@ export function CodeBlockStreamed() {
   )
 }
 
-export function MarkdownCode({
+function MarkdownCode({
   node,
   className,
   children,

@@ -1,0 +1,25 @@
+{
+  "name": "highlighter",
+  "layer": "system",
+  "status": "stock",
+  "description": "shadcn helper highlighter.",
+  "deps": [
+    "shiki"
+  ],
+  "registryDeps": [],
+  "upstream": {
+    "source": "shadcn",
+    "version": "055aa6b7837b1808456a24beb4c97a677864aa82",
+    "hash": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+  },
+  "files": [
+    {
+      "path": "highlighter.tsx",
+      "type": "registry:lib",
+      "target": "lib/highlighter.tsx"
+    }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

@@ -243,7 +243,7 @@ export function QuestionnaireDialog() {
   )
 }
 
-export function QuestionnaireCardQuestions() {
+function QuestionnaireCardQuestions() {
   const directionTitleId = React.useId()
   const signalsTitleId = React.useId()
   const timingTitleId = React.useId()
@@ -367,7 +367,7 @@ export function QuestionnaireCardQuestions() {
   )
 }
 
-export function QuestionnaireQuestions() {
+function QuestionnaireQuestions() {
   return (
     <>
       <QuestionnaireItem name="direction" required>
@@ -431,7 +431,7 @@ export function QuestionnaireQuestions() {
   )
 }
 
-export function QuestionnaireNavigation() {
+function QuestionnaireNavigation() {
   return (
     <QuestionnaireActions className="w-full">
       <QuestionnairePrevious />
@@ -442,7 +442,7 @@ export function QuestionnaireNavigation() {
   )
 }
 
-export function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   event.preventDefault()
 
   const formData = new FormData(event.currentTarget)

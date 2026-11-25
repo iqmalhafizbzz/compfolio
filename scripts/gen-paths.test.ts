@@ -38,4 +38,18 @@ describe("genPaths", () => {
       ]),
     ).toThrow(/duplicate alias @\/lib\/utils/);
   });
+
+  it("merges extra aliases", () => {
+    const out = genPaths([piece("ui/button", [{ path: "button.tsx", target: "components/ui/button.tsx" }])], {
+      "@/components/example": ["./apps/docs/components/example.tsx"],
+    });
+    expect(out["@/components/example"]).toEqual(["./apps/docs/components/example.tsx"]);
+    expect(out["@/components/ui/button"]).toBeDefined();
+  });
+
+  it("throws when an extra alias duplicates a piece alias", () => {
+    expect(() =>
+      genPaths([piece("ui/a", [{ path: "utils.ts", target: "lib/utils.ts" }])], { "@/lib/utils": ["./x.ts"] }),
+    ).toThrow(/duplicate alias @\/lib\/utils/);
+  });
 });

@@ -87,15 +87,56 @@ const helper = 1
 function B() {
   return null
 }
+
+function WithProps({ plan }: { plan: string }) {
+  return <p>{plan}</p>
+}
+
+async function POST(request: Request) {
+  return request
+}
+
+function useThing() {
+  return 1
+}
+
+function Inner() {
+  return <p />
+}
+
+function Outer() {
+  return <Inner />
+}
+
+function download(code: string) {
+  return code
+}
 `;
 
-  it("drops the default wrapper and exports every top-level function", () => {
+  it("drops the default wrapper and exports every argument-less top-level function", () => {
     const out = convertExamples(src, "x.tsx");
     expect(out).not.toContain("export default");
     expect(out).toContain("export function A() {");
     expect(out).toContain("export function B() {");
     expect(out).not.toContain("export const helper");
     expect(out).toContain("const helper = 1");
+  });
+
+  it("keeps a default export that is itself the example", () => {
+    const single = `import { Example } from "@/components/example"\n\nexport default function SidebarExample() {\n  const [a] = useState(1)\n  return <div>{a}</div>\n}\n`;
+    const out = convertExamples(single, "x.tsx");
+    expect(out).toContain("export function SidebarExample() {");
+    expect(out).not.toContain("export default");
+  });
+
+  it("keeps helpers that take arguments, are async, or are hooks private", () => {
+    const out = convertExamples(src, "x.tsx");
+    expect(out).toContain("\nfunction WithProps(");
+    expect(out).toContain("\nasync function POST(");
+    expect(out).toContain("\nfunction useThing(");
+    expect(out).toContain("\nfunction download(");
+    expect(out).toContain("\nfunction Inner(");
+    expect(out).toContain("export function Outer(");
   });
 
   it("drops the ExampleWrapper import once it is unused", () => {

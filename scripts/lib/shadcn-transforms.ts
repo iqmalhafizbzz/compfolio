@@ -93,11 +93,24 @@ export function replaceIconPlaceholders(src: string, file = "<source>"): string 
   return firstImport < 0 ? importLine + out : out.slice(0, firstImport) + importLine + out.slice(firstImport);
 }
 
-/** Turn an upstream example (default-export page) into named exports, one per example. */
+/**
+ * Turn an upstream example (default-export page) into named exports, one per example.
+ * Only argument-less, non-async, non-hook functions that no other code renders as `<Name />` are
+ * exported: those are the demos the docs app can render on their own. Helpers that take props or
+ * arguments, or that only make sense inside another example, stay private.
+ */
 export function convertExamples(src: string, file = "<source>"): string {
   const wrapper = /^export default function \w+\([^)]*\) \{\n[\s\S]*?\n\}\n\n?/m;
   if (!wrapper.test(src)) throw new Error(`${file}: no default-export wrapper found`);
-  let out = src.replace(wrapper, "").replace(/^((?:async )?function \w+\()/gm, "export $1");
+  // The default export normally lays out the named examples below it, so it is dropped. When
+  // nothing else is declared, it is itself the example and is kept as a named export.
+  const standalone = !/^(?:async )?function \w+/m.test(src);
+  const rest = src.replace(wrapper, (block) =>
+    standalone ? block.replace(/^export default function/, "export function") : "",
+  );
+  let out = rest.replace(/^function (?!use[A-Z])(\w+)(\(\s*\))/gm, (match, name: string, params: string) =>
+    new RegExp(`<${name}[\\s/>]`).test(rest) ? match : `export function ${name}${params}`,
+  );
   if ((out.match(/\bExampleWrapper\b/g) ?? []).length === 1) {
     out = out.replace(/\n[ \t]*ExampleWrapper,(?=\n)|\bExampleWrapper,\s*|,\s*ExampleWrapper\b/, "");
   }

@@ -9,6 +9,13 @@ import { collectDeps, convertExamples, replaceIconPlaceholders, rewriteImports }
 /** Items that upstream ships without an `examples/<name>-example.tsx`; they get a stub example. */
 export const NO_UPSTREAM_EXAMPLE = new Set<string>(["direction"]);
 
+/**
+ * Items whose upstream example depends on app-level files that are not in `bases/base`
+ * (`@/lib/ai`, `@/components/message-parts`). Compfolio ships its own static example instead;
+ * an existing examples file is kept on re-import.
+ */
+export const KEEP_LOCAL_EXAMPLE = new Set<string>(["message", "message-scroller", "trace"]);
+
 type RegistryItem = {
   name: string;
   type: string;
@@ -119,7 +126,7 @@ function buildMeta(m: Partial<Meta> & Pick<Meta, "name" | "layer" | "files">, so
 
 async function fetchExample(name: string, root: string): Promise<string> {
   const existing = join(root, "ui", name, `${name}.examples.tsx`);
-  if (NO_UPSTREAM_EXAMPLE.has(name) && existsSync(existing)) return readFileSync(existing, "utf8");
+  if ((NO_UPSTREAM_EXAMPLE.has(name) || KEEP_LOCAL_EXAMPLE.has(name)) && existsSync(existing)) return readFileSync(existing, "utf8");
   const file = `examples/${name}-example.tsx`;
   try {
     const raw = await fetchShadcn(`${SHADCN_BASE}/${file}`);
@@ -162,9 +169,14 @@ async function fetchSupportFiles(sources: string[], seen: Map<string, Support>):
 
 function supportFolder(s: Support): Files {
   const source = rewriteImports(s.raw);
-  const hook = /export function (use\w+)/.exec(source)?.[1];
+  const hook = /export function (use\w+)\(([^)]*)\)/.exec(source);
+  // Hooks that take arguments are only referenced: the importer cannot invent valid arguments.
   const example = hook
-    ? `import { ${hook} } from "@/${s.kind}/${s.name}"\n\nexport function Default() {\n  const value = ${hook}()\n  return <p>{String(value)}</p>\n}\n`
+    ? `"use client"\n\nimport { ${hook[1]} } from "@/${s.kind}/${s.name}"\n\nexport function Default() {\n  ${
+        hook[2].trim()
+          ? `return <code>{${hook[1]}.name}</code>`
+          : `const value = ${hook[1]}()\n  return <p>{String(value)}</p>`
+      }\n}\n`
     : `export function Default() {\n  return <code>@/${s.kind}/${s.name}</code>\n}\n`;
   const file = `${s.name}.${s.ext}`;
   const meta = buildMeta(
@@ -211,7 +223,7 @@ export async function importShadcn(opts: {
         fetchExample(name, root),
       ]);
       const source = replaceIconPlaceholders(rewriteImports(raw), `ui/${name}.tsx`);
-      await fetchSupportFiles([source], support);
+      await fetchSupportFiles([source, example], support);
       const links = item.meta?.links ?? {};
       entries.set(
         `ui/${name}`,
