@@ -1,0 +1,24 @@
+{
+  "name": "compfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "turbo run typecheck && tsc --noEmit -p tsconfig.base.json",
+    "gen:paths": "tsx scripts/gen-paths.ts",
+    "build:tokens": "tsx scripts/build-tokens.ts",
+    "import:shadcn": "tsx scripts/import-shadcn.ts",
+    "build:style": "tsx scripts/build-style.ts",
+    "gen:examples": "tsx scripts/gen-examples.ts",
+    "e2e": "tsx scripts/e2e.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "~4.23.0",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1",
+    "zod": "~4.1.0"
+  }
+}
