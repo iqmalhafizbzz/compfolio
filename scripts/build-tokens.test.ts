@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { brand, colors } from "../system/tokens/token-values";
 import { buildSemanticCss } from "./build-tokens";
@@ -21,6 +22,18 @@ describe("buildSemanticCss", () => {
   it("re-declares theme colours on .light and .dark so subtrees can flip", () => {
     expect(css).toMatch(/:root,\s*\.light,\s*\.dark \{[^}]*--surface-1: light-dark/);
   });
+  it("derives brand tokens from values.brand", () => {
+    const out = buildSemanticCss({ colors, brand: "#1e40af" });
+    expect(out).toContain("--primary: #1e40af;");
+    expect(out).toContain("--ring: #1e40af;");
+    expect(out).toContain("--primary-foreground: #ffffff;");
+    expect(out).not.toContain("#6B97FF");
+  });
+  it("matches the committed semantic.css", () => {
+    const committed = readFileSync(new URL("../system/tokens/semantic.css", import.meta.url), "utf8");
+    expect(committed).toBe(css);
+  });
+  // Shadows arrive in a later task (Task 7); this guards whatever is emitted until then.
   it("never wraps a shadow in light-dark", () => {
     expect(css).not.toMatch(/--shadow[^;]*light-dark\(/);
   });

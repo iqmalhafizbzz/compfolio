@@ -10,6 +10,9 @@
       "@/styles/semantic": [
         "./system/tokens/semantic.css"
       ],
+      "@/lib/contrast": [
+        "./system/tokens/contrast.ts"
+      ],
       "@/lib/token-values": [
         "./system/tokens/token-values.ts"
       ],

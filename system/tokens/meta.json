@@ -9,6 +9,7 @@
   "files": [
     { "path": "primitives.css", "type": "registry:style", "target": "styles/primitives.css" },
     { "path": "semantic.css", "type": "registry:style", "target": "styles/semantic.css" },
+    { "path": "contrast.ts", "type": "registry:lib", "target": "lib/contrast.ts" },
     { "path": "token-values.ts", "type": "registry:lib", "target": "lib/token-values.ts" }
   ],
   "lintExempt": [],

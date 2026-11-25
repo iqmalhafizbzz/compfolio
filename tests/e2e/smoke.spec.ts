@@ -49,11 +49,29 @@ test.describe("tokens", () => {
         darkPrimary: resolve(dark, "color"),
         ring: resolve(light, "border-top-color"),
       };
+      const fg = (el: Element, prop: string) => {
+        const probe = document.createElement("span");
+        probe.style.color = `var(${prop})`;
+        el.append(probe);
+        const c = getComputedStyle(probe).color;
+        probe.remove();
+        return c;
+      };
+      Object.assign(out, {
+        lightForeground: fg(light, "--foreground"),
+        lightDestructive: fg(light, "--destructive"),
+        darkForeground: fg(dark, "--foreground"),
+        darkDestructive: fg(dark, "--destructive"),
+      });
       light.remove();
       dark.remove();
-      return out;
+      return out as typeof out & Record<string, string>;
     });
 
+    for (const key of ["lightForeground", "lightDestructive", "darkForeground", "darkDestructive"]) {
+      expect(probe[key], key).toMatch(/^(rgb|oklch|oklab|lab|lch|color)\(/);
+    }
+    expect(probe.lightForeground).not.toBe(probe.darkForeground);
     expect(probe.lightBg).toBe("rgb(250, 250, 250)"); // #fafafa
     expect(probe.lightPrimary).toBe("rgb(107, 151, 255)"); // #6B97FF
     expect(probe.ring).toBe("rgb(107, 151, 255)");

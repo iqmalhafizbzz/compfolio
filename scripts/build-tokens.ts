@@ -12,13 +12,14 @@ export function buildSemanticCss(values: TokenValues): string {
   // Browsers resolve light-dark() inside a custom property where it is declared,
   // not where it is used, so theme colours are re-declared on `.light`/`.dark`
   // for those subtrees to flip. Brand tokens inherit unchanged from `:root`.
+  const brandTokens = brandColors(values.brand);
   const themed = names.map((n) => `  --${n}: ${pair(values.colors[n])};`);
   const root = [
-    ...Object.entries(brandColors).map(([n, v]) => `  --${n}: ${v};`),
+    ...Object.entries(brandTokens).map(([n, v]) => `  --${n}: ${v};`),
     `  --radius: ${radius.base};`,
   ];
   const theme = [
-    ...[...names, ...Object.keys(brandColors)].map((n) => `  --color-${n}: var(--${n});`),
+    ...[...names, ...Object.keys(brandTokens)].map((n) => `  --color-${n}: var(--${n});`),
     ...Object.entries(radius.scale).map(([k, f]) => `  --radius-${k}: calc(var(--radius) * ${f});`),
   ];
   const utilities = Object.entries(zIndex).map(([k, v]) => `@utility z-${k} {\n  z-index: ${v};\n}`);
@@ -44,7 +45,7 @@ async function main() {
   const { colors, brand } = await import("../system/tokens/token-values");
   const out = resolve(fileURLToPath(import.meta.url), "../../system/tokens/semantic.css");
   writeFileSync(out, buildSemanticCss({ colors, brand }));
-  console.log(`semantic.css: ${Object.keys(colors).length + Object.keys(brandColors).length} colour tokens`);
+  console.log(`semantic.css: ${Object.keys(colors).length + 3} colour tokens`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

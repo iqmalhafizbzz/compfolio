@@ -1,6 +1,6 @@
-import { colors, brandColors } from "@/lib/token-values"
+import { colors, brand, brandColors } from "@/lib/token-values"
 
-const names = [...Object.keys(colors), ...Object.keys(brandColors)].filter((n) => n !== "overlay")
+const names = [...Object.keys(colors), ...Object.keys(brandColors(brand))].filter((n) => n !== "overlay")
 
 export function Swatches() {
   return (

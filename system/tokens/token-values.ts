@@ -1,4 +1,4 @@
-import { pickForeground } from "../../scripts/lib/contrast"
+import { pickForeground } from "./contrast"
 
 export type ColorPair = { light: string; dark: string }
 
@@ -37,10 +37,12 @@ export const colors: Record<string, ColorPair> = {
 }
 
 /** Brand-derived tokens: one value, `:root` only. */
-export const brandColors: Record<string, string> = {
-  primary: brand,
-  ring: brand,
-  "primary-foreground": pickForeground(brand).color,
+export function brandColors(brandColor: string): Record<string, string> {
+  return {
+    primary: brandColor,
+    ring: brandColor,
+    "primary-foreground": pickForeground(brandColor).color,
+  }
 }
 
 export const radius = {
