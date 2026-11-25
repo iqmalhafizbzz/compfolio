@@ -144,7 +144,7 @@ Exact workspace wiring (how `apps/docs` resolves the `@/` aliases onto `system/`
   "status": "stock" | "personalised" | "experimental" | "deprecated",
   "description": "…",
   "deps": ["@base-ui/react", "motion"],   // npm deps
-  "registryDeps": ["system/motion", "system/sizes"],
+  "registryDeps": ["motion", "sizes"],   // bare item names = folder names (shadcn style)
   "upstream": { "source": "shadcn", "version": "x.y.z", "hash": "…" }, // for diffing later
   "files": [{ "path": "button.tsx", "type": "registry:ui", "target": "components/ui/button.tsx" }], // shadcn registry-item convention; also drives the @/ path aliases
   "lintExempt": [],                        // e.g. third-party engine timings (§6.9)
