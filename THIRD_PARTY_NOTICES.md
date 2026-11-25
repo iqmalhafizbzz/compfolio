@@ -2,7 +2,7 @@
 
 ## shadcn/ui
 
-`ui/*` and `system/tokens/style.css` are derived from [shadcn/ui](https://github.com/shadcn-ui/ui) (Base UI registry), imported at commit `055aa6b7837b1808456a24beb4c97a677864aa82`. shadcn/ui is distributed under the MIT licence:
+`ui/*`, the shadcn-derived `system/<hook>/` folders (for example `system/use-mobile`) and `system/tokens/style.css` are derived from [shadcn/ui](https://github.com/shadcn-ui/ui) (Base UI registry), imported at commit `055aa6b7837b1808456a24beb4c97a677864aa82`. shadcn/ui is distributed under the MIT licence:
 
 MIT License
 

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, mkdtempSync, renameSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FetchError, SHADCN_BASE, SHADCN_SHA, fetchShadcn } from "./lib/fetch-pinned";
@@ -117,7 +117,9 @@ function buildMeta(m: Partial<Meta> & Pick<Meta, "name" | "layer" | "files">, so
   return JSON.stringify(meta, null, 2) + "\n";
 }
 
-async function fetchExample(name: string): Promise<string> {
+async function fetchExample(name: string, root: string): Promise<string> {
+  const existing = join(root, "ui", name, `${name}.examples.tsx`);
+  if (NO_UPSTREAM_EXAMPLE.has(name) && existsSync(existing)) return readFileSync(existing, "utf8");
   const file = `examples/${name}-example.tsx`;
   try {
     const raw = await fetchShadcn(`${SHADCN_BASE}/${file}`);
@@ -206,7 +208,7 @@ export async function importShadcn(opts: {
       }
       const [raw, example] = await Promise.all([
         fetchShadcn(`${SHADCN_BASE}/ui/${name}.tsx`),
-        fetchExample(name),
+        fetchExample(name, root),
       ]);
       const source = replaceIconPlaceholders(rewriteImports(raw), `ui/${name}.tsx`);
       await fetchSupportFiles([source], support);

@@ -114,6 +114,16 @@ describe("importShadcn", () => {
     expect(stub).toContain('from "@/components/ui/direction"');
   });
 
+  it("keeps a hand-written example for a NO_UPSTREAM_EXAMPLE item on re-import", async () => {
+    files["ui/_registry.ts"] = registry(item("direction"));
+    files["ui/direction.tsx"] = BUTTON_SRC;
+    await importShadcn({ root });
+    const handWritten = "export function Real() {\n  return null\n}\n";
+    writeFileSync(join(root, "ui/direction/direction.examples.tsx"), handWritten);
+    await importShadcn({ root });
+    expect(read("ui/direction/direction.examples.tsx")).toBe(handWritten);
+  });
+
   it("creates a system folder for a hook that a component imports", async () => {
     files["ui/card.tsx"] = `import { useIsMobile } from "@/registry/bases/base/hooks/use-mobile"\nexport const Card = () => useIsMobile()\n`;
     files["hooks/use-mobile.ts"] = `export function useIsMobile() { return false }\n`;
