@@ -6,10 +6,14 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import type { Linter } from "eslint";
 import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import betterTailwind from "eslint-plugin-better-tailwindcss";
+import { classRules, surfaceClassRule } from "./class-rules";
 import { lintScope } from "./scope";
 
 export { lintScope } from "./scope";
 export type { LintScope } from "./scope";
+export { classRules, surfaceClassRule } from "./class-rules";
 
 const SOURCE = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -46,6 +50,24 @@ export function compfolioConfig(root: string): Linter.Config[] {
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }],
     },
   });
+
+  const tailwind = (restrict: typeof classRules): Linter.Config => ({
+    files: SOURCE,
+    plugins: { "better-tailwindcss": betterTailwind as never },
+    settings: { "better-tailwindcss": { cwd: fileURLToPath(new URL(".", import.meta.url)), entryPoint: join(root, "apps/docs/app/globals.css") } },
+    rules: {
+      // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index.
+      "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-"] }],
+      "better-tailwindcss/no-conflicting-classes": "warn",
+      ...(restrict.length ? { "better-tailwindcss/no-restricted-classes": ["error", { restrict }] } : {}),
+    },
+  });
+  // Class rules: pieces and composites get the full set; `ui/` also forbids hard-coded surfaces.
+  const classBlocks: Linter.Config[] = [
+    { ...tailwind(classRules), files: ["system/**", "composites/**"] },
+    { ...tailwind([...classRules, surfaceClassRule]), files: ["ui/**"] },
+    { ...tailwind([]), files: ["apps/docs/**"] },
+  ];
 
   return [
     { ignores: scope.ignored },
@@ -93,8 +115,9 @@ export function compfolioConfig(root: string): Linter.Config[] {
         ],
       },
     },
+    ...classBlocks,
     // Stock pieces: every rule above reports as a warning.
-    { ...asWarnings(base), files: scope.stock },
+    { ...asWarnings([...base, ...classBlocks]), files: scope.stock },
   ];
 }
 
