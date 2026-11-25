@@ -1,0 +1,94 @@
+"use client";
+
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { componentIndex } from "../lib/component-index";
+import type { ComponentDoc, PropDoc } from "../lib/generated/props";
+import { RightPanelPortal } from "./right-panel";
+
+type Value = string | boolean | undefined;
+
+/** Elements that cannot take children. */
+const VOID = new Set(["input", "img", "hr", "br"]);
+
+const lazyCache = new Map<string, React.LazyExoticComponent<React.ComponentType<Record<string, unknown>>>>();
+function lazyComponent(name: string) {
+  let c = lazyCache.get(name);
+  if (!c) {
+    c = React.lazy(componentIndex[name]);
+    lazyCache.set(name, c);
+  }
+  return c;
+}
+
+const controllable = (p: PropDoc) => p.options !== null || p.type === "boolean" || p.type === "string";
+
+function initial(props: PropDoc[]): Record<string, Value> {
+  return Object.fromEntries(
+    props.filter(controllable).map((p) => [
+      p.name,
+      p.type === "boolean" ? p.defaultValue === "true" : (p.defaultValue ?? undefined),
+    ]),
+  );
+}
+
+export function Playground({ name, title, doc }: { name: string; title: string; doc: ComponentDoc }) {
+  const controls = doc.props.filter(controllable);
+  const [state, setState] = React.useState(() => initial(doc.props));
+  const set = (key: string, value: Value) => setState((s) => ({ ...s, [key]: value }));
+  const Component = lazyComponent(name);
+  const passed = Object.fromEntries(Object.entries(state).filter(([, v]) => v !== undefined && v !== ""));
+  const hasChildren = !(doc.inherits && VOID.has(doc.inherits));
+  return (
+    <section id="playground" data-playground className="flex flex-col gap-2">
+      <h2 className="text-lg font-medium">Playground</h2>
+      <div className="flex min-h-24 items-center justify-center rounded-lg border p-6">
+        <React.Suspense fallback={null}>
+          <Component {...passed}>{hasChildren ? title : undefined}</Component>
+        </React.Suspense>
+      </div>
+      <RightPanelPortal slot="page">
+        <div data-playground-controls className="flex flex-col gap-4">
+          <h2 className="text-sm font-medium">Playground</h2>
+          {controls.map((p) => {
+            const id = `pg-${p.name}`;
+            return (
+              <div key={p.name} className="flex flex-col gap-2">
+                <Label htmlFor={id}>{p.name}</Label>
+                {p.options ? (
+                  <Select
+                    items={p.options.map((o) => ({ label: o, value: o }))}
+                    value={(state[p.name] as string | undefined) ?? null}
+                    onValueChange={(v) => set(p.name, v ?? undefined)}
+                  >
+                    <SelectTrigger id={id} aria-label={p.name} className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {p.options.map((o) => (
+                        <SelectItem key={o} value={o}>
+                          {o}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : p.type === "boolean" ? (
+                  <Switch id={id} checked={state[p.name] === true} onCheckedChange={(v) => set(p.name, v)} />
+                ) : (
+                  <Input id={id} value={(state[p.name] as string | undefined) ?? ""} onChange={(e) => set(p.name, e.target.value)} />
+                )}
+              </div>
+            );
+          })}
+          <Button variant="outline" size="sm" onClick={() => setState(initial(doc.props))}>
+            Reset
+          </Button>
+        </div>
+      </RightPanelPortal>
+    </section>
+  );
+}

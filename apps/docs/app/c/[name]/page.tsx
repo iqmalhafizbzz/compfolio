@@ -1,10 +1,13 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
+import { ApiTable } from "../../../components/api-table";
 import { ExampleBlock } from "../../../components/example-block";
 import { InstallBlock } from "../../../components/install-block";
 import { PieceHeader } from "../../../components/piece-header";
+import { Playground } from "../../../components/playground";
 import { SizeMatrix } from "../../../components/size-matrix";
 import { pieces } from "../../../lib/generated/docs-data";
+import { props } from "../../../lib/generated/props";
 import { examples } from "../../../lib/examples-index";
 
 export default async function ComponentPage({ params }: { params: Promise<{ name: string }> }) {
@@ -19,6 +22,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
   if (missing.length || extra.length) {
     throw new Error(`Examples mismatch for ${name}: no export for [${missing}], no docs data for [${extra}]`);
   }
+  const doc = Object.hasOwn(props, name) ? props[name] : null;
   const neighbour = (n: string | null) => (n ? { name: n, title: pieces[n].title } : null);
   return (
     <main className="flex flex-col gap-10 p-6">
@@ -32,6 +36,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         prev={neighbour(piece.prev)}
         next={neighbour(piece.next)}
       />
+      {doc && doc.playground && doc.props.length > 0 ? <Playground name={piece.name} title={piece.title} doc={doc} /> : null}
       <InstallBlock name={piece.name} title={piece.title} />
       {piece.examples.map((ex) => {
         const Component = mod[ex.name];
@@ -44,6 +49,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
       {piece.layer === "ui" && piece.examples.length > 0 ? (
         <SizeMatrix>{React.createElement(mod[piece.examples[0].name])}</SizeMatrix>
       ) : null}
+      {doc ? <ApiTable doc={doc} /> : null}
       <section id="agent-rules" className="flex flex-col gap-2">
         <h2 className="text-lg font-medium">Agent rules</h2>
         <div

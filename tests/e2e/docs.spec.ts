@@ -212,3 +212,43 @@ test.describe("preview tools", () => {
     await expect(page.locator('section[data-example="Clean"] [data-a11y-badge]')).toHaveText("a11y ✓");
   });
 });
+
+test.describe("props playground and API table", () => {
+  test("picking outline in the Variant select restyles the playground button", async ({ page }) => {
+    await page.goto("/c/button");
+    const preview = page.locator("#playground [data-slot='button']");
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveClass(/cn-button-variant-default/);
+    await page.getByRole("combobox", { name: "variant" }).click();
+    await page.getByRole("option", { name: "outline" }).click();
+    await expect(preview).toHaveClass(/cn-button-variant-outline/);
+    await page.getByRole("button", { name: "Reset" }).click();
+    await expect(preview).toHaveClass(/cn-button-variant-default/);
+  });
+
+  test("controls live in the right panel and the API table lists variant", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.locator('aside[aria-label="Page controls"] [data-playground-controls]')).toBeVisible();
+    const api = page.locator("#api");
+    await expect(api.locator('[data-prop="variant"]')).toBeVisible();
+    await expect(api.getByText("+ all button props")).toBeVisible();
+  });
+
+  test("/c/direction has no Playground and no API table", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/c/direction");
+    await expect(page.getByRole("heading", { level: 1, name: "Direction" })).toBeVisible();
+    await expect(page.locator("#playground")).toHaveCount(0);
+    await expect(page.locator("#api")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("a void-element piece (input) plays without errors", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/c/input");
+    await expect(page.locator("#api")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
