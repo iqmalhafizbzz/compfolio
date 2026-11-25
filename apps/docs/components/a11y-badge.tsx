@@ -12,27 +12,44 @@ type State = { status: "running" } | { status: "done"; violations: Violation[] }
 const RUN_TIMEOUT_MS = 10_000;
 const DEBOUNCE_MS = 300;
 
+// Dev/e2e only: force an error, delay the next run, or shorten the timeout. Stripped from production builds.
+type TestHooks = { error?: boolean; delayMs?: number; timeoutMs?: number };
+const testHooks = (): TestHooks | undefined =>
+  process.env.NODE_ENV !== "production" ? (globalThis as { __a11yTest?: TestHooks }).__a11yTest : undefined;
+
 // axe-core refuses to run twice at once, and a page mounts one badge per example.
+// The queue is released when the underlying axe.run settles, not when a badge gives up on it.
 let queue: Promise<unknown> = Promise.resolve();
 
 function runAxe(el: HTMLElement): Promise<Violation[]> {
-  const job = queue.then(async () => {
-    // Test hook: lets the e2e force a rejected run.
-    if ((globalThis as { __a11yForceError?: boolean }).__a11yForceError) throw new Error("forced axe failure");
-    const axe = (await import("axe-core")).default;
+  const previous = queue;
+  let release!: () => void;
+  queue = new Promise<void>((resolve) => (release = resolve));
+  return previous.then(async () => {
+    const hooks = testHooks();
+    const underlying = (async () => {
+      if (hooks?.error) throw new Error("forced axe failure");
+      if (hooks?.delayMs) {
+        const ms = hooks.delayMs;
+        hooks.delayMs = undefined; // delays only the first run
+        await new Promise((resolve) => setTimeout(resolve, ms));
+      }
+      const axe = (await import("axe-core")).default;
+      const results: AxeResults = await axe.run(el, { resultTypes: ["violations"] });
+      return results.violations.map(({ id, impact, help }) => ({ id, impact: impact ?? null, help }));
+    })();
+    underlying.then(release, release);
+    const limit = hooks?.timeoutMs ?? RUN_TIMEOUT_MS;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`axe did not finish within ${RUN_TIMEOUT_MS / 1000}s`)), RUN_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new Error(`axe did not finish within ${limit / 1000}s`)), limit);
     });
     try {
-      const results: AxeResults = await Promise.race([axe.run(el, { resultTypes: ["violations"] }), timeout]);
-      return results.violations.map(({ id, impact, help }) => ({ id, impact: impact ?? null, help }));
+      return await Promise.race([underlying, timeout]);
     } finally {
       clearTimeout(timer);
     }
   });
-  queue = job.catch(() => undefined);
-  return job;
 }
 
 /** The shell's theme class on <html>; changes re-run axe because colours (contrast) depend on it. */

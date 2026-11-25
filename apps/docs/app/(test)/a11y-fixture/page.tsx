@@ -6,10 +6,13 @@ export default function A11yFixture() {
   // Production builds must not ship a deliberately broken page.
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <main className="p-6">
+    <main className="flex flex-col gap-6 p-6">
       <ExampleBlock exampleName="Broken" title="Broken" code="<img />">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width={16} height={16} />
+      </ExampleBlock>
+      <ExampleBlock exampleName="Clean" title="Clean" code="<p />">
+        <p>Nothing to flag.</p>
       </ExampleBlock>
     </main>
   );

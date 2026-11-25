@@ -173,7 +173,7 @@ test.describe("preview tools", () => {
     await page.goto("/a11y-fixture");
     const badge = page.locator("[data-a11y-badge]").first();
     await expect(badge).toHaveText("a11y 1");
-    await page.getByRole("button", { name: "Light + dark" }).click();
+    await page.locator('section[data-example="Broken"]').getByRole("button", { name: "Light + dark" }).click();
     await expect(badge).toHaveAttribute("data-state", "running");
     await expect(badge).toHaveText("a11y 1");
     await page.locator('[data-theme-option="dark"]').click();
@@ -182,11 +182,33 @@ test.describe("preview tools", () => {
   });
 
   test("a rejected axe run shows a11y ? with the error, not a pass", async ({ page }) => {
-    await page.addInitScript(() => ((globalThis as { __a11yForceError?: boolean }).__a11yForceError = true));
+    await page.addInitScript(() => ((globalThis as { __a11yTest?: object }).__a11yTest = { error: true }));
     await page.goto("/a11y-fixture");
     const badge = page.locator("[data-a11y-badge]").first();
     await expect(badge).toHaveText("a11y ?");
     await badge.click();
     await expect(page.getByRole("dialog").getByText("forced axe failure")).toBeVisible();
+  });
+
+  test("changing the viewport width or the shell size re-runs the badge", async ({ page }) => {
+    await page.goto("/a11y-fixture");
+    const sec = page.locator('section[data-example="Broken"]');
+    const badge = sec.locator("[data-a11y-badge]");
+    await expect(badge).toHaveText("a11y 1");
+    await sec.getByRole("button", { name: "Mobile" }).click();
+    await expect(badge).toHaveAttribute("data-state", "running");
+    await expect(badge).toHaveText("a11y 1");
+    await page.locator('[data-size-option="compact"]').click();
+    await expect(badge).toHaveAttribute("data-state", "running");
+    await expect(badge).toHaveText("a11y 1");
+  });
+
+  test("a timed-out run shows a11y ? and the next badge still completes", async ({ page }) => {
+    await page.addInitScript(() => ((globalThis as { __a11yTest?: object }).__a11yTest = { delayMs: 1500, timeoutMs: 300 }));
+    await page.goto("/a11y-fixture");
+    await expect(page.locator('section[data-example="Broken"] [data-a11y-badge]')).toHaveText("a11y ?");
+    await page.locator('section[data-example="Broken"] [data-a11y-badge]').click();
+    await expect(page.getByRole("dialog").getByText(/did not finish/)).toBeVisible();
+    await expect(page.locator('section[data-example="Clean"] [data-a11y-badge]')).toHaveText("a11y ✓");
   });
 });
