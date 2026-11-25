@@ -37,3 +37,29 @@ describe("extractExports", () => {
     expect(out.some((e) => e.name === "helper")).toBe(false);
   });
 });
+
+describe("extractExports edge cases", () => {
+  it("skips declarations exported only via an export list", () => {
+    const out = extractExports("function H() {}\nexport { H }\nexport function K() {}\n", "f.tsx");
+    expect(out.map((e) => e.name)).toEqual(["K"]);
+  });
+
+  it("returns one entry per overloaded function, spanning signatures to implementation", () => {
+    const src = "export function A(): void\nexport function A(x?: number): void {\n  return\n}\n";
+    const out = extractExports(src, "f.tsx");
+    expect(out).toEqual([{ name: "A", code: src.trimEnd() }]);
+  });
+
+  it("emits one entry per declarator, sharing the statement text", () => {
+    const out = extractExports("export const a = 1, b = 2;\n", "f.tsx");
+    expect(out).toEqual([
+      { name: "a", code: "export const a = 1, b = 2;" },
+      { name: "b", code: "export const a = 1, b = 2;" },
+    ]);
+  });
+
+  it("emits one entry per identifier bound by destructuring", () => {
+    const out = extractExports("export const { p, q: [r] } = obj;\n", "f.tsx");
+    expect(out.map((e) => e.name)).toEqual(["p", "r"]);
+  });
+});

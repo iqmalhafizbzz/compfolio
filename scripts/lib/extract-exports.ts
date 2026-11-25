@@ -12,13 +12,26 @@ export function extractExports(source: string, fileName: string): ExtractedExpor
 
   const out: ExtractedExport[] = [];
   for (const statement of file.getStatements()) {
+    // Only declarations carrying their own `export` keyword count; `export { H }` lists are skipped.
     if (Node.isFunctionDeclaration(statement)) {
       const name = statement.getName();
-      if (statement.isExported() && name) out.push({ name, code: slice(statement) });
-    } else if (Node.isVariableStatement(statement) && statement.isExported()) {
+      if (!statement.hasExportKeyword() || !name || statement.isOverload()) continue;
+      const first = statement.getOverloads()[0] ?? statement;
+      out.push({ name, code: text.slice(first.getStart(true), statement.getEnd()) });
+    } else if (Node.isVariableStatement(statement) && statement.hasExportKeyword()) {
+      // Multi-declarator statements share their whole statement text.
       const code = slice(statement);
-      for (const d of statement.getDeclarations()) out.push({ name: d.getName(), code });
+      for (const d of statement.getDeclarations()) for (const name of boundNames(d.getNameNode())) out.push({ name, code });
     }
   }
   return out;
+}
+
+/** Identifier names bound by a declaration name, including destructuring patterns. */
+function boundNames(node: Node): string[] {
+  if (Node.isIdentifier(node)) return [node.getText()];
+  if (Node.isObjectBindingPattern(node) || Node.isArrayBindingPattern(node)) {
+    return node.getElements().flatMap((el) => (Node.isBindingElement(el) ? boundNames(el.getNameNode()) : []));
+  }
+  return [];
 }

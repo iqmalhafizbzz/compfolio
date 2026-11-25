@@ -78,7 +78,7 @@ export function buildDocsData(root: string): DocsData {
   });
 
   const rank = (l: string) => LAYERS.findIndex((x) => x.layer === l);
-  docs.sort((a, b) => rank(a.layer) - rank(b.layer) || a.name.localeCompare(b.name));
+  docs.sort((a, b) => rank(a.layer) - rank(b.layer) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   docs.forEach((d, i) => {
     d.prev = docs[i - 1]?.name ?? null;
     d.next = docs[i + 1]?.name ?? null;
