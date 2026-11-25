@@ -1,0 +1,155 @@
+{
+  "name": "code-block",
+  "examples": [
+    {
+      "name": "CodeBlockPlain",
+      "title": "Code Block Plain",
+      "code": "export function CodeBlockPlain() {\n  return (\n    <Example title=\"Plain\">\n      <CodeBlock>\n        <CodeBlockContent>{build}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockWrap",
+      "title": "Code Block Wrap",
+      "code": "export function CodeBlockWrap() {\n  return (\n    <Example title=\"Wrap\">\n      <CodeBlock>\n        <CodeBlockContent wrap>{error}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockLineNumbers",
+      "title": "Code Block Line Numbers",
+      "code": "export function CodeBlockLineNumbers() {\n  const lines = useHighlightedCode(source, \"ts\")\n\n  return (\n    <Example title=\"Line Numbers\">\n      <CodeBlock>\n        <CodeBlockContent lineNumbers>\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index}>{line}</CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockWithHeader",
+      "title": "Code Block With Header",
+      "code": "export function CodeBlockWithHeader() {\n  return (\n    <Example title=\"Header\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>\n            <TerminalIcon />\n            Terminal\n          </CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={install} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent>{install}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockDestructive",
+      "title": "Code Block Destructive",
+      "code": "export function CodeBlockDestructive() {\n  return (\n    <Example title=\"Destructive\">\n      <CodeBlock variant=\"destructive\">\n        <CodeBlockHeader>\n          <CodeBlockTitle>Error</CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={error} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent wrap>{error}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockDiff",
+      "title": "Code Block Diff",
+      "code": "export function CodeBlockDiff() {\n  const lines = useHighlightedCode(\n    diff.map((line) => line.text).join(\"\\n\"),\n    \"tsx\"\n  )\n\n  return (\n    <Example title=\"Diff\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>\n        </CodeBlockHeader>\n        <CodeBlockContent lineNumbers>\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index} variant={diff[index]?.variant}>\n              {line}\n            </CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockHighlightedLines",
+      "title": "Code Block Highlighted Lines",
+      "code": "export function CodeBlockHighlightedLines() {\n  const lines = useHighlightedCode(source, \"ts\")\n\n  return (\n    <Example title=\"Highlighted Lines\">\n      <CodeBlock>\n        <CodeBlockContent lineNumbers>\n          {lines.map((line, index) => (\n            <CodeBlockLine\n              key={index}\n              variant={index >= 5 && index <= 8 ? \"highlighted\" : \"default\"}\n            >\n              {line}\n            </CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockHeight",
+      "title": "Code Block Height",
+      "code": "export function CodeBlockHeight() {\n  return (\n    <Example title=\"Height\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>Logs</CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={log} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent className=\"max-h-48 scroll-fade-y\">\n          {log}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockHighlighted",
+      "title": "Code Block Highlighted",
+      "code": "export function CodeBlockHighlighted() {\n  const lines = useHighlightedCode(source, \"ts\")\n\n  return (\n    <Example title=\"Syntax Highlighting\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>\n            <FileCodeIcon />\n            app/api/chat/route.ts\n          </CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={source} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent lineNumbers>\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index}>{line}</CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockEmpty",
+      "title": "Code Block Empty",
+      "code": "export function CodeBlockEmpty() {\n  return (\n    <Example title=\"Empty\">\n      <CodeBlock>\n        <CodeBlockContent>{\"\"}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockSmall",
+      "title": "Code Block Small",
+      "code": "export function CodeBlockSmall() {\n  return (\n    <Example title=\"Small\">\n      <CodeBlock size=\"sm\">\n        <CodeBlockHeader>\n          <CodeBlockTitle>\n            <TerminalIcon />\n            pnpm add ai @ai-sdk/react zod\n          </CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={install} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent wrap>{install}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockSmallDestructive",
+      "title": "Code Block Small Destructive",
+      "code": "export function CodeBlockSmallDestructive() {\n  return (\n    <Example title=\"Small Destructive\">\n      <CodeBlock size=\"sm\" variant=\"destructive\">\n        <CodeBlockContent wrap>{error}</CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockTrace",
+      "title": "Code Block Trace",
+      "code": "export function CodeBlockTrace() {\n  return (\n    <Example title=\"Trace\">\n      <Trace>\n        <TraceCollapsible defaultOpen>\n          <TraceCollapsibleTrigger>\n            <TraceLine>\n              <TraceIcon>\n                <TerminalIcon />\n              </TraceIcon>\n              <TraceTitle>Ran pnpm add ai @ai-sdk/react zod</TraceTitle>\n            </TraceLine>\n          </TraceCollapsibleTrigger>\n          <TraceCollapsibleContent>\n            <CodeBlock size=\"sm\">\n              <CodeBlockContent wrap className=\"max-h-64\">\n                {install}\n              </CodeBlockContent>\n            </CodeBlock>\n          </TraceCollapsibleContent>\n        </TraceCollapsible>\n        <TraceCollapsible defaultOpen>\n          <TraceCollapsibleTrigger>\n            <TraceLine status=\"error\">\n              <TraceIcon>\n                <TerminalIcon />\n              </TraceIcon>\n              <TraceTitle>Failed to run pnpm dev</TraceTitle>\n            </TraceLine>\n          </TraceCollapsibleTrigger>\n          <TraceCollapsibleContent>\n            <CodeBlock size=\"sm\" variant=\"destructive\">\n              <CodeBlockContent wrap className=\"max-h-64\">\n                {error}\n              </CodeBlockContent>\n            </CodeBlock>\n          </TraceCollapsibleContent>\n        </TraceCollapsible>\n      </Trace>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockTypeset",
+      "title": "Code Block Typeset",
+      "code": "export function CodeBlockTypeset() {\n  const lines = useHighlightedCode(source, \"ts\")\n  const command = useHighlightedCode(\"pnpm add ai @ai-sdk/react zod\", \"bash\")\n\n  return (\n    <Example title=\"Typeset\">\n      <div className=\"typeset max-w-2xl\">\n        <h3>Stream a response</h3>\n        <p>\n          Create a route handler that calls <code>streamText</code> and returns\n          the stream to the client. The <code>useChat</code> hook reads it on\n          the other side.\n        </p>\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>\n              <FileCodeIcon />\n              app/api/chat/route.ts\n            </CodeBlockTitle>\n            <CodeBlockActions>\n              <CodeBlockCopyButton value={source} />\n            </CodeBlockActions>\n          </CodeBlockHeader>\n          <CodeBlockContent lineNumbers>\n            {lines.map((line, index) => (\n              <CodeBlockLine key={index}>{line}</CodeBlockLine>\n            ))}\n          </CodeBlockContent>\n        </CodeBlock>\n        <p>Then install the packages the route uses.</p>\n        <CodeBlock>\n          <CodeBlockContent>\n            {command.map((line, index) => (\n              <CodeBlockLine key={index}>{line}</CodeBlockLine>\n            ))}\n          </CodeBlockContent>\n        </CodeBlock>\n        <p>\n          The model streams text parts as they arrive, so the answer renders\n          while it is written.\n        </p>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockWithActions",
+      "title": "Code Block With Actions",
+      "code": "export function CodeBlockWithActions() {\n  const [wrap, setWrap] = React.useState(false)\n  const lines = useHighlightedCode(source, \"ts\")\n\n  return (\n    <Example title=\"Actions\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>\n          <CodeBlockActions>\n            <Button\n              variant=\"ghost\"\n              size=\"icon-xs\"\n              aria-label=\"Wrap lines\"\n              aria-pressed={wrap}\n              className=\"aria-pressed:text-foreground\"\n              onClick={() => setWrap(!wrap)}\n            >\n              <WrapTextIcon />\n            </Button>\n            <Button\n              variant=\"ghost\"\n              size=\"icon-xs\"\n              aria-label=\"Download\"\n              onClick={() => download(source, \"route.ts\")}\n            >\n              <DownloadIcon />\n            </Button>\n            <CodeBlockCopyButton value={source} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent wrap={wrap} lineNumbers>\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index}>{line}</CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockShowMore",
+      "title": "Code Block Show More",
+      "code": "export function CodeBlockShowMore() {\n  const [expanded, setExpanded] = React.useState(false)\n  const lines = useHighlightedCode(chat, \"tsx\")\n  const id = React.useId()\n\n  return (\n    <Example title=\"Show More\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={chat} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent\n          id={id}\n          lineNumbers\n          className={\n            expanded ? undefined : \"max-h-64 scroll-fade-y overflow-y-hidden\"\n          }\n        >\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index}>{line}</CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n        <CodeBlockFooter className=\"justify-center\">\n          <Button\n            variant=\"ghost\"\n            size=\"xs\"\n            aria-expanded={expanded}\n            aria-controls={id}\n            onClick={() => setExpanded(!expanded)}\n          >\n            <ChevronDownIcon\n              className=\"transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180\"\n            />\n            {expanded ? \"Show less\" : \"Show more\"}\n          </Button>\n        </CodeBlockFooter>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockShowMoreScroll",
+      "title": "Code Block Show More Scroll",
+      "code": "export function CodeBlockShowMoreScroll() {\n  const [expanded, setExpanded] = React.useState(false)\n  const lines = useHighlightedCode(chat, \"tsx\")\n  const id = React.useId()\n\n  return (\n    <Example title=\"Show More with Max Height\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={chat} />\n          </CodeBlockActions>\n        </CodeBlockHeader>\n        <CodeBlockContent\n          id={id}\n          lineNumbers\n          className={\n            expanded\n              ? \"max-h-96 scroll-fade-y\"\n              : \"max-h-64 scroll-fade-y overflow-y-hidden\"\n          }\n        >\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index}>{line}</CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n        <CodeBlockFooter className=\"justify-center\">\n          <Button\n            variant=\"ghost\"\n            size=\"xs\"\n            aria-expanded={expanded}\n            aria-controls={id}\n            onClick={() => setExpanded(!expanded)}\n          >\n            <ChevronDownIcon\n              className=\"transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180\"\n            />\n            {expanded ? \"Show less\" : \"Show more\"}\n          </Button>\n        </CodeBlockFooter>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockWrapLineNumbers",
+      "title": "Code Block Wrap Line Numbers",
+      "code": "export function CodeBlockWrapLineNumbers() {\n  return (\n    <Example title=\"Wrap and Line Numbers\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>\n        </CodeBlockHeader>\n        <Highlighted code={chat} language=\"tsx\" wrap lineNumbers />\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockStartLine",
+      "title": "Code Block Start Line",
+      "code": "export function CodeBlockStartLine() {\n  return (\n    <Example title=\"Start Line\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>\n        </CodeBlockHeader>\n        <Highlighted code={middle} language=\"tsx\" lineNumbers startLine={995} />\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockDiffWrap",
+      "title": "Code Block Diff Wrap",
+      "code": "export function CodeBlockDiffWrap() {\n  const lines = useHighlightedCode(\n    longDiff.map((line) => line.text).join(\"\\n\"),\n    \"ts\"\n  )\n\n  return (\n    <Example title=\"Diff, Wrap and Highlighting\">\n      <CodeBlock>\n        <CodeBlockHeader>\n          <CodeBlockTitle>app/api/projects/route.ts</CodeBlockTitle>\n        </CodeBlockHeader>\n        <CodeBlockContent wrap lineNumbers startLine={12}>\n          {lines.map((line, index) => (\n            <CodeBlockLine key={index} variant={longDiff[index]?.variant}>\n              {line}\n            </CodeBlockLine>\n          ))}\n        </CodeBlockContent>\n      </CodeBlock>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockHeaderEdges",
+      "title": "Code Block Header Edges",
+      "code": "export function CodeBlockHeaderEdges() {\n  return (\n    <Example title=\"Header Edges\">\n      <div className=\"flex flex-col gap-4\">\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>Title only</CodeBlockTitle>\n          </CodeBlockHeader>\n          <CodeBlockContent>\n            {'console.log(\"title, no actions\")'}\n          </CodeBlockContent>\n        </CodeBlock>\n        <CodeBlock>\n          <CodeBlockActions>\n            <CodeBlockCopyButton value={install} />\n          </CodeBlockActions>\n          <CodeBlockContent>{install}</CodeBlockContent>\n        </CodeBlock>\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>\n              <FileCodeIcon />\n              apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx\n            </CodeBlockTitle>\n            <CodeBlockActions>\n              <CodeBlockCopyButton value={source} />\n            </CodeBlockActions>\n          </CodeBlockHeader>\n          <CodeBlockContent>\n            {\"export default function Page() {}\"}\n          </CodeBlockContent>\n        </CodeBlock>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockSmallest",
+      "title": "Code Block Smallest",
+      "code": "export function CodeBlockSmallest() {\n  return (\n    <Example title=\"Single Line and Empty\">\n      <div className=\"flex flex-col gap-4\">\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>Install</CodeBlockTitle>\n            <CodeBlockActions>\n              <CodeBlockCopyButton value=\"pnpm dlx shadcn@latest add code-block\" />\n            </CodeBlockActions>\n          </CodeBlockHeader>\n          <Highlighted\n            code=\"pnpm dlx shadcn@latest add code-block\"\n            language=\"bash\"\n          />\n        </CodeBlock>\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>output.log</CodeBlockTitle>\n          </CodeBlockHeader>\n          <CodeBlockContent>{\"\"}</CodeBlockContent>\n        </CodeBlock>\n        <CodeBlock>\n          <Highlighted code=\"pnpm dev\" language=\"bash\" />\n        </CodeBlock>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockSmallCombinations",
+      "title": "Code Block Small Combinations",
+      "code": "export function CodeBlockSmallCombinations() {\n  const lines = useHighlightedCode(\n    diff.map((line) => line.text).join(\"\\n\"),\n    \"tsx\"\n  )\n\n  return (\n    <Example title=\"Small Combinations\">\n      <div className=\"flex flex-col gap-4\">\n        <CodeBlock size=\"sm\">\n          <CodeBlockHeader>\n            <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>\n            <CodeBlockActions>\n              <CodeBlockCopyButton value={source} />\n            </CodeBlockActions>\n          </CodeBlockHeader>\n          <CodeBlockContent lineNumbers>\n            {lines.map((line, index) => (\n              <CodeBlockLine key={index} variant={diff[index]?.variant}>\n                {line}\n              </CodeBlockLine>\n            ))}\n          </CodeBlockContent>\n        </CodeBlock>\n        <CodeBlock size=\"sm\">\n          <Highlighted\n            code={source}\n            language=\"ts\"\n            lineNumbers\n            startLine={995}\n          />\n        </CodeBlock>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockStreamed",
+      "title": "Code Block Streamed",
+      "code": "export function CodeBlockStreamed() {\n  const [position, replay] = useStream(streamedLength)\n\n  return (\n    <Example title=\"Streaming\">\n      <div className=\"flex flex-col gap-4\">\n        {streamed.map(\n          (block, index) =>\n            position > offsets[index] && (\n              <StreamedBlock\n                key={block.code}\n                block={block}\n                code={block.code.slice(0, position - offsets[index])}\n              />\n            )\n        )}\n        <Button\n          variant=\"outline\"\n          size=\"sm\"\n          className=\"self-start\"\n          disabled={position < streamedLength}\n          onClick={replay}\n        >\n          Replay\n        </Button>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockMarkdown",
+      "title": "Code Block Markdown",
+      "code": "export function CodeBlockMarkdown() {\n  const [position, replay] = useStream(answer.length)\n\n  return (\n    <Example title=\"Markdown\">\n      <div className=\"flex flex-col gap-4 text-sm\">\n        <Streamdown\n          components={markdownComponents}\n          controls={false}\n          isAnimating={position < answer.length}\n        >\n          {answer.slice(0, position)}\n        </Streamdown>\n        <Button\n          variant=\"outline\"\n          size=\"sm\"\n          className=\"self-start\"\n          disabled={position < answer.length}\n          onClick={replay}\n        >\n          Replay\n        </Button>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockLanguages",
+      "title": "Code Block Languages",
+      "code": "export function CodeBlockLanguages() {\n  const lines = useHighlightedCode(ansi, \"ansi\")\n\n  return (\n    <Example title=\"Languages\">\n      <div className=\"flex flex-col gap-4\">\n        {samples.map((sample) => (\n          <CodeBlock key={sample.language}>\n            <CodeBlockHeader>\n              <CodeBlockTitle>{sample.title}</CodeBlockTitle>\n            </CodeBlockHeader>\n            <Highlighted code={sample.code} language={sample.language} />\n          </CodeBlock>\n        ))}\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>ANSI</CodeBlockTitle>\n          </CodeBlockHeader>\n          <CodeBlockContent wrap>\n            {lines.map((line, index) => (\n              <CodeBlockLine key={index}>{line}</CodeBlockLine>\n            ))}\n          </CodeBlockContent>\n        </CodeBlock>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockInCard",
+      "title": "Code Block In Card",
+      "code": "export function CodeBlockInCard() {\n  return (\n    <Example title=\"Card and Dialog\">\n      <div className=\"flex flex-col items-start gap-4\">\n        <Card className=\"w-full\">\n          <CardHeader>\n            <CardTitle>Install the AI SDK</CardTitle>\n            <CardDescription>Add the packages to your project.</CardDescription>\n          </CardHeader>\n          <CardContent>\n            <CodeBlock>\n              <CodeBlockHeader>\n                <CodeBlockTitle>Terminal</CodeBlockTitle>\n                <CodeBlockActions>\n                  <CodeBlockCopyButton value=\"pnpm add ai @ai-sdk/react zod\" />\n                </CodeBlockActions>\n              </CodeBlockHeader>\n              <Highlighted\n                code=\"pnpm add ai @ai-sdk/react zod\"\n                language=\"bash\"\n              />\n            </CodeBlock>\n          </CardContent>\n        </Card>\n        <Dialog>\n          <DialogTrigger render={<Button variant=\"outline\" />}>\n            View route\n          </DialogTrigger>\n          <DialogContent className=\"sm:max-w-xl\">\n            <DialogHeader>\n              <DialogTitle>app/api/chat/route.ts</DialogTitle>\n              <DialogDescription>\n                The route that streams the answer.\n              </DialogDescription>\n            </DialogHeader>\n            <CodeBlock>\n              <Highlighted code={source} language=\"ts\" lineNumbers />\n            </CodeBlock>\n          </DialogContent>\n        </Dialog>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockInMessage",
+      "title": "Code Block In Message",
+      "code": "export function CodeBlockInMessage() {\n  return (\n    <Example title=\"Chat Answer\">\n      <div className=\"flex flex-col gap-4 text-sm\">\n        <Message align=\"end\">\n          <MessageContent>\n            <Bubble>\n              <BubbleContent>How do I stream a response?</BubbleContent>\n            </Bubble>\n          </MessageContent>\n        </Message>\n        <Message>\n          <MessageContent className=\"gap-3\">\n            <p>Create a route handler that returns the stream:</p>\n            <CodeBlock>\n              <CodeBlockHeader>\n                <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>\n                <CodeBlockActions>\n                  <CodeBlockCopyButton value={source} />\n                </CodeBlockActions>\n              </CodeBlockHeader>\n              <Highlighted code={source} language=\"ts\" />\n            </CodeBlock>\n            <p>The client reads it with useChat.</p>\n          </MessageContent>\n        </Message>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockTabs",
+      "title": "Code Block Tabs",
+      "code": "export function CodeBlockTabs() {\n  return (\n    <Example title=\"Tabs\">\n      <Tabs defaultValue=\"route\">\n        <TabsList>\n          {files.map((file) => (\n            <TabsTrigger key={file.id} value={file.id}>\n              {file.title.split(\"/\").at(-1)}\n            </TabsTrigger>\n          ))}\n        </TabsList>\n        {files.map((file) => (\n          <TabsContent key={file.id} value={file.id}>\n            <CodeBlock>\n              <CodeBlockHeader>\n                <CodeBlockTitle>{file.title}</CodeBlockTitle>\n                <CodeBlockActions>\n                  <CodeBlockCopyButton value={file.code} />\n                </CodeBlockActions>\n              </CodeBlockHeader>\n              <Highlighted\n                code={file.code}\n                language={file.language}\n                lineNumbers\n              />\n            </CodeBlock>\n          </TabsContent>\n        ))}\n      </Tabs>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "CodeBlockRtl",
+      "title": "Code Block Rtl",
+      "code": "export function CodeBlockRtl() {\n  return (\n    <Example title=\"RTL\">\n      <div dir=\"rtl\" className=\"flex flex-col gap-3 text-sm\">\n        <p>أنشئ ملف المسار وأعد البث إلى العميل.</p>\n        <CodeBlock>\n          <CodeBlockHeader>\n            <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>\n            <CodeBlockActions>\n              <CodeBlockCopyButton value={source} />\n            </CodeBlockActions>\n          </CodeBlockHeader>\n          <Highlighted code={source} language=\"ts\" lineNumbers />\n        </CodeBlock>\n      </div>\n    </Example>\n  )\n}"
+    }
+  ]
+}

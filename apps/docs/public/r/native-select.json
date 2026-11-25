@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "title": "Native Select",
+  "description": "Native Select from shadcn/ui (Base UI).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@compfolio/utils",
+    "@compfolio/compfolio-rules",
+    "@compfolio/tokens"
+  ],
+  "files": [
+    {
+      "path": "ui/native-select/native-select.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/native-select.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nimport { ChevronDownIcon } from \"lucide-react\"\n\ntype NativeSelectProps = Omit<React.ComponentProps<\"select\">, \"size\"> & {\n  size?: \"sm\" | \"default\"\n}\n\nfunction NativeSelect({\n  className,\n  size = \"default\",\n  ...props\n}: NativeSelectProps) {\n  return (\n    <div\n      className={cn(\n        \"cn-native-select-wrapper group/native-select relative w-fit has-[select:disabled]:opacity-50\",\n        className\n      )}\n      data-slot=\"native-select-wrapper\"\n      data-size={size}\n    >\n      <select\n        data-slot=\"native-select\"\n        data-size={size}\n        className=\"cn-native-select outline-none disabled:pointer-events-none disabled:cursor-not-allowed\"\n        {...props}\n      />\n      <ChevronDownIcon\n        className=\"cn-native-select-icon pointer-events-none absolute select-none\"\n        aria-hidden=\"true\"\n        data-slot=\"native-select-icon\"\n      />\n    </div>\n  )\n}\n\nfunction NativeSelectOption({\n  className,\n  ...props\n}: React.ComponentProps<\"option\">) {\n  return (\n    <option\n      data-slot=\"native-select-option\"\n      className={cn(\"bg-[Canvas] text-[CanvasText]\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction NativeSelectOptGroup({\n  className,\n  ...props\n}: React.ComponentProps<\"optgroup\">) {\n  return (\n    <optgroup\n      data-slot=\"native-select-optgroup\"\n      className={cn(\"bg-[Canvas] text-[CanvasText]\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { NativeSelect, NativeSelectOptGroup, NativeSelectOption }\n"
+    },
+    {
+      "path": "ui/native-select/AGENTS.md",
+      "type": "registry:file",
+      "target": ".compfolio/library/native-select.md",
+      "content": "# Native Select\n\nStatus: stock\n\nImported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.\n\n## Links\n\n- docs: https://ui.shadcn.com/docs/components/base/native-select\n- examples: https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/native-select-example.tsx\n"
+    }
+  ]
+}

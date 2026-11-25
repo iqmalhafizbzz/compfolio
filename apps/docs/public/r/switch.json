@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Switch from shadcn/ui (Base UI).",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@compfolio/utils",
+    "@compfolio/compfolio-rules",
+    "@compfolio/tokens"
+  ],
+  "files": [
+    {
+      "path": "ui/switch/switch.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/switch.tsx",
+      "content": "\"use client\"\n\nimport { Switch as SwitchPrimitive } from \"@base-ui/react/switch\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Switch({\n  className,\n  size = \"default\",\n  ...props\n}: SwitchPrimitive.Root.Props & {\n  size?: \"sm\" | \"default\"\n}) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      data-size={size}\n      className={cn(\n        \"cn-switch peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className=\"cn-switch-thumb pointer-events-none block ring-0 transition-transform\"\n      />\n    </SwitchPrimitive.Root>\n  )\n}\n\nexport { Switch }\n"
+    },
+    {
+      "path": "ui/switch/AGENTS.md",
+      "type": "registry:file",
+      "target": ".compfolio/library/switch.md",
+      "content": "# Switch\n\nStatus: stock\n\nImported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.\n\n## Links\n\n- docs: https://ui.shadcn.com/docs/components/base/switch\n- examples: https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/switch-example.tsx\n- api: https://base-ui.com/react/components/switch.md\n"
+    }
+  ]
+}

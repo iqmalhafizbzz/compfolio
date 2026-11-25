@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Spinner from shadcn/ui (Base UI).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@compfolio/utils",
+    "@compfolio/compfolio-rules",
+    "@compfolio/tokens"
+  ],
+  "files": [
+    {
+      "path": "ui/spinner/spinner.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/spinner.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { Loader2Icon } from \"lucide-react\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <Loader2Icon\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"size-4 animate-spin\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner }\n"
+    },
+    {
+      "path": "ui/spinner/AGENTS.md",
+      "type": "registry:file",
+      "target": ".compfolio/library/spinner.md",
+      "content": "# Spinner\n\nStatus: stock\n\nImported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.\n\n## Links\n\n- docs: https://ui.shadcn.com/docs/components/base/spinner\n- examples: https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/spinner-example.tsx\n"
+    }
+  ]
+}

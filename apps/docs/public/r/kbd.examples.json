@@ -1,0 +1,50 @@
+{
+  "name": "kbd",
+  "examples": [
+    {
+      "name": "KbdBasic",
+      "title": "Kbd Basic",
+      "code": "export function KbdBasic() {\n  return (\n    <Example title=\"Basic\">\n      <div className=\"flex items-center gap-2\">\n        <Kbd>Ctrl</Kbd>\n        <Kbd>⌘K</Kbd>\n        <Kbd>Ctrl + B</Kbd>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdModifierKeys",
+      "title": "Kbd Modifier Keys",
+      "code": "export function KbdModifierKeys() {\n  return (\n    <Example title=\"Modifier Keys\">\n      <div className=\"flex items-center gap-2\">\n        <Kbd>⌘</Kbd>\n        <Kbd>C</Kbd>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdGroupExample",
+      "title": "Kbd Group Example",
+      "code": "export function KbdGroupExample() {\n  return (\n    <Example title=\"KbdGroup\">\n      <KbdGroup>\n        <Kbd>Ctrl</Kbd>\n        <Kbd>Shift</Kbd>\n        <Kbd>P</Kbd>\n      </KbdGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdArrowKeys",
+      "title": "Kbd Arrow Keys",
+      "code": "export function KbdArrowKeys() {\n  return (\n    <Example title=\"Arrow Keys\">\n      <div className=\"flex items-center gap-2\">\n        <Kbd>↑</Kbd>\n        <Kbd>↓</Kbd>\n        <Kbd>←</Kbd>\n        <Kbd>→</Kbd>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdWithIcons",
+      "title": "Kbd With Icons",
+      "code": "export function KbdWithIcons() {\n  return (\n    <Example title=\"With Icons\">\n      <KbdGroup>\n        <Kbd>\n          <CircleDashedIcon />\n        </Kbd>\n        <Kbd>\n          <ArrowLeftIcon />\n        </Kbd>\n        <Kbd>\n          <ArrowRightIcon />\n        </Kbd>\n      </KbdGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdWithIconsAndText",
+      "title": "Kbd With Icons And Text",
+      "code": "export function KbdWithIconsAndText() {\n  return (\n    <Example title=\"With Icons and Text\">\n      <KbdGroup>\n        <Kbd>\n          <ArrowLeftIcon />\n          Left\n        </Kbd>\n        <Kbd>\n          <CircleDashedIcon />\n          Voice Enabled\n        </Kbd>\n      </KbdGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdInInputGroup",
+      "title": "Kbd In Input Group",
+      "code": "export function KbdInInputGroup() {\n  return (\n    <Example title=\"InputGroup\">\n      <InputGroup>\n        <InputGroupInput />\n        <InputGroupAddon>\n          <Kbd>Space</Kbd>\n        </InputGroupAddon>\n      </InputGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdInTooltip",
+      "title": "Kbd In Tooltip",
+      "code": "export function KbdInTooltip() {\n  return (\n    <Example title=\"Tooltip\">\n      <Tooltip>\n        <TooltipTrigger render={<Button size=\"icon-sm\" variant=\"outline\" />}>\n          <SaveIcon />\n        </TooltipTrigger>\n        <TooltipContent className=\"pr-1.5\">\n          <div className=\"flex items-center gap-2\">\n            Save Changes <Kbd>S</Kbd>\n          </div>\n        </TooltipContent>\n      </Tooltip>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "KbdWithSamp",
+      "title": "Kbd With Samp",
+      "code": "export function KbdWithSamp() {\n  return (\n    <Example title=\"With samp\">\n      <Kbd>\n        <samp>File</samp>\n      </Kbd>\n    </Example>\n  )\n}"
+    }
+  ]
+}

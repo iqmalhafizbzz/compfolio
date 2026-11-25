@@ -1,0 +1,30 @@
+{
+  "name": "questionnaire",
+  "examples": [
+    {
+      "name": "QuestionnaireDisabled",
+      "title": "Questionnaire Disabled",
+      "code": "export function QuestionnaireDisabled() {\n  return (\n    <Example title=\"Disabled\" containerClassName=\"md:col-span-2\">\n      <Questionnaire\n        className=\"mx-auto max-w-lg\"\n        defaultItem=\"plan\"\n        items={planItems}\n        onSubmit={handleSubmit}\n      >\n        <QuestionnaireItem name=\"plan\" required>\n          <QuestionnaireTitle>Choose a plan</QuestionnaireTitle>\n          <QuestionnaireDescription>\n            Enterprise is not available on your account.\n          </QuestionnaireDescription>\n          <QuestionnaireChoices>\n            <QuestionnaireChoice value=\"plus\">\n              <span className=\"font-medium\">Plus</span>\n              <QuestionnaireChoiceDescription>\n                For individuals and small teams\n              </QuestionnaireChoiceDescription>\n            </QuestionnaireChoice>\n            <QuestionnaireChoice value=\"pro\">\n              <span className=\"font-medium\">Pro</span>\n              <QuestionnaireChoiceDescription>\n                For growing businesses\n              </QuestionnaireChoiceDescription>\n            </QuestionnaireChoice>\n            <QuestionnaireChoice value=\"enterprise\" disabled>\n              <span className=\"font-medium\">Enterprise</span>\n              <QuestionnaireChoiceDescription>\n                For large teams and enterprises\n              </QuestionnaireChoiceDescription>\n            </QuestionnaireChoice>\n          </QuestionnaireChoices>\n          <QuestionnaireError />\n        </QuestionnaireItem>\n        <QuestionnaireNavigation />\n      </Questionnaire>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "QuestionnaireNoDescription",
+      "title": "Questionnaire No Description",
+      "code": "export function QuestionnaireNoDescription() {\n  return (\n    <Example title=\"No description\" containerClassName=\"md:col-span-2\">\n      <Questionnaire\n        className=\"mx-auto max-w-lg\"\n        defaultItem=\"task\"\n        items={taskItems}\n        shortcuts=\"letters\"\n        onSubmit={handleSubmit}\n      >\n        <QuestionnaireProgress />\n        <QuestionnaireItem name=\"task\" required>\n          <QuestionnaireTitle>\n            What should the agent do next?\n          </QuestionnaireTitle>\n          <QuestionnaireChoices>\n            <QuestionnaireChoice value=\"inspect\">\n              Inspect the codebase\n            </QuestionnaireChoice>\n            <QuestionnaireChoice value=\"implement\">\n              Implement the change\n            </QuestionnaireChoice>\n            <QuestionnaireChoice value=\"review\">\n              Review the result\n            </QuestionnaireChoice>\n          </QuestionnaireChoices>\n          <QuestionnaireError />\n        </QuestionnaireItem>\n        <QuestionnaireNavigation />\n      </Questionnaire>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "QuestionnaireStandalone",
+      "title": "Questionnaire Standalone",
+      "code": "export function QuestionnaireStandalone() {\n  return (\n    <Example title=\"Standalone\" containerClassName=\"md:col-span-2\">\n      <Questionnaire\n        className=\"mx-auto max-w-lg\"\n        defaultItem=\"direction\"\n        items={questionnaireItems}\n        shortcuts=\"letters\"\n        onSubmit={handleSubmit}\n      >\n        <QuestionnaireProgress />\n        <QuestionnaireQuestions />\n        <QuestionnaireNavigation />\n      </Questionnaire>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "QuestionnaireCard",
+      "title": "Questionnaire Card",
+      "code": "export function QuestionnaireCard() {\n  return (\n    <Example title=\"Card\" containerClassName=\"md:col-span-2\">\n      <Questionnaire\n        defaultItem=\"direction\"\n        items={questionnaireItems}\n        shortcuts=\"numbers\"\n        onSubmit={handleSubmit}\n      >\n        <QuestionnaireCardQuestions />\n      </Questionnaire>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "QuestionnaireDialog",
+      "title": "Questionnaire Dialog",
+      "code": "export function QuestionnaireDialog() {\n  return (\n    <Example\n      title=\"Dialog\"\n      className=\"items-center justify-center\"\n      containerClassName=\"md:col-span-2\"\n    >\n      <Dialog>\n        <DialogTrigger render={<Button variant=\"outline\" />}>\n          Open questionnaire\n        </DialogTrigger>\n        <DialogContent>\n          <Questionnaire\n            defaultItem=\"direction\"\n            items={questionnaireItems}\n            onSubmit={handleSubmit}\n          >\n            <DialogHeader>\n              <DialogTitle className=\"sr-only\">\n                Plan an agent interface\n              </DialogTitle>\n              <DialogDescription className=\"sr-only\">\n                Answer three questions to shape the next prototype.\n              </DialogDescription>\n              <QuestionnaireProgress\n                className=\"font-semibold tracking-widest text-foreground uppercase\"\n                render={(props, state) => (\n                  <span {...props}>\n                    Question {state.current} of {state.total}\n                  </span>\n                )}\n              />\n            </DialogHeader>\n            <QuestionnaireQuestions />\n            <DialogFooter>\n              <QuestionnaireNavigation />\n            </DialogFooter>\n          </Questionnaire>\n        </DialogContent>\n      </Dialog>\n    </Example>\n  )\n}"
+    }
+  ]
+}

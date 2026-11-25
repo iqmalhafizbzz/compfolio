@@ -1,0 +1,10 @@
+{
+  "name": "highlighter",
+  "examples": [
+    {
+      "name": "Default",
+      "title": "Default",
+      "code": "export function Default() {\n  return <code>@/lib/highlighter</code>\n}"
+    }
+  ]
+}

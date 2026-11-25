@@ -1,0 +1,15 @@
+{
+  "name": "sonner",
+  "examples": [
+    {
+      "name": "SonnerBasic",
+      "title": "Sonner Basic",
+      "code": "export function SonnerBasic() {\n  return (\n    <Example title=\"Basic\" className=\"items-center justify-center\">\n      <Button\n        onClick={() => toast(\"Event has been created\")}\n        variant=\"outline\"\n        className=\"w-fit\"\n      >\n        Show Toast\n      </Button>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "SonnerWithDescription",
+      "title": "Sonner With Description",
+      "code": "export function SonnerWithDescription() {\n  return (\n    <Example title=\"With Description\" className=\"items-center justify-center\">\n      <Button\n        onClick={() =>\n          toast(\"Event has been created\", {\n            description: \"Monday, January 3rd at 6:00pm\",\n          })\n        }\n        variant=\"outline\"\n        className=\"w-fit\"\n      >\n        Show Toast\n      </Button>\n    </Example>\n  )\n}"
+    }
+  ]
+}

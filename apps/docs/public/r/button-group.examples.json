@@ -1,0 +1,90 @@
+{
+  "name": "button-group",
+  "examples": [
+    {
+      "name": "ButtonGroupBasic",
+      "title": "Button Group Basic",
+      "code": "export function ButtonGroupBasic() {\n  return (\n    <Example title=\"Basic\">\n      <div className=\"flex flex-col gap-4\">\n        <ButtonGroup>\n          <Button variant=\"outline\">Button</Button>\n          <Button variant=\"outline\">Another Button</Button>\n        </ButtonGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithInput",
+      "title": "Button Group With Input",
+      "code": "export function ButtonGroupWithInput() {\n  return (\n    <Example title=\"With Input\">\n      <div className=\"flex flex-col gap-4\">\n        <ButtonGroup>\n          <Button variant=\"outline\">Button</Button>\n          <Input placeholder=\"Type something here...\" />\n        </ButtonGroup>\n        <ButtonGroup>\n          <Input placeholder=\"Type something here...\" />\n          <Button variant=\"outline\">Button</Button>\n        </ButtonGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithText",
+      "title": "Button Group With Text",
+      "code": "export function ButtonGroupWithText() {\n  return (\n    <Example title=\"With Text\">\n      <div className=\"flex flex-col gap-4\">\n        <ButtonGroup>\n          <ButtonGroupText>Text</ButtonGroupText>\n          <Button variant=\"outline\">Another Button</Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <ButtonGroupText render={<Label htmlFor=\"input-text\" />}>\n            GPU Size\n          </ButtonGroupText>\n          <Input\n            id=\"input-text\"\n            placeholder=\"Type something here...\"\n            className=\"style-luma:border-border\"\n          />\n        </ButtonGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithDropdown",
+      "title": "Button Group With Dropdown",
+      "code": "export function ButtonGroupWithDropdown() {\n  return (\n    <Example title=\"With Dropdown\">\n      <div className=\"flex flex-col gap-4\">\n        <ButtonGroup>\n          <Button variant=\"outline\">Update</Button>\n          <DropdownMenu>\n            <DropdownMenuTrigger\n              render={<Button variant=\"outline\" size=\"icon\" />}\n            >\n              <ChevronDownIcon />\n            </DropdownMenuTrigger>\n            <DropdownMenuContent align=\"end\">\n              <DropdownMenuItem>Disable</DropdownMenuItem>\n              <DropdownMenuItem variant=\"destructive\">\n                Uninstall\n              </DropdownMenuItem>\n            </DropdownMenuContent>\n          </DropdownMenu>\n        </ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\">Follow</Button>\n          <DropdownMenu>\n            <DropdownMenuTrigger\n              render={<Button variant=\"outline\" size=\"icon\" />}\n            >\n              <ChevronDownIcon />\n            </DropdownMenuTrigger>\n            <DropdownMenuContent align=\"end\" className=\"w-50\">\n              <DropdownMenuGroup>\n                <DropdownMenuItem>\n                  <VolumeX />\n                  Mute Conversation\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                  <CheckIcon />\n                  Mark as Read\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                  <AlertTriangleIcon />\n                  Report Conversation\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                  <UserRoundXIcon />\n                  Block User\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                  <ShareIcon />\n                  Share Conversation\n                </DropdownMenuItem>\n                <DropdownMenuItem>\n                  <CopyIcon />\n                  Copy Conversation\n                </DropdownMenuItem>\n              </DropdownMenuGroup>\n              <DropdownMenuSeparator />\n              <DropdownMenuGroup>\n                <DropdownMenuItem variant=\"destructive\">\n                  <TrashIcon />\n                  Delete Conversation\n                </DropdownMenuItem>\n              </DropdownMenuGroup>\n            </DropdownMenuContent>\n          </DropdownMenu>\n        </ButtonGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithSelect",
+      "title": "Button Group With Select",
+      "code": "export function ButtonGroupWithSelect() {\n  return (\n    <Example title=\"With Select\">\n      <Field>\n        <Label htmlFor=\"amount\">Amount</Label>\n        <ButtonGroup>\n          <Select items={currencyItems} defaultValue={currencyItems[0]}>\n            <SelectTrigger>\n              <SelectValue />\n            </SelectTrigger>\n            <SelectContent>\n              <SelectGroup>\n                {currencyItems.map((item) => (\n                  <SelectItem key={item.value} value={item}>\n                    {item.label}\n                  </SelectItem>\n                ))}\n              </SelectGroup>\n            </SelectContent>\n          </Select>\n          <Input placeholder=\"Enter amount to send\" />\n          <Button variant=\"outline\">\n            <ArrowRightIcon />\n          </Button>\n        </ButtonGroup>\n      </Field>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithIcons",
+      "title": "Button Group With Icons",
+      "code": "export function ButtonGroupWithIcons() {\n  return (\n    <Example title=\"With Icons\">\n      <div className=\"flex flex-col gap-4\">\n        <ButtonGroup>\n          <Button variant=\"outline\">\n            <FlipHorizontalIcon />\n          </Button>\n          <Button variant=\"outline\">\n            <FlipVerticalIcon />\n          </Button>\n          <Button variant=\"outline\">\n            <RotateCwIcon />\n          </Button>\n        </ButtonGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithInputGroup",
+      "title": "Button Group With Input Group",
+      "code": "export function ButtonGroupWithInputGroup() {\n  return (\n    <Example title=\"With Input Group\">\n      <div className=\"flex flex-col gap-4\">\n        <InputGroup>\n          <InputGroupInput placeholder=\"Type to search...\" />\n          <InputGroupAddon\n            align=\"inline-start\"\n            className=\"text-muted-foreground\"\n          >\n            <SearchIcon />\n          </InputGroupAddon>\n        </InputGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithFields",
+      "title": "Button Group With Fields",
+      "code": "export function ButtonGroupWithFields() {\n  return (\n    <Example title=\"With Fields\">\n      <FieldGroup className=\"grid grid-cols-3 gap-4\">\n        <Field className=\"col-span-2\">\n          <Label htmlFor=\"width\">Width</Label>\n          <ButtonGroup>\n            <InputGroup>\n              <InputGroupInput id=\"width\" />\n              <InputGroupAddon className=\"text-muted-foreground\">\n                W\n              </InputGroupAddon>\n              <InputGroupAddon\n                align=\"inline-end\"\n                className=\"text-muted-foreground\"\n              >\n                px\n              </InputGroupAddon>\n            </InputGroup>\n            <Button variant=\"outline\" size=\"icon\">\n              <MinusIcon />\n            </Button>\n            <Button variant=\"outline\" size=\"icon\">\n              <PlusIcon />\n            </Button>\n          </ButtonGroup>\n        </Field>\n      </FieldGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithLike",
+      "title": "Button Group With Like",
+      "code": "export function ButtonGroupWithLike() {\n  return (\n    <Example title=\"With Like\">\n      <ButtonGroup>\n        <Button variant=\"outline\">\n          <HeartIcon data-icon=\"inline-start\" />{\" \"}\n          Like\n        </Button>\n        <Button\n          variant=\"outline\"\n          size=\"icon\"\n          className=\"w-12\"\n          render={<span />}\n          nativeButton={false}\n        >\n          1.2K\n        </Button>\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupWithSelectAndInput",
+      "title": "Button Group With Select And Input",
+      "code": "export function ButtonGroupWithSelectAndInput() {\n  return (\n    <Example title=\"With Select and Input\">\n      <ButtonGroup>\n        <Select items={durationItems} defaultValue={durationItems[0]}>\n          <SelectTrigger id=\"duration\">\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent align=\"start\">\n            <SelectGroup>\n              {durationItems.map((item) => (\n                <SelectItem key={item.value} value={item.value}>\n                  {item.label}\n                </SelectItem>\n              ))}\n            </SelectGroup>\n          </SelectContent>\n        </Select>\n        <Input />\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupNested",
+      "title": "Button Group Nested",
+      "code": "export function ButtonGroupNested() {\n  return (\n    <Example title=\"Nested\">\n      <ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"icon\">\n            <PlusIcon />\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <InputGroup>\n            <InputGroupInput placeholder=\"Send a message...\" />\n            <Tooltip>\n              <TooltipTrigger render={<InputGroupAddon align=\"inline-end\" />}>\n                <AudioLinesIcon />\n              </TooltipTrigger>\n              <TooltipContent>Voice Mode</TooltipContent>\n            </Tooltip>\n          </InputGroup>\n        </ButtonGroup>\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupPagination",
+      "title": "Button Group Pagination",
+      "code": "export function ButtonGroupPagination() {\n  return (\n    <Example title=\"Pagination\">\n      <ButtonGroup>\n        <Button variant=\"outline\" size=\"sm\">\n          <ArrowLeftIcon data-icon=\"inline-start\" />\n          Previous\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          1\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          2\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          3\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          4\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          5\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          Next\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Button>\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupPaginationSplit",
+      "title": "Button Group Pagination Split",
+      "code": "export function ButtonGroupPaginationSplit() {\n  return (\n    <Example title=\"Pagination Split\">\n      <ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"sm\">\n            1\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            2\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            3\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            4\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            5\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"icon-xs\">\n            <ArrowLeftIcon />\n          </Button>\n          <Button variant=\"outline\" size=\"icon-xs\">\n            <ArrowRightIcon />\n          </Button>\n        </ButtonGroup>\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupNavigation",
+      "title": "Button Group Navigation",
+      "code": "export function ButtonGroupNavigation() {\n  return (\n    <Example title=\"Navigation\">\n      <ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\">\n            <ArrowLeftIcon />\n          </Button>\n          <Button variant=\"outline\">\n            <ArrowRightIcon />\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup aria-label=\"Single navigation button\">\n          <Button variant=\"outline\" size=\"icon\">\n            <ArrowLeftIcon />\n          </Button>\n        </ButtonGroup>\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupTextAlignment",
+      "title": "Button Group Text Alignment",
+      "code": "export function ButtonGroupTextAlignment() {\n  return (\n    <Example title=\"Text Alignment\">\n      <Field>\n        <Label id=\"alignment-label\">Text Alignment</Label>\n        <ButtonGroup aria-labelledby=\"alignment-label\">\n          <Button variant=\"outline\" size=\"sm\">\n            Left\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            Center\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            Right\n          </Button>\n          <Button variant=\"outline\" size=\"sm\">\n            Justify\n          </Button>\n        </ButtonGroup>\n      </Field>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupVertical",
+      "title": "Button Group Vertical",
+      "code": "export function ButtonGroupVertical() {\n  return (\n    <Example title=\"Vertical\">\n      <div className=\"flex gap-6\">\n        <ButtonGroup\n          orientation=\"vertical\"\n          aria-label=\"Media controls\"\n          className=\"h-fit\"\n        >\n          <Button variant=\"outline\" size=\"icon\">\n            <PlusIcon />\n          </Button>\n          <Button variant=\"outline\" size=\"icon\">\n            <MinusIcon />\n          </Button>\n        </ButtonGroup>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ButtonGroupVerticalNested",
+      "title": "Button Group Vertical Nested",
+      "code": "export function ButtonGroupVerticalNested() {\n  return (\n    <Example title=\"Vertical Nested\">\n      <ButtonGroup orientation=\"vertical\" aria-label=\"Design tools palette\">\n        <ButtonGroup orientation=\"vertical\">\n          <Button variant=\"outline\" size=\"icon\">\n            <SearchIcon />\n          </Button>\n          <Button variant=\"outline\" size=\"icon\">\n            <CopyIcon />\n          </Button>\n          <Button variant=\"outline\" size=\"icon\">\n            <ShareIcon />\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup orientation=\"vertical\">\n          <Button variant=\"outline\" size=\"icon\">\n            <FlipHorizontalIcon />\n          </Button>\n          <Button variant=\"outline\" size=\"icon\">\n            <FlipVerticalIcon />\n          </Button>\n          <Button variant=\"outline\" size=\"icon\">\n            <RotateCwIcon />\n          </Button>\n        </ButtonGroup>\n        <ButtonGroup>\n          <Button variant=\"outline\" size=\"icon\">\n            <TrashIcon />\n          </Button>\n        </ButtonGroup>\n      </ButtonGroup>\n    </Example>\n  )\n}"
+    }
+  ]
+}

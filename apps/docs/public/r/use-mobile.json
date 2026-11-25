@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-mobile",
+  "type": "registry:lib",
+  "title": "Use Mobile",
+  "description": "shadcn hook use-mobile.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@compfolio/compfolio-rules"
+  ],
+  "files": [
+    {
+      "path": "system/use-mobile/use-mobile.ts",
+      "type": "registry:hook",
+      "target": "hooks/use-mobile.ts",
+      "content": "import * as React from \"react\"\n\nconst MOBILE_BREAKPOINT = 768\n\nexport function useIsMobile() {\n  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)\n\n  React.useEffect(() => {\n    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)\n    const onChange = () => {\n      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n    }\n    mql.addEventListener(\"change\", onChange)\n    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n    return () => mql.removeEventListener(\"change\", onChange)\n  }, [])\n\n  return !!isMobile\n}\n"
+    },
+    {
+      "path": "system/use-mobile/AGENTS.md",
+      "type": "registry:file",
+      "target": ".compfolio/library/use-mobile.md",
+      "content": "# Use Mobile\n\nStatus: stock\n\n`useIsMobile()` returns true when the viewport is narrower than 768px and updates when the window is resized across that line. It starts as false on the server and first render, so layout that depends on it can shift after mount.\n\nUsed by: `sidebar` (switches to a sheet on small screens). It comes unchanged from shadcn; change `status` in meta.json if you edit it.\n\nRule: use it for behaviour that must change by viewport (mount a different component). For appearance only, use Tailwind breakpoints instead, which need no JavaScript.\n"
+    }
+  ]
+}

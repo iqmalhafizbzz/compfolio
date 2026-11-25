@@ -1,0 +1,10 @@
+{
+  "name": "direction",
+  "examples": [
+    {
+      "name": "Default",
+      "title": "Default",
+      "code": "export function Default() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <DirectionProvider direction=\"ltr\">\n        <CurrentDirection />\n      </DirectionProvider>\n      <DirectionProvider direction=\"rtl\">\n        <div dir=\"rtl\">\n          <CurrentDirection />\n        </div>\n      </DirectionProvider>\n    </div>\n  )\n}"
+    }
+  ]
+}

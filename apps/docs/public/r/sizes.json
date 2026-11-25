@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sizes",
+  "type": "registry:lib",
+  "title": "Sizes",
+  "description": "Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@compfolio/typography",
+    "@compfolio/compfolio-rules"
+  ],
+  "files": [
+    {
+      "path": "system/sizes/size-context.tsx",
+      "type": "registry:lib",
+      "target": "lib/size-context.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { typeClasses, type TypeScaleRole } from \"@/lib/type-scale\"\n\nexport type SizeVariant = \"default\" | \"compact\"\n\ntype SizeValues = { control: number; px: number; itemPx: number; gap: number; icon: number }\n\n/** Mirrors sizes.css; the numbers are for JS-side layout math, the CSS variables style the DOM. */\nconst sizeValues: Record<SizeVariant, SizeValues> = {\n  default: { control: 36, px: 12, itemPx: 8, gap: 8, icon: 16 },\n  compact: { control: 28, px: 10, itemPx: 6, gap: 4, icon: 14 },\n}\n\nexport type SizeContextValue = { size: SizeVariant; setSize: (size: SizeVariant) => void }\n\nconst SizeContext = React.createContext<SizeContextValue>({ size: \"default\", setSize: () => {} })\n\n/** Resolution order: explicit prop, then the surrounding provider, then \"default\". */\nexport function resolveSize(prop?: SizeVariant, context?: SizeVariant): SizeVariant {\n  return prop ?? context ?? \"default\"\n}\n\nexport function SizeProvider({\n  size,\n  defaultSize,\n  children,\n}: {\n  size?: SizeVariant\n  defaultSize?: SizeVariant\n  children?: React.ReactNode\n}) {\n  const parent = useSizeContext().size\n  // Undefined until defaultSize or setSize gives this provider a size of its own;\n  // until then it follows the parent's current value rather than copying it.\n  const [internal, setInternal] = React.useState<SizeVariant | undefined>(defaultSize)\n  const resolved = size ?? internal ?? parent\n  const setSize = React.useCallback(\n    (next: SizeVariant) => {\n      if (size === undefined) setInternal(next)\n    },\n    [size],\n  )\n  const value = React.useMemo(() => ({ size: resolved, setSize }), [resolved, setSize])\n  return (\n    <SizeContext.Provider value={value}>\n      <div data-size={resolved} style={{ display: \"contents\" }}>\n        {children}\n      </div>\n    </SizeContext.Provider>\n  )\n}\n\nexport function useSizeContext(): SizeContextValue {\n  return React.useContext(SizeContext)\n}\n\nexport function useSize(): SizeValues & { variant: SizeVariant; type: Record<TypeScaleRole, string> } {\n  const { size } = useSizeContext()\n  return { variant: size, ...sizeValues[size], type: typeClasses }\n}\n\n/** Spread onto portalled popups, which render outside the provider's wrapper div. */\nexport function useSizeAttr(): { \"data-size\": SizeVariant } {\n  return { \"data-size\": useSizeContext().size }\n}\n"
+    },
+    {
+      "path": "system/sizes/sizes.css",
+      "type": "registry:style",
+      "target": "styles/sizes.css",
+      "content": "/* Hand-written size variables. Names match useSize() keys in size-context.tsx. */\n/* Provider wrappers carry data-size=\"default\" and no data-slot; shadcn parts always carry data-slot, so they never reset.\n   Custom properties inherit, so redeclaring the defaults on the wrapper resets a default region nested in a compact one. */\n:root,\n[data-size=\"default\"]:not([data-slot]) {\n  --control: 36px;\n  --px: 12px;\n  --item-px: 8px;\n  --gap: 8px;\n  --icon: 16px;\n}\n\n/* Compact applies to fine pointers only; touch keeps the default size. */\n@media not (pointer: coarse) {\n  [data-size=\"compact\"] {\n    --control: 28px;\n    --px: 10px;\n    --item-px: 6px;\n    --gap: 4px;\n    --icon: 14px;\n  }\n}\n"
+    },
+    {
+      "path": "system/sizes/AGENTS.md",
+      "type": "registry:file",
+      "target": ".compfolio/library/sizes.md",
+      "content": "# Sizes\n\nStatus: stock\n\nTwo sizes only: `default` and `compact`. `sizes.css` (hand-written) defines `--control`, `--px`, `--item-px`, `--gap`, `--icon` on `:root` and swaps them under `[data-size=\"compact\"]`, only for fine pointers. On touch devices the default size always applies, matching typography.\n\nAPI (`size-context.tsx`):\n- `<SizeProvider size? defaultSize?>`: controlled with `size`, uncontrolled with `defaultSize`; with neither, it follows the parent provider's current size until its own `setSize` is called. Renders a `display: contents` div carrying `data-size`, so the CSS variables cascade to children.\n- `useSize()`: `{ variant, control, px, itemPx, gap, icon, type }`. Numbers are the same values as the CSS variables, for JS-side math, except on touch (`pointer: coarse`): there CSS falls back to the default size while `useSize()` and `data-size` still report compact. `type` is the literal type-class map from `typeClasses`.\n- `useSizeContext()`: `{ size, setSize }`. `setSize` does nothing when the provider is controlled.\n- `useSizeAttr()`: `{ \"data-size\" }`. Spread it on portalled popups, which sit outside the provider's div.\n- `resolveSize(prop, context)`: prop, then context, then `\"default\"`. Components with their own `size` prop use this.\n\nRules:\n- One control height: every interactive control is `--control` tall (36 default, 28 compact). Never invent per-component heights.\n- A row's vertical padding is derived, not a token: `(control - body line height) / 2` (8 default, 5 compact).\n- Components emit `data-size` only when the size is explicit (a `size` prop) or resolved through `resolveSize` (Phase 4). Provider wrappers are the elements that carry `data-size=\"default\"` without a `data-slot`, which is what resets a default region nested in a compact one; a shadcn part with `data-slot` never resets.\n- Keep `sizeValues` in `size-context.tsx` and `sizes.css` in step; the test checks the CSS values.\n"
+    }
+  ]
+}

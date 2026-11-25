@@ -1,0 +1,10 @@
+{
+  "name": "motion",
+  "examples": [
+    {
+      "name": "Tiers",
+      "title": "Tiers",
+      "code": "export function Tiers() {\n  const [on, setOn] = useState(false)\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <button\n        type=\"button\"\n        className=\"w-fit rounded-md border px-3 py-1 text-sm\"\n        onClick={() => setOn((v) => !v)}\n      >\n        Toggle\n      </button>\n      {([\"fast\", \"moderate\", \"slow\"] as const).map((name) => (\n        <div key={name} className=\"flex items-center gap-3\">\n          <code className=\"w-20 text-xs text-muted-foreground\">{name}</code>\n          <div className=\"relative h-8 flex-1 rounded-md bg-surface-2\">\n            <motion.div\n              className=\"absolute top-1 left-1 size-6 rounded-sm bg-primary\"\n              animate={{ x: on ? 192 : 0 }}\n              transition={spring[name]}\n            />\n          </div>\n        </div>\n      ))}\n    </div>\n  )\n}"
+    }
+  ]
+}

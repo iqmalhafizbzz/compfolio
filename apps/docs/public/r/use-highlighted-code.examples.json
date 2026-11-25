@@ -1,0 +1,10 @@
+{
+  "name": "use-highlighted-code",
+  "examples": [
+    {
+      "name": "Default",
+      "title": "Default",
+      "code": "export function Default() {\n  return <code>{useHighlightedCode.name}</code>\n}"
+    }
+  ]
+}

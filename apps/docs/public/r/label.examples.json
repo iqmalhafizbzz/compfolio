@@ -1,0 +1,25 @@
+{
+  "name": "label",
+  "examples": [
+    {
+      "name": "LabelWithCheckbox",
+      "title": "Label With Checkbox",
+      "code": "export function LabelWithCheckbox() {\n  return (\n    <Example title=\"With Checkbox\">\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"label-demo-terms\" />\n        <Label htmlFor=\"label-demo-terms\">Accept terms and conditions</Label>\n      </Field>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "LabelWithInput",
+      "title": "Label With Input",
+      "code": "export function LabelWithInput() {\n  return (\n    <Example title=\"With Input\">\n      <Field>\n        <Label htmlFor=\"label-demo-username\">Username</Label>\n        <Input id=\"label-demo-username\" placeholder=\"Username\" />\n      </Field>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "LabelDisabled",
+      "title": "Label Disabled",
+      "code": "export function LabelDisabled() {\n  return (\n    <Example title=\"Disabled\">\n      <Field data-disabled={true}>\n        <Label htmlFor=\"label-demo-disabled\">Disabled</Label>\n        <Input id=\"label-demo-disabled\" placeholder=\"Disabled\" disabled />\n      </Field>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "LabelWithTextarea",
+      "title": "Label With Textarea",
+      "code": "export function LabelWithTextarea() {\n  return (\n    <Example title=\"With Textarea\">\n      <Field>\n        <Label htmlFor=\"label-demo-message\">Message</Label>\n        <Textarea id=\"label-demo-message\" placeholder=\"Message\" />\n      </Field>\n    </Example>\n  )\n}"
+    }
+  ]
+}

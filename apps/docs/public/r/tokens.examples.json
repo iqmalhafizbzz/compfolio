@@ -1,0 +1,15 @@
+{
+  "name": "tokens",
+  "examples": [
+    {
+      "name": "Swatches",
+      "title": "Swatches",
+      "code": "export function Swatches() {\n  return (\n    <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-4\">\n      {names.map((name) => (\n        <div key={name} className=\"flex flex-col gap-1.5\">\n          <div className=\"h-12 rounded-md border\" style={{ background: `var(--${name})` }} />\n          <code className=\"text-xs text-muted-foreground\">{name}</code>\n        </div>\n      ))}\n    </div>\n  )\n}"
+    },
+    {
+      "name": "SurfaceLadder",
+      "title": "Surface Ladder",
+      "code": "export function SurfaceLadder() {\n  return (\n    <div className=\"flex flex-col gap-1 rounded-lg bg-surface-1 p-3\">\n      <div className=\"bg-surface-1 rounded-md p-2 text-xs\">bg-surface-1</div>\n      <div className=\"bg-surface-2 rounded-md p-2 text-xs\">bg-surface-2</div>\n      <div className=\"bg-surface-3 rounded-md p-2 text-xs\">bg-surface-3</div>\n      <div className=\"bg-surface-4 rounded-md p-2 text-xs\">bg-surface-4</div>\n      <div className=\"bg-surface-5 rounded-md p-2 text-xs\">bg-surface-5</div>\n      <div className=\"bg-surface-6 rounded-md p-2 text-xs\">bg-surface-6</div>\n      <div className=\"bg-surface-7 rounded-md p-2 text-xs\">bg-surface-7</div>\n      <div className=\"bg-surface-8 rounded-md p-2 text-xs\">bg-surface-8</div>\n    </div>\n  )\n}"
+    }
+  ]
+}

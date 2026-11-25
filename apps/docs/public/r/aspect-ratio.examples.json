@@ -1,0 +1,25 @@
+{
+  "name": "aspect-ratio",
+  "examples": [
+    {
+      "name": "AspectRatio16x9",
+      "title": "Aspect Ratio16x9",
+      "code": "export function AspectRatio16x9() {\n  return (\n    <Example title=\"16:9\" className=\"items-center justify-center\">\n      <AspectRatio\n        ratio={16 / 9}\n        className=\"rounded-lg bg-muted style-luma:rounded-3xl\"\n      >\n        <Image\n          src=\"https://avatar.vercel.sh/shadcn1\"\n          alt=\"Photo\"\n          fill\n          className=\"h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-luma:rounded-3xl\"\n        />\n      </AspectRatio>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "AspectRatio1x1",
+      "title": "Aspect Ratio1x1",
+      "code": "export function AspectRatio1x1() {\n  return (\n    <Example title=\"1:1\" className=\"items-start\">\n      <AspectRatio\n        ratio={1 / 1}\n        className=\"rounded-lg bg-muted style-luma:rounded-3xl\"\n      >\n        <Image\n          src=\"https://avatar.vercel.sh/shadcn1\"\n          alt=\"Photo\"\n          fill\n          className=\"h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-luma:rounded-3xl\"\n        />\n      </AspectRatio>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "AspectRatio9x16",
+      "title": "Aspect Ratio9x16",
+      "code": "export function AspectRatio9x16() {\n  return (\n    <Example title=\"9:16\" className=\"items-center justify-center\">\n      <AspectRatio\n        ratio={9 / 16}\n        className=\"rounded-lg bg-muted style-luma:rounded-3xl\"\n      >\n        <Image\n          src=\"https://avatar.vercel.sh/shadcn1\"\n          alt=\"Photo\"\n          fill\n          className=\"h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-luma:rounded-3xl\"\n        />\n      </AspectRatio>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "AspectRatio21x9",
+      "title": "Aspect Ratio21x9",
+      "code": "export function AspectRatio21x9() {\n  return (\n    <Example title=\"21:9\" className=\"items-center justify-center\">\n      <AspectRatio\n        ratio={21 / 9}\n        className=\"rounded-lg bg-muted style-luma:rounded-3xl\"\n      >\n        <Image\n          src=\"https://avatar.vercel.sh/shadcn1\"\n          alt=\"Photo\"\n          fill\n          className=\"h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-luma:rounded-3xl\"\n        />\n      </AspectRatio>\n    </Example>\n  )\n}"
+    }
+  ]
+}

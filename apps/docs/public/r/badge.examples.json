@@ -1,0 +1,40 @@
+{
+  "name": "badge",
+  "examples": [
+    {
+      "name": "BadgeVariants",
+      "title": "Badge Variants",
+      "code": "export function BadgeVariants() {\n  return (\n    <Example title=\"Variants\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge>Default</Badge>\n        <Badge variant=\"secondary\">Secondary</Badge>\n        <Badge variant=\"destructive\">Destructive</Badge>\n        <Badge variant=\"outline\">Outline</Badge>\n        <Badge variant=\"ghost\">Ghost</Badge>\n        <Badge variant=\"link\">Link</Badge>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "BadgeWithIconLeft",
+      "title": "Badge With Icon Left",
+      "code": "export function BadgeWithIconLeft() {\n  return (\n    <Example title=\"Icon Left\" className=\"max-w-fit\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge>\n          <BadgeCheck data-icon=\"inline-start\" />\n          Default\n        </Badge>\n        <Badge variant=\"secondary\">\n          <BadgeCheck data-icon=\"inline-start\" />\n          Secondary\n        </Badge>\n        <Badge variant=\"destructive\">\n          <BadgeCheck data-icon=\"inline-start\" />\n          Destructive\n        </Badge>\n        <Badge variant=\"outline\">\n          <BadgeCheck data-icon=\"inline-start\" />\n          Outline\n        </Badge>\n        <Badge variant=\"ghost\">\n          <BadgeCheck data-icon=\"inline-start\" />\n          Ghost\n        </Badge>\n        <Badge variant=\"link\">\n          <BadgeCheck data-icon=\"inline-start\" />\n          Link\n        </Badge>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "BadgeWithIconRight",
+      "title": "Badge With Icon Right",
+      "code": "export function BadgeWithIconRight() {\n  return (\n    <Example title=\"Icon Right\" className=\"max-w-fit\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge>\n          Default\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Badge>\n        <Badge variant=\"secondary\">\n          Secondary\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Badge>\n        <Badge variant=\"destructive\">\n          Destructive\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Badge>\n        <Badge variant=\"outline\">\n          Outline\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Badge>\n        <Badge variant=\"ghost\">\n          Ghost\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Badge>\n        <Badge variant=\"link\">\n          Link\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Badge>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "BadgeWithSpinner",
+      "title": "Badge With Spinner",
+      "code": "export function BadgeWithSpinner() {\n  return (\n    <Example title=\"With Spinner\" className=\"max-w-fit\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge>\n          <Spinner data-icon=\"inline-start\" />\n          Default\n        </Badge>\n        <Badge variant=\"secondary\">\n          <Spinner data-icon=\"inline-start\" />\n          Secondary\n        </Badge>\n        <Badge variant=\"destructive\">\n          <Spinner data-icon=\"inline-start\" />\n          Destructive\n        </Badge>\n        <Badge variant=\"outline\">\n          <Spinner data-icon=\"inline-start\" />\n          Outline\n        </Badge>\n        <Badge variant=\"ghost\">\n          <Spinner data-icon=\"inline-start\" />\n          Ghost\n        </Badge>\n        <Badge variant=\"link\">\n          <Spinner data-icon=\"inline-start\" />\n          Link\n        </Badge>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "BadgeAsLink",
+      "title": "Badge As Link",
+      "code": "export function BadgeAsLink() {\n  return (\n    <Example title=\"asChild\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge\n          render={\n            <a href=\"#\">\n              Link{\" \"}\n              <ArrowUpRightIcon data-icon=\"inline-end\" />\n            </a>\n          }\n        />\n        <Badge\n          variant=\"secondary\"\n          render={\n            <a href=\"#\">\n              Link{\" \"}\n              <ArrowUpRightIcon data-icon=\"inline-end\" />\n            </a>\n          }\n        />\n        <Badge\n          variant=\"destructive\"\n          render={\n            <a href=\"#\">\n              Link{\" \"}\n              <ArrowUpRightIcon data-icon=\"inline-end\" />\n            </a>\n          }\n        />\n        <Badge\n          variant=\"ghost\"\n          render={\n            <a href=\"#\">\n              Link{\" \"}\n              <ArrowUpRightIcon data-icon=\"inline-end\" />\n            </a>\n          }\n        />\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "BadgeLongText",
+      "title": "Badge Long Text",
+      "code": "export function BadgeLongText() {\n  return (\n    <Example title=\"Long Text\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge variant=\"secondary\">\n          A badge with a lot of text to see how it wraps\n        </Badge>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "BadgeCustomColors",
+      "title": "Badge Custom Colors",
+      "code": "export function BadgeCustomColors() {\n  return (\n    <Example title=\"Custom Colors\" className=\"max-w-fit\">\n      <div className=\"flex flex-wrap gap-2 style-sera:gap-6\">\n        <Badge className=\"bg-blue-600 text-blue-50 dark:bg-blue-600 dark:text-blue-50\">\n          Blue\n        </Badge>\n        <Badge className=\"bg-green-600 text-green-50 dark:bg-green-600 dark:text-green-50\">\n          Green\n        </Badge>\n        <Badge className=\"bg-sky-600 text-sky-50 dark:bg-sky-600 dark:text-sky-50\">\n          Sky\n        </Badge>\n        <Badge className=\"bg-purple-600 text-purple-50 dark:bg-purple-600 dark:text-purple-50\">\n          Purple\n        </Badge>\n        <Badge className=\"bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300\">\n          Blue\n        </Badge>\n        <Badge className=\"bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300\">\n          Green\n        </Badge>\n        <Badge className=\"bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300\">\n          Sky\n        </Badge>\n        <Badge className=\"bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300\">\n          Purple\n        </Badge>\n        <Badge className=\"bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300\">\n          Red\n        </Badge>\n      </div>\n    </Example>\n  )\n}"
+    }
+  ]
+}

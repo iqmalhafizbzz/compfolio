@@ -1,0 +1,15 @@
+{
+  "name": "surfaces",
+  "examples": [
+    {
+      "name": "Nesting",
+      "title": "Nesting",
+      "code": "export function Nesting() {\n  return (\n    <div className=\"rounded-lg bg-surface-1 p-6\">\n      <Label name=\"page\" />\n      <Elevated offset={2} className=\"mt-3 rounded-lg p-4\">\n        <Label name=\"Elevated 2\" />\n        <Elevated offset={2} className=\"mt-3 rounded-lg p-4\">\n          <Label name=\"Elevated 2 + 2\" />\n        </Elevated>\n      </Elevated>\n    </div>\n  )\n}"
+    },
+    {
+      "name": "MenuInDialog",
+      "title": "Menu In Dialog",
+      "code": "export function MenuInDialog() {\n  return (\n    <div className=\"rounded-lg bg-surface-1 p-6\">\n      <Elevated offset={4} className=\"rounded-xl p-4\">\n        <Label name=\"dialog (+4)\" />\n        <Elevated offset={2} className=\"mt-3 rounded-lg p-3\">\n          <Label name=\"menu (+2)\" />\n        </Elevated>\n      </Elevated>\n    </div>\n  )\n}"
+    }
+  ]
+}

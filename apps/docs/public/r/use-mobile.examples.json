@@ -1,0 +1,10 @@
+{
+  "name": "use-mobile",
+  "examples": [
+    {
+      "name": "Default",
+      "title": "Default",
+      "code": "export function Default() {\n  const value = useIsMobile()\n  return <p>{String(value)}</p>\n}"
+    }
+  ]
+}

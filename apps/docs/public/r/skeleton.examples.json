@@ -1,0 +1,30 @@
+{
+  "name": "skeleton",
+  "examples": [
+    {
+      "name": "SkeletonAvatar",
+      "title": "Skeleton Avatar",
+      "code": "export function SkeletonAvatar() {\n  return (\n    <Example title=\"Avatar\">\n      <div className=\"flex w-full items-center gap-4\">\n        <Skeleton className=\"size-10 shrink-0 rounded-full\" />\n        <div className=\"grid gap-2\">\n          <Skeleton className=\"h-4 w-[150px]\" />\n          <Skeleton className=\"h-4 w-[100px]\" />\n        </div>\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "SkeletonCard",
+      "title": "Skeleton Card",
+      "code": "export function SkeletonCard() {\n  return (\n    <Example title=\"Card\">\n      <Card className=\"w-full\">\n        <CardHeader>\n          <Skeleton className=\"h-4 w-2/3\" />\n          <Skeleton className=\"h-4 w-1/2\" />\n        </CardHeader>\n        <CardContent>\n          <Skeleton className=\"aspect-square w-full\" />\n        </CardContent>\n      </Card>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "SkeletonText",
+      "title": "Skeleton Text",
+      "code": "export function SkeletonText() {\n  return (\n    <Example title=\"Text\">\n      <div className=\"flex w-full flex-col gap-2\">\n        <Skeleton className=\"h-4 w-full\" />\n        <Skeleton className=\"h-4 w-full\" />\n        <Skeleton className=\"h-4 w-3/4\" />\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "SkeletonForm",
+      "title": "Skeleton Form",
+      "code": "export function SkeletonForm() {\n  return (\n    <Example title=\"Form\">\n      <div className=\"flex w-full flex-col gap-7\">\n        <div className=\"flex flex-col gap-3\">\n          <Skeleton className=\"h-4 w-20\" />\n          <Skeleton className=\"h-10 w-full\" />\n        </div>\n        <div className=\"flex flex-col gap-3\">\n          <Skeleton className=\"h-4 w-24\" />\n          <Skeleton className=\"h-10 w-full\" />\n        </div>\n        <Skeleton className=\"h-9 w-24\" />\n      </div>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "SkeletonTable",
+      "title": "Skeleton Table",
+      "code": "export function SkeletonTable() {\n  return (\n    <Example title=\"Table\">\n      <div className=\"flex w-full flex-col gap-2\">\n        <div className=\"flex gap-4\">\n          <Skeleton className=\"h-4 flex-1\" />\n          <Skeleton className=\"h-4 w-24\" />\n          <Skeleton className=\"h-4 w-20\" />\n        </div>\n        <div className=\"flex gap-4\">\n          <Skeleton className=\"h-4 flex-1\" />\n          <Skeleton className=\"h-4 w-24\" />\n          <Skeleton className=\"h-4 w-20\" />\n        </div>\n        <div className=\"flex gap-4\">\n          <Skeleton className=\"h-4 flex-1\" />\n          <Skeleton className=\"h-4 w-24\" />\n          <Skeleton className=\"h-4 w-20\" />\n        </div>\n      </div>\n    </Example>\n  )\n}"
+    }
+  ]
+}

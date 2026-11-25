@@ -1,0 +1,10 @@
+{
+  "name": "utils",
+  "examples": [
+    {
+      "name": "MergeClasses",
+      "title": "Merge Classes",
+      "code": "export function MergeClasses() {\n  const active = true\n  return (\n    <code>\n      {cn(\"px-2 py-1\", active && \"bg-primary\", \"px-4\")}\n    </code>\n  )\n}"
+    }
+  ]
+}

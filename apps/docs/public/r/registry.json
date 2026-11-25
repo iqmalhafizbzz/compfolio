@@ -1,0 +1,2010 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "compfolio",
+  "homepage": "http://localhost:3100",
+  "items": [
+    {
+      "name": "highlighter",
+      "type": "registry:lib",
+      "title": "Highlighter",
+      "description": "shadcn helper highlighter.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/highlighter/highlighter.tsx",
+          "type": "registry:lib",
+          "target": "lib/highlighter.tsx"
+        },
+        {
+          "path": "system/highlighter/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/highlighter.md"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/motion/springs.ts",
+          "type": "registry:lib",
+          "target": "lib/springs.ts"
+        },
+        {
+          "path": "system/motion/motion.css",
+          "type": "registry:style",
+          "target": "styles/motion.css"
+        },
+        {
+          "path": "system/motion/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/motion.md"
+        }
+      ]
+    },
+    {
+      "name": "sizes",
+      "type": "registry:lib",
+      "title": "Sizes",
+      "description": "Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/typography",
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/sizes/size-context.tsx",
+          "type": "registry:lib",
+          "target": "lib/size-context.tsx"
+        },
+        {
+          "path": "system/sizes/sizes.css",
+          "type": "registry:style",
+          "target": "styles/sizes.css"
+        },
+        {
+          "path": "system/sizes/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/sizes.md"
+        }
+      ]
+    },
+    {
+      "name": "surfaces",
+      "type": "registry:lib",
+      "title": "Surfaces",
+      "description": "Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/tokens",
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/surfaces/surface-context.tsx",
+          "type": "registry:lib",
+          "target": "lib/surface-context.tsx"
+        },
+        {
+          "path": "system/surfaces/elevated.tsx",
+          "type": "registry:lib",
+          "target": "lib/elevated.tsx"
+        },
+        {
+          "path": "system/surfaces/surface-classes.ts",
+          "type": "registry:lib",
+          "target": "lib/surface-classes.ts"
+        },
+        {
+          "path": "system/surfaces/shape.ts",
+          "type": "registry:lib",
+          "target": "lib/shape.ts"
+        },
+        {
+          "path": "system/surfaces/surfaces.css",
+          "type": "registry:style",
+          "target": "styles/surfaces.css"
+        },
+        {
+          "path": "system/surfaces/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/surfaces.md"
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "type": "registry:lib",
+      "title": "Tokens",
+      "description": "Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.",
+      "dependencies": [
+        "tailwindcss",
+        "tw-animate-css"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/tokens/primitives.css",
+          "type": "registry:style",
+          "target": "styles/primitives.css"
+        },
+        {
+          "path": "system/tokens/semantic.css",
+          "type": "registry:style",
+          "target": "styles/semantic.css"
+        },
+        {
+          "path": "system/tokens/style.css",
+          "type": "registry:style",
+          "target": "styles/style.css"
+        },
+        {
+          "path": "system/tokens/contrast.ts",
+          "type": "registry:lib",
+          "target": "lib/contrast.ts"
+        },
+        {
+          "path": "system/tokens/token-values.ts",
+          "type": "registry:lib",
+          "target": "lib/token-values.ts"
+        },
+        {
+          "path": "system/tokens/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/tokens.md"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:lib",
+      "title": "Typography",
+      "description": "Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/typography/type-scale.ts",
+          "type": "registry:lib",
+          "target": "lib/type-scale.ts"
+        },
+        {
+          "path": "system/typography/typography.css",
+          "type": "registry:style",
+          "target": "styles/typography.css"
+        },
+        {
+          "path": "system/typography/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/typography.md"
+        }
+      ]
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:lib",
+      "title": "Use Highlighted Code",
+      "description": "shadcn hook use-highlighted-code.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/highlighter",
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/use-highlighted-code/use-highlighted-code.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-highlighted-code.ts"
+        },
+        {
+          "path": "system/use-highlighted-code/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/use-highlighted-code.md"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:lib",
+      "title": "Use Mobile",
+      "description": "shadcn hook use-mobile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/use-mobile/use-mobile.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-mobile.ts"
+        },
+        {
+          "path": "system/use-mobile/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/use-mobile.md"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn(): merge class names with clsx and tailwind-merge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "system/utils/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        },
+        {
+          "path": "system/utils/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/utils.md"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accordion from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/accordion/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        },
+        {
+          "path": "ui/accordion/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/accordion.md"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Alert from shadcn/ui (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/alert/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        },
+        {
+          "path": "ui/alert/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/alert.md"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Alert Dialog from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert-dialog.tsx"
+        },
+        {
+          "path": "ui/alert-dialog/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/alert-dialog.md"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Aspect Ratio from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/aspect-ratio/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/aspect-ratio.tsx"
+        },
+        {
+          "path": "ui/aspect-ratio/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/aspect-ratio.md"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Attachment from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/attachment/attachment.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/attachment.tsx"
+        },
+        {
+          "path": "ui/attachment/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/attachment.md"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        },
+        {
+          "path": "ui/avatar/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/avatar.md"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Badge from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "ui/badge/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/badge.md"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "ui/breadcrumb/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/breadcrumb.md"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Bubble from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/bubble/bubble.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bubble.tsx"
+        },
+        {
+          "path": "ui/bubble/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/bubble.md"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "ui/button/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/button.md"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Button Group from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/separator",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button-group.tsx"
+        },
+        {
+          "path": "ui/button-group/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/button-group.md"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Calendar from shadcn/ui (Base UI).",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/calendar/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar.tsx"
+        },
+        {
+          "path": "ui/calendar/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/calendar.md"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/card/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        },
+        {
+          "path": "ui/card/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/card.md"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carousel from shadcn/ui (Base UI).",
+      "dependencies": [
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/carousel/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel.tsx"
+        },
+        {
+          "path": "ui/carousel/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/carousel.md"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Chart from shadcn/ui (Base UI).",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@compfolio/card",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/chart/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chart.tsx"
+        },
+        {
+          "path": "ui/chart/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/chart.md"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox.tsx"
+        },
+        {
+          "path": "ui/checkbox/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/checkbox.md"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code Block from shadcn/ui (Base UI).",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/use-highlighted-code",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/code-block/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-block.tsx"
+        },
+        {
+          "path": "ui/code-block/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/code-block.md"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Collapsible from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/collapsible/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible.tsx"
+        },
+        {
+          "path": "ui/collapsible/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/collapsible.md"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Combobox from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/input-group",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.tsx"
+        },
+        {
+          "path": "ui/combobox/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/combobox.md"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Command from shadcn/ui (Base UI).",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/dialog",
+        "@compfolio/input-group",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/command/command.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command.tsx"
+        },
+        {
+          "path": "ui/command/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/command.md"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Context Menu from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu.tsx"
+        },
+        {
+          "path": "ui/context-menu/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/context-menu.md"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Dialog from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
+        },
+        {
+          "path": "ui/dialog/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/dialog.md"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Direction from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/direction/direction.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/direction.tsx"
+        },
+        {
+          "path": "ui/direction/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/direction.md"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Drawer from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer.tsx"
+        },
+        {
+          "path": "ui/drawer/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/drawer.md"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Dropdown Menu from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "ui/dropdown-menu/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/dropdown-menu.md"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty from shadcn/ui (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/empty/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty.tsx"
+        },
+        {
+          "path": "ui/empty/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/empty.md"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Field from shadcn/ui (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/label",
+        "@compfolio/separator",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field.tsx"
+        },
+        {
+          "path": "ui/field/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/field.md"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Hover Card from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/hover-card/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card.tsx"
+        },
+        {
+          "path": "ui/hover-card/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/hover-card.md"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Input from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        },
+        {
+          "path": "ui/input/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/input.md"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input Group from shadcn/ui (Base UI).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/input",
+        "@compfolio/textarea",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/input-group/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-group.tsx"
+        },
+        {
+          "path": "ui/input-group/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/input-group.md"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Input Otp from shadcn/ui (Base UI).",
+      "dependencies": [
+        "input-otp",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/input-otp/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-otp.tsx"
+        },
+        {
+          "path": "ui/input-otp/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/input-otp.md"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Item from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/separator",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/item/item.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/item.tsx"
+        },
+        {
+          "path": "ui/item/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/item.md"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Kbd from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kbd.tsx"
+        },
+        {
+          "path": "ui/kbd/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/kbd.md"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Label from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/label/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "ui/label/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/label.md"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Marker from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/marker/marker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marker.tsx"
+        },
+        {
+          "path": "ui/marker/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/marker.md"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Menubar from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/dropdown-menu",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/menubar/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menubar.tsx"
+        },
+        {
+          "path": "ui/menubar/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/menubar.md"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Message from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/message/message.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/message.tsx"
+        },
+        {
+          "path": "ui/message/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/message.md"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Message Scroller from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/message-scroller/message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/message-scroller.tsx"
+        },
+        {
+          "path": "ui/message-scroller/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/message-scroller.md"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Native Select from shadcn/ui (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/native-select/native-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/native-select.tsx"
+        },
+        {
+          "path": "ui/native-select/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/native-select.md"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Navigation Menu from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/navigation-menu/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navigation-menu.tsx"
+        },
+        {
+          "path": "ui/navigation-menu/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/navigation-menu.md"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pagination from shadcn/ui (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/pagination/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        },
+        {
+          "path": "ui/pagination/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/pagination.md"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Popover from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        },
+        {
+          "path": "ui/popover/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/popover.md"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress.tsx"
+        },
+        {
+          "path": "ui/progress/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/progress.md"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Questionnaire from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/questionnaire/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/questionnaire.tsx"
+        },
+        {
+          "path": "ui/questionnaire/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/questionnaire.md"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Radio Group from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/radio-group/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio-group.tsx"
+        },
+        {
+          "path": "ui/radio-group/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/radio-group.md"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Resizable from shadcn/ui (Base UI).",
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/resizable/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/resizable.tsx"
+        },
+        {
+          "path": "ui/resizable/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/resizable.md"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Scroll Area from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/scroll-area/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-area.tsx"
+        },
+        {
+          "path": "ui/scroll-area/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/scroll-area.md"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/select/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        },
+        {
+          "path": "ui/select/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/select.md"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separator from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/separator/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/separator.tsx"
+        },
+        {
+          "path": "ui/separator/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/separator.md"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Sheet from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/sheet/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sheet.tsx"
+        },
+        {
+          "path": "ui/sheet/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/sheet.md"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Sidebar from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/input",
+        "@compfolio/separator",
+        "@compfolio/sheet",
+        "@compfolio/skeleton",
+        "@compfolio/tooltip",
+        "@compfolio/use-mobile",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/sidebar/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar.tsx"
+        },
+        {
+          "path": "ui/sidebar/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/sidebar.md"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Skeleton from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/skeleton/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton.tsx"
+        },
+        {
+          "path": "ui/skeleton/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/skeleton.md"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Slider from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/slider/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider.tsx"
+        },
+        {
+          "path": "ui/slider/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/slider.md"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Sonner from shadcn/ui (Base UI).",
+      "dependencies": [
+        "lucide-react",
+        "next-themes",
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/sonner/sonner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sonner.tsx"
+        },
+        {
+          "path": "ui/sonner/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/sonner.md"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Spinner from shadcn/ui (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        },
+        {
+          "path": "ui/spinner/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/spinner.md"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch.tsx"
+        },
+        {
+          "path": "ui/switch/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/switch.md"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/table/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table.tsx"
+        },
+        {
+          "path": "ui/table/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/table.md"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs.tsx"
+        },
+        {
+          "path": "ui/tabs/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/tabs.md"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Textarea from shadcn/ui (Base UI).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/textarea/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea.tsx"
+        },
+        {
+          "path": "ui/textarea/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/textarea.md"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Toast from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/button",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast.tsx"
+        },
+        {
+          "path": "ui/toast/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/toast.md"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Toggle from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle.tsx"
+        },
+        {
+          "path": "ui/toggle/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/toggle.md"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggle Group from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@compfolio/toggle",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/toggle-group/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "ui/toggle-group/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/toggle-group.md"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip from shadcn/ui (Base UI).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        },
+        {
+          "path": "ui/tooltip/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/tooltip.md"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Trace from shadcn/ui (Base UI).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@compfolio/collapsible",
+        "@compfolio/utils",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "files": [
+        {
+          "path": "ui/trace/trace.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trace.tsx"
+        },
+        {
+          "path": "ui/trace/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/trace.md"
+        }
+      ]
+    },
+    {
+      "name": "compfolio-rules",
+      "type": "registry:file",
+      "title": "Compfolio Rules",
+      "description": "Library-wide agent rules and the .compfolio/ README. Installed with every Compfolio piece.",
+      "files": [
+        {
+          "path": "rules/global.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/global.md"
+        },
+        {
+          "path": "rules/motion.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/motion.md"
+        },
+        {
+          "path": ".compfolio/README.md",
+          "type": "registry:file",
+          "target": ".compfolio/README.md"
+        }
+      ]
+    }
+  ]
+}

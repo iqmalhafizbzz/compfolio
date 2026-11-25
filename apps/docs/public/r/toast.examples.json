@@ -1,0 +1,20 @@
+{
+  "name": "toast",
+  "examples": [
+    {
+      "name": "ToastBasic",
+      "title": "Toast Basic",
+      "code": "export function ToastBasic() {\n  return (\n    <Example title=\"Basic\" className=\"items-center justify-center\">\n      <Button\n        variant=\"outline\"\n        className=\"w-fit\"\n        onClick={() =>\n          toast.add({\n            title: \"Event created\",\n            description: \"Sunday, December 3 at 9:00 AM\",\n          })\n        }\n      >\n        Show Toast\n      </Button>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ToastWithAction",
+      "title": "Toast With Action",
+      "code": "export function ToastWithAction() {\n  function showToast() {\n    const id = toast.add({\n      title: \"Event created\",\n      description: \"You can undo this action.\",\n      actionProps: {\n        children: \"Undo\",\n        onClick() {\n          toast.close(id)\n          toast.add({\n            description: \"Event creation undone.\",\n          })\n        },\n      },\n    })\n  }\n\n  return (\n    <Example title=\"With Action\" className=\"items-center justify-center\">\n      <Button variant=\"outline\" className=\"w-fit\" onClick={showToast}>\n        Show Toast\n      </Button>\n    </Example>\n  )\n}"
+    },
+    {
+      "name": "ToastPromise",
+      "title": "Toast Promise",
+      "code": "export function ToastPromise() {\n  function showToast() {\n    toast.promise(\n      new Promise<{ name: string }>((resolve) => {\n        window.setTimeout(() => resolve({ name: \"Event\" }), 2000)\n      }),\n      {\n        loading: \"Creating event…\",\n        success: (data) => `${data.name} created.`,\n        error: \"Could not create event.\",\n      }\n    )\n  }\n\n  return (\n    <Example title=\"Promise\" className=\"items-center justify-center\">\n      <Button variant=\"outline\" className=\"w-fit\" onClick={showToast}>\n        Create Event\n      </Button>\n    </Example>\n  )\n}"
+    }
+  ]
+}

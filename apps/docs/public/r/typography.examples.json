@@ -1,0 +1,10 @@
+{
+  "name": "typography",
+  "examples": [
+    {
+      "name": "Roles",
+      "title": "Roles",
+      "code": "export function Roles() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      {([\"default\", \"compact\"] as const).map((step) => (\n        <div key={step} data-size={step === \"compact\" ? \"compact\" : undefined} className=\"flex flex-col gap-2\">\n          <code className=\"text-xs text-muted-foreground\">{step}</code>\n          {roles.map((role) => (\n            <div key={role} className={typeClass(role, step)}>\n              {role} {typeScale[role][step][0]}/{typeScale[role][step][1]} The quick brown fox\n            </div>\n          ))}\n        </div>\n      ))}\n    </div>\n  )\n}"
+    }
+  ]
+}
