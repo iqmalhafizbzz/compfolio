@@ -16,7 +16,8 @@
     "gen:examples": "tsx scripts/gen-examples-index.ts",
     "gen:docs": "tsx scripts/gen-docs-data.ts",
     "gen:props": "tsx scripts/gen-props.ts",
-    "gen": "pnpm gen:paths && pnpm gen:examples && pnpm gen:docs && pnpm gen:props",
+    "gen:llms": "tsx scripts/build-llms.ts",
+    "gen": "pnpm gen:paths && pnpm gen:examples && pnpm gen:docs && pnpm gen:props && pnpm gen:llms",
     "e2e": "playwright test"
   },
   "devDependencies": {

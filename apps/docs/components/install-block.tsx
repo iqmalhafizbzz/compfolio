@@ -1,8 +1,9 @@
+import { copyPrompt, installCommand } from "../lib/install";
 import { CopyButton } from "./copy-button";
 
 export function InstallBlock({ name, title }: { name: string; title: string }) {
-  const command = `npx shadcn@latest add @compfolio/${name}`;
-  const prompt = `Add the Compfolio ${title} component (@compfolio/${name}) to this project and follow its agent rules.`;
+  const command = installCommand(name);
+  const prompt = copyPrompt(name, title);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">

@@ -332,3 +332,21 @@ test.describe("make it yours", () => {
     expect(text).toBe(":root {\n  --primary: #1e40af;\n  --ring: #1e40af;\n  --primary-foreground: #ffffff;\n}\n");
   });
 });
+
+test.describe("machine-readable outputs", () => {
+  test("GET /c/button.md returns the markdown page", async ({ request }) => {
+    const res = await request.get("/c/button.md");
+    expect(res.status()).toBe(200);
+    expect(await res.text()).toContain("# Button");
+  });
+
+  test("GET /llms.txt returns 200", async ({ request }) => {
+    const res = await request.get("/llms.txt");
+    expect(res.status()).toBe(200);
+  });
+
+  test("the button page links its markdown version", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.getByRole("link", { name: "View as Markdown" })).toHaveAttribute("href", "/c/button.md");
+  });
+});

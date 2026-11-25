@@ -37,6 +37,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         prev={neighbour(piece.prev)}
         next={neighbour(piece.next)}
       />
+      <a className="text-sm underline" href={`/c/${piece.name}.md`}>
+        View as Markdown
+      </a>
       {doc && doc.playground && doc.props.some(controllable) ? <Playground name={piece.name} title={piece.title} doc={doc} /> : null}
       <InstallBlock name={piece.name} title={piece.title} />
       {piece.examples.map((ex) => {

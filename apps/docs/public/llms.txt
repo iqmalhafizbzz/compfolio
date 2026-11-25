@@ -1,0 +1,82 @@
+# Compfolio
+
+> Compfolio is a component library built on shadcn/ui and Base UI. Each page below is available as Markdown with install command, examples, props and agent rules.
+
+## System
+
+- [Highlighter](/c/highlighter.md): shadcn helper highlighter.
+- [Motion](/c/motion.md): Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.
+- [Sizes](/c/sizes.md): Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.
+- [Surfaces](/c/surfaces.md): Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.
+- [Tokens](/c/tokens.md): Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.
+- [Typography](/c/typography.md): Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.
+- [Use Highlighted Code](/c/use-highlighted-code.md): shadcn hook use-highlighted-code.
+- [Use Mobile](/c/use-mobile.md): shadcn hook use-mobile.
+- [Utils](/c/utils.md): cn(): merge class names with clsx and tailwind-merge.
+
+## UI
+
+- [Accordion](/c/accordion.md): Accordion from shadcn/ui (Base UI).
+- [Alert](/c/alert.md): Alert from shadcn/ui (Base UI).
+- [Alert Dialog](/c/alert-dialog.md): Alert Dialog from shadcn/ui (Base UI).
+- [Aspect Ratio](/c/aspect-ratio.md): Aspect Ratio from shadcn/ui (Base UI).
+- [Attachment](/c/attachment.md): Attachment from shadcn/ui (Base UI).
+- [Avatar](/c/avatar.md): Avatar from shadcn/ui (Base UI).
+- [Badge](/c/badge.md): Badge from shadcn/ui (Base UI).
+- [Breadcrumb](/c/breadcrumb.md): Breadcrumb from shadcn/ui (Base UI).
+- [Bubble](/c/bubble.md): Bubble from shadcn/ui (Base UI).
+- [Button](/c/button.md): Button from shadcn/ui (Base UI).
+- [Button Group](/c/button-group.md): Button Group from shadcn/ui (Base UI).
+- [Calendar](/c/calendar.md): Calendar from shadcn/ui (Base UI).
+- [Card](/c/card.md): Card from shadcn/ui (Base UI).
+- [Carousel](/c/carousel.md): Carousel from shadcn/ui (Base UI).
+- [Chart](/c/chart.md): Chart from shadcn/ui (Base UI).
+- [Checkbox](/c/checkbox.md): Checkbox from shadcn/ui (Base UI).
+- [Code Block](/c/code-block.md): Code Block from shadcn/ui (Base UI).
+- [Collapsible](/c/collapsible.md): Collapsible from shadcn/ui (Base UI).
+- [Combobox](/c/combobox.md): Combobox from shadcn/ui (Base UI).
+- [Command](/c/command.md): Command from shadcn/ui (Base UI).
+- [Context Menu](/c/context-menu.md): Context Menu from shadcn/ui (Base UI).
+- [Dialog](/c/dialog.md): Dialog from shadcn/ui (Base UI).
+- [Direction](/c/direction.md): Direction from shadcn/ui (Base UI).
+- [Drawer](/c/drawer.md): Drawer from shadcn/ui (Base UI).
+- [Dropdown Menu](/c/dropdown-menu.md): Dropdown Menu from shadcn/ui (Base UI).
+- [Empty](/c/empty.md): Empty from shadcn/ui (Base UI).
+- [Field](/c/field.md): Field from shadcn/ui (Base UI).
+- [Hover Card](/c/hover-card.md): Hover Card from shadcn/ui (Base UI).
+- [Input](/c/input.md): Input from shadcn/ui (Base UI).
+- [Input Group](/c/input-group.md): Input Group from shadcn/ui (Base UI).
+- [Input Otp](/c/input-otp.md): Input Otp from shadcn/ui (Base UI).
+- [Item](/c/item.md): Item from shadcn/ui (Base UI).
+- [Kbd](/c/kbd.md): Kbd from shadcn/ui (Base UI).
+- [Label](/c/label.md): Label from shadcn/ui (Base UI).
+- [Marker](/c/marker.md): Marker from shadcn/ui (Base UI).
+- [Menubar](/c/menubar.md): Menubar from shadcn/ui (Base UI).
+- [Message](/c/message.md): Message from shadcn/ui (Base UI).
+- [Message Scroller](/c/message-scroller.md): Message Scroller from shadcn/ui (Base UI).
+- [Native Select](/c/native-select.md): Native Select from shadcn/ui (Base UI).
+- [Navigation Menu](/c/navigation-menu.md): Navigation Menu from shadcn/ui (Base UI).
+- [Pagination](/c/pagination.md): Pagination from shadcn/ui (Base UI).
+- [Popover](/c/popover.md): Popover from shadcn/ui (Base UI).
+- [Progress](/c/progress.md): Progress from shadcn/ui (Base UI).
+- [Questionnaire](/c/questionnaire.md): Questionnaire from shadcn/ui (Base UI).
+- [Radio Group](/c/radio-group.md): Radio Group from shadcn/ui (Base UI).
+- [Resizable](/c/resizable.md): Resizable from shadcn/ui (Base UI).
+- [Scroll Area](/c/scroll-area.md): Scroll Area from shadcn/ui (Base UI).
+- [Select](/c/select.md): Select from shadcn/ui (Base UI).
+- [Separator](/c/separator.md): Separator from shadcn/ui (Base UI).
+- [Sheet](/c/sheet.md): Sheet from shadcn/ui (Base UI).
+- [Sidebar](/c/sidebar.md): Sidebar from shadcn/ui (Base UI).
+- [Skeleton](/c/skeleton.md): Skeleton from shadcn/ui (Base UI).
+- [Slider](/c/slider.md): Slider from shadcn/ui (Base UI).
+- [Sonner](/c/sonner.md): Sonner from shadcn/ui (Base UI).
+- [Spinner](/c/spinner.md): Spinner from shadcn/ui (Base UI).
+- [Switch](/c/switch.md): Switch from shadcn/ui (Base UI).
+- [Table](/c/table.md): Table from shadcn/ui (Base UI).
+- [Tabs](/c/tabs.md): Tabs from shadcn/ui (Base UI).
+- [Textarea](/c/textarea.md): Textarea from shadcn/ui (Base UI).
+- [Toast](/c/toast.md): Toast from shadcn/ui (Base UI).
+- [Toggle](/c/toggle.md): Toggle from shadcn/ui (Base UI).
+- [Toggle Group](/c/toggle-group.md): Toggle Group from shadcn/ui (Base UI).
+- [Tooltip](/c/tooltip.md): Tooltip from shadcn/ui (Base UI).
+- [Trace](/c/trace.md): Trace from shadcn/ui (Base UI).
