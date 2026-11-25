@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Providers } from "../components/providers";
-import { PreviewControls } from "../components/preview-controls";
+import { MakeItYours } from "../components/make-it-yours";
 import { RightPanel, RightPanelProvider } from "../components/right-panel";
 import { MobileSidebar, SiteSidebar } from "../components/site-sidebar";
 import { SiteSearch } from "../components/site-search";
@@ -10,6 +10,14 @@ import { nav } from "../lib/generated/docs-data";
 import "./globals.css";
 
 export const metadata: Metadata = { title: "Compfolio" };
+
+/**
+ * Runs before first paint, so saved overrides never flash. The panel saves `{ ...overrides, vars }` where `vars` is
+ * `overridesToCssVars` precomputed, so this script needs no contrast maths and duplicates only the tiny theme rule
+ * (kept in step with `applyTheme` in make-it-yours.tsx). Size is restored on hydration instead: the SizeProvider's own
+ * wrapper element owns `data-size`, so an attribute on <html> would not reach the content.
+ */
+const RESTORE = `try{var s=JSON.parse(localStorage.getItem("compfolio-overrides")||"null");if(s){var r=document.documentElement,v=s.vars||{};for(var k in v)r.style.setProperty(k,v[k]);var d=s.theme==="dark"||(s.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);if(s.theme==="light"||s.theme==="dark"||s.theme==="system"){r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light"}}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Server component: only the slice the client components need crosses the boundary.
@@ -20,6 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   })) satisfies NavSlice;
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: RESTORE }} />
+      </head>
       <body className="bg-background text-foreground min-h-screen antialiased">
         <Providers>
           <RightPanelProvider>
@@ -32,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="flex items-center gap-4">
                 <SiteSearch groups={groups} />
-                <PreviewControls />
               </div>
             </header>
             <div className="flex">
@@ -40,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
                 <div className="mx-auto min-w-0 w-full max-w-3xl flex-1">{children}</div>
                 <RightPanel />
+                <MakeItYours />
               </div>
             </div>
           </RightPanelProvider>

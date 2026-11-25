@@ -222,7 +222,7 @@ test.describe("props playground and API table", () => {
     await page.getByRole("combobox", { name: "variant" }).click();
     await page.getByRole("option", { name: "outline" }).click();
     await expect(preview).toHaveClass(/cn-button-variant-outline/);
-    await page.getByRole("button", { name: "Reset" }).click();
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
     await expect(preview).toHaveClass(/cn-button-variant-default/);
   });
 
@@ -250,5 +250,75 @@ test.describe("props playground and API table", () => {
     await page.goto("/c/input");
     await expect(page.locator("#api")).toBeVisible();
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe("make it yours", () => {
+  // Compared lower-cased: the stylesheet pipeline may normalise the default's case (#6B97FF in source).
+  const primary = async (page: import("@playwright/test").Page) =>
+    (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary").trim())).toLowerCase();
+  const setBrand = async (page: import("@playwright/test").Page, hex: string) => {
+    const input = page.getByRole("textbox", { name: "Brand colour hex" });
+    await input.fill(hex);
+    await input.blur();
+  };
+
+  test("a brand colour changes --primary, survives reload and navigation, and Reset restores it", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect.poll(() => primary(page)).toBe("#6b97ff");
+    await setBrand(page, "#1e40af");
+    await expect.poll(() => primary(page)).toBe("#1e40af");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary-foreground").trim())).toBe("#ffffff");
+
+    await page.reload();
+    await expect.poll(() => primary(page)).toBe("#1e40af");
+
+    await page.locator('nav[aria-label="Sidebar"] a[href="/c/card"]').click();
+    await expect(page).toHaveURL(/\/c\/card$/);
+    await expect.poll(() => primary(page)).toBe("#1e40af");
+
+    await page.getByRole("button", { name: "Reset all" }).click();
+    await expect.poll(() => primary(page)).toBe("#6b97ff");
+    await page.reload();
+    await expect.poll(() => primary(page)).toBe("#6b97ff");
+  });
+
+  test("saved overrides are applied before hydration (no flash)", async ({ page }) => {
+    await page.goto("/c/button");
+    await setBrand(page, "#1e40af");
+    await page.locator('[data-theme-option="dark"]').click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    // Block the app's JS: only the inline script can have applied the saved state.
+    await page.route("**/_next/static/**/*.js", (r) => r.abort());
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    expect(await primary(page)).toBe("#1e40af");
+  });
+
+  test("radius 1rem changes a card's border radius", async ({ page }) => {
+    await page.goto("/c/card");
+    const card = page.locator("[data-slot='card']").first();
+    await expect(card).toBeVisible();
+    const radius = () => card.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+    const before = await radius();
+    await page.getByRole("combobox", { name: "Radius" }).click();
+    await page.getByRole("option", { name: "1rem" }).click();
+    await expect.poll(radius).toBeGreaterThan(before);
+    await page.reload();
+    await expect(card).toBeVisible();
+    await expect.poll(radius).toBeGreaterThan(before);
+  });
+
+  test("theme and size controls live in the panel and Copy tokens copies the changed tokens", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/c/button");
+    const panel = page.locator("aside [data-slot='top']");
+    await expect(panel.locator('[data-theme-option="dark"]')).toBeVisible();
+    await expect(panel.locator('[data-size-option="compact"]')).toBeVisible();
+    await expect(page.locator("header [data-theme-option]")).toHaveCount(0);
+    await setBrand(page, "#1e40af");
+    await panel.getByRole("button", { name: "Copy tokens" }).click();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toBe(":root {\n  --primary: #1e40af;\n  --ring: #1e40af;\n  --primary-foreground: #ffffff;\n}\n");
   });
 });
