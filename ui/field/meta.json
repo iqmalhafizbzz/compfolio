@@ -8,7 +8,8 @@
   ],
   "registryDeps": [
     "label",
-    "separator"
+    "separator",
+    "utils"
   ],
   "upstream": {
     "source": "shadcn",

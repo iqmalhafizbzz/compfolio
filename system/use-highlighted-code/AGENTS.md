@@ -2,4 +2,8 @@
 
 Status: stock
 
-Imported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.
+`useHighlightedCode(value, language)` returns one entry per line of code: plain strings until the language has loaded (or if it is not listed), then highlighted React nodes. While code streams in, only new lines are tokenized. A trailing newline is trimmed so no empty last line appears.
+
+Used by: the `code-block` examples (the component itself takes already-highlighted lines). It comes unchanged from shadcn; change `status` in meta.json if you edit it.
+
+Rule: it needs a client component. Add new languages in `highlighter`, not here.

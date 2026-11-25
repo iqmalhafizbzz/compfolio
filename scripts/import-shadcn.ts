@@ -109,6 +109,18 @@ function agentsStub(name: string, links: Record<string, string>): string {
   return lines.join("\n") + "\n";
 }
 
+const STUB_MARKER = "Imported from shadcn/ui (Base UI) at";
+
+/** A hand-written AGENTS.md survives re-import; only the generated stub is replaced. */
+function agentsFor(root: string, group: "ui" | "system", name: string, stub: string): string {
+  const file = join(root, group, name, "AGENTS.md");
+  if (existsSync(file)) {
+    const existing = readFileSync(file, "utf8");
+    if (!existing.includes(STUB_MARKER)) return existing;
+  }
+  return stub;
+}
+
 function buildMeta(m: Partial<Meta> & Pick<Meta, "name" | "layer" | "files">, source: string): string {
   const meta = MetaSchema.parse({
     description: "",
@@ -140,6 +152,19 @@ async function fetchExample(name: string, root: string): Promise<string> {
   }
 }
 
+/**
+ * registryDeps holds bare registry item names, which are also folder names. Start from what
+ * upstream declares, then add every piece the source imports: `@/components/ui/<x>` is `<x>`,
+ * `@/lib/<x>` and `@/hooks/<x>` are the system piece `<x>` (`@/lib/utils` is `utils`).
+ */
+export function deriveRegistryDeps(source: string, declared: string[]): string[] {
+  const deps = [...declared];
+  for (const m of source.matchAll(/from "@\/(components\/ui|lib|hooks)\/([^"]+)"/g)) {
+    if (!deps.includes(m[2])) deps.push(m[2]);
+  }
+  return deps;
+}
+
 const LOCAL_IMPORT = /from "@\/(hooks|lib)\/([^"]+)"/g;
 
 type Support = { kind: "hooks" | "lib"; name: string; ext: string; raw: string };
@@ -167,7 +192,7 @@ async function fetchSupportFiles(sources: string[], seen: Map<string, Support>):
   }
 }
 
-function supportFolder(s: Support): Files {
+function supportFolder(s: Support, root: string): Files {
   const source = rewriteImports(s.raw);
   const hook = /export function (use\w+)\(([^)]*)\)/.exec(source);
   // Hooks that take arguments are only referenced: the importer cannot invent valid arguments.
@@ -185,6 +210,7 @@ function supportFolder(s: Support): Files {
       layer: "system",
       description: `shadcn ${s.kind === "hooks" ? "hook" : "helper"} ${s.name}.`,
       deps: collectDeps(source),
+      registryDeps: deriveRegistryDeps(source, []),
       files: [{ path: file, type: s.kind === "hooks" ? "registry:hook" : "registry:lib", target: `${s.kind}/${file}` }],
     },
     s.raw,
@@ -193,7 +219,7 @@ function supportFolder(s: Support): Files {
     [file, source],
     [`${s.name}.examples.tsx`, example],
     ["meta.json", meta],
-    ["AGENTS.md", agentsStub(s.name, {})],
+    ["AGENTS.md", agentsFor(root, "system", s.name, agentsStub(s.name, {}))],
   ]);
 }
 
@@ -238,14 +264,14 @@ export async function importShadcn(opts: {
                 layer: "ui",
                 description: `${titleCase(name)} from shadcn/ui (Base UI).`,
                 deps: collectDeps(source),
-                registryDeps: item.registryDependencies ?? [],
+                registryDeps: deriveRegistryDeps(source, item.registryDependencies ?? []),
                 links,
                 files: [{ path: `${name}.tsx`, type: "registry:ui", target: `components/ui/${name}.tsx` }],
               },
               raw,
             ),
           ],
-          ["AGENTS.md", agentsStub(name, links)],
+          ["AGENTS.md", agentsFor(root, "ui", name, agentsStub(name, links))],
         ]),
       );
       written.push(name);
@@ -253,7 +279,7 @@ export async function importShadcn(opts: {
   );
 
   for (const s of support.values()) {
-    if (isStockOrNew(root, "system", s.name)) entries.set(`system/${s.name}`, supportFolder(s));
+    if (isStockOrNew(root, "system", s.name)) entries.set(`system/${s.name}`, supportFolder(s, root));
     else skipped.push(s.name);
   }
 

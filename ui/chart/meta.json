@@ -7,7 +7,8 @@
     "recharts"
   ],
   "registryDeps": [
-    "card"
+    "card",
+    "utils"
   ],
   "upstream": {
     "source": "shadcn",

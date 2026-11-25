@@ -2,4 +2,8 @@
 
 Status: stock
 
-Imported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.
+`useIsMobile()` returns true when the viewport is narrower than 768px and updates when the window is resized across that line. It starts as false on the server and first render, so layout that depends on it can shift after mount.
+
+Used by: `sidebar` (switches to a sheet on small screens). It comes unchanged from shadcn; change `status` in meta.json if you edit it.
+
+Rule: use it for behaviour that must change by viewport (mount a different component). For appearance only, use Tailwind breakpoints instead, which need no JavaScript.

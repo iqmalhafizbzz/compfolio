@@ -15,7 +15,8 @@
     "sheet",
     "skeleton",
     "tooltip",
-    "use-mobile"
+    "use-mobile",
+    "utils"
   ],
   "upstream": {
     "source": "shadcn",

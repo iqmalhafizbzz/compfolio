@@ -9,7 +9,8 @@
   "registryDeps": [
     "button",
     "input",
-    "textarea"
+    "textarea",
+    "utils"
   ],
   "upstream": {
     "source": "shadcn",

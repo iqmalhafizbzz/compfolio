@@ -9,7 +9,8 @@
   ],
   "registryDeps": [
     "button",
-    "input-group"
+    "input-group",
+    "utils"
   ],
   "upstream": {
     "source": "shadcn",

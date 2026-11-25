@@ -9,7 +9,8 @@
   ],
   "registryDeps": [
     "button",
-    "use-highlighted-code"
+    "use-highlighted-code",
+    "utils"
   ],
   "upstream": {
     "source": "shadcn",

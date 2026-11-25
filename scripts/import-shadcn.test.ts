@@ -10,7 +10,7 @@ vi.mock("./lib/fetch-pinned", async (importOriginal) => ({
 }));
 
 import { FetchError, SHADCN_BASE, SHADCN_SHA, fetchShadcn } from "./lib/fetch-pinned";
-import { KEEP_LOCAL_EXAMPLE, NO_UPSTREAM_EXAMPLE, importShadcn, writeDirsAtomically } from "./import-shadcn";
+import { KEEP_LOCAL_EXAMPLE, NO_UPSTREAM_EXAMPLE, deriveRegistryDeps, importShadcn, writeDirsAtomically } from "./import-shadcn";
 
 const item = (name: string, extra = "") => `  {
     name: "${name}",
@@ -63,7 +63,7 @@ describe("importShadcn", () => {
       name: "card",
       layer: "ui",
       status: "stock",
-      registryDeps: ["button"],
+      registryDeps: ["button", "utils"],
       links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       files: [{ path: "card.tsx", type: "registry:ui", target: "components/ui/card.tsx" }],
       upstream: { source: "shadcn", version: SHADCN_SHA, hash: createHash("sha256").update(CARD_SRC).digest("hex") },
@@ -122,6 +122,15 @@ describe("importShadcn", () => {
     writeFileSync(join(root, "ui/direction/direction.examples.tsx"), handWritten);
     await importShadcn({ root });
     expect(read("ui/direction/direction.examples.tsx")).toBe(handWritten);
+  });
+
+  it("keeps a hand-written AGENTS.md on re-import but replaces the generated stub", async () => {
+    await importShadcn({ root });
+    expect(read("ui/card/AGENTS.md")).toContain("Imported from shadcn/ui");
+    writeFileSync(join(root, "ui/card/AGENTS.md"), "# Card\n\nMine.\n");
+    await importShadcn({ root });
+    expect(read("ui/card/AGENTS.md")).toBe("# Card\n\nMine.\n");
+    expect(read("ui/button/AGENTS.md")).toContain("Imported from shadcn/ui");
   });
 
   it("creates a system folder for a hook that a component imports", async () => {
@@ -219,5 +228,17 @@ describe("writeDirsAtomically", () => {
     expect(read("ui/a/a.tsx")).toBe("keep");
     expect(existsSync(join(root, "ui/b"))).toBe(false);
     expect(readdirSync(root)).toEqual(["ui"]);
+  });
+});
+
+describe("deriveRegistryDeps", () => {
+  it("adds the pieces that provide @/lib and @/hooks imports, keeping declared deps", () => {
+    const src = `import { cn } from "@/lib/utils"\nimport { useIsMobile } from "@/hooks/use-mobile"\nimport { Button } from "@/components/ui/button"\n`;
+    expect(deriveRegistryDeps(src, ["button", "separator"])).toEqual(["button", "separator", "utils", "use-mobile"]);
+  });
+
+  it("does not duplicate and adds ui imports missing from the declared list", () => {
+    const src = `import { cn } from "@/lib/utils"\nimport { Input } from "@/components/ui/input"\n`;
+    expect(deriveRegistryDeps(src, ["utils"])).toEqual(["utils", "input"]);
   });
 });

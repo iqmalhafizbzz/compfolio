@@ -37,6 +37,9 @@
       "@/styles/semantic": [
         "./system/tokens/semantic.css"
       ],
+      "@/styles/style": [
+        "./system/tokens/style.css"
+      ],
       "@/lib/contrast": [
         "./system/tokens/contrast.ts"
       ],
