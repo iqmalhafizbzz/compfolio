@@ -4,6 +4,7 @@
 @import "../../../system/typography/typography.css";
 @import "../../../system/sizes/sizes.css";
 @import "../../../system/surfaces/surfaces.css";
+@import "../../../system/tokens/style.css";
 
 @source "../../../system";
 @source "../../../ui";

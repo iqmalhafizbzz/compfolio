@@ -160,3 +160,22 @@ test("Elevated's shadow-surface class resolves to a box-shadow", async ({ page }
   expect(shadow).not.toBe("none");
   expect(shadow).not.toBe("");
 });
+
+test.describe("style.css", () => {
+  test("a default-size button is 36px tall and 28px in compact, without a reload", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    const button = page.locator("[data-example] .cn-button-size-default").first();
+    const height = () => button.evaluate((el) => el.getBoundingClientRect().height);
+
+    await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
+    expect(await height()).toBe(36);
+
+    await page.locator('[data-size-option="compact"]').click();
+    await expect.poll(height).toBe(28);
+    expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
+
+    await page.locator('[data-size-option="default"]').click();
+    await expect.poll(height).toBe(36);
+  });
+});

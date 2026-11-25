@@ -1,0 +1,243 @@
+export type HookKind = "control" | "row";
+export type Unmapped = { hook: string; utility: string };
+
+/** Hooks sized as one control (button, input, …): height, padding, gap and icon follow the size tokens. */
+export const CONTROL_HOOKS: Record<string, HookKind> = Object.fromEntries(
+  [
+    "cn-button-size-default",
+    "cn-button-size-icon",
+    "cn-input",
+    "cn-select-trigger",
+    "cn-toggle-size-default",
+    "cn-tabs-list",
+    "cn-tabs-trigger",
+  ].map((h) => [h, "control" as const]),
+);
+
+/** Menu-style rows: horizontal padding is `--item-px`, vertical padding centres a body-height line in a control. */
+export const ROW_HOOKS: Record<string, HookKind> = Object.fromEntries(
+  [
+    "cn-select-item",
+    "cn-dropdown-menu-item",
+    "cn-context-menu-item",
+    "cn-menubar-item",
+    "cn-command-item",
+    "cn-combobox-item",
+    "cn-sidebar-menu-button",
+  ].map((h) => [h, "row" as const]),
+);
+
+/** Index of the last `:` outside brackets/parens, or -1. */
+function lastTopLevelColon(token: string): number {
+  let depth = 0;
+  let idx = -1;
+  for (let i = 0; i < token.length; i++) {
+    const c = token[i];
+    if (c === "[" || c === "(") depth++;
+    else if (c === "]" || c === ")") depth--;
+    else if (c === ":" && depth === 0) idx = i;
+  }
+  return idx;
+}
+
+function splitVariants(token: string): { variants: string[]; utility: string } {
+  const variants: string[] = [];
+  let rest = token;
+  for (;;) {
+    const i = firstTopLevelColon(rest);
+    if (i === -1) break;
+    variants.push(rest.slice(0, i));
+    rest = rest.slice(i + 1);
+  }
+  return { variants, utility: rest };
+}
+
+function firstTopLevelColon(token: string): number {
+  let depth = 0;
+  for (let i = 0; i < token.length; i++) {
+    const c = token[i];
+    if (c === "[" || c === "(") depth++;
+    else if (c === "]" || c === ")") depth--;
+    else if (c === ":" && depth === 0) return i;
+  }
+  return -1;
+}
+
+const APPLY = /@apply\s+([^;]+);/g;
+
+/** Removes the `.style-vega { … }` wrapper and every `style-<name>:` variant inside `@apply`. */
+export function unwrapStyle(css: string): string {
+  const open = css.indexOf("{", css.indexOf(".style-vega"));
+  const close = css.lastIndexOf("}");
+  if (open === -1 || close === -1) throw new Error("unwrapStyle: no .style-vega wrapper found");
+  const trailingNewline = /\n\s*$/.test(css);
+  const inner = css
+    .slice(open + 1, close)
+    .trim()
+    .split("\n")
+    .map((line) => line.replace(/^ {2}/, ""))
+    .join("\n");
+  const cleaned = inner.replace(APPLY, (_m, body: string) => {
+    const kept = body
+      .trim()
+      .split(/\s+/)
+      .filter((t) => !splitVariants(t).variants.some((v) => /^style-[a-z0-9]+$/.test(v)));
+    return `@apply ${kept.join(" ")};`;
+  });
+  return trailingNewline ? `${cleaned}\n` : cleaned;
+}
+
+const SIZE_PROP =
+  /^-?(h|w|min-h|min-w|max-h|max-w|size|p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|inset|top|right|bottom|left)-/;
+const TEXT_SIZE = /^text-(xs|sm|base|lg|xl|[2-9]xl)$/;
+const RADIUS = /^rounded(-|$)/;
+
+/** Classifies the utility part of a token as a size/spacing/type-size or radius utility. */
+export function sizeKind(token: string): "size" | "radius" | null {
+  const utility = splitVariants(token).utility.replace(/!$/, "");
+  if (SIZE_PROP.test(utility) || TEXT_SIZE.test(utility)) return "size";
+  if (RADIUS.test(utility)) return "radius";
+  return null;
+}
+
+// Vega's default control is h-9 / size-9 (36px), which is what `--control` carries.
+const NUM = String.raw`\d+(?:\.\d+)?`;
+
+function mapToken(token: string, kind: HookKind): string | null {
+  const { variants, utility: raw } = splitVariants(token);
+  const important = raw.endsWith("!") ? "!" : "";
+  const u = raw.replace(/!$/, "");
+  const prefix = variants.map((v) => `${v}:`).join("");
+  const out = (s: string) => `${prefix}${s}${important}`;
+  const svgVariant = variants.some((v) => v.includes("svg"));
+
+  if (/^h-9$/.test(u)) return out("h-(--control)");
+  if (/^size-9$/.test(u) && !svgVariant) return out("size-(--control)");
+  if (new RegExp(`^size-${NUM}$`).test(u) && svgVariant) return out("size-(--icon)");
+  if (new RegExp(`^px-${NUM}$`).test(u)) return out(kind === "row" ? "px-(--item-px)" : "px-(--px)");
+  if (kind === "row" && new RegExp(`^py-${NUM}$`).test(u)) return out("py-[calc((var(--control)-var(--lh-body))/2)]");
+  if (new RegExp(`^gap-${NUM}$`).test(u)) return out("gap-(--gap)");
+  if (/^text-(xs|sm|base)$/.test(u)) return `${prefix}text-(length:--fs-body)${important} ${prefix}leading-(--lh-body)${important}`;
+  return null;
+}
+
+const HOOK_BLOCK = /(\.cn-[a-z0-9-]+)(\s*\{)([^{}]*)(\})/g;
+
+/**
+ * Maps Vega's size utilities onto Compfolio's size tokens for the listed hooks only.
+ * Size/spacing utilities that have no mapping are returned in `unmapped`.
+ */
+export function mapSizeUtilities(
+  css: string,
+  hooks: Record<string, HookKind>,
+): { css: string; unmapped: Unmapped[] } {
+  const unmapped: Unmapped[] = [];
+  const out = css.replace(HOOK_BLOCK, (whole, sel: string, open: string, body: string, close: string) => {
+    const hook = sel.slice(1);
+    const kind = hooks[hook];
+    if (!kind) return whole;
+    const newBody = body.replace(APPLY, (_m, list: string) => {
+      const tokens = list.trim().split(/\s+/);
+      const mapped = tokens.map((t) => {
+        const m = mapToken(t, kind);
+        if (m) return m;
+        if (sizeKind(t) === "size") unmapped.push({ hook, utility: t });
+        return t;
+      });
+      return `@apply ${mapped.join(" ")};`;
+    });
+    return `${sel}${open}${newBody}${close}`;
+  });
+  return { css: out, unmapped };
+}
+
+/** Utilities Vega applies that neither Tailwind nor tw-animate-css provide (Ruling I); none are dropped. */
+export const DEFINED_UTILITIES: Record<string, { css: string; why: string }> = {
+  "no-scrollbar": {
+    css: "  -ms-overflow-style: none;\n  scrollbar-width: none;\n  &::-webkit-scrollbar {\n    display: none;\n  }",
+    why: "shadcn app-only utility used by scrolling lists (combobox, command, tabs); hides the scrollbar, plain CSS.",
+  },
+};
+
+/** shadcn's sidebar colour names, aliased onto Compfolio tokens that exist (no new colour values). */
+export const SIDEBAR_ALIASES: Record<string, string> = {
+  sidebar: "background",
+  "sidebar-foreground": "foreground",
+  "sidebar-accent": "accent",
+  "sidebar-accent-foreground": "accent-foreground",
+  "sidebar-border": "border",
+  "sidebar-ring": "ring",
+};
+
+const HEADER = `/*
+ * Generated by scripts/build-style.ts from shadcn/ui's style-vega.css. Do not edit.
+ * Derived from shadcn/ui (MIT), see THIRD_PARTY_NOTICES.md.
+ * Control and row sizes sit on Compfolio's size tokens (--control, --px, --item-px, --gap, --icon);
+ * colours resolve through semantic.css via shadcn's token names.
+ */
+`;
+
+/** Every \`@apply\` token of every hook, per hook, after mapping (used for the report and utility checks). */
+export function hookTokens(css: string): Record<string, string[]> {
+  const result: Record<string, string[]> = {};
+  for (const [, sel, , body] of css.matchAll(HOOK_BLOCK)) {
+    const tokens: string[] = [];
+    for (const [, list] of body.matchAll(APPLY)) tokens.push(...list.trim().split(/\s+/));
+    (result[sel.slice(1)] ??= []).push(...tokens);
+  }
+  return result;
+}
+
+export function buildStyleCss(vega: string): { css: string; report: string } {
+  const unwrapped = unwrapStyle(vega);
+  const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, { ...CONTROL_HOOKS, ...ROW_HOOKS });
+  const extras = Object.entries(DEFINED_UTILITIES).map(([name, { css }]) => `@utility ${name} {\n${css}\n}`);
+  const css = [
+    HEADER.trimEnd(),
+    "",
+    "/* `dark:` follows the `.dark` class the docs shell and apps set, not the OS preference alone. */",
+    "@custom-variant dark (&:is(.dark, .dark *));",
+    "",
+    "/* semantic.css has no sidebar tokens yet: alias shadcn's sidebar names onto existing ones. */",
+    "@theme inline {",
+    ...Object.entries(SIDEBAR_ALIASES).map(([k, v]) => `  --color-${k}: var(--${v});`),
+    "}",
+    "",
+    ...extras.flatMap((e) => [e, ""]),
+    mapped.trim(),
+    "",
+  ].join("\n");
+
+  // Report: leftover size/spacing/radius utilities per hook (the Phase 4 to-do list).
+  const tokens = hookTokens(css);
+  const mappedHooks = Object.keys({ ...CONTROL_HOOKS, ...ROW_HOOKS }).filter((h) => h in tokens);
+  const lines: string[] = [
+    "# style.css report",
+    "",
+    "Generated by `scripts/build-style.ts`. Do not edit.",
+    "",
+    `Hooks in style.css: ${Object.keys(tokens).length}. Mapped onto size tokens: ${mappedHooks.length} (${mappedHooks.join(", ")}).`,
+    `The other ${Object.keys(tokens).length - mappedHooks.length} keep Vega's raw sizes until Phase 4.`,
+    "",
+    "## Ruling I: utilities Vega applies that Tailwind and tw-animate-css do not provide",
+    "",
+    ...Object.entries(DEFINED_UTILITIES).map(([n, { why }]) => `- defined \`${n}\`: ${why}`),
+    "- dropped: none.",
+    "",
+    "## Custom variants and token aliases",
+    "",
+    "- `@custom-variant dark (&:is(.dark, .dark *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference.",
+    `- Sidebar colours (${Object.keys(SIDEBAR_ALIASES).join(", ")}) are aliased onto existing tokens in an \`@theme inline\` block because semantic.css defines no sidebar tokens.`,
+    "- Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.",
+    "",
+    "## Size, spacing and radius utilities left per hook (Phase 4)",
+    "",
+  ];
+  for (const hook of Object.keys(tokens).sort()) {
+    const left = [...new Set(tokens[hook].filter((t) => sizeKind(t)))];
+    if (left.length === 0) continue;
+    lines.push(`- \`${hook}\`${hook in { ...CONTROL_HOOKS, ...ROW_HOOKS } ? " (mapped)" : ""}: ${left.map((t) => `\`${t}\``).join(" ")}`);
+  }
+  lines.push("", `Unmapped in listed hooks: ${unmapped.length}.`, "");
+  return { css, report: lines.join("\n") };
+}
