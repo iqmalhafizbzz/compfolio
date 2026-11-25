@@ -10,10 +10,11 @@
     "build:tokens": "tsx scripts/build-tokens.ts",
     "import:shadcn": "tsx scripts/import-shadcn.ts",
     "build:style": "tsx scripts/build-style.ts",
-    "gen:examples": "tsx scripts/gen-examples.ts",
-    "e2e": "tsx scripts/e2e.ts"
+    "gen:examples": "tsx scripts/gen-examples-index.ts",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "^24.0.0",
     "tsx": "~4.23.0",
     "turbo": "2.11.13",
