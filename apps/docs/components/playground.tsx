@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { controllable } from "../lib/controllable";
 import { componentIndex } from "../lib/component-index";
 import type { ComponentDoc, PropDoc } from "../lib/generated/props";
 import { RightPanelPortal } from "./right-panel";
@@ -14,6 +15,20 @@ type Value = string | boolean | undefined;
 
 /** Elements that cannot take children. */
 const VOID = new Set(["input", "img", "hr", "br"]);
+
+class PreviewBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p className="text-muted-foreground text-sm">Playground unavailable for this component</p>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 const lazyCache = new Map<string, React.LazyExoticComponent<React.ComponentType<Record<string, unknown>>>>();
 function lazyComponent(name: string) {
@@ -24,8 +39,6 @@ function lazyComponent(name: string) {
   }
   return c;
 }
-
-const controllable = (p: PropDoc) => p.options !== null || p.type === "boolean" || p.type === "string";
 
 function initial(props: PropDoc[]): Record<string, Value> {
   return Object.fromEntries(
@@ -42,14 +55,16 @@ export function Playground({ name, title, doc }: { name: string; title: string; 
   const set = (key: string, value: Value) => setState((s) => ({ ...s, [key]: value }));
   const Component = lazyComponent(name);
   const passed = Object.fromEntries(Object.entries(state).filter(([, v]) => v !== undefined && v !== ""));
-  const hasChildren = !(doc.inherits && VOID.has(doc.inherits));
+  const hasChildren = !(doc.inherits?.kind === "element" && VOID.has(doc.inherits.name));
   return (
     <section id="playground" data-playground className="flex flex-col gap-2">
       <h2 className="text-lg font-medium">Playground</h2>
       <div className="flex min-h-24 items-center justify-center rounded-lg border p-6">
-        <React.Suspense fallback={null}>
-          <Component {...passed}>{hasChildren ? title : undefined}</Component>
-        </React.Suspense>
+        <PreviewBoundary>
+          <React.Suspense fallback={null}>
+            <Component {...passed}>{hasChildren ? title : undefined}</Component>
+          </React.Suspense>
+        </PreviewBoundary>
       </div>
       <RightPanelPortal slot="page">
         <div data-playground-controls className="flex flex-col gap-4">

@@ -7,6 +7,7 @@ import { PieceHeader } from "../../../components/piece-header";
 import { Playground } from "../../../components/playground";
 import { SizeMatrix } from "../../../components/size-matrix";
 import { pieces } from "../../../lib/generated/docs-data";
+import { controllable } from "../../../lib/controllable";
 import { props } from "../../../lib/generated/props";
 import { examples } from "../../../lib/examples-index";
 
@@ -36,7 +37,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         prev={neighbour(piece.prev)}
         next={neighbour(piece.next)}
       />
-      {doc && doc.playground && doc.props.length > 0 ? <Playground name={piece.name} title={piece.title} doc={doc} /> : null}
+      {doc && doc.playground && doc.props.some(controllable) ? <Playground name={piece.name} title={piece.title} doc={doc} /> : null}
       <InstallBlock name={piece.name} title={piece.title} />
       {piece.examples.map((ex) => {
         const Component = mod[ex.name];

@@ -29,7 +29,11 @@ export function ApiTable({ doc }: { doc: ComponentDoc }) {
       ) : (
         <p className="text-muted-foreground text-sm">No props of its own.</p>
       )}
-      {doc.inherits ? <p className="text-muted-foreground text-sm">+ all {doc.inherits} props</p> : null}
+      {doc.inherits?.kind === "element" ? (
+        <p className="text-muted-foreground text-sm">+ all &lt;{doc.inherits.name}&gt; props</p>
+      ) : doc.inherits?.kind === "base-ui" ? (
+        <p className="text-muted-foreground text-sm">+ all Base UI {doc.inherits.name} props</p>
+      ) : null}
     </section>
   );
 }

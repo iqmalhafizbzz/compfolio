@@ -8,9 +8,11 @@ export type PropDoc = {
   options: string[] | null
 }
 
+export type Inherits = { kind: "element" | "base-ui"; name: string }
+
 export type ComponentDoc = {
   component: string
-  inherits: string | null
+  inherits: Inherits | null
   playground: boolean
   props: PropDoc[]
 }
@@ -27,13 +29,19 @@ export const props: Record<string, ComponentDoc | null> = {
   "utils": null,
   "accordion": {
     "component": "Accordion",
-    "inherits": "accordion",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Accordion.Root"
+    },
     "playground": true,
     "props": []
   },
   "alert": {
     "component": "Alert",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -50,13 +58,19 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "alert-dialog": {
     "component": "AlertDialog",
-    "inherits": "alert-dialog",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "AlertDialog.Root"
+    },
     "playground": true,
     "props": []
   },
   "aspect-ratio": {
     "component": "AspectRatio",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -70,7 +84,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "attachment": {
     "component": "Attachment",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -111,7 +128,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "avatar": {
     "component": "Avatar",
-    "inherits": "avatar",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Avatar.Root"
+    },
     "playground": true,
     "props": [
       {
@@ -129,7 +149,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "badge": {
     "component": "Badge",
-    "inherits": "span",
+    "inherits": {
+      "kind": "element",
+      "name": "span"
+    },
     "playground": true,
     "props": [
       {
@@ -150,13 +173,19 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "breadcrumb": {
     "component": "Breadcrumb",
-    "inherits": "nav",
+    "inherits": {
+      "kind": "element",
+      "name": "nav"
+    },
     "playground": true,
     "props": []
   },
   "bubble": {
     "component": "Bubble",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -188,7 +217,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "button": {
     "component": "Button",
-    "inherits": "button",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Button"
+    },
     "playground": true,
     "props": [
       {
@@ -225,7 +257,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "button-group": {
     "component": "ButtonGroup",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -256,7 +291,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "card": {
     "component": "Card",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -273,7 +311,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "carousel": {
     "component": "Carousel",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -312,13 +353,19 @@ export const props: Record<string, ComponentDoc | null> = {
   "chart": null,
   "checkbox": {
     "component": "Checkbox",
-    "inherits": "checkbox",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Checkbox.Root"
+    },
     "playground": true,
     "props": []
   },
   "code-block": {
     "component": "CodeBlock",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -345,7 +392,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "collapsible": {
     "component": "Collapsible",
-    "inherits": "collapsible",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Collapsible.Root"
+    },
     "playground": true,
     "props": []
   },
@@ -363,20 +413,29 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "context-menu": {
     "component": "ContextMenu",
-    "inherits": "context-menu",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "ContextMenu.Root"
+    },
     "playground": true,
     "props": []
   },
   "dialog": {
     "component": "Dialog",
-    "inherits": "dialog",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Dialog.Root"
+    },
     "playground": true,
     "props": []
   },
   "direction": null,
   "drawer": {
     "component": "Drawer",
-    "inherits": "drawer",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Drawer.Root"
+    },
     "playground": true,
     "props": [
       {
@@ -390,19 +449,28 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "dropdown-menu": {
     "component": "DropdownMenu",
-    "inherits": "menu",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Menu.Root"
+    },
     "playground": true,
     "props": []
   },
   "empty": {
     "component": "Empty",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": []
   },
   "field": {
     "component": "Field",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -420,26 +488,38 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "hover-card": {
     "component": "HoverCard",
-    "inherits": "preview-card",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "PreviewCard.Root"
+    },
     "playground": true,
     "props": []
   },
   "input": {
     "component": "Input",
-    "inherits": "input",
+    "inherits": {
+      "kind": "element",
+      "name": "input"
+    },
     "playground": true,
     "props": []
   },
   "input-group": {
     "component": "InputGroup",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": []
   },
   "input-otp": null,
   "item": {
     "component": "Item",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -468,19 +548,28 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "kbd": {
     "component": "Kbd",
-    "inherits": "kbd",
+    "inherits": {
+      "kind": "element",
+      "name": "kbd"
+    },
     "playground": true,
     "props": []
   },
   "label": {
     "component": "Label",
-    "inherits": "label",
+    "inherits": {
+      "kind": "element",
+      "name": "label"
+    },
     "playground": true,
     "props": []
   },
   "marker": {
     "component": "Marker",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -498,13 +587,19 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "menubar": {
     "component": "Menubar",
-    "inherits": "menubar",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Menubar"
+    },
     "playground": true,
     "props": []
   },
   "message": {
     "component": "Message",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": [
       {
@@ -544,25 +639,37 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "navigation-menu": {
     "component": "NavigationMenu",
-    "inherits": "navigation-menu",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "NavigationMenu.Root"
+    },
     "playground": true,
     "props": []
   },
   "pagination": {
     "component": "Pagination",
-    "inherits": "nav",
+    "inherits": {
+      "kind": "element",
+      "name": "nav"
+    },
     "playground": true,
     "props": []
   },
   "popover": {
     "component": "Popover",
-    "inherits": "popover",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Popover.Root"
+    },
     "playground": true,
     "props": []
   },
   "progress": {
     "component": "Progress",
-    "inherits": "progress",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Progress.Root"
+    },
     "playground": true,
     "props": []
   },
@@ -574,14 +681,20 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "radio-group": {
     "component": "RadioGroup",
-    "inherits": "radio-group",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "RadioGroup"
+    },
     "playground": true,
     "props": []
   },
   "resizable": null,
   "scroll-area": {
     "component": "ScrollArea",
-    "inherits": "scroll-area",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "ScrollArea.Root"
+    },
     "playground": true,
     "props": []
   },
@@ -593,19 +706,28 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "separator": {
     "component": "Separator",
-    "inherits": "separator",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Separator"
+    },
     "playground": true,
     "props": []
   },
   "sheet": {
     "component": "Sheet",
-    "inherits": "dialog",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Sheet.Root"
+    },
     "playground": true,
     "props": []
   },
   "sidebar": {
     "component": "Sidebar",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": false,
     "props": [
       {
@@ -644,26 +766,38 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "skeleton": {
     "component": "Skeleton",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": []
   },
   "slider": {
     "component": "Slider",
-    "inherits": "slider",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Slider.Root"
+    },
     "playground": true,
     "props": []
   },
   "sonner": null,
   "spinner": {
     "component": "Spinner",
-    "inherits": "svg",
+    "inherits": {
+      "kind": "element",
+      "name": "svg"
+    },
     "playground": true,
     "props": []
   },
   "switch": {
     "component": "Switch",
-    "inherits": "switch",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Switch.Root"
+    },
     "playground": true,
     "props": [
       {
@@ -680,31 +814,46 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "table": {
     "component": "Table",
-    "inherits": "table",
+    "inherits": {
+      "kind": "element",
+      "name": "table"
+    },
     "playground": true,
     "props": []
   },
   "tabs": {
     "component": "Tabs",
-    "inherits": "tabs",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Tabs.Root"
+    },
     "playground": true,
     "props": []
   },
   "textarea": {
     "component": "Textarea",
-    "inherits": "textarea",
+    "inherits": {
+      "kind": "element",
+      "name": "textarea"
+    },
     "playground": true,
     "props": []
   },
   "toast": {
     "component": "Toast",
-    "inherits": "toast",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Toast.Root"
+    },
     "playground": false,
     "props": []
   },
   "toggle": {
     "component": "Toggle",
-    "inherits": "toggle",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Toggle"
+    },
     "playground": true,
     "props": [
       {
@@ -732,7 +881,10 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "toggle-group": {
     "component": "ToggleGroup",
-    "inherits": "toggle-group",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "ToggleGroup"
+    },
     "playground": true,
     "props": [
       {
@@ -756,13 +908,19 @@ export const props: Record<string, ComponentDoc | null> = {
   },
   "tooltip": {
     "component": "Tooltip",
-    "inherits": "tooltip",
+    "inherits": {
+      "kind": "base-ui",
+      "name": "Tooltip.Root"
+    },
     "playground": false,
     "props": []
   },
   "trace": {
     "component": "Trace",
-    "inherits": "div",
+    "inherits": {
+      "kind": "element",
+      "name": "div"
+    },
     "playground": true,
     "props": []
   }

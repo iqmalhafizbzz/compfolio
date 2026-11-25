@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, relative, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   Node,
@@ -18,11 +18,12 @@ export const COMPONENT_INDEX_PATH = "apps/docs/lib/component-index.ts";
 const TO_ROOT = "../../../";
 
 export type PropDoc = { name: string; type: string; required: boolean; defaultValue: string | null; options: string[] | null };
+export type Inherits = { kind: "element" | "base-ui"; name: string };
 export type ComponentDoc = {
   /** The piece's main export, e.g. `Button`. */
   component: string;
-  /** Element whose props are inherited (`button`), or null when unknown. */
-  inherits: string | null;
+  /** What the rest of the props come from: a DOM element, a Base UI part, or unknown. */
+  inherits: Inherits | null;
   /** False when the main export cannot render standalone (the file also exports `<Component>Provider`). */
   playground: boolean;
   props: PropDoc[];
@@ -65,7 +66,7 @@ function unionLiterals(node: TypeNode): string[] | null {
     if (!Node.isStringLiteral(lit)) return null;
     values.push(lit.getLiteralText());
   }
-  return values.length > 1 || (values.length === 1 && Node.isLiteralTypeNode(node)) ? values : null;
+  return values.length > 1 ? values : null;
 }
 
 function objectProp(obj: ObjectLiteralExpression, name: string): Node | undefined {
@@ -127,23 +128,24 @@ function paramDefaults(fn: NonNullable<ReturnType<typeof findFunction>>): Map<st
   return out;
 }
 
-/** Element hint for an inherited type: `React.ComponentProps<"div">` -> div; `ButtonPrimitive.Props` -> button. */
-function inheritedElement(node: TypeNode, file: SourceFile): string | null {
+/** Where an inherited type comes from: `React.ComponentProps<"div">` -> element div; `AlertDialogPrimitive.Root.Props` -> Base UI AlertDialog.Root. */
+function inheritedFrom(node: TypeNode, file: SourceFile): Inherits | null {
   if (!Node.isTypeReference(node)) return null;
+  const typeName = node.getTypeName().getText();
   const arg = node.getTypeArguments()[0];
-  if (/ComponentProps$/.test(node.getTypeName().getText()) && arg && Node.isLiteralTypeNode(arg)) return unquote(arg.getText());
-  const root = node.getTypeName().getText().split(".")[0];
-  for (const imp of file.getImportDeclarations()) {
-    const hit = imp.getNamedImports().find((n) => (n.getAliasNode()?.getText() ?? n.getName()) === root) ?? imp.getNamespaceImport();
-    const spec = imp.getModuleSpecifierValue();
-    if (hit && spec.startsWith("@base-ui/react/") && (hit === imp.getNamespaceImport() ? hit.getText() === root : true)) {
-      return basename(spec);
-    }
-  }
-  return null;
+  if (/ComponentProps$/.test(typeName) && arg && Node.isLiteralTypeNode(arg)) return { kind: "element", name: unquote(arg.getText()) };
+  const root = typeName.split(".")[0];
+  const fromBaseUi = file.getImportDeclarations().some((imp) => {
+    if (!imp.getModuleSpecifierValue().startsWith("@base-ui/react/")) return false;
+    const local = [imp.getNamespaceImport()?.getText(), ...imp.getNamedImports().map((n) => n.getAliasNode()?.getText() ?? n.getName())];
+    return local.includes(root);
+  });
+  if (!fromBaseUi) return null;
+  const [first, ...rest] = typeName.split(".").filter((seg) => seg !== "Props");
+  return { kind: "base-ui", name: [first.replace(/Primitive$/, ""), ...rest].join(".") };
 }
 
-type Collected = { props: PropDoc[]; inherits: string | null };
+type Collected = { props: PropDoc[]; inherits: Inherits | null };
 
 function collect(node: TypeNode, file: SourceFile, defaults: Map<string, string>, into: Collected, seen = new Set<string>()) {
   if (Node.isIntersectionTypeNode(node)) {
@@ -169,7 +171,7 @@ function collect(node: TypeNode, file: SourceFile, defaults: Map<string, string>
       seen.add(name);
       into.props.push(...membersToProps(iface.getMembers(), defaults));
     } else {
-      into.inherits ??= inheritedElement(node, file);
+      into.inherits ??= inheritedFrom(node, file);
     }
   }
 }
@@ -211,9 +213,11 @@ const TYPES = `export type PropDoc = {
   options: string[] | null
 }
 
+export type Inherits = { kind: "element" | "base-ui"; name: string }
+
 export type ComponentDoc = {
   component: string
-  inherits: string | null
+  inherits: Inherits | null
   playground: boolean
   props: PropDoc[]
 }

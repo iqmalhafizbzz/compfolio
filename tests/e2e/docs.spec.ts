@@ -231,7 +231,7 @@ test.describe("props playground and API table", () => {
     await expect(page.locator('aside[aria-label="Page controls"] [data-playground-controls]')).toBeVisible();
     const api = page.locator("#api");
     await expect(api.locator('[data-prop="variant"]')).toBeVisible();
-    await expect(api.getByText("+ all button props")).toBeVisible();
+    await expect(api.getByText("+ all Base UI Button props")).toBeVisible();
   });
 
   test("/c/direction has no Playground and no API table", async ({ page }) => {

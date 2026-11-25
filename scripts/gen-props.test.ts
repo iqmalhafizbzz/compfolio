@@ -35,7 +35,7 @@ function Thing({ label, count = 3, open, ...props }: React.ComponentProps<"div">
 }
 export { Thing }`;
     const doc = extractComponentProps(src, "thing.tsx", "Thing")!;
-    expect(doc.inherits).toBe("div");
+    expect(doc.inherits).toEqual({ kind: "element", name: "div" });
     expect(doc.playground).toBe(true);
     expect(doc.props).toEqual([
       { name: "label", type: "string", required: true, defaultValue: null, options: null },
@@ -49,10 +49,64 @@ export { Thing }`;
     expect(extractComponentProps("export const x = 1", "x.tsx", "Thing")).toBeNull();
   });
 
-  it("does not crash on compound components and yields no own props", () => {
+  it("returns a result for compound components (Dialog) without crashing", () => {
     const doc = extractComponentProps(read("ui/dialog/dialog.tsx"), "dialog.tsx", "Dialog");
     expect(doc?.component).toBe("Dialog");
     expect(Array.isArray(doc?.props)).toBe(true);
+  });
+});
+
+describe("inheritance kinds and prop forms", () => {
+  const run = (src: string, c: string) => extractComponentProps(src, "x.tsx", c)!;
+
+  it("alert-dialog part -> base-ui AlertDialog.Root", () => {
+    expect(extractComponentProps(read("ui/alert-dialog/alert-dialog.tsx"), "a.tsx", "AlertDialog")?.inherits).toEqual({
+      kind: "base-ui",
+      name: "AlertDialog.Root",
+    });
+  });
+
+  it("a part without a sub-part -> base-ui Button", () => {
+    expect(extractComponentProps(read("ui/button/button.tsx"), "b.tsx", "Button")?.inherits).toEqual({ kind: "base-ui", name: "Button" });
+  });
+
+  it("useRender.ComponentProps<\"span\"> -> element span", () => {
+    const doc = extractComponentProps(read("ui/badge/badge.tsx"), "badge.tsx", "Badge")!;
+    expect(doc.inherits).toEqual({ kind: "element", name: "span" });
+    expect(doc.props.map((p) => p.name)).toContain("variant");
+  });
+
+  it("an undeterminable inherit is null", () => {
+    expect(run(`function A(p: Foo) { return null }\nexport { A }`, "A").inherits).toBeNull();
+  });
+
+  it("a cva boolean variant is type boolean with no options", () => {
+    const doc = run(
+      `import { cva, type VariantProps } from "class-variance-authority"
+const v = cva("x", { variants: { loud: { true: "a", false: "b" } }, defaultVariants: { loud: false } })
+function A(p: VariantProps<typeof v>) { return null }
+export { A }`,
+      "A",
+    );
+    expect(doc.props).toEqual([{ name: "loud", type: "boolean", required: false, defaultValue: "false", options: null }]);
+  });
+
+  it("interface-declared props are read", () => {
+    const doc = run(
+      `interface AProps { id: string; tone?: "a" | "b" }
+function A(p: AProps) { return null }
+export { A }`,
+      "A",
+    );
+    expect(doc.props.map((p) => [p.name, p.required, p.options])).toEqual([
+      ["id", true, null],
+      ["tone", false, ["a", "b"]],
+    ]);
+  });
+
+  it("a single string literal type is not an option list", () => {
+    const doc = run(`function A(p: { kind?: "only" }) { return null }\nexport { A }`, "A");
+    expect(doc.props[0].options).toBeNull();
   });
 });
 
