@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildTypographyCss } from "../../scripts/lib/typography-css";
-import { fontWeights, typeClass, typeScale } from "./type-scale";
+import { fontWeights, typeClass, typeClasses, typeScale } from "./type-scale";
 
 const css = buildTypographyCss();
 const compactIdx = css.indexOf("@media not (pointer: coarse)");
@@ -10,6 +10,12 @@ describe("type scale", () => {
   it("builds utility classes from the role", () => {
     expect(typeClass("caption")).toBe("text-(length:--fs-caption) leading-(--lh-caption)");
     expect(typeClass("body", "compact")).toBe("text-(length:--fs-body) leading-(--lh-body)");
+  });
+  it("writes every role's classes as literals matching the role", () => {
+    for (const role of Object.keys(typeScale) as (keyof typeof typeScale)[]) {
+      expect(typeClasses[role]).toBe(`text-(length:--fs-${role}) leading-(--lh-${role})`);
+      expect(typeClass(role)).toBe(typeClasses[role]);
+    }
   });
   it("has the six roles with default and compact steps", () => {
     expect(Object.keys(typeScale)).toEqual(["display", "title", "subtitle", "body", "caption", "micro"]);

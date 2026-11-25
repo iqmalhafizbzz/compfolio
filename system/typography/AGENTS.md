@@ -6,7 +6,7 @@ A six-role type scale: display, title, subtitle, body, caption, micro. Each role
 
 API:
 - `typeScale`: the `[size, lineHeight]` pairs in px.
-- `typeClass(role)`: returns `text-(length:--fs-<role>) leading-(--lh-<role>)`. Use it, or write those two classes directly, for all component text.
+- `typeClasses` / `typeClass(role)`: the literal class string `text-(length:--fs-<role>) leading-(--lh-<role>)`. Use it, or write those two classes directly, for all component text. The optional `variant` argument does not change the result; the step is switched by `data-size="compact"` on an ancestor. Keep the strings literal (Tailwind only sees literal class names).
 - `fontWeights`: `normal` 400, `semibold` 550, `bold` 700, each with the optical size to pair it with.
 
 Rules:

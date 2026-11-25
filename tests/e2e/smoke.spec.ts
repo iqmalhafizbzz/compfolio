@@ -83,3 +83,21 @@ test.describe("tokens", () => {
     expect(probe.darkPrimary).toBe("rgb(107, 151, 255)");
   });
 });
+
+test.describe("typography", () => {
+  test("default-size roles resolve their font-size and line-height", async ({ page }) => {
+    await page.goto("/c/typography");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    const size = (role: string) =>
+      page
+        .locator("[data-example]")
+        .getByText(new RegExp(`^${role} \\d+/\\d+ `))
+        .first()
+        .evaluate((el) => {
+          const s = getComputedStyle(el);
+          return [s.fontSize, s.lineHeight];
+        });
+    expect(await size("display")).toEqual(["28px", "34px"]);
+    expect(await size("body")).toEqual(["13px", "20px"]);
+  });
+});

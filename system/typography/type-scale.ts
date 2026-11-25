@@ -17,10 +17,22 @@ export const fontWeights = {
 } as const
 
 /**
- * Utility classes for a role. The size step is carried by CSS variables
- * (`[data-size="compact"]` swaps them), so the class is the same for both
- * variants; `variant` exists so call sites can state intent.
+ * Written out in full: Tailwind only generates classes it finds as literal
+ * strings in scanned source, so these must never be built from a template.
+ */
+export const typeClasses: Record<TypeScaleRole, string> = {
+  display: "text-(length:--fs-display) leading-(--lh-display)",
+  title: "text-(length:--fs-title) leading-(--lh-title)",
+  subtitle: "text-(length:--fs-subtitle) leading-(--lh-subtitle)",
+  body: "text-(length:--fs-body) leading-(--lh-body)",
+  caption: "text-(length:--fs-caption) leading-(--lh-caption)",
+  micro: "text-(length:--fs-micro) leading-(--lh-micro)",
+}
+
+/**
+ * Utility classes for a role. `variant` does not change the result: the step
+ * is switched by `data-size="compact"` on an ancestor, via the CSS variables.
  */
 export function typeClass(role: TypeScaleRole, _variant: "default" | "compact" = "default"): string {
-  return `text-(length:--fs-${role}) leading-(--lh-${role})`
+  return typeClasses[role]
 }
