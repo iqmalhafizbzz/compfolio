@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import "../../../system/tokens/primitives.css";
+@import "../../../system/tokens/semantic.css";
 
 @source "../../../system";
 @source "../../../ui";

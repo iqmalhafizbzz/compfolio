@@ -4,6 +4,15 @@
       "@/lib/highlighter": [
         "./system/highlighter/highlighter.tsx"
       ],
+      "@/styles/primitives": [
+        "./system/tokens/primitives.css"
+      ],
+      "@/styles/semantic": [
+        "./system/tokens/semantic.css"
+      ],
+      "@/lib/token-values": [
+        "./system/tokens/token-values.ts"
+      ],
       "@/hooks/use-highlighted-code": [
         "./system/use-highlighted-code/use-highlighted-code.ts"
       ],

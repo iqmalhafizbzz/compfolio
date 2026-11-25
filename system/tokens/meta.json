@@ -1,0 +1,17 @@
+{
+  "name": "tokens",
+  "layer": "system",
+  "status": "stock",
+  "description": "Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.",
+  "deps": ["tailwindcss", "tw-animate-css"],
+  "registryDeps": [],
+  "upstream": null,
+  "files": [
+    { "path": "primitives.css", "type": "registry:style", "target": "styles/primitives.css" },
+    { "path": "semantic.css", "type": "registry:style", "target": "styles/semantic.css" },
+    { "path": "token-values.ts", "type": "registry:lib", "target": "lib/token-values.ts" }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

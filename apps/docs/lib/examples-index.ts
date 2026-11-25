@@ -71,6 +71,7 @@ export const examples: Record<string, ExampleEntry> = {
   "toast": { layer: "ui", status: "stock", load: () => import("../../../ui/toast/toast.examples") },
   "toggle": { layer: "ui", status: "stock", load: () => import("../../../ui/toggle/toggle.examples") },
   "toggle-group": { layer: "ui", status: "stock", load: () => import("../../../ui/toggle-group/toggle-group.examples") },
+  "tokens": { layer: "system", status: "stock", load: () => import("../../../system/tokens/tokens.examples") },
   "tooltip": { layer: "ui", status: "stock", load: () => import("../../../ui/tooltip/tooltip.examples") },
   "trace": { layer: "ui", status: "stock", load: () => import("../../../ui/trace/trace.examples") },
   "use-highlighted-code": { layer: "system", status: "stock", load: () => import("../../../system/use-highlighted-code/use-highlighted-code.examples") },

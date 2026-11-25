@@ -23,3 +23,41 @@ for (const colorScheme of ["light", "dark"] as const) {
     }
   });
 }
+
+test.describe("tokens", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("a .light box inside a dark page resolves its own surface and brand", async ({ page }) => {
+    await page.goto("/c/tokens");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+
+    const probe = await page.evaluate(() => {
+      const resolve = (el: Element, prop: string) => getComputedStyle(el).getPropertyValue(prop);
+      const make = (cls: string) => {
+        const box = document.createElement("div");
+        box.className = cls;
+        box.style.cssText = "background-color: var(--background); color: var(--primary); border-color: var(--ring);";
+        document.body.append(box);
+        return box;
+      };
+      const light = make("light");
+      const dark = make("dark");
+      const out = {
+        lightBg: resolve(light, "background-color"),
+        lightPrimary: resolve(light, "color"),
+        darkBg: resolve(dark, "background-color"),
+        darkPrimary: resolve(dark, "color"),
+        ring: resolve(light, "border-top-color"),
+      };
+      light.remove();
+      dark.remove();
+      return out;
+    });
+
+    expect(probe.lightBg).toBe("rgb(250, 250, 250)"); // #fafafa
+    expect(probe.lightPrimary).toBe("rgb(107, 151, 255)"); // #6B97FF
+    expect(probe.ring).toBe("rgb(107, 151, 255)");
+    expect(probe.darkBg).toBe("rgb(23, 23, 23)"); // #171717
+    expect(probe.darkPrimary).toBe("rgb(107, 151, 255)");
+  });
+});

@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { brand, colors } from "../system/tokens/token-values";
+import { buildSemanticCss } from "./build-tokens";
+
+const css = buildSemanticCss({ colors, brand });
+const rootBlock = css.slice(css.indexOf("\n:root {"), css.indexOf("@theme inline"));
+
+describe("buildSemanticCss", () => {
+  it("emits surfaces as light-dark pairs and background as a surface reference", () => {
+    expect(css).toContain("--surface-1: light-dark(#fafafa, #171717);");
+    expect(css).toContain("--background: var(--surface-1);");
+  });
+  it("puts brand on primary and ring in :root only", () => {
+    expect(css.match(/--primary: #6B97FF;/g)).toHaveLength(1);
+    expect(css.match(/--ring: #6B97FF;/g)).toHaveLength(1);
+    expect(rootBlock).toContain("--primary: #6B97FF;");
+    expect(rootBlock).toContain("--ring: #6B97FF;");
+    expect(css).not.toMatch(/\.(light|dark)\s*\{[^}]*--(primary|ring)\b/);
+    expect(css).toContain("--primary-foreground: #000000;");
+  });
+  it("re-declares theme colours on .light and .dark so subtrees can flip", () => {
+    expect(css).toMatch(/:root,\s*\.light,\s*\.dark \{[^}]*--surface-1: light-dark/);
+  });
+  it("never wraps a shadow in light-dark", () => {
+    expect(css).not.toMatch(/--shadow[^;]*light-dark\(/);
+  });
+  it("exposes tokens to Tailwind", () => {
+    expect(css).toContain("--color-surface-8: var(--surface-8);");
+    expect(css).toContain("--color-hover: var(--hover);");
+    expect(css).toContain("--radius-md: calc(var(--radius) * 0.8);");
+    expect(css).toContain("--radius: 0.625rem;");
+  });
+  it("defines z-index utilities", () => {
+    expect(css).toContain("@utility z-tooltip");
+    expect(css).toMatch(/@utility z-modal \{\s*z-index: 50;/);
+  });
+});
