@@ -39,3 +39,26 @@ export function overridesToCss(o: Overrides): string {
   if (entries.length === 0) return "";
   return `:root {\n${entries.map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}\n`;
 }
+
+/** Bump when the saved shape or the set of variables changes; data with any other version is ignored. */
+export const STORAGE_VERSION = 1;
+/** Every variable overrides can set; the pre-hydration script applies only these and the panel clears only these. */
+export const KNOWN_VARS = ["--primary", "--ring", "--primary-foreground", "--radius"] as const;
+
+const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+/** Parses the stored JSON; null when absent, malformed or from another version. */
+export function parseSaved(raw: string | null): Overrides | null {
+  try {
+    const s = JSON.parse(raw ?? "null") as (Partial<Overrides> & { v?: number }) | null;
+    if (!s || s.v !== STORAGE_VERSION) return null;
+    return {
+      theme: s.theme === "light" || s.theme === "dark" || s.theme === "system" ? s.theme : "system",
+      brand: typeof s.brand === "string" && HEX.test(s.brand) ? s.brand : null,
+      radius: (RADIUS_OPTIONS as readonly string[]).includes(s.radius as string) && s.radius !== DEFAULT_RADIUS ? (s.radius as string) : null,
+      size: s.size === "compact" ? "compact" : "default",
+    };
+  } catch {
+    return null;
+  }
+}

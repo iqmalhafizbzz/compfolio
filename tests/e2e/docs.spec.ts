@@ -295,6 +295,16 @@ test.describe("make it yours", () => {
     expect(await primary(page)).toBe("#1e40af");
   });
 
+  test("saved data from another version is ignored", async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem("compfolio-overrides", JSON.stringify({ theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact", vars: { "--primary": "#1e40af" } })),
+    );
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/c/button");
+    await expect.poll(() => primary(page)).toBe("#6b97ff");
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+  });
+
   test("radius 1rem changes a card's border radius", async ({ page }) => {
     await page.goto("/c/card");
     const card = page.locator("[data-slot='card']").first();

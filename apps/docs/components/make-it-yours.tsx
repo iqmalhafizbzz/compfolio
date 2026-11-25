@@ -11,6 +11,9 @@ import { useSizeContext } from "@/lib/size-context";
 import {
   DEFAULT_OVERRIDES,
   DEFAULT_RADIUS,
+  KNOWN_VARS,
+  STORAGE_VERSION,
+  parseSaved,
   RADIUS_OPTIONS,
   STORAGE_KEY,
   overridesToCss,
@@ -34,14 +37,7 @@ function applyTheme(theme: Overrides["theme"]) {
 
 function load(): Overrides {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<Overrides> | null;
-    if (!saved) return DEFAULT_OVERRIDES;
-    return {
-      theme: THEMES.includes(saved.theme as Overrides["theme"]) ? saved.theme! : "system",
-      brand: typeof saved.brand === "string" && HEX.test(saved.brand) ? saved.brand : null,
-      radius: typeof saved.radius === "string" ? saved.radius : null,
-      size: SIZES.includes(saved.size as Overrides["size"]) ? saved.size! : "default",
-    };
+    return parseSaved(localStorage.getItem(STORAGE_KEY)) ?? DEFAULT_OVERRIDES;
   } catch {
     return DEFAULT_OVERRIDES;
   }
@@ -53,7 +49,7 @@ export function MakeItYours() {
   const [hex, setHex] = React.useState(DEFAULT_BRAND);
   const [ready, setReady] = React.useState(false);
   const { setSize } = useSizeContext();
-  const applied = React.useRef<string[]>([]);
+  const applied = React.useRef<string[]>([...KNOWN_VARS]);
 
   // Restore after hydration (state must start at the defaults to match the server render). Theme and CSS variables were
   // already applied by the inline script in layout.tsx; this only syncs the controls and the size provider.
@@ -84,7 +80,7 @@ export function MakeItYours() {
     applied.current = Object.keys(vars);
     try {
       if (JSON.stringify(o) === JSON.stringify(DEFAULT_OVERRIDES)) localStorage.removeItem(STORAGE_KEY);
-      else localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...o, vars }));
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: STORAGE_VERSION, ...o, vars }));
     } catch {
       /* storage unavailable: overrides last for this page view only */
     }

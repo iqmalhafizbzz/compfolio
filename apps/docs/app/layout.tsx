@@ -14,10 +14,10 @@ export const metadata: Metadata = { title: "Compfolio" };
 /**
  * Runs before first paint, so saved overrides never flash. The panel saves `{ ...overrides, vars }` where `vars` is
  * `overridesToCssVars` precomputed, so this script needs no contrast maths and duplicates only the tiny theme rule
- * (kept in step with `applyTheme` in make-it-yours.tsx). Size is restored on hydration instead: the SizeProvider's own
+ * (kept in step with `applyTheme` in make-it-yours.tsx). Data without `v: 1` is ignored, only known variables are applied, and with nothing saved the system colour scheme is used so system-theme users don't flash light. Size is restored on hydration instead: the SizeProvider's own
  * wrapper element owns `data-size`, so an attribute on <html> would not reach the content.
  */
-const RESTORE = `try{var s=JSON.parse(localStorage.getItem("compfolio-overrides")||"null");if(s){var r=document.documentElement,v=s.vars||{};for(var k in v)r.style.setProperty(k,v[k]);var d=s.theme==="dark"||(s.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);if(s.theme==="light"||s.theme==="dark"||s.theme==="system"){r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light"}}}catch(e){}`;
+const RESTORE = `try{var r=document.documentElement,s=null;try{s=JSON.parse(localStorage.getItem("compfolio-overrides")||"null")}catch(e){}if(!s||s.v!==1)s=null;var t=s&&(s.theme==="light"||s.theme==="dark")?s.theme:"system";if(s&&s.vars)["--primary","--ring","--primary-foreground","--radius"].forEach(function(k){if(typeof s.vars[k]==="string")r.style.setProperty(k,s.vars[k])});var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Server component: only the slice the client components need crosses the boundary.

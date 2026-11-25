@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_OVERRIDES, overridesToCss, overridesToCssVars, type Overrides } from "./make-it-yours";
+import { DEFAULT_OVERRIDES, overridesToCss, parseSaved, overridesToCssVars, type Overrides } from "./make-it-yours";
 
 const base: Overrides = { ...DEFAULT_OVERRIDES };
 
@@ -32,5 +32,21 @@ describe("overridesToCss", () => {
   });
   it("emits only the changed tokens", () => {
     expect(overridesToCss({ ...base, radius: "1rem" })).toBe(":root {\n  --radius: 1rem;\n}\n");
+  });
+});
+
+describe("parseSaved", () => {
+  const ok = { v: 1, theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact" };
+  it("reads current-version data", () => {
+    expect(parseSaved(JSON.stringify(ok))).toEqual({ theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact" });
+  });
+  it("ignores missing or old versions and junk", () => {
+    expect(parseSaved(JSON.stringify({ ...ok, v: undefined }))).toBeNull();
+    expect(parseSaved(JSON.stringify({ ...ok, v: 0 }))).toBeNull();
+    expect(parseSaved("{")).toBeNull();
+    expect(parseSaved(null)).toBeNull();
+  });
+  it("drops a radius outside the offered options", () => {
+    expect(parseSaved(JSON.stringify({ ...ok, radius: "99px" }))?.radius).toBeNull();
   });
 });
