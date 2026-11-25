@@ -1,5 +1,7 @@
 @import "../../../system/tokens/primitives.css";
 @import "../../../system/tokens/semantic.css";
+@import "../../../system/motion/motion.css";
+@import "../../../system/typography/typography.css";
 
 @source "../../../system";
 @source "../../../ui";

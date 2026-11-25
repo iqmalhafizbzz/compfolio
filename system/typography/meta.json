@@ -1,0 +1,16 @@
+{
+  "name": "typography",
+  "layer": "system",
+  "status": "stock",
+  "description": "Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.",
+  "deps": [],
+  "registryDeps": [],
+  "upstream": null,
+  "files": [
+    { "path": "type-scale.ts", "type": "registry:lib", "target": "lib/type-scale.ts" },
+    { "path": "typography.css", "type": "registry:style", "target": "styles/typography.css" }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

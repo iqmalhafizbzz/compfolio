@@ -1,0 +1,14 @@
+# Typography
+
+Status: stock
+
+A six-role type scale: display, title, subtitle, body, caption, micro. Each role has a default step and a compact step. `typography.css` defines `--fs-<role>` and `--lh-<role>` on `:root`, and swaps them under `[data-size="compact"]`, only for fine pointers. On touch devices the default step always applies.
+
+API:
+- `typeScale`: the `[size, lineHeight]` pairs in px.
+- `typeClass(role)`: returns `text-(length:--fs-<role>) leading-(--lh-<role>)`. Use it, or write those two classes directly, for all component text.
+- `fontWeights`: `normal` 400, `semibold` 550, `bold` 700, each with the optical size to pair it with.
+
+Rules:
+- No raw `text-sm` or pixel sizes in components; pick a role.
+- `typography.css` is generated from `type-scale.ts` by `pnpm build:tokens`; edit the TypeScript and rebuild.

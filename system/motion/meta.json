@@ -1,0 +1,16 @@
+{
+  "name": "motion",
+  "layer": "system",
+  "status": "stock",
+  "description": "Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.",
+  "deps": ["motion"],
+  "registryDeps": [],
+  "upstream": null,
+  "files": [
+    { "path": "springs.ts", "type": "registry:lib", "target": "lib/springs.ts" },
+    { "path": "motion.css", "type": "registry:style", "target": "styles/motion.css" }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

@@ -4,6 +4,12 @@
       "@/lib/highlighter": [
         "./system/highlighter/highlighter.tsx"
       ],
+      "@/lib/springs": [
+        "./system/motion/springs.ts"
+      ],
+      "@/styles/motion": [
+        "./system/motion/motion.css"
+      ],
       "@/styles/primitives": [
         "./system/tokens/primitives.css"
       ],
@@ -15,6 +21,12 @@
       ],
       "@/lib/token-values": [
         "./system/tokens/token-values.ts"
+      ],
+      "@/lib/type-scale": [
+        "./system/typography/type-scale.ts"
+      ],
+      "@/styles/typography": [
+        "./system/typography/typography.css"
       ],
       "@/hooks/use-highlighted-code": [
         "./system/use-highlighted-code/use-highlighted-code.ts"

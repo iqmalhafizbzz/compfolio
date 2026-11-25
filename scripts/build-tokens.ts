@@ -1,6 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildMotionCss } from "./lib/spring-css";
+import { buildTypographyCss } from "./lib/typography-css";
 import { brandColors, radius, zIndex, type ColorPair } from "../system/tokens/token-values";
 
 export type TokenValues = { colors: Record<string, ColorPair>; brand: string };
@@ -45,6 +47,9 @@ async function main() {
   const { colors, brand } = await import("../system/tokens/token-values");
   const out = resolve(fileURLToPath(import.meta.url), "../../system/tokens/semantic.css");
   writeFileSync(out, buildSemanticCss({ colors, brand }));
+  const root = resolve(fileURLToPath(import.meta.url), "../..");
+  writeFileSync(resolve(root, "system/motion/motion.css"), buildMotionCss());
+  writeFileSync(resolve(root, "system/typography/typography.css"), buildTypographyCss());
   console.log(`semantic.css: ${Object.keys(colors).length + Object.keys(brandColors(brand)).length} colour tokens`);
 }
 
