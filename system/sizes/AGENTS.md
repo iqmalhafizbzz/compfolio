@@ -5,8 +5,8 @@ Status: stock
 Two sizes only: `default` and `compact`. `sizes.css` (hand-written) defines `--control`, `--px`, `--item-px`, `--gap`, `--icon` on `:root` and swaps them under `[data-size="compact"]`, only for fine pointers. On touch devices the default size always applies, matching typography.
 
 API (`size-context.tsx`):
-- `<SizeProvider size? defaultSize?>`: controlled with `size`, uncontrolled with `defaultSize`. Renders a `display: contents` div carrying `data-size`, so the CSS variables cascade to children.
-- `useSize()`: `{ variant, control, px, itemPx, gap, icon, type }`. Numbers are the same values as the CSS variables, for JS-side math. `type` is the literal type-class map from `typeClasses`.
+- `<SizeProvider size? defaultSize?>`: controlled with `size`, uncontrolled with `defaultSize`; with neither, it inherits the parent provider's size. Renders a `display: contents` div carrying `data-size`, so the CSS variables cascade to children.
+- `useSize()`: `{ variant, control, px, itemPx, gap, icon, type }`. Numbers are the same values as the CSS variables, for JS-side math, except on touch (`pointer: coarse`): there CSS falls back to the default size while `useSize()` and `data-size` still report compact. `type` is the literal type-class map from `typeClasses`.
 - `useSizeContext()`: `{ size, setSize }`. `setSize` does nothing when the provider is controlled.
 - `useSizeAttr()`: `{ "data-size" }`. Spread it on portalled popups, which sit outside the provider's div.
 - `resolveSize(prop, context)`: prop, then context, then `"default"`. Components with their own `size` prop use this.

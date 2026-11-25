@@ -24,14 +24,16 @@ export function resolveSize(prop?: SizeVariant, context?: SizeVariant): SizeVari
 
 export function SizeProvider({
   size,
-  defaultSize = "default",
+  defaultSize,
   children,
 }: {
   size?: SizeVariant
   defaultSize?: SizeVariant
   children?: React.ReactNode
 }) {
-  const [internal, setInternal] = React.useState<SizeVariant>(defaultSize)
+  const parent = useSizeContext().size
+  // An uncontrolled provider with no defaultSize inherits from its parent.
+  const [internal, setInternal] = React.useState<SizeVariant>(defaultSize ?? parent)
   const resolved = resolveSize(size, internal)
   const setSize = React.useCallback(
     (next: SizeVariant) => {

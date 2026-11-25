@@ -4,7 +4,7 @@
   "status": "stock",
   "description": "Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.",
   "deps": [],
-  "registryDeps": [],
+  "registryDeps": ["typography"],
   "upstream": null,
   "files": [
     { "path": "size-context.tsx", "type": "registry:lib", "target": "lib/size-context.tsx" },

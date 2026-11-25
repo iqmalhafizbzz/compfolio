@@ -4,7 +4,7 @@
   "status": "stock",
   "description": "shadcn hook use-highlighted-code.",
   "deps": [],
-  "registryDeps": [],
+  "registryDeps": ["highlighter"],
   "upstream": {
     "source": "shadcn",
     "version": "055aa6b7837b1808456a24beb4c97a677864aa82",

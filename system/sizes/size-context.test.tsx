@@ -61,6 +61,17 @@ describe("SizeProvider", () => {
     expect(read().control).toBe(36);
   });
 
+  it("inherits the parent size when a nested provider has no size or defaultSize", () => {
+    render(
+      <SizeProvider size="compact">
+        <SizeProvider>
+          <Probe />
+        </SizeProvider>
+      </SizeProvider>,
+    );
+    expect(read().control).toBe(28);
+  });
+
   it("flips data-size when an uncontrolled provider's setSize is called", () => {
     function Toggle() {
       const { size, setSize } = useSizeContext();
