@@ -167,7 +167,7 @@ Three tiers, the only durations allowed anywhere:
 
 Note: slow uses bounce 0, not Fluid's 0.12. That was the user's pick.
 
-- Emitted as `spring.fast|moderate|slow` (Motion) and as CSS custom properties (`--motion-fast-duration`, `--motion-fast-ease` as a `linear()` spring approximation, plus `-exit` variants).
+- Emitted as `spring.fast|moderate|slow` (Motion) and as CSS custom properties (`--spring-fast-duration`, `--spring-fast-ease` (a `linear()` spring approximation) and `--spring-fast-exit-duration`, likewise for moderate and slow).
 - `exitFallbackMs(tier)` = exit duration + 100ms, for deferred unmount timers.
 - Non-spring ease curves (for the rare tween): `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` and `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`. Never ease-in.
 - Root uses `<MotionConfig reducedMotion="user">`, and CSS uses `@media (prefers-reduced-motion)`. Reduced motion keeps opacity and colour fades and drops transform and movement.
