@@ -153,6 +153,32 @@ test.describe("preview tools", () => {
     expect(await h("compact")).toBe(28);
   });
 
+  test("pieces without a size prop render no size matrix", async ({ page }) => {
+    await page.goto("/c/badge");
+    await expect(page.getByRole("heading", { level: 1, name: "Badge" })).toBeVisible();
+    await expect(page.locator("#size-matrix")).toHaveCount(0);
+  });
+
+  test("page title contains the piece title", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page).toHaveTitle(/Button/);
+  });
+
+  test("install block comes before the playground and examples", async ({ page }) => {
+    await page.goto("/c/button");
+    const install = await page.getByText("npx shadcn@latest add @compfolio/button").evaluate((el) => el.getBoundingClientRect().top);
+    const playground = await page.locator("[data-playground]").first().evaluate((el) => el.getBoundingClientRect().top);
+    const example = await page.locator("section[data-example]").first().evaluate((el) => el.getBoundingClientRect().top);
+    expect(install).toBeLessThan(playground);
+    expect(playground).toBeLessThan(example);
+  });
+
+  test("agent rules contain no h2 (headings are demoted)", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.locator("#agent-rules h2")).toHaveCount(1); // only the section's own heading
+    await expect(page.locator("#agent-rules div h2")).toHaveCount(0);
+  });
+
   test("every example shows an a11y badge", async ({ page }) => {
     await page.goto("/c/button");
     const sections = page.locator("section[data-example]");
@@ -330,6 +356,17 @@ test.describe("make it yours", () => {
     await panel.getByRole("button", { name: "Copy tokens" }).click();
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).toBe(":root {\n  --primary: #1e40af;\n  --ring: #1e40af;\n  --primary-foreground: #ffffff;\n}\n");
+  });
+
+  test("Copy install prompt includes the brand override", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/c/button");
+    const panel = page.locator("aside [data-slot='top']");
+    await setBrand(page, "#1e40af");
+    await panel.getByRole("button", { name: "Copy install prompt" }).click();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain("--primary: #1e40af");
+    expect(text).toContain("@compfolio/");
   });
 });
 

@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ApiTable } from "../../../components/api-table";
 import { ExampleBlock } from "../../../components/example-block";
@@ -6,10 +7,20 @@ import { InstallBlock } from "../../../components/install-block";
 import { PieceHeader } from "../../../components/piece-header";
 import { Playground } from "../../../components/playground";
 import { SizeMatrix } from "../../../components/size-matrix";
-import { pieces } from "../../../lib/generated/docs-data";
+import { order, pieces } from "../../../lib/generated/docs-data";
 import { controllable } from "../../../lib/controllable";
 import { props } from "../../../lib/generated/props";
 import { examples } from "../../../lib/examples-index";
+import { demoteHtml } from "../../../lib/headings";
+
+export function generateStaticParams() {
+  return order.map((name) => ({ name }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ name: string }> }): Promise<Metadata> {
+  const { name } = await params;
+  return Object.hasOwn(pieces, name) ? { title: pieces[name].title } : {};
+}
 
 export default async function ComponentPage({ params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
@@ -40,8 +51,8 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
       <a className="text-sm underline" href={`/c/${piece.name}.md`}>
         View as Markdown
       </a>
-      {doc && doc.playground && doc.props.some(controllable) ? <Playground name={piece.name} title={piece.title} doc={doc} /> : null}
       <InstallBlock name={piece.name} title={piece.title} />
+      {doc && doc.playground && doc.props.some(controllable) ? <Playground name={piece.name} title={piece.title} doc={doc} /> : null}
       {piece.examples.map((ex) => {
         const Component = mod[ex.name];
         return (
@@ -50,15 +61,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
           </ExampleBlock>
         );
       })}
-      {piece.layer === "ui" && piece.examples.length > 0 ? (
+      {piece.layer === "ui" && piece.examples.length > 0 && doc?.props.some((p) => p.name === "size") ? (
         <SizeMatrix>{React.createElement(mod[piece.examples[0].name])}</SizeMatrix>
       ) : null}
       {doc ? <ApiTable doc={doc} /> : null}
       <section id="agent-rules" className="flex flex-col gap-2">
         <h2 className="text-lg font-medium">Agent rules</h2>
         <div
-          className="flex flex-col gap-3 text-sm [&_code]:bg-muted [&_code]:rounded [&_code]:px-1 [&_h3]:text-base [&_h3]:font-semibold [&_h2]:font-medium [&_ul]:list-disc [&_ul]:pl-5"
-          dangerouslySetInnerHTML={{ __html: piece.agentsHtml.replace(/<(\/?)h1>/g, "<$1h3>") }}
+          className="flex flex-col gap-3 text-sm [&_code]:bg-muted [&_code]:rounded [&_code]:px-1 [&_h3]:text-base [&_h3]:font-semibold [&_h4]:font-medium [&_ul]:list-disc [&_ul]:pl-5"
+          dangerouslySetInnerHTML={{ __html: demoteHtml(piece.agentsHtml) }}
         />
       </section>
     </main>

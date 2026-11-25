@@ -152,7 +152,7 @@ Status: stock
 
 Imported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.
 
-## Links
+#### Links
 
 - docs: https://ui.shadcn.com/docs/components/base/native-select
 - examples: https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/native-select-example.tsx

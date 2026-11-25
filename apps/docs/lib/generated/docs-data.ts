@@ -2118,7 +2118,7 @@ export const pieces: Record<string, PieceDoc> = {
   },
   "input-otp": {
     "name": "input-otp",
-    "title": "Input Otp",
+    "title": "Input OTP",
     "layer": "ui",
     "status": "stock",
     "description": "Input Otp from shadcn/ui (Base UI).",
@@ -4241,7 +4241,7 @@ export const nav: NavGroup[] = [
       },
       {
         "name": "input-otp",
-        "title": "Input Otp",
+        "title": "Input OTP",
         "status": "stock"
       },
       {

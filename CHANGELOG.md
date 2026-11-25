@@ -1,5 +1,16 @@
 # Changelog
 
+## Phase 2: docs site
+
+- Sidebar and Cmd/Ctrl+K search over every piece.
+- Piece pages with Preview/Code for each example, install block and copy-prompt.
+- Size matrix (default and compact) for pieces with a `size` prop.
+- Accessibility badges on each piece.
+- API table and playground generated from the component source.
+- Make it yours: theme, brand colour, radius and size, remembered across pages, with copyable tokens and an install prompt.
+- Every page also served as Markdown (`/c/<name>.md`), plus `llms.txt` and `llms-full.txt`, generated from the same data.
+- Stock look: no Compfolio-specific styling beyond the Phase 1 tokens.
+
 ## Phase 1: scaffold, shadcn import, System foundations
 
 - pnpm + Turborepo monorepo; `meta.json` schema; `@/` aliases generated from each folder's `files[].target`.

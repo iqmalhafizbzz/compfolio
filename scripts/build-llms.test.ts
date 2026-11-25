@@ -17,6 +17,10 @@ describe("genPieceMd", () => {
     expect(md).toContain("## Agent rules");
     expect(md).toContain("npx shadcn@latest add @compfolio/button");
   });
+  it("demotes agent-rule headings under ## Agent rules", () => {
+    const rules = md.slice(md.indexOf("## Agent rules") + 3);
+    expect(rules).not.toMatch(/^#{1,2} /m);
+  });
   it("includes a props table when props exist", () => {
     expect(md).toContain("## API");
     expect(md).toContain("| variant |");

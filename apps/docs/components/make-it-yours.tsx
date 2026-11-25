@@ -16,6 +16,7 @@ import {
   parseSaved,
   RADIUS_OPTIONS,
   STORAGE_KEY,
+  installPrompt,
   overridesToCss,
   overridesToCssVars,
   type Overrides,
@@ -188,8 +189,9 @@ export function MakeItYours() {
           </ToggleGroup>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <CopyButton text={css} label="Copy tokens" />
+          <CopyButton text={installPrompt(css)} label="Copy install prompt" />
           <Button type="button" variant="outline" size="sm" onClick={reset}>
             Reset all
           </Button>

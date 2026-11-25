@@ -62,3 +62,11 @@ export function parseSaved(raw: string | null): Overrides | null {
     return null;
   }
 }
+
+/** Prompt for an agent: add Compfolio components and apply the current token overrides (or say defaults are used). */
+export function installPrompt(css: string): string {
+  const tokens = css
+    ? `Apply these token overrides in the project's global CSS:\n\n\`\`\`css\n${css.trimEnd()}\n\`\`\``
+    : "Use Compfolio's default tokens (no overrides).";
+  return `Add the Compfolio components I ask for to this project with \`npx shadcn@latest add @compfolio/<name>\` and follow each component's agent rules.\n\n${tokens}`;
+}

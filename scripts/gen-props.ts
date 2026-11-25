@@ -135,14 +135,19 @@ function inheritedFrom(node: TypeNode, file: SourceFile): Inherits | null {
   const arg = node.getTypeArguments()[0];
   if (/ComponentProps$/.test(typeName) && arg && Node.isLiteralTypeNode(arg)) return { kind: "element", name: unquote(arg.getText()) };
   const root = typeName.split(".")[0];
-  const fromBaseUi = file.getImportDeclarations().some((imp) => {
-    if (!imp.getModuleSpecifierValue().startsWith("@base-ui/react/")) return false;
-    const local = [imp.getNamespaceImport()?.getText(), ...imp.getNamedImports().map((n) => n.getAliasNode()?.getText() ?? n.getName())];
-    return local.includes(root);
-  });
-  if (!fromBaseUi) return null;
-  const [first, ...rest] = typeName.split(".").filter((seg) => seg !== "Props");
-  return { kind: "base-ui", name: [first.replace(/Primitive$/, ""), ...rest].join(".") };
+  let imported: string | null = null;
+  for (const imp of file.getImportDeclarations()) {
+    if (!imp.getModuleSpecifierValue().startsWith("@base-ui/react/")) continue;
+    if (imp.getNamespaceImport()?.getText() === root) imported = root;
+    for (const n of imp.getNamedImports()) {
+      if ((n.getAliasNode()?.getText() ?? n.getName()) === root) imported = n.getName();
+    }
+  }
+  if (imported === null) return null;
+  const [, ...rest] = typeName.split(".").filter((seg) => seg !== "Props");
+  // Use the imported Base UI name when it was aliased (`Dialog as SheetPrimitive`); otherwise strip the `Primitive` suffix.
+  const first = imported === root ? root.replace(/Primitive$/, "") : imported;
+  return { kind: "base-ui", name: [first, ...rest].join(".") };
 }
 
 type Collected = { props: PropDoc[]; inherits: Inherits | null };

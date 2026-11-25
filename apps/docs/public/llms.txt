@@ -46,7 +46,7 @@
 - [Hover Card](/c/hover-card.md): Hover Card from shadcn/ui (Base UI).
 - [Input](/c/input.md): Input from shadcn/ui (Base UI).
 - [Input Group](/c/input-group.md): Input Group from shadcn/ui (Base UI).
-- [Input Otp](/c/input-otp.md): Input Otp from shadcn/ui (Base UI).
+- [Input OTP](/c/input-otp.md): Input Otp from shadcn/ui (Base UI).
 - [Item](/c/item.md): Item from shadcn/ui (Base UI).
 - [Kbd](/c/kbd.md): Kbd from shadcn/ui (Base UI).
 - [Label](/c/label.md): Label from shadcn/ui (Base UI).

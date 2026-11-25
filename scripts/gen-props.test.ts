@@ -66,6 +66,16 @@ describe("inheritance kinds and prop forms", () => {
     });
   });
 
+  it("uses the imported Base UI name when aliased (Dialog as SheetPrimitive)", () => {
+    const src = `import * as React from "react"
+import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
+function Sheet({ ...props }: SheetPrimitive.Root.Props) {
+  return <SheetPrimitive.Root {...props} />
+}
+export { Sheet }`;
+    expect(extractComponentProps(src, "sheet.tsx", "Sheet")?.inherits).toEqual({ kind: "base-ui", name: "Dialog.Root" });
+  });
+
   it("a part without a sub-part -> base-ui Button", () => {
     expect(extractComponentProps(read("ui/button/button.tsx"), "b.tsx", "Button")?.inherits).toEqual({ kind: "base-ui", name: "Button" });
   });

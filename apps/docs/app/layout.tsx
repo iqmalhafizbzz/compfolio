@@ -6,18 +6,19 @@ import { RightPanel, RightPanelProvider } from "../components/right-panel";
 import { MobileSidebar, SiteSidebar } from "../components/site-sidebar";
 import { SiteSearch } from "../components/site-search";
 import type { NavSlice } from "../components/nav-slice";
+import { KNOWN_VARS, STORAGE_VERSION } from "../lib/make-it-yours";
 import { nav } from "../lib/generated/docs-data";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Compfolio" };
+export const metadata: Metadata = { title: { default: "Compfolio", template: "%s · Compfolio" } };
 
 /**
  * Runs before first paint, so saved overrides never flash. The panel saves `{ ...overrides, vars }` where `vars` is
  * `overridesToCssVars` precomputed, so this script needs no contrast maths and duplicates only the tiny theme rule
- * (kept in step with `applyTheme` in make-it-yours.tsx). Data without `v: 1` is ignored, only known variables are applied, and with nothing saved the system colour scheme is used so system-theme users don't flash light. Size is restored on hydration instead: the SizeProvider's own
+ * (kept in step with `applyTheme` in make-it-yours.tsx). Data without the current `STORAGE_VERSION` is ignored, only known variables are applied, and with nothing saved the system colour scheme is used so system-theme users don't flash light. Size is restored on hydration instead: the SizeProvider's own
  * wrapper element owns `data-size`, so an attribute on <html> would not reach the content.
  */
-const RESTORE = `try{var r=document.documentElement,s=null;try{s=JSON.parse(localStorage.getItem("compfolio-overrides")||"null")}catch(e){}if(!s||s.v!==1)s=null;var t=s&&(s.theme==="light"||s.theme==="dark")?s.theme:"system";if(s&&s.vars)["--primary","--ring","--primary-foreground","--radius"].forEach(function(k){if(typeof s.vars[k]==="string")r.style.setProperty(k,s.vars[k])});var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light"}catch(e){}`;
+const RESTORE = `try{var r=document.documentElement,s=null;try{s=JSON.parse(localStorage.getItem("compfolio-overrides")||"null")}catch(e){}if(!s||s.v!==${STORAGE_VERSION})s=null;var t=s&&(s.theme==="light"||s.theme==="dark")?s.theme:"system";if(s&&s.vars)${JSON.stringify(KNOWN_VARS)}.forEach(function(k){if(typeof s.vars[k]==="string")r.style.setProperty(k,s.vars[k])});var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Server component: only the slice the client components need crosses the boundary.

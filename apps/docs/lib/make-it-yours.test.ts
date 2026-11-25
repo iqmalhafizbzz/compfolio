@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_OVERRIDES, overridesToCss, parseSaved, overridesToCssVars, type Overrides } from "./make-it-yours";
+import { DEFAULT_OVERRIDES, installPrompt, overridesToCss, parseSaved, overridesToCssVars, type Overrides } from "./make-it-yours";
 
 const base: Overrides = { ...DEFAULT_OVERRIDES };
 
@@ -48,5 +48,17 @@ describe("parseSaved", () => {
   });
   it("drops a radius outside the offered options", () => {
     expect(parseSaved(JSON.stringify({ ...ok, radius: "99px" }))?.radius).toBeNull();
+  });
+});
+
+describe("installPrompt", () => {
+  it("includes the overrides css", () => {
+    const css = overridesToCss({ ...DEFAULT_OVERRIDES, brand: "#ff0000" });
+    const p = installPrompt(css);
+    expect(p).toContain("--primary: #ff0000");
+    expect(p).toContain("@compfolio/");
+  });
+  it("says defaults are used when nothing is overridden", () => {
+    expect(installPrompt("")).toContain("default tokens");
   });
 });

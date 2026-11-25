@@ -1,4 +1,4 @@
-# Input Otp
+# Input OTP
 
 Input Otp from shadcn/ui (Base UI).
 
@@ -10,7 +10,7 @@ Status: stock
 npx shadcn@latest add @compfolio/input-otp
 ```
 
-Prompt: Add the Compfolio Input Otp component (@compfolio/input-otp) to this project and follow its agent rules.
+Prompt: Add the Compfolio Input OTP component (@compfolio/input-otp) to this project and follow its agent rules.
 
 ## Input OTP Simple
 
@@ -291,7 +291,7 @@ Status: stock
 
 Imported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.
 
-## Links
+#### Links
 
 - docs: https://ui.shadcn.com/docs/components/base/input-otp
 - examples: https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/input-otp-example.tsx

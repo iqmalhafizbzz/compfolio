@@ -717,7 +717,7 @@ export const props: Record<string, ComponentDoc | null> = {
     "component": "Sheet",
     "inherits": {
       "kind": "base-ui",
-      "name": "Sheet.Root"
+      "name": "Dialog.Root"
     },
     "playground": true,
     "props": []

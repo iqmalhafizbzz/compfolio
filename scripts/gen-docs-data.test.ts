@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DOCS_DATA_PATH, buildDocsData, genDocsData } from "./gen-docs-data";
+import { DOCS_DATA_PATH, buildDocsData, genDocsData, kebabTitle } from "./gen-docs-data";
 
 let root: string;
 
@@ -50,6 +50,11 @@ describe("buildDocsData", () => {
     expect(pieces["utils"].next).toBe("badge");
     expect(pieces["badge"].prev).toBe("utils");
     expect(pieces["dropdown-menu"].next).toBeNull();
+  });
+
+  it("title-cases kebab names with acronyms", () => {
+    expect(kebabTitle("input-otp")).toBe("Input OTP");
+    expect(kebabTitle("dropdown-menu")).toBe("Dropdown Menu");
   });
 
   it("converts titles", () => {

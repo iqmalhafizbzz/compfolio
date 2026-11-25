@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { demoteMarkdown } from "../apps/docs/lib/headings";
 import { copyPrompt, installCommand } from "../apps/docs/lib/install";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
 import type { PieceDoc } from "../apps/docs/lib/generated/docs-data";
@@ -34,7 +35,7 @@ export function genPieceMd(piece: PieceDoc, doc: ComponentDoc | null): string {
     ...piece.examples.map((ex) => `## ${ex.title}\n\n\`\`\`tsx\n${ex.code.replace(/\n+$/, "")}\n\`\`\``),
   ];
   if (doc) parts.push(apiSection(doc));
-  parts.push(`## Agent rules\n\n${piece.agentsMd.replace(/^# /gm, "### ").trim()}`);
+  parts.push(`## Agent rules\n\n${demoteMarkdown(piece.agentsMd).trim()}`);
   return parts.join("\n\n") + "\n";
 }
 

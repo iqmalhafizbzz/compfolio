@@ -37,11 +37,14 @@ const LAYERS: { layer: Meta["layer"]; label: NavGroup["label"] }[] = [
   { layer: "composite", label: "Composites" },
 ];
 
-/** `dropdown-menu` -> `Dropdown Menu`. */
-const kebabTitle = (name: string) =>
+/** Words that are acronyms in shadcn's own component names. */
+const ACRONYMS: Record<string, string> = { otp: "OTP" };
+
+/** `dropdown-menu` -> `Dropdown Menu`; `input-otp` -> `Input OTP`. */
+export const kebabTitle = (name: string) =>
   name
     .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w) => ACRONYMS[w] ?? w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
 /** `ButtonIconLeft` -> `Button Icon Left`. */
