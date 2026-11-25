@@ -73,32 +73,26 @@
 </div>
 
 <script>
-  const UPDATED = "2026-11-25, resumed: Task 9 started";
+  const UPDATED = "2026-11-25, Phase 1 done; Phase 2 started";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
-    { id: "next", title: "Up next · Phase 1", color: "var(--next)" },
+    { id: "next", title: "Up next", color: "var(--next)" },
     { id: "later", title: "Later phases", color: "var(--later)" },
   ];
   const cards = [
-    { col: "done", title: "Design spec approved", note: "Tokens, sizes, surfaces, borders, motion, agent rules, phases.", tag: "Design" },
-    { col: "done", title: "Phase 1 plan written", note: "9 tasks, import-first order, subagent-driven.", tag: "Planning" },
-    { col: "done", title: "Figma access checked", note: "Read and write work on your two Full-seat teams.", tag: "Setup" },
-    { col: "done", title: "This board", note: "Published as a private page.", tag: "Setup" },
+    { col: "done", title: "Phase 1 · Scaffold, import, System", note: "9 tasks + final review + 1 fix wave. 64 components, tokens, motion, type, sizes, surfaces, style.css, rules. 574 unit / 158 browser checks. Branch phase-1 (not merged).", tag: "Phase 1" },
+    { col: "done", title: "Build log + open questions", note: "docs/build-log.md: decisions taken for you and 4 questions waiting (merge, backdrop token, chart colours, iCloud).", tag: "Phase 1" },
+    { col: "done", title: "Phase 2 plan", note: "Docs site, stock look, 7 tasks.", tag: "Planning" },
 
-    { col: "done", title: "Task 1 · Repo setup", note: "pnpm + Turborepo, meta.json schema, @/ path aliases. 8 tests, review clean.", tag: "Phase 1" },
+    { col: "doing", title: "P2 Task 1 · Docs data generator", note: "Folders → titles, nav, prev/next, example code, agent notes.", tag: "Phase 2" },
+    { col: "next", title: "P2 Task 2 · Shell, sidebar, search", note: "Three columns, nav from folders, ⌘K search.", tag: "Phase 2" },
+    { col: "next", title: "P2 Task 3 · Piece pages", note: "Header, install block, Preview/Code examples, agent rules.", tag: "Phase 2" },
+    { col: "next", title: "P2 Task 4 · Preview tools", note: "Viewport, light+dark side by side, size matrix, a11y badges.", tag: "Phase 2" },
+    { col: "next", title: "P2 Task 5 · Props + Playground", note: "API table and live props from extracted types.", tag: "Phase 2" },
+    { col: "next", title: "P2 Task 6 · Make it yours", note: "Theme, brand, radius, size; persists; copy tokens.", tag: "Phase 2" },
+    { col: "next", title: "P2 Task 7 · .md + llms.txt", note: "Machine-readable pages from the same data.", tag: "Phase 2" },
 
-    { col: "done", title: "Task 2 · Import shadcn components", note: "64 components in ui/, all type-check. One fix round (safer package pins).", tag: "Phase 1" },
-    { col: "done", title: "Task 3 · Bare docs shell", note: "All 68 pieces render in light and dark with no errors (136 browser checks).", tag: "Phase 1" },
-    { col: "done", title: "Task 4 · Tokens", note: "shadcn names, brand on primary + ring, light/dark incl. forced-theme boxes. Two fix rounds.", tag: "Phase 1" },
-    { col: "done", title: "Task 5 · Motion + type scale", note: "Three spring tiers, six type roles, verified in the browser. One fix round.", tag: "Phase 1" },
-    { col: "done", title: "Task 6 · Sizes", note: "default / compact with a toggle in the shell; nested regions follow their parent. Two fix rounds.", tag: "Phase 1" },
-    { col: "done", title: "Task 7 · Surfaces", note: "Relative ladder, Elevated, shadows written once for light/dark. One fix round.", tag: "Phase 1" },
-    { col: "done", title: "Task 8 · style.css", note: "Components styled from our tokens; sidebar tokens, colour guard, dark-variant fix. Two fix rounds.", tag: "Phase 1" },
-    { col: "doing", title: "Task 9 · Rules + structure test", note: "global.md, motion.md, agent notes, folder checks.", tag: "Phase 1" },
-    { col: "next", title: "Your review", note: "Phase 1 stops here for you to check.", tag: "Review" },
-
-    { col: "later", title: "Phase 2 · Docs site", note: "Sidebar, playground, Make it yours, a11y, .md + llms.txt.", tag: "Phase 2" },
     { col: "later", title: "Phase 3 · Checks", note: "Lint rules, token bans, CI, pre-commit.", tag: "Phase 3" },
     { col: "later", title: "Phase 4 · Personalise", note: "Fluid hover, scrollbars, reveal; components onto the System.", tag: "Phase 4" },
     { col: "later", title: "Phase 5 · Registry + MCP", note: "shadcn registry, MCP server, rule overrides.", tag: "Phase 5" },
@@ -131,9 +125,9 @@
     col.appendChild(list);
     board.appendChild(col);
   }
-  const p1 = cards.filter(k => k.tag === "Phase 1");
+  const p1 = cards.filter(k => k.tag === "Phase 2");
   const p1done = p1.filter(k => k.col === "done").length;
-  document.getElementById("pct").textContent = `Phase 1: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("pct").textContent = `Phase 2: ${p1done} of ${p1.length} tasks done`;
   document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
   document.getElementById("updated").textContent = `Updated ${UPDATED}`;
 </script>
