@@ -153,3 +153,10 @@ test.describe("surfaces", () => {
     expect(light).not.toContain("rgba(255, 255, 255, 0.02)");
   });
 });
+
+test("Elevated's shadow-surface class resolves to a box-shadow", async ({ page }) => {
+  await page.goto("/c/surfaces");
+  const shadow = await page.locator("[data-example] [class*='shadow-surface-']").first().evaluate((el) => getComputedStyle(el).boxShadow);
+  expect(shadow).not.toBe("none");
+  expect(shadow).not.toBe("");
+});

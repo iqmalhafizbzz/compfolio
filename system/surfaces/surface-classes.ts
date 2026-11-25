@@ -1,3 +1,5 @@
+import { clampLevel } from "@/lib/surface-context"
+
 // Literal class names, so Tailwind can find every one of them.
 const bg = [
   "bg-surface-1",
@@ -21,7 +23,7 @@ const shadow = [
   "shadow-surface-8",
 ] as const
 
-const index = (level: number) => Math.min(Math.max(Math.round(level), 1), 8) - 1
+const index = (level: number) => clampLevel(level) - 1
 
 /** Background and shadow classes for a surface level; both clamp to 1..8. */
 export function surfaceClasses(bgLevel: number, shadowLevel = bgLevel): string {

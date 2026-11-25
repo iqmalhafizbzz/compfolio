@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { MAX_SURFACE, SurfaceProvider, useSurface } from "@/lib/surface-context"
+import { clampLevel, SurfaceProvider, useSurface } from "@/lib/surface-context"
 import { surfaceClasses } from "@/lib/surface-classes"
 
 type ElevatedProps = React.ComponentProps<"div"> & {
@@ -13,7 +13,7 @@ type ElevatedProps = React.ComponentProps<"div"> & {
 }
 
 export function Elevated({ offset, shadowLevel, className, style, children, ref, ...props }: ElevatedProps) {
-  const level = Math.min(useSurface() + offset, MAX_SURFACE)
+  const level = clampLevel(useSurface() + offset)
   return (
     <div
       ref={ref}

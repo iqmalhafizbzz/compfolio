@@ -56,6 +56,25 @@ describe("Elevated", () => {
     expect(el.style.outline).toBe("1px solid transparent");
     expect(el.className).toContain("p-2");
   });
+  it("keeps the provided level within 1..8 for odd offsets", () => {
+    function Level() {
+      return <output data-testid="lvl">{useSurface()}</output>;
+    }
+    const levelFor = (offset: number) => {
+      const { unmount } = render(
+        <Elevated offset={offset}>
+          <Level />
+        </Elevated>,
+      );
+      const text = screen.getByTestId("lvl").textContent;
+      unmount();
+      return text;
+    };
+    expect(levelFor(0)).toBe("1");
+    expect(levelFor(-5)).toBe("1");
+    expect(levelFor(1.6)).toBe("3");
+    expect(levelFor(Number.NaN)).toBe("1");
+  });
   it("defaults useSurface to 1", () => {
     function Level() {
       return <output data-testid="lvl">{useSurface()}</output>;
@@ -116,14 +135,47 @@ describe("surfaces.css", () => {
     expect(layers("shadow-2-inset")[0]).toBe("inset 0 0 0 1px light-dark(var(--shadow-color), transparent)");
     expect(layers("shadow-3-inset").filter(lightOnly)).toHaveLength(3);
   });
-  it("is declared on the same selector as the theme colours and has no theme-only blocks", () => {
-    expect(css).toMatch(/:root,\s*\.light,\s*\.dark \{/);
-    expect(css).not.toMatch(/\}\s*\.(light|dark)\s*\{/);
+  it("declares every shadow in one :root, .light, .dark rule, with only @theme besides", () => {
+    const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = [...stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim().replace(/\s+/g, " "), m[2]]);
+    expect(rules.map(([sel]) => sel)).toEqual([":root, .light, .dark", "@theme inline"]);
+    expect(rules[0][1]).toContain("--shadow-8:");
+    expect(rules[0][1]).toContain("--shadow-3-inset:");
+    expect(rules[1][1]).not.toContain("--shadow-8:");
+  });
+  // Expected values written out from the design table, independent of the generator.
+  const table: [number, string | null, string, string | null, number][] = [
+    [1, null, "05", null, 0],
+    [2, "03", "05", null, 1],
+    [3, "05", "05", "1f", 2],
+    [4, "05", "0a", "24", 3],
+    [5, "0a", "0a", "29", 4],
+    [6, "0a", "0f", "2e", 5],
+    [7, "0f", "0f", "33", 6],
+    [8, "0f", "0f", "38", 7],
+  ];
+  const darkLayers = (name: string) =>
+    layers(name)
+      .filter((l) => !lightOnly(l))
+      .map((l) => l.replace(/light-dark\(transparent, (#[0-9a-f]+)\)/, "$1"));
+  const expectedDark = (hi: string | null, ring: string, outer: string | null, drops: number) => [
+    ...(hi ? [`inset 0 1px 0 0 #ffffff${hi}`] : []),
+    `inset 0 0 0 1px #ffffff${ring}`,
+    ...(outer ? [`0 0 0 1px #000000${outer}`] : []),
+    ...[1, 3, 6, 12, 24, 48, 96].slice(0, drops).map((o) => `0 ${o}px ${o}px ${-o / 2}px #0000002e`),
+  ];
+  it.each(table)("level %i dark layers match the table", (n, hi, ring, outer, drops) => {
+    expect(darkLayers(`shadow-${n}`)).toEqual(expectedDark(hi, ring, outer, drops));
+    expect(layers(`shadow-${n}`).filter(lightOnly)).toHaveLength(n);
+  });
+  it.each([2, 3])("level %i inset variant keeps the dark layers of its level", (n) => {
+    const [, hi, ring, outer, drops] = table[n - 1];
+    expect(darkLayers(`shadow-${n}-inset`)).toEqual(expectedDark(hi, ring, outer, drops));
   });
   it("exposes shadow-surface-N to Tailwind", () => {
     expect(css).toContain("--shadow-surface-8: var(--shadow-8);");
   });
   it("matches the committed surfaces.css", () => {
-    expect(readFileSync(resolve("system/surfaces/surfaces.css"), "utf8")).toBe(css);
+    expect(readFileSync(resolve(__dirname, "surfaces.css"), "utf8")).toBe(css);
   });
 });
