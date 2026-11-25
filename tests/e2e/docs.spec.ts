@@ -168,4 +168,25 @@ test.describe("preview tools", () => {
     await badge.click();
     await expect(page.getByRole("dialog").getByText("image-alt")).toBeVisible();
   });
+
+  test("toggling a render condition re-runs axe and ends with the same count", async ({ page }) => {
+    await page.goto("/a11y-fixture");
+    const badge = page.locator("[data-a11y-badge]").first();
+    await expect(badge).toHaveText("a11y 1");
+    await page.getByRole("button", { name: "Light + dark" }).click();
+    await expect(badge).toHaveAttribute("data-state", "running");
+    await expect(badge).toHaveText("a11y 1");
+    await page.locator('[data-theme-option="dark"]').click();
+    await expect(badge).toHaveAttribute("data-state", "running");
+    await expect(badge).toHaveText("a11y 1");
+  });
+
+  test("a rejected axe run shows a11y ? with the error, not a pass", async ({ page }) => {
+    await page.addInitScript(() => ((globalThis as { __a11yForceError?: boolean }).__a11yForceError = true));
+    await page.goto("/a11y-fixture");
+    const badge = page.locator("[data-a11y-badge]").first();
+    await expect(badge).toHaveText("a11y ?");
+    await badge.click();
+    await expect(page.getByRole("dialog").getByText("forced axe failure")).toBeVisible();
+  });
 });

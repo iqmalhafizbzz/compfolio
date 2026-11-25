@@ -55,7 +55,7 @@ export function ExampleBlock({
               Light + dark
             </Toggle>
             <div className="ms-auto">
-              <A11yBadge target={preview} />
+              <A11yBadge target={preview} conditions={`${width}|${both}`} />
             </div>
           </div>
           <div ref={preview} className="overflow-x-auto">

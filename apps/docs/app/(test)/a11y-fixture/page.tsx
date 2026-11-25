@@ -3,6 +3,7 @@ import { ExampleBlock } from "../../../components/example-block";
 
 // Test-only route (not in nav or docs-data): renders something axe flags inside the real preview and badge.
 export default function A11yFixture() {
+  // Production builds must not ship a deliberately broken page.
   if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="p-6">
