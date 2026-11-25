@@ -12,7 +12,7 @@ Hooks in style.css: 440. Mapped onto size tokens: 14 (cn-button-size-default, cn
 
 ## Custom variants
 
-- `@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and a `.light` island nested in `.dark` uses the light values.
+- `@custom-variant dark (&:is(.dark, .dark *):not(.dark .light, .dark .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and the nearest theme class wins for one nesting level: a `.light` island nested in `.dark` uses the light values, a `.dark` box in `.light` the dark ones.
 - Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` (overlay backdrops) and `bg-white` (slider thumb) are kept: no shadcn or Fluid token exists for a theme-independent scrim or thumb, and the test guard allow-lists exactly those two.
 - Touch (`@media (pointer: coarse)`): editable fields (`cn-input`, `cn-textarea`, `cn-native-select`, `cn-input-group-input`, `cn-input-group-textarea`, `cn-input-otp-slot`, `cn-command-input`, `cn-questionnaire-input`) are set to a plain 16px at the end of style.css, because the body size (13px) would make iOS zoom on focus. The select and combobox triggers are buttons, not fields, and stay on the body size.
 - Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.

@@ -154,8 +154,8 @@ describe("buildStyleCss", () => {
     expect(code).not.toMatch(/sidebar-(foreground|accent|border|ring|primary)\s*:/);
   });
 
-  it("excludes .light islands from the dark variant", () => {
-    expect(css).toContain("@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *));");
+  it("lets the nearest theme class win for the dark variant", () => {
+    expect(css).toContain("@custom-variant dark (&:is(.dark, .dark *):not(.dark .light, .dark .light *));");
   });
 
   it("maps the control and row hooks onto size tokens", () => {

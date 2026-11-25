@@ -259,4 +259,32 @@ test.describe("style.css", () => {
     expect(bg.dark).not.toBe("rgba(0, 0, 0, 0)"); // dark:bg-input/30 applies on the dark page
     expect(bg.light).toBe("rgba(0, 0, 0, 0)"); // bg-transparent in the .light island
   });
+
+  test("dark: utilities apply inside a .dark box on a light page", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/c/input");
+    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    const bg = await page.evaluate(() => {
+      document.documentElement.classList.add("light"); // an explicitly light page, as apps that set .light have
+      const make = (parent: Element) => {
+        const el = document.createElement("input");
+        el.className = "cn-input";
+        parent.append(el);
+        return el;
+      };
+      const island = document.createElement("div");
+      island.className = "dark";
+      document.body.append(island);
+      const outside = make(document.body);
+      const inside = make(island);
+      const out = { light: getComputedStyle(outside).backgroundColor, dark: getComputedStyle(inside).backgroundColor };
+      outside.remove();
+      island.remove();
+      document.documentElement.classList.remove("light");
+      return out;
+    });
+    expect(bg.light).toBe("rgba(0, 0, 0, 0)");
+    expect(bg.dark).not.toBe("rgba(0, 0, 0, 0)"); // dark:bg-input/30 applies in the .dark box
+  });
 });

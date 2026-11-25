@@ -5,8 +5,8 @@
  * colours resolve through semantic.css via shadcn's token names.
  */
 
-/* `dark:` follows the `.dark` class the docs shell and apps set, not the OS preference alone; a `.light` island inside `.dark` is excluded. */
-@custom-variant dark (&:is(.dark, .dark *):not(.light, .light *));
+/* `dark:` follows the `.dark` class the docs shell and apps set, not the OS preference alone; the nearest theme class wins, so a `.light` island inside `.dark` uses light values and a `.dark` box inside `.light` uses dark values. */
+@custom-variant dark (&:is(.dark, .dark *):not(.dark .light, .dark .light *));
 
 @utility no-scrollbar {
   -ms-overflow-style: none;
