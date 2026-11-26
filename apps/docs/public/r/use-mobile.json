@@ -8,6 +8,10 @@
   "registryDependencies": [
     "@compfolio/compfolio-rules"
   ],
+  "meta": {
+    "layer": "system",
+    "status": "stock"
+  },
   "files": [
     {
       "path": "system/use-mobile/use-mobile.ts",

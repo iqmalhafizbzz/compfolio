@@ -14,6 +14,10 @@
       "registryDependencies": [
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "system/highlighter/highlighter.tsx",
@@ -38,6 +42,10 @@
       "registryDependencies": [
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
       "files": [
         {
           "path": "system/motion/springs.ts",
@@ -66,6 +74,10 @@
         "@compfolio/typography",
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
       "files": [
         {
           "path": "system/sizes/size-context.tsx",
@@ -95,6 +107,10 @@
         "@compfolio/tokens",
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
       "files": [
         {
           "path": "system/surfaces/surface-context.tsx",
@@ -140,6 +156,10 @@
       "registryDependencies": [
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
       "files": [
         {
           "path": "system/tokens/primitives.css",
@@ -182,6 +202,10 @@
       "registryDependencies": [
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
       "files": [
         {
           "path": "system/typography/type-scale.ts",
@@ -210,6 +234,10 @@
         "@compfolio/highlighter",
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "system/use-highlighted-code/use-highlighted-code.ts",
@@ -232,6 +260,10 @@
       "registryDependencies": [
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "system/use-mobile/use-mobile.ts",
@@ -257,6 +289,10 @@
       "registryDependencies": [
         "@compfolio/compfolio-rules"
       ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
       "files": [
         {
           "path": "system/utils/utils.ts",
@@ -284,6 +320,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/accordion/accordion.tsx",
@@ -310,6 +350,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/alert/alert.tsx",
@@ -337,6 +381,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/alert-dialog/alert-dialog.tsx",
@@ -361,6 +409,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/aspect-ratio/aspect-ratio.tsx",
@@ -389,6 +441,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/attachment/attachment.tsx",
@@ -415,6 +471,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/avatar/avatar.tsx",
@@ -442,6 +502,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/badge/badge.tsx",
@@ -469,6 +533,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/breadcrumb/breadcrumb.tsx",
@@ -496,6 +564,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/bubble/bubble.tsx",
@@ -523,6 +595,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/button/button.tsx",
@@ -551,6 +627,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/button-group/button-group.tsx",
@@ -579,6 +659,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/calendar/calendar.tsx",
@@ -603,6 +687,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/card/card.tsx",
@@ -631,6 +719,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/carousel/carousel.tsx",
@@ -658,6 +750,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/chart/chart.tsx",
@@ -685,6 +781,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/checkbox/checkbox.tsx",
@@ -714,6 +814,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/code-block/code-block.tsx",
@@ -739,6 +843,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/collapsible/collapsible.tsx",
@@ -768,6 +876,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/combobox/combobox.tsx",
@@ -797,6 +909,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/command/command.tsx",
@@ -824,6 +940,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/context-menu/context-menu.tsx",
@@ -852,6 +972,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/dialog/dialog.tsx",
@@ -877,6 +1001,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/direction/direction.tsx",
@@ -903,6 +1031,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/drawer/drawer.tsx",
@@ -930,6 +1062,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/dropdown-menu/dropdown-menu.tsx",
@@ -956,6 +1092,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/empty/empty.tsx",
@@ -984,6 +1124,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/field/field.tsx",
@@ -1010,6 +1154,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/hover-card/hover-card.tsx",
@@ -1036,6 +1184,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/input/input.tsx",
@@ -1065,6 +1217,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/input-group/input-group.tsx",
@@ -1092,6 +1248,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/input-otp/input-otp.tsx",
@@ -1120,6 +1280,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/item/item.tsx",
@@ -1144,6 +1308,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/kbd/kbd.tsx",
@@ -1168,6 +1336,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/label/label.tsx",
@@ -1195,6 +1367,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/marker/marker.tsx",
@@ -1223,6 +1399,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/menubar/menubar.tsx",
@@ -1247,6 +1427,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/message/message.tsx",
@@ -1275,6 +1459,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/message-scroller/message-scroller.tsx",
@@ -1301,6 +1489,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/native-select/native-select.tsx",
@@ -1329,6 +1521,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/navigation-menu/navigation-menu.tsx",
@@ -1356,6 +1552,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/pagination/pagination.tsx",
@@ -1382,6 +1582,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/popover/popover.tsx",
@@ -1408,6 +1612,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/progress/progress.tsx",
@@ -1436,6 +1644,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/questionnaire/questionnaire.tsx",
@@ -1462,6 +1674,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/radio-group/radio-group.tsx",
@@ -1488,6 +1704,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/resizable/resizable.tsx",
@@ -1514,6 +1734,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/scroll-area/scroll-area.tsx",
@@ -1541,6 +1765,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/select/select.tsx",
@@ -1567,6 +1795,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/separator/separator.tsx",
@@ -1595,6 +1827,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/sheet/sheet.tsx",
@@ -1630,6 +1866,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/sidebar/sidebar.tsx",
@@ -1654,6 +1894,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/skeleton/skeleton.tsx",
@@ -1680,6 +1924,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/slider/slider.tsx",
@@ -1707,6 +1955,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/sonner/sonner.tsx",
@@ -1733,6 +1985,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/spinner/spinner.tsx",
@@ -1759,6 +2015,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/switch/switch.tsx",
@@ -1783,6 +2043,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/table/table.tsx",
@@ -1810,6 +2074,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/tabs/tabs.tsx",
@@ -1834,6 +2102,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/textarea/textarea.tsx",
@@ -1862,6 +2134,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/toast/toast.tsx",
@@ -1889,6 +2165,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/toggle/toggle.tsx",
@@ -1917,6 +2197,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/toggle-group/toggle-group.tsx",
@@ -1943,6 +2227,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/tooltip/tooltip.tsx",
@@ -1970,6 +2258,10 @@
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
+      "meta": {
+        "layer": "ui",
+        "status": "stock"
+      },
       "files": [
         {
           "path": "ui/trace/trace.tsx",

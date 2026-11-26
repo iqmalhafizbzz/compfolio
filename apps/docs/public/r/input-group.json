@@ -15,6 +15,10 @@
     "@compfolio/compfolio-rules",
     "@compfolio/tokens"
   ],
+  "meta": {
+    "layer": "ui",
+    "status": "stock"
+  },
   "files": [
     {
       "path": "ui/input-group/input-group.tsx",

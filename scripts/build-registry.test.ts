@@ -103,6 +103,12 @@ describe("buildRegistry", () => {
     expect(new Set(deps).size).toBe(deps.length);
   });
 
+  it("every piece carries its layer and status in meta (the MCP consumer source lists from it)", () => {
+    expect((reg.items.get("button") as { meta?: unknown }).meta).toEqual({ layer: "ui", status: "stock" });
+    expect((reg.items.get("utils") as { meta?: unknown }).meta).toEqual({ layer: "system", status: expect.any(String) });
+    expect((reg.items.get("compfolio-rules") as { meta?: unknown }).meta).toBeUndefined();
+  });
+
   it("tokens does not depend on itself; system items skip tokens; rules has no deps", () => {
     expect(reg.items.get("tokens")!.registryDependencies).toEqual(["@compfolio/compfolio-rules"]);
     expect(reg.items.get("utils")!.registryDependencies).not.toContain("@compfolio/tokens");

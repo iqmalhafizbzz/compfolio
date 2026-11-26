@@ -1,4 +1,4 @@
-import { demoteMarkdown } from "../../../apps/docs/lib/headings";
+import { demoteMarkdown } from "./headings";
 import type { RuleLayer } from "./sources/types";
 
 /** Concatenates rule layers in the given order, each under a `## <label> (from <source>)` heading with its own headings nested below it. */

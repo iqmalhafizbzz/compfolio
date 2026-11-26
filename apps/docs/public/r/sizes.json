@@ -9,6 +9,10 @@
     "@compfolio/typography",
     "@compfolio/compfolio-rules"
   ],
+  "meta": {
+    "layer": "system",
+    "status": "personalised"
+  },
   "files": [
     {
       "path": "system/sizes/size-context.tsx",

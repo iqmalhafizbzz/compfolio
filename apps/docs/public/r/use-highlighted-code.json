@@ -9,6 +9,10 @@
     "@compfolio/highlighter",
     "@compfolio/compfolio-rules"
   ],
+  "meta": {
+    "layer": "system",
+    "status": "stock"
+  },
   "files": [
     {
       "path": "system/use-highlighted-code/use-highlighted-code.ts",

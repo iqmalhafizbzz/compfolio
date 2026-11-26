@@ -42,42 +42,45 @@ export function closeNames(query: string, names: string[], limit = 5): string[] 
 }
 
 /** The System pieces `piece` builds on, dependencies first, each once. Every non-system piece also builds on `tokens`. */
-function systemDeps(source: ContentSource, piece: PieceContent): PieceContent[] {
+async function systemDeps(source: ContentSource, piece: PieceContent): Promise<PieceContent[]> {
   const seen = new Set<string>([piece.name]);
   const out: PieceContent[] = [];
-  const visit = (name: string) => {
+  const visit = async (name: string): Promise<void> => {
     if (seen.has(name)) return;
     seen.add(name);
-    const dep = source.piece(name);
-    if (!dep || dep.layer !== "system") return;
-    dep.registryDeps.forEach(visit);
-    out.push(dep);
+    const dep = await source.piece(name);
+    if (!dep) return;
+    // Follow ui -> ui chains too: a ui piece may reach a System piece only through another ui piece.
+    for (const d of dep.registryDeps) await visit(d);
+    if (dep.layer === "system") out.push(dep);
   };
-  piece.registryDeps.forEach(visit);
-  if (piece.layer !== "system") visit("tokens");
+  for (const d of piece.registryDeps) await visit(d);
+  if (piece.layer !== "system") await visit("tokens");
   return out;
 }
 
-function componentText(source: ContentSource, piece: PieceContent): string {
+async function componentText(source: ContentSource, piece: PieceContent): Promise<string> {
   const layers: RuleLayer[] = [
-    ...source.globalRules(),
-    ...systemDeps(source, piece).flatMap((d) => (d.agents ? [{ ...d.agents, label: `System notes: ${d.name}` }] : [])),
+    ...(await source.globalRules()),
+    ...(await systemDeps(source, piece)).flatMap((d) => (d.agents ? [{ ...d.agents, label: `System notes: ${d.name}` }] : [])),
     ...(piece.agents ? [piece.agents] : []),
-    ...source.overrides(piece.name),
+    ...(await source.overrides(piece.name)),
   ];
+  const missing = piece.unavailable ?? "not available from this content source.";
 
   const files = piece.files
     ? piece.files.map((f) => `### ${f.path}\n\n${fenced(f.content, langOf(f.path))}`).join("\n\n")
-    : "Source files are not available from this content source.";
+    : `Source files ${missing}`;
   const examples = piece.examples
     ? piece.examples.length === 0
       ? "None."
       : piece.examples.map((e) => `### ${e.title} (${e.name})\n\n${fenced(e.code, "tsx")}`).join("\n\n")
-    : "Examples are not available from this content source.";
+    : `Examples ${missing}`;
 
   return [
     `# ${piece.name}`,
     `${piece.layer} / ${piece.status}. ${piece.description}`,
+    ...(piece.unavailable ? [`> ${piece.unavailable}`] : []),
     mergeRules(layers),
     `## Meta\n\n${fenced(JSON.stringify(piece.meta, null, 2), "json")}`,
     `## Source files\n\n${files}`,
@@ -102,6 +105,7 @@ function tokensText(doc: TokensDoc, global: RuleLayer[]): string {
   const sections = extractSections(global.map((l) => l.markdown).join("\n"), TOKEN_SECTIONS);
   return [
     "# Tokens",
+    ...(doc.note ? [`> ${doc.note}`] : []),
     "## Semantic colour tokens\n\nUse these, never raw palette steps. `Maps to` names the primitive or surface token each value is built from.",
     ["| Token | Light | Dark | Maps to |", "| --- | --- | --- | --- |", ...colourRows].join("\n"),
     `## Radius\n\n\`--radius\` is ${cell(doc.radius.base)}.`,
@@ -112,10 +116,11 @@ function tokensText(doc: TokensDoc, global: RuleLayer[]): string {
   ].join("\n\n");
 }
 
-function listText(pieces: PieceSummary[]): string {
-  if (pieces.length === 0) return "No components match.";
+function listText(pieces: PieceSummary[], notice: string | null): string {
+  const note = notice ? `> ${notice}\n\n` : "";
+  if (pieces.length === 0) return `${note}No components match.`;
   const rows = pieces.map((p) => `| ${p.name} | ${p.layer} | ${p.status} | ${p.description.replace(/\|/g, "\\|")} |`);
-  return [`${pieces.length} components`, "", "| Name | Layer | Status | Description |", "| --- | --- | --- | --- |", ...rows].join("\n");
+  return [`${note}${pieces.length} components`, "", "| Name | Layer | Status | Description |", "| --- | --- | --- | --- |", ...rows].join("\n");
 }
 
 export function createServer(source: ContentSource): McpServer {
@@ -130,8 +135,8 @@ export function createServer(source: ContentSource): McpServer {
         status: z.enum(["stock", "personalised", "experimental", "deprecated"]).optional().describe("Only pieces with this status."),
       },
     },
-    ({ layer, status }) =>
-      text(listText(source.list().filter((p) => (!layer || p.layer === layer) && (!status || p.status === status)))),
+    async ({ layer, status }) =>
+      text(listText((await source.list()).filter((p) => (!layer || p.layer === layer) && (!status || p.status === status)), (await source.notice?.()) ?? null)),
   );
 
   server.registerTool(
@@ -141,10 +146,10 @@ export function createServer(source: ContentSource): McpServer {
         "Everything needed to use one component: labelled rules (global, motion, System dependencies, the component, your overrides), then meta, source files and examples.",
       inputSchema: { name: z.string().describe("Component name, e.g. button.") },
     },
-    ({ name }) => {
-      const piece = source.piece(name);
-      if (piece) return text(componentText(source, piece));
-      const close = closeNames(name, source.list().map((p) => p.name));
+    async ({ name }) => {
+      const piece = await source.piece(name);
+      if (piece) return text(await componentText(source, piece));
+      const close = closeNames(name, (await source.list()).map((p) => p.name));
       return failure(
         `No component named "${name}".${close.length ? ` Did you mean: ${close.join(", ")}?` : " Use list_components to see every name."}`,
       );
@@ -157,7 +162,7 @@ export function createServer(source: ContentSource): McpServer {
       description: "Semantic colour tokens with light and dark values and the primitive each maps to, radius and z-index, and the rules on what to use when.",
       inputSchema: {},
     },
-    () => text(tokensText(source.tokens(), source.globalRules())),
+    async () => text(tokensText(await source.tokens(), await source.globalRules())),
   );
 
   server.registerTool(
@@ -166,7 +171,7 @@ export function createServer(source: ContentSource): McpServer {
       description: "The library-wide rules (global and motion), merged with your global overrides.",
       inputSchema: {},
     },
-    () => text(mergeRules([...source.globalRules(), ...source.overrides()])),
+    async () => text(mergeRules([...(await source.globalRules()), ...(await source.overrides())])),
   );
 
   return server;

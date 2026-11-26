@@ -193,6 +193,7 @@ export async function buildRegistry(root: string): Promise<Built> {
       description: meta.description,
       dependencies: meta.deps,
       registryDependencies: [...new Set(registryDependencies)].filter((d) => d !== ns(meta.name)),
+      meta: { layer: meta.layer, status: meta.status },
       files,
     } as RegistryItem);
 

@@ -8,6 +8,10 @@
   "registryDependencies": [
     "@compfolio/compfolio-rules"
   ],
+  "meta": {
+    "layer": "system",
+    "status": "personalised"
+  },
   "files": [
     {
       "path": "system/typography/type-scale.ts",

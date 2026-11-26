@@ -21,6 +21,8 @@ export type PieceContent = PieceSummary & {
   files: { path: string; content: string }[] | null;
   /** Examples, or null when this source cannot supply them. */
   examples: PieceExample[] | null;
+  /** Why `files` and `examples` are null, shown in their place. */
+  unavailable?: string;
 };
 
 export type TokenColor = { name: string; light: string; dark: string };
@@ -29,15 +31,21 @@ export type TokensDoc = {
   colors: TokenColor[];
   radius: { base: string; scale: Record<string, number> };
   zIndex: Record<string, number>;
+  /** Where these values came from, when that is not the repo itself. */
+  note?: string;
 };
 
-/** Where the server gets its content: the repo folders, or (later) a consumer project. */
+export type Awaitable<T> = T | Promise<T>;
+
+/** Where the server gets its content: the repo folders, or a consumer project plus the registry. */
 export interface ContentSource {
-  list(): PieceSummary[];
-  piece(name: string): PieceContent | null;
-  /** `rules/global.md` then `rules/motion.md`. */
-  globalRules(): RuleLayer[];
+  list(): Awaitable<PieceSummary[]>;
+  piece(name: string): Awaitable<PieceContent | null>;
+  /** `global` then `motion`. */
+  globalRules(): Awaitable<RuleLayer[]>;
   /** The consumer's overrides: global first, then `<name>` when given. Missing files are skipped. */
-  overrides(name?: string): RuleLayer[];
-  tokens(): TokensDoc;
+  overrides(name?: string): Awaitable<RuleLayer[]>;
+  tokens(): Awaitable<TokensDoc>;
+  /** A caveat about this source as a whole (for example "registry not reachable"), or null. */
+  notice?(): Awaitable<string | null>;
 }
