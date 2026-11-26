@@ -1,8 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { ESLint, type Linter } from "eslint";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { consumerConfig } from "./index";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
@@ -29,7 +28,7 @@ describe("consumerConfig", () => {
     expect(Object.keys(rules).filter((r) => r.startsWith("boundaries/"))).toEqual([]);
     expect(configs.some((c) => c.plugins && "boundaries" in c.plugins)).toBe(false);
     expect(configs.some((c) => c.settings && Object.keys(c.settings).some((k) => k.startsWith("boundaries/")))).toBe(false);
-    expect(configs.some((c) => c.ignores)).toBe(false);
+    expect(configs.some((c) => c.ignores && c.files)).toBe(false);
   });
 
   it("reads shadcn's usual global CSS by default, relative to the project", () => {
@@ -42,18 +41,20 @@ describe("consumerConfig", () => {
   });
 
   it("applies to source files unless told otherwise", () => {
-    expect(configs.every((c) => c.files?.toString().includes("tsx"))).toBe(true);
-    expect(consumerConfig({ files: ["src/**"] }).every((c) => c.files?.toString() === "src/**")).toBe(true);
+    const scoped = (list: Linter.Config[]) => list.filter((c) => !c.ignores);
+    expect(scoped(configs).every((c) => c.files?.toString().includes("tsx"))).toBe(true);
+    expect(scoped(consumerConfig({ files: ["src/**"] })).every((c) => c.files?.toString() === "src/**")).toBe(true);
+  });
+
+  it("ignores the files Compfolio installed unless lintLibrary is set", () => {
+    const ignoring = (list: Linter.Config[]) => list.filter((c) => c.ignores && !c.files && !c.rules);
+    expect(ignoring(configs)).toHaveLength(1);
+    expect(ignoring(consumerConfig({ lintLibrary: true }))).toHaveLength(0);
   });
 });
 
 describe("consumerConfig lints a project", () => {
-  let dir: string;
-  beforeAll(() => {
-    dir = mkdtempSync(join(here, ".tmp-consumer-lint-")) // inside the package so `tailwindcss` resolves from its node_modules;
-    writeFileSync(join(dir, "globals.css"), "@import \"tailwindcss\";\n");
-  });
-  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  const dir = join(here, "fixtures/consumer"); // inside the package so `tailwindcss` resolves from its node_modules
 
   const run = async (extra: Linter.Config[], code: string) => {
     const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: [...consumerConfig({ cwd: dir, entryPoint: "globals.css" }), ...extra] });

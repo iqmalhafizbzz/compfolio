@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, resolve } from "node:path";
-import { posix } from "node:path";
+import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import stylelint from "stylelint";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
@@ -181,7 +180,8 @@ describe("the lint item", () => {
   it("every relative import in a shipped file resolves to another shipped file", () => {
     const targets = new Set(item.files!.map((f) => f.target));
     for (const f of item.files!) {
-      for (const [, spec] of f.content!.matchAll(/\bfrom\s+["'](\.{1,2}\/[^"']+)["']/g)) {
+      for (const [, spec] of f.content!.matchAll(/(?:\bfrom\s+|\bimport\s+|\bimport\(\s*)["'](\.{1,2}\/[^"']+)["']/g)) {
+        expect(spec, `${f.target}: relative imports end in .mjs`).toMatch(/\.mjs$/);
         const resolved = posixJoin(dirname(f.target!), spec);
         expect(targets.has(resolved), `${f.target} imports ${spec}`).toBe(true);
       }
@@ -190,7 +190,7 @@ describe("the lint item", () => {
 
   it("imports no repo-only module and needs no meta.json", () => {
     for (const f of item.files!) {
-      const specs = [...f.content!.matchAll(/(?:\bfrom\s+|\bimport\(|\brequire\()["']([^"']+)["']/g)].map((m) => m[1]);
+      const specs = [...f.content!.matchAll(/(?:\bfrom\s+|\bimport\s+|\bimport\(\s*|\brequire\()["']([^"']+)["']/g)].map((m) => m[1]);
       for (const spec of specs) {
         expect(spec, f.target).not.toMatch(/scripts\/|meta|scope|workspace|@compfolio\/|^\.\.\/\.\./);
         expect(spec.startsWith(".") || spec.startsWith("node:") || /^(?:@[\w-]+\/)?[\w-]+$/.test(spec), `${f.target}: ${spec}`).toBe(true);
@@ -228,18 +228,39 @@ describe("the lint item", () => {
     }
   });
 
-  it("the Stylelint variant keeps the rules and skips the installed styles", async () => {
-    const dir = mkdtempSync(resolve(tmpdir(), "compfolio-lint-css-"));
+  it("ships the list of installed library files, so consumers ignore them", async () => {
+    const f = item.files!.find((x) => x.target === ".compfolio/library/lint/library-files.mjs")!;
+    const dir = mkdtempSync(resolve(tmpdir(), "compfolio-lint-lib-"));
+    try {
+      writeFileSync(resolve(dir, "library-files.mjs"), f.content!);
+      const { libraryFiles } = (await import(pathToFileURL(resolve(dir, "library-files.mjs")).href)) as { libraryFiles: string[] };
+      const targets = new Set<string>();
+      for (const other of reg.items.values()) for (const t of other.files ?? []) if (t.target && !t.target.startsWith(".compfolio/")) targets.add(t.target);
+      expect(libraryFiles).toEqual([...targets].sort());
+      expect(libraryFiles).toEqual(expect.arrayContaining(["components/ui/button.tsx", "lib/utils.ts", "styles/semantic.css"]));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("the Stylelint variant, extended exactly as the README says, keeps the rules and skips the installed styles", async () => {
+    const dir = realpathSync(mkdtempSync(resolve(tmpdir(), "compfolio-lint-css-")));
     try {
       for (const f of item.files!) {
         mkdirSync(dirname(resolve(dir, f.target!)), { recursive: true });
         writeFileSync(resolve(dir, f.target!), f.content!);
       }
-      const { default: config } = await import(pathToFileURL(resolve(dir, ".compfolio/library/lint/stylelint.consumer.mjs")).href);
+      const readme = reg.items.get("compfolio-rules")!.files!.find((x) => x.target === ".compfolio/README.md")!.content!;
+      const config = readme.match(/```js\n(export default \{\n {2}extends:[\s\S]*?)```/)![1];
+      writeFileSync(resolve(dir, "stylelint.config.mjs"), config);
       const css = "a { color: #fff; }";
-      const lint = async (file: string) => (await stylelint.lint({ code: css, codeFilename: resolve(dir, file), config, configBasedir: dir })).results[0];
+      const lint = async (file: string) => {
+        mkdirSync(dirname(resolve(dir, file)), { recursive: true });
+        writeFileSync(resolve(dir, file), css);
+        return (await stylelint.lint({ files: file, cwd: dir })).results[0] ?? { ignored: true, warnings: [] };
+      };
       expect((await lint("app/globals.css")).warnings).toHaveLength(1);
-      expect((await lint("styles/semantic.css")).ignored).toBe(true);
+      for (const f of ["styles/semantic.css", "styles/primitives.css", "styles/style.css"]) expect((await lint(f)).ignored, f).toBe(true);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

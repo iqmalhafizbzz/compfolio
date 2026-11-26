@@ -65,7 +65,7 @@ Add an import for each other \`styles/*.css\` file that was installed.
 
 ## Lint
 
-Installing \`@compfolio/lint\` writes the lint config to \`.compfolio/library/lint/\` (Compfolio overwrites it on update). It checks your own files for the class rules, the motion rule and accessibility, all as errors.
+You need \`eslint\` 9, \`typescript\`, \`stylelint\` and \`tailwindcss\` installed in your project (the lint config uses them as peers). Installing \`@compfolio/lint\` writes the lint config to \`.compfolio/library/lint/\` (Compfolio overwrites it on update). It checks your own files for the class rules, the motion rule and accessibility, all as errors.
 
 Add it to your \`eslint.config.mjs\`, after your own entries:
 
@@ -78,7 +78,7 @@ export default [
 ];
 \`\`\`
 
-\`consumerConfig()\` reads your theme from \`app/globals.css\`. If your global CSS file is somewhere else, pass it: \`consumerConfig({ entryPoint: "src/styles/globals.css" })\`.
+\`consumerConfig()\` skips the files Compfolio installed (they are Compfolio's and overwritten on update); pass \`consumerConfig({ lintLibrary: true })\` to lint them too. It reads your theme from \`app/globals.css\`. If your global CSS file is somewhere else, pass it: \`consumerConfig({ entryPoint: "src/styles/globals.css" })\`.
 
 Turn a rule down or off in your own config, in an entry after the spread. This is yours, so an update never touches it:
 
@@ -189,18 +189,48 @@ const posix = (p: string) => p.split(sep).join("/");
 const ns = (name: string) => `${NAMESPACE}/${name}`;
 
 const LINT_DIR = "packages/lint";
-/** Files of `@compfolio/lint` a consumer needs at runtime, as source path (relative to packages/lint) -> shipped name. */
-const LINT_FILES = ["consumer.ts", "tailwind.ts", "class-rules.ts", "rules/motion.ts", "stylelint.config.js", "stylelint.consumer.js"];
+/** Files of `@compfolio/lint` a consumer needs at runtime (relative to packages/lint). */
+const LINT_FILES = ["consumer.ts", "tailwind.ts", "class-rules.ts", "rules/motion.ts", "library-files.ts", "stylelint.config.js", "stylelint.consumer.js"];
 /** Plain `.mjs` loads under any Node and any project `type`, so the consumer's config needs no TypeScript loader. */
 const lintTarget = (file: string) => `${LIBRARY}/lint/${file.replace(/\.[tj]s$/, ".mjs")}`;
-const toMjs = (file: string, source: string) => {
-  const js = file.endsWith(".ts") ? stripTypeScriptTypes(source, { mode: "transform" }) : source;
-  return js.replace(/(\bfrom\s+)(["'])(\.{1,2}\/[^"']+?)(?:\.[tj]s)?\2/g, "$1$2$3.mjs$2");
-};
+
+/** `stripTypeScriptTypes` is experimental and warns once per process; drop only that warning, only around this call. */
+function stripTypes(source: string): string {
+  const emit = process.emitWarning;
+  process.emitWarning = ((warning: string | Error, ...rest: unknown[]) => {
+    const message = typeof warning === "string" ? warning : warning.message;
+    if (message.startsWith("stripTypeScriptTypes")) return;
+    return (emit as (...a: unknown[]) => void).call(process, warning, ...rest);
+  }) as typeof process.emitWarning;
+  try {
+    return stripTypeScriptTypes(source, { mode: "strip" }).replace(/[ \t]+$/gm, "");
+  } finally {
+    process.emitWarning = emit;
+  }
+}
+
+/** Relative specifiers in `from "./x"`, `import "./x"` and `import("./x")` get `.mjs` (an existing `.ts`/`.js`/`.mjs` is replaced, never doubled). */
+const RELATIVE_IMPORT = /(\bfrom\s+|\bimport\s+|\bimport\(\s*)(["'])(\.{1,2}\/[^"']+?)(?:\.(?:[tj]s|mjs))?\2/g;
+const toMjs = (file: string, source: string) => (file.endsWith(".ts") ? stripTypes(source) : source).replace(RELATIVE_IMPORT, "$1$2$3.mjs$2");
+
+/**
+ * Every path an install of Compfolio pieces writes outside `.compfolio/` (each item's `files[].target`).
+ * Those files are library-owned and overwritten on update, so the consumer config ignores them by default.
+ */
+function libraryTargets(items: Map<string, RegistryItem>): string[] {
+  const targets = new Set<string>();
+  for (const item of items.values()) for (const f of item.files ?? []) if (f.target && !f.target.startsWith(".compfolio/")) targets.add(f.target);
+  return [...targets].sort();
+}
+
 /** `@compfolio/lint`: the consumer lint entry, shipped as plain JS with only the npm packages it imports as dependencies. */
-function lintItem(root: string): RegistryItem {
+function lintItem(root: string, items: Map<string, RegistryItem>): RegistryItem {
   const pkg = JSON.parse(readFileSync(resolve(root, LINT_DIR, "package.json"), "utf8")).dependencies as Record<string, string>;
-  const dependencies = ["eslint-plugin-better-tailwindcss", "eslint-plugin-jsx-a11y", "typescript-eslint"].map((name) => `${name}@^${pkg[name]}`);
+  const dependencies = ["eslint-plugin-better-tailwindcss", "eslint-plugin-jsx-a11y", "typescript-eslint"].map((name) => {
+    if (!/^\d+\.\d+\.\d+$/.test(pkg[name] ?? "")) throw new Error(`${name} must be pinned to an exact version in packages/lint/package.json, got ${pkg[name]}`);
+    return `${name}@^${pkg[name]}`;
+  });
+  const libraryFiles = `// Generated by scripts/build-registry.ts: every file an install of Compfolio pieces writes. consumerConfig() ignores them.\nexport const libraryFiles = ${JSON.stringify(libraryTargets(items), null, 2)};\n`;
   return {
     $schema: ITEM_SCHEMA,
     name: LINT_ITEM,
@@ -213,7 +243,7 @@ function lintItem(root: string): RegistryItem {
       path: `${LINT_DIR}/${file}`,
       type: "registry:file" as const,
       target: lintTarget(file),
-      content: toMjs(file, readFileSync(resolve(root, LINT_DIR, file), "utf8")),
+      content: file === "library-files.ts" ? libraryFiles : toMjs(file, readFileSync(resolve(root, LINT_DIR, file), "utf8")),
     })),
   } as RegistryItem;
 }
@@ -291,7 +321,7 @@ export async function buildRegistry(root: string): Promise<Built> {
     ],
   } as RegistryItem);
 
-  items.set(LINT_ITEM, lintItem(root));
+  items.set(LINT_ITEM, lintItem(root, items));
 
   const index = {
     $schema: INDEX_SCHEMA,

@@ -2333,6 +2333,11 @@
           "target": ".compfolio/library/lint/rules/motion.mjs"
         },
         {
+          "path": "packages/lint/library-files.ts",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/library-files.mjs"
+        },
+        {
           "path": "packages/lint/stylelint.config.js",
           "type": "registry:file",
           "target": ".compfolio/library/lint/stylelint.config.mjs"

@@ -2,7 +2,7 @@
 // Needs the network (the CLI installs npm deps into a temp project). Not part of `pnpm test` or `pnpm check`.
 // The fixture's package.json declares next/react but they are never installed; only the CLI's own npm deps are.
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -216,6 +216,23 @@ async function lintRoundTrip(project: string, publicDir: string) {
   };
   const before = await eslint();
   check("consumer ESLint reports the palette colour class as an error", before.some((m) => m.ruleId === RULE && m.severity === 2), JSON.stringify(before));
+
+  const real = realpathSync(project) + sep; // tools print real paths (macOS /var -> /private/var)
+  // The installed pieces are library-owned: `eslint .` right after install reports only the consumer's own file.
+  const whole = JSON.parse(await exec("node", ["node_modules/eslint/bin/eslint.js", "--format", "json", "."], project)) as { filePath: string; errorCount: number }[];
+  const failing = whole.filter((r) => r.errorCount > 0).map((r) => r.filePath.slice(real.length));
+  check("eslint . errors only in the consumer's own planted file", failing.length === 1 && failing[0] === "components/card.tsx", failing.join(", "));
+  const linted = new Set(whole.map((r) => r.filePath.slice(real.length)));
+  check("installed library files are not linted", !linted.has("components/ui/button.tsx") && !linted.has("lib/utils.ts") && ![...linted].some((f) => f.startsWith(".compfolio/")), [...linted].join(", "));
+
+  // Stylelint, extended as the README says: a planted raw colour is reported, the installed styles/*.css are not.
+  await exec("npm", ["install", "--no-audit", "--no-fund", "stylelint@18.1.0"], project);
+  writeFileSync(join(project, "stylelint.config.mjs"), 'export default {\n  extends: ["./.compfolio/library/lint/stylelint.consumer.mjs"],\n};\n');
+  writeFileSync(join(project, "app/mine.css"), "a { color: #ff0000; }\n");
+  const css = JSON.parse(await exec("node", ["node_modules/stylelint/bin/stylelint.mjs", "--formatter", "json", "app/*.css", "styles/*.css"], project).then((o) => o.slice(o.indexOf("[")) || "[]")) as { source: string; ignored?: boolean; warnings: { rule: string }[] }[];
+  const cssHits = css.filter((r) => r.warnings.length).map((r) => r.source.slice(real.length));
+  check("consumer Stylelint reports a raw colour in the consumer's own CSS", cssHits.includes("app/mine.css"), JSON.stringify(css));
+  check("consumer Stylelint skips the installed styles/*.css", css.filter((r) => r.source.includes("/styles/")).every((r) => r.ignored && !r.warnings.length), JSON.stringify(css.map((r) => r.source)));
 
   // Turn the rule off in the consumer's config, after the spread.
   const mine = `${importLine}\n\nexport default [\n  ...consumerConfig(),\n  { rules: { "${RULE}": "off" } },\n];\n`;
