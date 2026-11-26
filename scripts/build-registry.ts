@@ -10,7 +10,7 @@ import { listPieceDirs, readMeta } from "./lib/meta";
 export const REGISTRY_DIR = "apps/docs/public/r";
 export const NAMESPACE = "@compfolio";
 export const RULES_ITEM = "compfolio-rules";
-const HOMEPAGE = "http://localhost:3100";
+const HOMEPAGE = "http://localhost:3000";
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const INDEX_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
 const LIBRARY = ".compfolio/library";

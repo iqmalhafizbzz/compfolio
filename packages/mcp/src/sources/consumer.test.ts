@@ -180,3 +180,47 @@ describe("consumer source with the registry down", () => {
     expect(text).toContain("not reachable");
   });
 });
+
+describe("consumer source guards", () => {
+  const serveRaw = (handler: Parameters<typeof createHttp>[1]) =>
+    new Promise<Server>((ok) => {
+      const server = createHttp(handler);
+      server.listen(0, "127.0.0.1", () => ok(server));
+    });
+  const urlOf = (s: Server) => `http://127.0.0.1:${(s.address() as AddressInfo).port}`;
+
+  it("treats a 200 with the wrong shape (another server on the port) as unreachable", async () => {
+    const other = await serveRaw((_req, res) => void res.writeHead(200, { "content-type": "application/json" }).end("{}"));
+    try {
+      const call = await connect(urlOf(other));
+      const list = await call("list_components");
+      expect(list.isError).toBe(false);
+      expect(list.text).toContain("not reachable");
+      const piece = await call("get_component", { name: "button" });
+      expect(piece.isError).toBe(false);
+      expect(piece.text).toContain("PIECE-BUTTON-MARK");
+      expect(piece.text).toContain("Source and examples unavailable");
+    } finally {
+      await stop(other);
+    }
+  });
+
+  it("a server that accepts but never answers times out and still returns rules plus the note", async () => {
+    const hung = await serveRaw(() => {});
+    try {
+      const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+      await createServer(createConsumerSource({ cwd: project, registry: urlOf(hung), timeoutMs: 150 })).connect(serverSide);
+      const client = new Client({ name: "test", version: "0.0.0" });
+      await client.connect(clientSide);
+      const started = Date.now();
+      const res = await client.callTool({ name: "get_component", arguments: { name: "button" } });
+      const text = (res.content as { text: string }[])[0].text;
+      expect(Date.now() - started).toBeLessThan(2000);
+      expect(text).toContain("PIECE-BUTTON-MARK");
+      expect(text).toContain("Source and examples unavailable: registry at");
+    } finally {
+      hung.closeAllConnections();
+      await stop(hung);
+    }
+  });
+});

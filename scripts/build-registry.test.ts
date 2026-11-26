@@ -103,6 +103,10 @@ describe("buildRegistry", () => {
     expect(new Set(deps).size).toBe(deps.length);
   });
 
+  it("the index homepage is the docs dev server", () => {
+    expect(reg.index.homepage).toBe("http://localhost:3000");
+  });
+
   it("every piece carries its layer and status in meta (the MCP consumer source lists from it)", () => {
     expect((reg.items.get("button") as { meta?: unknown }).meta).toEqual({ layer: "ui", status: "stock" });
     expect((reg.items.get("utils") as { meta?: unknown }).meta).toEqual({ layer: "system", status: expect.any(String) });

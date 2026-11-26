@@ -28,7 +28,7 @@ An MCP server that gives an agent what it needs to use Compfolio components corr
 
 If the registry is not reachable (it times out after 3 seconds), the rules still come back. `get_component` then says `Source and examples unavailable: registry at <url> not reachable`, `list_components` lists the pieces found in `.compfolio/library/` with a notice, and `get_tokens` falls back to the project's installed `styles/semantic.css` when there is one.
 
-Picking the source: `--source repo|consumer` wins. Without it, the server uses repo mode when the working directory is inside the Compfolio repo, and consumer mode when the working directory has a `.compfolio/` folder. Otherwise it exits with a message saying how to choose.
+Picking the source: `--source repo|consumer` wins. Without it, the server uses repo mode when the working directory is inside the Compfolio repo, and consumer mode when the working directory has a `.compfolio/` folder. Otherwise it exits with a message saying how to choose. A consumer project nested inside the Compfolio checkout (for example `fixtures/consumer`) counts as inside the repo, so it needs `--source consumer` explicitly.
 
 | Option | Meaning | Default |
 | --- | --- | --- |

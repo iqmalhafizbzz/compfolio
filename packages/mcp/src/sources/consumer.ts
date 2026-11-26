@@ -23,6 +23,10 @@ type RegistryItem = {
   files?: RegistryFile[];
 };
 
+const isItem = (value: unknown) => {
+  const v = value as { name?: unknown; files?: unknown } | null;
+  return typeof v?.name === "string" && (v.files === undefined || Array.isArray(v.files));
+};
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
 const RULES_ITEM = "compfolio-rules";
 const LAYER_BY_TYPE: Record<string, Layer> = { "registry:ui": "ui", "registry:block": "composite", "registry:lib": "system" };
@@ -71,7 +75,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
   const cache = new Map<string, Promise<unknown>>();
 
   /** GET `<registry>/r/<file>`: the parsed JSON, "missing" on 404, "unreachable" on any other failure. Successes are cached; failures are retried. */
-  function fetchJson<T>(file: string): Promise<T | "missing" | "unreachable"> {
+  function fetchJson<T>(file: string, valid: (value: unknown) => boolean): Promise<T | "missing" | "unreachable"> {
     const hit = cache.get(file);
     if (hit) return hit as Promise<T | "missing">;
     const request = (async () => {
@@ -79,7 +83,9 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
         const res = await fetch(`${base}/r/${file}`, { signal: AbortSignal.timeout(timeoutMs) });
         if (res.status === 404) return "missing" as const;
         if (!res.ok) return "unreachable" as const;
-        return (await res.json()) as T;
+        const data = await res.json();
+        // A 200 with the wrong shape (some other server on the port) counts as unreachable.
+        return valid(data) ? (data as T) : ("unreachable" as const);
       } catch {
         return "unreachable" as const;
       }
@@ -95,7 +101,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
     return existsSync(abs) ? [{ label, source: rel, markdown: readFileSync(abs, "utf8") }] : [];
   };
 
-  const index = () => fetchJson<{ items: RegistryItem[] }>("registry.json");
+  const index = () => fetchJson<{ items: RegistryItem[] }>("registry.json", (v) => Array.isArray((v as { items?: unknown } | null)?.items));
   const localNames = () =>
     existsSync(library)
       ? readdirSync(library)
@@ -138,7 +144,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
     async piece(name): Promise<PieceContent | null> {
       if (!(await known(name))) return null;
       const agents = readLayer(`Component rules: ${name}`, `.compfolio/library/${name}.md`)[0] ?? null;
-      const item = await fetchJson<RegistryItem>(`${name}.json`);
+      const item = await fetchJson<RegistryItem>(`${name}.json`, isItem);
       if (typeof item === "string") {
         return {
           name,
@@ -155,7 +161,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
       }
       const rulesTarget = `.compfolio/library/${name}.md`;
       const files = (item.files ?? []).filter((f) => f.target !== rulesTarget);
-      const examples = await fetchJson<{ examples: PieceExample[] }>(`${name}.examples.json`);
+      const examples = await fetchJson<{ examples: PieceExample[] }>(`${name}.examples.json`, (v) => Array.isArray((v as { examples?: unknown } | null)?.examples));
       return {
         ...summary(item),
         registryDeps: (item.registryDependencies ?? []).filter((d) => d.startsWith("@compfolio/")).map((d) => d.slice("@compfolio/".length)).filter((d) => d !== RULES_ITEM),
@@ -186,7 +192,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
     },
 
     async tokens(): Promise<TokensDoc> {
-      const item = await fetchJson<RegistryItem>("tokens.json");
+      const item = await fetchJson<RegistryItem>("tokens.json", isItem);
       const fromRegistry = typeof item === "string" ? undefined : item.files?.find((f) => f.target === "styles/semantic.css")?.content;
       if (fromRegistry) {
         return { ...parseSemanticCss(fromRegistry), note: `Values parsed from the registry's tokens item (styles/semantic.css at ${base}).` };
