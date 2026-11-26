@@ -78,11 +78,25 @@
 **Files:** Create `packages/mcp/src/sources/consumer.ts` (+ test), `packages/mcp/README.md`; modify `src/index.ts` (mode selection: repo when run inside the Compfolio repo, consumer when `.compfolio/` exists in cwd, or `--source repo|consumer` and `--registry <url>` flags).
 
 - Consumer source: rules from `.compfolio/library/*.md` + `.compfolio/overrides/*.md`; source files and examples fetched from `<registry>/r/<name>.json` and `<name>.examples.json`; `list_components` from `<registry>/r/registry.json`; when the registry is unreachable, rules still return and the result states that source/examples are unavailable (no crash).
+- Docs install block (added 2026-11-26): the piece page's install block still says "The registry goes live in Phase 5" and shows a bare `npx shadcn@latest add @compfolio/<name>`. Replace the note with the one-time `components.json` `registries` entry the command needs (pointing at the docs server), keep Copy command / Copy prompt working, and update the e2e/unit tests that assert the old text.
 - README: what the server does, the four tools, how to register it with Claude Code (`claude mcp add compfolio -- pnpm --dir <repo> mcp` for repo mode; consumer mode with `--source consumer --registry http://localhost:3100`), and how overrides layer.
 
 - [ ] **Step 1: Failing tests** — consumer source over a temp project (library + overrides files) and a local static server serving `apps/docs/public`: `get_component("button")` merges library global → library button → overrides with labels and includes source from the registry; with the server stopped, the same call returns rules plus an "unavailable" note.
 - [ ] **Step 2–4:** FAIL → implement → PASS; `pnpm check`; run `pnpm test:consumer` once more.
 - [ ] **Step 5:** Commit `feat(mcp): consumer content source and setup docs`.
+
+### Task 5: Lint config for consumer projects (added 2026-11-26, spec §7.2)
+
+**Files:** modify `packages/lint/index.ts` (+ tests), `scripts/build-registry.ts` (+ tests), `scripts/consumer-test.ts`, `packages/lint/README.md`.
+
+- Spec §7.2: "The lint config ships the same way, and consumers extend it and turn rules down or off in their own config." `compfolioConfig(root)` is built around this repo (layers, `meta.json` status), which a consumer doesn't have.
+- Add a consumer entry to the lint package (e.g. `consumerConfig()`): the class rules, the motion rule and accessibility for the consumer's own files, strict, with no layer/status logic; plus the Stylelint config. Name it after what exists in the package; no invented token names.
+- Ship it as a registry item named after its package, `lint` (`@compfolio/lint`), installing its files under `.compfolio/library/lint/` (library-owned, overwritten on update) with its npm deps; the `.compfolio/README.md` (compfolio-rules) gains the lines to add to the consumer's `eslint.config.*` / Stylelint config and how to turn a rule down or off there (mirroring overrides).
+- Consumer test: install `@compfolio/lint`, wire it into the fixture's ESLint config, plant one violation (e.g. a raw palette colour class) and assert ESLint reports it; turn that rule off in the consumer config and assert it no longer reports; re-install with `--overwrite` and assert the consumer's config file is untouched.
+
+- [ ] **Step 1:** failing tests (lint package unit test for the consumer entry; registry test for the `lint` item; consumer-test assertions).
+- [ ] **Step 2–4:** implement → PASS; `pnpm check`; `pnpm test:consumer`.
+- [ ] **Step 5:** Commit `feat(lint): ship the lint config to consumer projects`.
 
 ---
 
@@ -91,4 +105,5 @@
 - `pnpm check` passes; `pnpm test:consumer` passes (network allowed for npm deps).
 - The registry installs pieces with their dependencies and rule files; overrides survive updates.
 - The MCP server answers the four tools in repo and consumer modes; setup is documented, not applied to the user's config.
+- Consumer projects can install the lint config, extend it and turn rules down without updates overwriting their choices.
 - Deferred: `check_component(code)` (spec "later"), HTTP transport, public hosting.
