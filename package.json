@@ -25,6 +25,7 @@
     "lint:css": "stylelint \"**/*.css\"",
     "lint:report": "tsx scripts/lint-report.ts",
     "check": "tsx scripts/check.ts",
+    "mcp": "tsx packages/mcp/src/index.ts",
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
