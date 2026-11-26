@@ -68,6 +68,7 @@ Add an import for each other \`styles/*.css\` file that was installed.
  * registry build does). Hooks listed here have no style rule to resolve and are stripped by the CLI anyway.
  */
 export const HOOK_ALLOW_LIST: Record<string, string[]> = {
+  "empty rule in style.css (no declarations), so there is nothing to bake; the CLI strips the class": ["cn-code-block-copy-button"],
   "marker hook with no rule in style.css (shadcn's own Vega style has none either), so there is nothing to bake and the CLI's strip loses no styling": [
   "cn-accordion",
   "cn-accordion-trigger-icon",
@@ -83,7 +84,6 @@ export const HOOK_ALLOW_LIST: Record<string, string[]> = {
   "cn-card-action",
   "cn-chart",
   "cn-code-block-code",
-  "cn-code-block-copy-button",
   "cn-code-block-line-variant-default",
   "cn-combobox-chip-indicator-icon",
   "cn-combobox-chip-input",
@@ -140,6 +140,7 @@ export const HOOK_ALLOW_LIST: Record<string, string[]> = {
 export const KEPT_MARKERS = new Set(["cn-font-heading"]);
 /** The CLI's own rule for what it strips. */
 export const HOOK_PATTERN = /\bcn-[a-z-]+\b/g;
+const STRING_LITERAL = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 export const hooksIn = (code: string) => [...new Set(code.match(HOOK_PATTERN) ?? [])].filter((h) => !KEPT_MARKERS.has(h));
 
 const posix = (p: string) => p.split(sep).join("/");
@@ -153,11 +154,14 @@ export async function buildRegistry(root: string): Promise<Built> {
     if (hooksIn(code).length === 0) return code;
     // transformStyle resolves className/cva/cn() strings; the second pass covers the forms it skips
     // (containerClassName, classNames objects, nested ternaries, the kept menu marker).
-    return (await transformStyle(code, { styleMap })).replace(HOOK_PATTERN, (hook) => {
-      if (KEPT_MARKERS.has(hook) || !(hook in styleMap)) return hook;
-      if (/["'`\\]/.test(styleMap[hook])) throw new Error(`cannot inline ${hook}: its utilities contain a quote`);
-      return styleMap[hook];
-    });
+    // Only string literals are rewritten, so comments and identifiers are never touched.
+    return (await transformStyle(code, { styleMap })).replace(STRING_LITERAL, (literal) =>
+      literal.replace(HOOK_PATTERN, (hook) => {
+        if (KEPT_MARKERS.has(hook) || !(hook in styleMap)) return hook;
+        if (/["'`\\]/.test(styleMap[hook])) throw new Error(`cannot inline ${hook}: its utilities contain a quote`);
+        return styleMap[hook];
+      }),
+    );
   };
   const docs = buildDocsData(root);
   const items = new Map<string, RegistryItem>();

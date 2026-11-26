@@ -10,6 +10,47 @@ import { HOOK_ALLOW_LIST, REGISTRY_DIR, buildRegistry, hooksIn, registryOutputs 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
 const reg = await buildRegistry(repo);
 
+describe("style.css rule shape", () => {
+  /** Hook rules that are intentionally empty. */
+  const EMPTY_RULES = new Set([".cn-code-block-copy-button"]);
+  const css = readFileSync(resolve(repo, "system/tokens/style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+
+  // Top-level statements: `prelude { body }` or `prelude;`. Nested braces stay inside the body.
+  function statements(src: string) {
+    const out: { prelude: string; body: string }[] = [];
+    let depth = 0;
+    let start = 0;
+    let bodyStart = -1;
+    for (let i = 0; i < src.length; i++) {
+      if (src[i] === "{") {
+        if (depth++ === 0) bodyStart = i;
+      } else if (src[i] === "}" && --depth === 0) {
+        out.push({ prelude: src.slice(start, bodyStart).trim(), body: src.slice(bodyStart + 1, i) });
+        start = i + 1;
+      } else if (src[i] === ";" && depth === 0) start = i + 1;
+    }
+    return out;
+  }
+
+  it("every rule touching a .cn- class is a bare single-class rule made only of @apply", () => {
+    const problems: string[] = [];
+    let hookRules = 0;
+    for (const { prelude, body } of statements(css)) {
+      if (!`${prelude}${body}`.includes(".cn-")) continue;
+      hookRules++;
+      if (!/^\.cn-[a-z0-9-]+$/.test(prelude)) problems.push(`selector: ${prelude.replace(/\s+/g, " ")}`);
+      else if (body.includes("{")) problems.push(`nested block in ${prelude}`);
+      else {
+        const decls = body.split(";").map((d) => d.trim()).filter(Boolean);
+        if (decls.length === 0 && !EMPTY_RULES.has(prelude)) problems.push(`empty rule ${prelude}`);
+        for (const d of decls) if (!d.startsWith("@apply ")) problems.push(`${prelude}: ${d}`);
+      }
+    }
+    expect(hookRules).toBeGreaterThan(400);
+    expect(problems).toEqual([]);
+  });
+});
+
 describe("baked style hooks", () => {
   const styleMap = createStyleMap(readFileSync(resolve(repo, "system/tokens/style.css"), "utf8"));
   const shipped = [...reg.items.values()].flatMap((i) => (i.files ?? []).filter((f) => /\.tsx?$/.test(f.path)).map((f) => ({ item: i.name, file: f })));

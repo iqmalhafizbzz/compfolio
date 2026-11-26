@@ -2,11 +2,12 @@
 // Needs the network (the CLI installs npm deps into a temp project). Not part of `pnpm test` or `pnpm check`.
 // The fixture's package.json declares next/react but they are never installed; only the CLI's own npm deps are.
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
+import { HOOK_ALLOW_LIST, KEPT_MARKERS } from "./build-registry";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(import.meta.url), "../..");
@@ -41,15 +42,17 @@ function setRegistryUrl(project: string, server: Server) {
 }
 
 // Async spawn: the registry server runs in this process, so the event loop must stay free while the CLI fetches.
-function add(project: string, ...extra: string[]): Promise<void> {
+function add(project: string, names: string[], ...extra: string[]): Promise<void> {
   return new Promise((ok, fail) => {
-    const child = spawn("pnpm", ["exec", "shadcn", "add", "@compfolio/button", "--cwd", project, "--yes", ...extra], {
+    const child = spawn("pnpm", ["exec", "shadcn", "add", ...names.map((n) => `@compfolio/${n}`), "--cwd", project, "--yes", ...extra], {
       cwd: root,
+      detached: true,
       env: { ...process.env, CI: "1" },
     });
     let output = "";
     const timer = setTimeout(() => {
-      child.kill("SIGKILL");
+      // detached: the CLI runs in its own process group, so kill the whole group (npm install, node children)
+      if (child.pid) process.kill(-child.pid, "SIGKILL");
       fail(new Error(`shadcn add timed out after ${ADD_TIMEOUT_MS / 1000}s\n${output}`));
     }, ADD_TIMEOUT_MS);
     child.stdout.on("data", (d) => (output += d));
@@ -66,6 +69,8 @@ function add(project: string, ...extra: string[]): Promise<void> {
   });
 }
 
+const walk = (dir: string): string[] =>
+  existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)])) : [];
 const read = (project: string, rel: string) => readFileSync(join(project, rel), "utf8");
 const close = (server: Server) => new Promise<void>((ok) => server.close(() => ok()));
 type Item = { files: { target?: string; content?: string }[] };
@@ -81,7 +86,7 @@ async function run(scratch: string, servers: Server[]) {
   setRegistryUrl(project, first);
 
   // 1. install
-  await add(project);
+  await add(project, ["button"]);
   for (const rel of [
     "components/ui/button.tsx",
     "lib/utils.ts",
@@ -112,6 +117,32 @@ async function run(scratch: string, servers: Server[]) {
     check(`/r/${name}.json was requested`, requests.includes(`/r/${name}.json`));
   }
 
+  // Wider coverage: pieces whose sources use the forms the bake had to handle (menus, calendar, sonner).
+  const wider = ["dropdown-menu", "calendar", "sonner"];
+  await add(project, wider);
+  const stripped = new Set([...Object.values(HOOK_ALLOW_LIST).flat()]);
+  const withoutMarkers = (code: string) =>
+    code
+      .replace(/\bcn-[a-z-]+\b/g, (h) => (stripped.has(h) && !KEPT_MARKERS.has(h) ? "" : h))
+      // The CLI re-prints some `cn(...)` calls on one line (whitespace only, seen in dropdown-menu), so ignore line breaks around call syntax.
+      .replace(/\s+/g, " ")
+      .replace(/ ?([(),"'`]) ?/g, "$1");
+  for (const name of wider) {
+    for (const f of readItem(publicDir, name).files) {
+      if (!f.target || !/\.tsx?$/.test(f.target)) continue;
+      const actual = existsSync(join(project, f.target)) ? read(project, f.target) : undefined;
+      check(`${f.target} equals r/${name}.json content minus allow-listed markers`, actual !== undefined && withoutMarkers(actual) === withoutMarkers(f.content ?? ""));
+    }
+  }
+  const leftovers: string[] = [];
+  for (const dir of ["components", "lib"]) {
+    for (const file of walk(join(project, dir))) {
+      const hooks = (read(project, file.slice(project.length + 1)).match(/\bcn-[a-z-]+\b/g) ?? []).filter((h) => !KEPT_MARKERS.has(h));
+      if (hooks.length) leftovers.push(`${file.slice(project.length + 1)}: ${[...new Set(hooks)].join(", ")}`);
+    }
+  }
+  check("no cn- hook class remains in any installed file", leftovers.length === 0, leftovers.join("\n"));
+
   // Overrides must never be a registry target, otherwise "survives" would be trivial.
   const clobbers: string[] = [];
   for (const name of ["button", "utils", "tokens", "compfolio-rules"]) {
@@ -138,7 +169,7 @@ async function run(scratch: string, servers: Server[]) {
   const second = await serve(updated);
   servers.push(second);
   setRegistryUrl(project, second);
-  await add(project, "--overwrite");
+  await add(project, ["button"], "--overwrite");
 
   check("override is byte-identical after update", read(project, overrideRel) === override);
   check("library rules updated", read(project, ".compfolio/library/button.md").includes(marker));
