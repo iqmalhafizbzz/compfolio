@@ -69,6 +69,18 @@ function add(project: string, names: string[], ...extra: string[]): Promise<void
   });
 }
 
+// Runs a command in the project and returns its output whatever the exit code (ESLint exits 1 on errors).
+function exec(cmd: string, args: string[], cwd: string): Promise<string> {
+  return new Promise((ok, fail) => {
+    const child = spawn(cmd, args, { cwd, env: { ...process.env, CI: "1" } });
+    let output = "";
+    child.stdout.on("data", (d) => (output += d));
+    child.stderr.on("data", (d) => (output += d));
+    child.on("error", fail);
+    child.on("close", () => ok(output));
+  });
+}
+
 const walk = (dir: string): string[] =>
   existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)])) : [];
 const read = (project: string, rel: string) => readFileSync(join(project, rel), "utf8");
@@ -174,6 +186,51 @@ async function run(scratch: string, servers: Server[]) {
   check("override is byte-identical after update", read(project, overrideRel) === override);
   check("library rules updated", read(project, ".compfolio/library/button.md").includes(marker));
   check("button.tsx still present", existsSync(join(project, "components/ui/button.tsx")));
+
+  await lintRoundTrip(project, publicDir);
+}
+
+// 4. lint: install the lint config, wire it in as .compfolio/README.md says, then turn a rule off in the consumer's own config.
+async function lintRoundTrip(project: string, publicDir: string) {
+  await add(project, ["lint"]);
+  const lint = readItem(publicDir, "lint");
+  for (const f of lint.files) check(`lint item writes ${f.target}`, !!f.target && existsSync(join(project, f.target)) && read(project, f.target) === f.content);
+  check("lint installs only under .compfolio/library/lint/", lint.files.every((f) => f.target?.startsWith(".compfolio/library/lint/")));
+  const readme = read(project, ".compfolio/README.md");
+  const importLine = 'import { consumerConfig } from "./.compfolio/library/lint/consumer.mjs";';
+  check("README shows the consumerConfig import and spread", readme.includes(importLine) && readme.includes("...consumerConfig(),"));
+
+  // The config the README describes, written in the consumer's own file.
+  const configRel = "eslint.config.mjs";
+  writeFileSync(join(project, configRel), `${importLine}\n\nexport default [\n  ...consumerConfig(),\n];\n`);
+  mkdirSync(join(project, "components"), { recursive: true });
+  writeFileSync(join(project, "components/card.tsx"), 'export const Card = () => <div className="bg-red-500" />;\n');
+  const RULE = "better-tailwindcss/no-restricted-classes";
+  const eslint = async () => {
+    const out = await exec("node", ["node_modules/eslint/bin/eslint.js", "--format", "json", "components/card.tsx"], project);
+    try {
+      return (JSON.parse(out)[0].messages as { ruleId: string | null; severity: number }[]) ?? [];
+    } catch {
+      throw new Error(`ESLint did not print JSON:\n${out}`);
+    }
+  };
+  const before = await eslint();
+  check("consumer ESLint reports the palette colour class as an error", before.some((m) => m.ruleId === RULE && m.severity === 2), JSON.stringify(before));
+
+  // Turn the rule off in the consumer's config, after the spread.
+  const mine = `${importLine}\n\nexport default [\n  ...consumerConfig(),\n  { rules: { "${RULE}": "off" } },\n];\n`;
+  writeFileSync(join(project, configRel), mine);
+  const off = await eslint();
+  check("rule no longer reported once the consumer turns it off", !off.some((m) => m.ruleId === RULE), JSON.stringify(off));
+
+  // Update: the library files are overwritten, the consumer's config is not.
+  const libFile = ".compfolio/library/lint/consumer.mjs";
+  writeFileSync(join(project, libFile), "// stale\n");
+  await add(project, ["lint"], "--overwrite");
+  check("update restores the library lint files", read(project, libFile) === served(lint, libFile));
+  check("consumer eslint config is byte-identical after update", read(project, configRel) === mine);
+  const after = await eslint();
+  check("rule stays off after update", !after.some((m) => m.ruleId === RULE), JSON.stringify(after));
 }
 
 async function main() {

@@ -8,6 +8,7 @@ import type { Linter } from "eslint";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import betterTailwind from "eslint-plugin-better-tailwindcss";
+import { tailwindPlugin } from "./tailwind";
 import { classRules, surfaceClassRule, toRestrict, type ClassRule } from "./class-rules";
 import { motion } from "./rules/motion";
 import { lintScope } from "./scope";
@@ -16,6 +17,8 @@ export { lintScope } from "./scope";
 export type { LintScope } from "./scope";
 export { classRules, surfaceClassRule } from "./class-rules";
 export { motion } from "./rules/motion";
+export { consumerConfig } from "./consumer";
+export type { ConsumerOptions } from "./consumer";
 
 const SOURCE = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -54,9 +57,7 @@ export function compfolioConfig(root: string): Linter.Config[] {
   });
 
   const tailwind = (restrict: ClassRule[]): Linter.Config => ({
-    files: SOURCE,
-    plugins: { "better-tailwindcss": betterTailwind as never },
-    settings: { "better-tailwindcss": { cwd: fileURLToPath(new URL(".", import.meta.url)), entryPoint: join(root, "apps/docs/app/globals.css") } },
+    ...tailwindPlugin(SOURCE, fileURLToPath(new URL(".", import.meta.url)), join(root, "apps/docs/app/globals.css")),
     rules: {
       // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index; `style-*:` are stock shadcn style variants.
       "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-", "^style-"] }],

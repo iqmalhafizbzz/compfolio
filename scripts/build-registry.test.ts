@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, resolve } from "node:path";
+import { posix } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import stylelint from "stylelint";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
 import { createStyleMap } from "shadcn/utils";
-import { HOOK_ALLOW_LIST, REGISTRY_DIR, buildRegistry, hooksIn, registryOutputs } from "./build-registry";
+import { LINT_ITEM, HOOK_ALLOW_LIST, REGISTRY_DIR, buildRegistry, hooksIn, registryOutputs } from "./build-registry";
 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
+const posixJoin = posix.join;
 const reg = await buildRegistry(repo);
 
 describe("style.css rule shape", () => {
@@ -85,8 +89,8 @@ describe("baked style hooks", () => {
 });
 
 describe("buildRegistry", () => {
-  it("has one item per piece plus compfolio-rules", () => {
-    expect([...reg.items.keys()].sort()).toEqual([...order, "compfolio-rules"].sort());
+  it("has one item per piece plus compfolio-rules and lint", () => {
+    expect([...reg.items.keys()].sort()).toEqual([...order, "compfolio-rules", "lint"].sort());
   });
 
   it("every item and the index parse with shadcn's schemas", () => {
@@ -139,9 +143,106 @@ describe("buildRegistry", () => {
     expect(readme).toContain("AGENTS.md");
   });
 
+  it("compfolio-rules README tells how to wire in the lint config and turn a rule down", () => {
+    const readme = reg.items.get("compfolio-rules")!.files!.find((f) => f.target === ".compfolio/README.md")!.content!;
+    expect(readme).toContain("## Lint");
+    expect(readme).toContain('import { consumerConfig } from "./.compfolio/library/lint/consumer.mjs"');
+    expect(readme).toContain("...consumerConfig()");
+    expect(readme).toContain('extends: ["./.compfolio/library/lint/stylelint.consumer.mjs"]');
+    expect(readme).toContain('"compfolio/motion": "off"');
+    expect(readme).toContain("after the spread");
+  });
+
   it("examples json lists the same example names as docs data", () => {
     expect(reg.examples.get("button")!.examples.map((e) => e.name)).toEqual(pieces["button"].examples.map((e) => e.name));
     expect(reg.examples.has("compfolio-rules")).toBe(false);
+  });
+});
+
+describe("the lint item", () => {
+  const item = reg.items.get(LINT_ITEM)!;
+  const lintDir = resolve(repo, "packages/lint");
+
+  it("is schema-valid, named after its package, and needs the rules item", () => {
+    expect(() => registryItemSchema.parse(item)).not.toThrow();
+    expect(item.name).toBe("lint");
+    expect(item.registryDependencies).toEqual(["@compfolio/compfolio-rules"]);
+    expect(reg.index.items.map((i) => i.name)).toContain("lint");
+    expect(reg.items.get("compfolio-rules")!.registryDependencies ?? []).toEqual([]);
+  });
+
+  it("installs only under .compfolio/library/lint/ (library-owned)", () => {
+    expect(item.files!.length).toBeGreaterThan(0);
+    for (const f of item.files!) expect(f.target, f.path).toMatch(/^\.compfolio\/library\/lint\/.+\.mjs$/);
+    const targets = item.files!.map((f) => f.target);
+    expect(targets).toEqual(expect.arrayContaining([".compfolio/library/lint/consumer.mjs", ".compfolio/library/lint/stylelint.consumer.mjs"]));
+  });
+
+  it("every relative import in a shipped file resolves to another shipped file", () => {
+    const targets = new Set(item.files!.map((f) => f.target));
+    for (const f of item.files!) {
+      for (const [, spec] of f.content!.matchAll(/\bfrom\s+["'](\.{1,2}\/[^"']+)["']/g)) {
+        const resolved = posixJoin(dirname(f.target!), spec);
+        expect(targets.has(resolved), `${f.target} imports ${spec}`).toBe(true);
+      }
+    }
+  });
+
+  it("imports no repo-only module and needs no meta.json", () => {
+    for (const f of item.files!) {
+      const specs = [...f.content!.matchAll(/(?:\bfrom\s+|\bimport\(|\brequire\()["']([^"']+)["']/g)].map((m) => m[1]);
+      for (const spec of specs) {
+        expect(spec, f.target).not.toMatch(/scripts\/|meta|scope|workspace|@compfolio\/|^\.\.\/\.\./);
+        expect(spec.startsWith(".") || spec.startsWith("node:") || /^(?:@[\w-]+\/)?[\w-]+$/.test(spec), `${f.target}: ${spec}`).toBe(true);
+      }
+      expect(f.content, f.target).not.toContain("meta.json");
+      expect(f.content, f.target).not.toMatch(/: (?:string|boolean)\b|\binterface\b|\bimport type\b/); // plain JavaScript
+    }
+  });
+
+  it("declares exactly the npm packages the shipped files import, at the repo's versions", () => {
+    const pkg = JSON.parse(readFileSync(resolve(lintDir, "package.json"), "utf8")).dependencies as Record<string, string>;
+    const imported = new Set<string>();
+    for (const f of item.files!) for (const m of f.content!.matchAll(/\bfrom\s+["']([^"'.][^"']*)["']/g)) if (!m[1].startsWith("node:")) imported.add(m[1]);
+    expect(item.dependencies!.map((d) => d.replace(/@\^.*$/, "")).sort()).toEqual([...imported].sort());
+    for (const dep of item.dependencies!) {
+      const [, name, version] = dep.match(/^(.+)@\^(.+)$/)!;
+      expect(pkg[name], name).toBe(version);
+    }
+  });
+
+  it("ships the source's class rules and motion rule, not copies", async () => {
+    const dir = mkdtempSync(resolve(tmpdir(), "compfolio-lint-item-"));
+    try {
+      for (const f of item.files!) {
+        mkdirSync(dirname(resolve(dir, f.target!)), { recursive: true });
+        writeFileSync(resolve(dir, f.target!), f.content!);
+      }
+      const shipped = await import(pathToFileURL(resolve(dir, ".compfolio/library/lint/class-rules.mjs")).href);
+      const source = await import("../packages/lint/class-rules");
+      expect(shipped.classRules).toEqual(source.classRules);
+      const motion = await import(pathToFileURL(resolve(dir, ".compfolio/library/lint/rules/motion.mjs")).href);
+      expect(Object.keys(motion.motion.meta.messages)).toEqual(Object.keys((await import("../packages/lint/rules/motion")).motion.meta!.messages!));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("the Stylelint variant keeps the rules and skips the installed styles", async () => {
+    const dir = mkdtempSync(resolve(tmpdir(), "compfolio-lint-css-"));
+    try {
+      for (const f of item.files!) {
+        mkdirSync(dirname(resolve(dir, f.target!)), { recursive: true });
+        writeFileSync(resolve(dir, f.target!), f.content!);
+      }
+      const { default: config } = await import(pathToFileURL(resolve(dir, ".compfolio/library/lint/stylelint.consumer.mjs")).href);
+      const css = "a { color: #fff; }";
+      const lint = async (file: string) => (await stylelint.lint({ code: css, codeFilename: resolve(dir, file), config, configBasedir: dir })).results[0];
+      expect((await lint("app/globals.css")).warnings).toHaveLength(1);
+      expect((await lint("styles/semantic.css")).ignored).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

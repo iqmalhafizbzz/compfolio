@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
@@ -10,6 +11,7 @@ import { listPieceDirs, readMeta } from "./lib/meta";
 export const REGISTRY_DIR = "apps/docs/public/r";
 export const NAMESPACE = "@compfolio";
 export const RULES_ITEM = "compfolio-rules";
+export const LINT_ITEM = "lint";
 const HOMEPAGE = "http://localhost:3000";
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const INDEX_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
@@ -60,6 +62,46 @@ The install also writes the CSS files under \`styles/\`. Import them from your g
 \`\`\`
 
 Add an import for each other \`styles/*.css\` file that was installed.
+
+## Lint
+
+Installing \`@compfolio/lint\` writes the lint config to \`.compfolio/library/lint/\` (Compfolio overwrites it on update). It checks your own files for the class rules, the motion rule and accessibility, all as errors.
+
+Add it to your \`eslint.config.mjs\`, after your own entries:
+
+\`\`\`js
+import { consumerConfig } from "./.compfolio/library/lint/consumer.mjs";
+
+export default [
+  // ...your own config
+  ...consumerConfig(),
+];
+\`\`\`
+
+\`consumerConfig()\` reads your theme from \`app/globals.css\`. If your global CSS file is somewhere else, pass it: \`consumerConfig({ entryPoint: "src/styles/globals.css" })\`.
+
+Turn a rule down or off in your own config, in an entry after the spread. This is yours, so an update never touches it:
+
+\`\`\`js
+export default [
+  ...consumerConfig(),
+  {
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      "compfolio/motion": "off",
+      "better-tailwindcss/no-restricted-classes": "warn",
+    },
+  },
+];
+\`\`\`
+
+For Stylelint, extend the config in your \`stylelint.config.mjs\`:
+
+\`\`\`js
+export default {
+  extends: ["./.compfolio/library/lint/stylelint.consumer.mjs"],
+};
+\`\`\`
 `;
 
 /**
@@ -146,6 +188,36 @@ export const hooksIn = (code: string) => [...new Set(code.match(HOOK_PATTERN) ??
 const posix = (p: string) => p.split(sep).join("/");
 const ns = (name: string) => `${NAMESPACE}/${name}`;
 
+const LINT_DIR = "packages/lint";
+/** Files of `@compfolio/lint` a consumer needs at runtime, as source path (relative to packages/lint) -> shipped name. */
+const LINT_FILES = ["consumer.ts", "tailwind.ts", "class-rules.ts", "rules/motion.ts", "stylelint.config.js", "stylelint.consumer.js"];
+/** Plain `.mjs` loads under any Node and any project `type`, so the consumer's config needs no TypeScript loader. */
+const lintTarget = (file: string) => `${LIBRARY}/lint/${file.replace(/\.[tj]s$/, ".mjs")}`;
+const toMjs = (file: string, source: string) => {
+  const js = file.endsWith(".ts") ? stripTypeScriptTypes(source, { mode: "transform" }) : source;
+  return js.replace(/(\bfrom\s+)(["'])(\.{1,2}\/[^"']+?)(?:\.[tj]s)?\2/g, "$1$2$3.mjs$2");
+};
+/** `@compfolio/lint`: the consumer lint entry, shipped as plain JS with only the npm packages it imports as dependencies. */
+function lintItem(root: string): RegistryItem {
+  const pkg = JSON.parse(readFileSync(resolve(root, LINT_DIR, "package.json"), "utf8")).dependencies as Record<string, string>;
+  const dependencies = ["eslint-plugin-better-tailwindcss", "eslint-plugin-jsx-a11y", "typescript-eslint"].map((name) => `${name}@^${pkg[name]}`);
+  return {
+    $schema: ITEM_SCHEMA,
+    name: LINT_ITEM,
+    type: "registry:file",
+    title: "Compfolio Lint",
+    description: "ESLint and Stylelint config for your own files: the class rules, the motion rule and accessibility, all as errors.",
+    dependencies,
+    registryDependencies: [ns(RULES_ITEM)],
+    files: LINT_FILES.map((file) => ({
+      path: `${LINT_DIR}/${file}`,
+      type: "registry:file" as const,
+      target: lintTarget(file),
+      content: toMjs(file, readFileSync(resolve(root, LINT_DIR, file), "utf8")),
+    })),
+  } as RegistryItem;
+}
+
 type Built = { index: Registry; items: Map<string, RegistryItem>; examples: Map<string, ExamplesFile> };
 
 export async function buildRegistry(root: string): Promise<Built> {
@@ -218,6 +290,8 @@ export async function buildRegistry(root: string): Promise<Built> {
       { path: ".compfolio/README.md", type: "registry:file", target: ".compfolio/README.md", content: RULES_README },
     ],
   } as RegistryItem);
+
+  items.set(LINT_ITEM, lintItem(root));
 
   const index = {
     $schema: INDEX_SCHEMA,

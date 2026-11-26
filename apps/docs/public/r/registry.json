@@ -2297,6 +2297,52 @@
           "target": ".compfolio/README.md"
         }
       ]
+    },
+    {
+      "name": "lint",
+      "type": "registry:file",
+      "title": "Compfolio Lint",
+      "description": "ESLint and Stylelint config for your own files: the class rules, the motion rule and accessibility, all as errors.",
+      "dependencies": [
+        "eslint-plugin-better-tailwindcss@^4.11.0",
+        "eslint-plugin-jsx-a11y@^6.10.2",
+        "typescript-eslint@^8.74.0"
+      ],
+      "registryDependencies": [
+        "@compfolio/compfolio-rules"
+      ],
+      "files": [
+        {
+          "path": "packages/lint/consumer.ts",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/consumer.mjs"
+        },
+        {
+          "path": "packages/lint/tailwind.ts",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/tailwind.mjs"
+        },
+        {
+          "path": "packages/lint/class-rules.ts",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/class-rules.mjs"
+        },
+        {
+          "path": "packages/lint/rules/motion.ts",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/rules/motion.mjs"
+        },
+        {
+          "path": "packages/lint/stylelint.config.js",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/stylelint.config.mjs"
+        },
+        {
+          "path": "packages/lint/stylelint.consumer.js",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/stylelint.consumer.mjs"
+        }
+      ]
     }
   ]
 }
