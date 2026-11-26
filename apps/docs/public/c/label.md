@@ -10,7 +10,7 @@ Status: stock
 npx shadcn@latest add @compfolio/label
 ```
 
-Prompt: Add the Compfolio Label component (@compfolio/label) to this project and follow its agent rules.
+Prompt: Add the Compfolio Label component (@compfolio/label) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
 
 ## Label With Checkbox
 

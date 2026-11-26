@@ -10,7 +10,7 @@ Status: stock
 npx shadcn@latest add @compfolio/empty
 ```
 
-Prompt: Add the Compfolio Empty component (@compfolio/empty) to this project and follow its agent rules.
+Prompt: Add the Compfolio Empty component (@compfolio/empty) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
 
 ## Empty Basic
 

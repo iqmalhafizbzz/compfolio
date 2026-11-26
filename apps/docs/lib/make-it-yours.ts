@@ -1,4 +1,5 @@
 import { pickForeground } from "@/lib/contrast";
+import { REGISTRY_URL } from "./install";
 
 export type Overrides = {
   theme: "light" | "dark" | "system";
@@ -68,5 +69,5 @@ export function installPrompt(css: string): string {
   const tokens = css
     ? `Apply these token overrides in the project's global CSS:\n\n\`\`\`css\n${css.trimEnd()}\n\`\`\``
     : "Use Compfolio's default tokens (no overrides).";
-  return `Add the Compfolio components I ask for to this project with \`npx shadcn@latest add @compfolio/<name>\` and follow each component's agent rules.\n\n${tokens}`;
+  return `Add the Compfolio components I ask for to this project with \`npx shadcn@latest add @compfolio/<name>\` and follow each component's agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "${REGISTRY_URL}" first.\n\n${tokens}`;
 }
