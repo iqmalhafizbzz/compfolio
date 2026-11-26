@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { parseArgs, selectMode } from "./mode";
+import { normalizeRegistry, parseArgs, selectMode } from "./mode";
 
 const base = realpathSync(mkdtempSync(join(tmpdir(), "compfolio-mode-")));
 afterAll(() => rmSync(base, { recursive: true, force: true }));
@@ -64,5 +64,26 @@ describe("selectMode", () => {
   });
   it("strips a trailing slash from the registry", () => {
     expect(selectMode({ args: { source: "consumer", registry: "http://r:9/" }, cwd: base })).toMatchObject({ registry: "http://r:9" });
+  });
+});
+
+describe("normalizeRegistry", () => {
+  it("keeps a base URL and drops trailing slashes", () => {
+    expect(normalizeRegistry("http://localhost:3000")).toBe("http://localhost:3000");
+    expect(normalizeRegistry("https://reg.example.com/compfolio//")).toBe("https://reg.example.com/compfolio");
+  });
+  it("turns the components.json form into the base URL", () => {
+    expect(normalizeRegistry("http://localhost:3000/r/{name}.json")).toBe("http://localhost:3000");
+    expect(normalizeRegistry("http://localhost:3000/r/%7Bname%7D.json")).toBe("http://localhost:3000");
+    expect(normalizeRegistry("https://reg.example.com/compfolio/r/{name}.json")).toBe("https://reg.example.com/compfolio");
+  });
+  it("rejects what is not an http(s) base URL, with a clear message", () => {
+    for (const bad of ["localhost:3000", "ftp://x/r", "file:///tmp/r", "/tmp/registry", "http://x/r/button.json?x=1", "http://x/{name}/y", "http://x/#frag", "not a url"]) {
+      expect(() => normalizeRegistry(bad), bad).toThrow(/--registry must be/);
+    }
+  });
+  it("selectMode applies it", () => {
+    expect(selectMode({ args: { source: "consumer", registry: "http://r:9/r/{name}.json" }, cwd: base })).toMatchObject({ registry: "http://r:9" });
+    expect(() => selectMode({ args: { source: "consumer", registry: "r:9" }, cwd: base })).toThrow(/--registry must be/);
   });
 });

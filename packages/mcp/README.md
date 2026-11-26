@@ -22,9 +22,9 @@ An MCP server that gives an agent what it needs to use Compfolio components corr
 
 ## Two content sources
 
-**Repo mode** reads the Compfolio repo's own folders (`rules/`, `system/`, `ui/`, `composites/`). Use it when working on Compfolio itself. It caches the piece list and each piece's examples for the lifetime of the server process, so restart the server after editing a piece.
+**Repo mode** reads the Compfolio repo's own folders (`rules/`, `system/`, `ui/`, `composites/`). Use it when working on Compfolio itself. It returns the raw sources, which still carry the `cn-*` style hooks (styled through `style.css`); consumer mode returns the registry's baked copy, with those hooks already resolved to utility classes. It caches the piece list and each piece's examples for the lifetime of the server process, so restart the server after editing a piece.
 
-**Consumer mode** is for a project that installed Compfolio pieces with `npx shadcn@latest add @compfolio/<name>`. It reads rules from the project's `.compfolio/library/` (global, motion and one note per piece) and your overrides from `.compfolio/overrides/`, and fetches the piece list, source files and examples from the registry (`<registry>/r/registry.json`, `r/<name>.json`, `r/<name>.examples.json`). Registry responses are cached per server run; a failed request is retried on the next call.
+**Consumer mode** is for a project that installed Compfolio pieces with `npx shadcn@4.23.0 add @compfolio/<name>` (4.23.0 is the shadcn CLI version Compfolio's install flow is tested with). It reads rules from the project's `.compfolio/library/` (`rules/global.md`, `rules/motion.md` and one `<name>.md` note per piece) and your overrides from `.compfolio/overrides/`, and fetches the piece list, source files and examples from the registry (`<registry>/r/registry.json`, `r/<name>.json`, `r/<name>.examples.json`). Registry responses are cached per server run; a failed request is retried on the next call.
 
 If the registry is not reachable (it times out after 3 seconds), the rules still come back. `get_component` then says `Source and examples unavailable: registry at <url> not reachable`, `list_components` lists the pieces found in `.compfolio/library/` with a notice, and `get_tokens` falls back to the project's installed `styles/semantic.css` when there is one.
 
@@ -33,7 +33,7 @@ Picking the source: `--source repo|consumer` wins. Without it, the server uses r
 | Option | Meaning | Default |
 | --- | --- | --- |
 | `--source repo\|consumer` | Which content source to use. | Detected, see above. |
-| `--registry <url>` | Where the registry is served (consumer mode). | `http://localhost:3000` (the docs dev server: `pnpm --dir apps/docs dev`) |
+| `--registry <url>` | Where the registry is served (consumer mode): a base URL. The `components.json` form `http://localhost:3000/r/{name}.json` is accepted and cut back to the base; anything that is not an http(s) URL is an error. | `http://localhost:3000` (the docs dev server: `pnpm --dir apps/docs dev`) |
 | `--cwd <dir>` | The project whose `.compfolio/` is read. | The process working directory. |
 
 ## Register with Claude Code
@@ -56,4 +56,4 @@ claude mcp add compfolio -- pnpm --silent --dir "<path to Compfolio>" mcp --sour
 
 ## How overrides layer
 
-Your overrides live in `.compfolio/overrides/` in your project: `global.md` applies to every component, `<name>.md` to that one. The registry never writes there, so `shadcn add --overwrite` updates the library rules in `.compfolio/library/` and leaves your overrides alone. The server shows them last, so they win over everything the library says.
+Your overrides live in `.compfolio/overrides/` in your project: `global.md` applies to every component, `<name>.md` to that one. The registry never writes there, so `npx shadcn@4.23.0 add @compfolio/<name> --overwrite` updates the library rules in `.compfolio/library/` and leaves your overrides alone. The server shows them last, so they win over everything the library says.

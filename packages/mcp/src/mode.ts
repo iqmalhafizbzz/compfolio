@@ -26,6 +26,25 @@ export function parseArgs(argv: string[]): Args {
   return out;
 }
 
+/**
+ * The registry base URL (no `/r`, no trailing slash). Also takes the form `components.json` uses,
+ * `http://host/r/{name}.json`, and strips it back to the base; anything that is not an http(s) URL is an error.
+ */
+export function normalizeRegistry(value: string): string {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`--registry must be an http(s) base URL such as ${DEFAULT_REGISTRY}, not "${value}".`);
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error(`--registry must be an http(s) base URL such as ${DEFAULT_REGISTRY}, not "${value}".`);
+  const path = decodeURIComponent(url.pathname).replace(/\/r\/\{name\}\.json$/, "").replace(/\/+$/, "");
+  if (/[{}]/.test(path) || url.search || url.hash) {
+    throw new Error(`--registry must be a base URL such as ${DEFAULT_REGISTRY} (or the components.json form ${DEFAULT_REGISTRY}/r/{name}.json), not "${value}".`);
+  }
+  return `${url.origin}${path}`;
+}
+
 /** True when `dir` or an ancestor is the Compfolio repo root (a pnpm workspace that holds this server). */
 export function insideCompfolioRepo(dir: string): boolean {
   for (let d = dir; ; d = dirname(d)) {
@@ -37,7 +56,7 @@ export function insideCompfolioRepo(dir: string): boolean {
 /** Picks the content source: flags win, then the repo when run inside it, then a consumer project with `.compfolio/`. */
 export function selectMode({ args, cwd }: { args: Args; cwd: string }): Mode {
   const dir = resolve(args.cwd ?? cwd);
-  const consumer = (): Mode => ({ source: "consumer", cwd: dir, registry: (args.registry ?? DEFAULT_REGISTRY).replace(/\/+$/, "") });
+  const consumer = (): Mode => ({ source: "consumer", cwd: dir, registry: normalizeRegistry(args.registry ?? DEFAULT_REGISTRY) });
   if (args.source === "repo") return { source: "repo", cwd: dir };
   if (args.source === "consumer") return consumer();
   if (insideCompfolioRepo(dir)) return { source: "repo", cwd: dir };
