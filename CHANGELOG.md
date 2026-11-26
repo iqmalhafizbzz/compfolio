@@ -1,5 +1,18 @@
 # Changelog
 
+## Phase 5: registry and MCP server
+
+- A shadcn-compatible registry served by the docs site at `/r/`: add `"registries": { "@compfolio": "http://localhost:3000/r/{name}.json" }` to a project's `components.json`, then `npx shadcn@4.23.0 add @compfolio/<name>`.
+- Installed components arrive with Compfolio's styles baked in, plus the System CSS and agent rules they need.
+- Agent rules install into `.compfolio/library/`; your own `.compfolio/overrides/` are never touched by updates.
+- `@compfolio/lint`: the lint config for your projects, which you extend and turn down in your own config.
+- An MCP server (`pnpm mcp`) with `list_components`, `get_component`, `get_tokens` and `get_rules`, in this repo or in a project that installed Compfolio. Setup: `packages/mcp/README.md`.
+
+## Phase 3: checks
+
+- Shared lint config: strict on personalised work, warnings on stock pieces; class, motion and CSS rules with messages that name the fix.
+- `pnpm check`, a pre-commit hook and a CI workflow; `docs/lint-report.md` lists the remaining stock warnings.
+
 ## Phase 2: docs site
 
 - Sidebar and Cmd/Ctrl+K search over every piece.
