@@ -8,6 +8,7 @@ The durable record of each phase: what landed, the decisions taken on your behal
 5. **Phase 4 (personalising components) waits for you.** It's the styling pass — fluid hover, scrollbars, reveal, applying the System to every component — and you said you'll direct the styling. I moved on to Phase 5 (registry + MCP, non-visual) instead. Tell me how you want Phase 4 run.
 2. **A backdrop colour token?** Dialog/sheet/drawer backdrops use a literal `bg-black/10` and the slider thumb a literal `bg-white`, because neither shadcn nor Fluid has a token name for them. Do you want a token (and what name), or keep the two documented exceptions?
 3. **Chart colours.** `chart-1…5` are interim: `chart-1` is your brand colour and `chart-2…5` rotate its hue by 72° steps. Pick a real palette in Phase 4.
+6. **Hook styles vs a component's own classes.** In this repo `style.css` is loaded so its styles beat a component's own utility classes; in an installed project (baked classes merged by `cn`) the component's own classes win, which is how shadcn intends it. Today that makes two pieces differ slightly between the docs and an installed copy: combobox (max height/min width) and navigation-menu (transition). Fix: load `style.css` in the components layer in the docs too — a visual change, so it waits for you / Phase 4.
 4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
 
 ## Phase 5 — Registry + MCP (in progress)
@@ -15,11 +16,15 @@ The durable record of each phase: what landed, the decisions taken on your behal
 Branch `phase-5` (from `phase-3`). Plan: `docs/superpowers/plans/2026-11-26-phase-5-registry-mcp.md`.
 
 - **Task 1 — registry (done, `2154834`).** `pnpm gen:registry` writes a shadcn-compatible registry into `apps/docs/public/r/`: `registry.json`, one `<name>.json` per piece (73) plus `compfolio-rules.json`, and `<name>.examples.json` for the MCP. Every item is validated with shadcn's own schema. Items depend on each other as `@compfolio/<name>`; every item brings `compfolio-rules` (global + motion rules and a `.compfolio/README.md`), and ui pieces bring `tokens`. Each item installs its agent notes as `.compfolio/library/<name>.md`. Review clean.
+- **Task 2 — consumer round trip (done, `1c1c1f7..44e0b36`).** `pnpm test:consumer` (separate from `pnpm check`, needs the network for npm installs) installs `@compfolio/button` — then dropdown-menu, calendar and sonner — into a throwaway project with the real shadcn CLI, checks the files are exactly Compfolio's (not shadcn's own), adds an override, pushes an update, and checks the override is untouched while the library rules refresh. 27/27. Two review rounds.
+  - **Found and fixed:** the shadcn CLI strips every `cn-*` class on install, so installed components would have been unstyled. Fixed the way shadcn's own registry does it: the registry build bakes `style.css` into the shipped component code (shadcn's `createStyleMap`/`transformStyle`). Your source folders keep the `cn-*` hooks; only the registry output is baked. A test fails if a style rule is ever written in a shape the baking can't carry.
 
 ### Decisions I made (Phase 5)
 
 - Installed files land where each `meta.json` already says (`styles/primitives.css`, `lib/utils.ts`, …) instead of the plan's `styles/compfolio/` folder: one source of truth. — Consumers get a plain `styles/` folder.
 - shadcn CLI 4.23.0 pinned (4.23.1 was under 24 hours old). — A version bump later.
+- Two `style.css` rules were rewritten so the baking can carry them, with the same result: 16px text in fields on touch screens is now `pointer-coarse:text-[16px]` on each field hook, and the questionnaire card layout is a `has-[…]:` variant on the card content hook. — None (checked with Tailwind's compiler and the touch tests).
+- Translucent menus are baked in, so installed menus look like the library's; shadcn's `menuColor` setting doesn't apply (Compfolio doesn't use shadcn's theme settings). — Re-add the marker if you want per-project menu colour.
 
 ## Phase 3 — Checks (complete)
 
