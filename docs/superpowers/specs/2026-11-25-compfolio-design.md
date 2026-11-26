@@ -392,7 +392,7 @@ Four regions: **top bar**, **left sidebar**, **centre page**, **right panel**.
 - Theme selector: later (themes per project, §14).
 
 **Centre page (components):**
-1. Page name (the "arrow" next to it: open question — prev/next links vs a switcher), status, Figma link.
+1. Page name with prev/next arrows (as built in Phase 2), status, Figma link.
 2. Install command directly under the name.
 3. Tabs: **Playground · API · Rules · Edit**.
    - **Playground:** toggle **Single** (one live instance driven by the right panel's controls) / **Variants** (the examples from `*.examples.tsx`, i.e. today's example blocks), plus a **Code** view with copy, plus an **Inspect** toggle that overlays part names (`data-slot`), spacing, and which token each value comes from. Viewport, light+dark, size matrix and a11y badge stay as preview tools.
@@ -474,4 +474,5 @@ The Figma MCP needs authorising (`/mcp`) before these phases.
 - **"Make it yours" exports** a theme file (installable as a `registry:theme` item). The same theme file also generates the Figma variables (Phase 6).
 - **Categories:** `meta.json` gains shadcn's `categories` field for sidebar grouping; the layers (system / ui / composites) still decide imports. New creations default to the composites layer.
 - **Creating components:** Figma link first (Phase 7). Pasted code and AI chat are deferred. If added, pasted code is reference only (rebuilt from library components, never kept), and creation runs through Claude Code + the Compfolio MCP server before any in-app chat.
+- **Figma ↔ Compfolio goes through the agent** (2026-11-26): the Compfolio MCP server and Figma's own MCP server are both connected to Claude; MCP servers don't call each other. Figma → code (Phase 7): the agent reads a frame through Figma's MCP and asks Compfolio's MCP which components, tokens and rules to use. Code → Figma (Phase 6): the agent reads tokens/components from Compfolio's MCP and writes variables/components through Figma's MCP; Code Connect (`meta.json` `codeConnect`) links them back.
 - **Figma access confirmed** (2026-11-25): the official Figma MCP server is connected in Claude Code with a Full seat on two teams, so reading from and writing into Figma both work for files those teams own.

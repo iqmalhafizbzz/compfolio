@@ -9,7 +9,6 @@ The durable record of each phase: what landed, the decisions taken on your behal
 2. **A backdrop colour token?** Dialog/sheet/drawer backdrops use a literal `bg-black/10` and the slider thumb a literal `bg-white`, because neither shadcn nor Fluid has a token name for them. Do you want a token (and what name), or keep the two documented exceptions?
 3. **Chart colours.** `chart-1…5` are interim: `chart-1` is your brand colour and `chart-2…5` rotate its hue by 72° steps. Pick a real palette in Phase 4.
 6. **Hook styles vs a component's own classes.** In this repo `style.css` is loaded so its styles beat a component's own utility classes; in an installed project (baked classes merged by `cn`) the component's own classes win, which is how shadcn intends it. Today that makes two pieces differ slightly between the docs and an installed copy: combobox (max height/min width) and navigation-menu (transition). Fix: load `style.css` in the components layer in the docs too — a visual change, so it waits for you / Phase 4.
-7. **The arrow next to the page name** (docs layout v2, §8.1): prev/next links, or a switcher to jump between pieces?
 4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
 
 ## Phase 5 — Registry + MCP (in progress)
