@@ -185,6 +185,26 @@ export function hookTokens(css: string): Record<string, string[]> {
   return result;
 }
 
+const HAS_RULE = /\n*[ \t]*(\.cn-[a-z0-9-]+):has\(> (\[[^\]]+\])\) \{\s*@apply ([^;]+);\s*\}\n/g;
+
+/**
+ * shadcn's style map (what the CLI and the registry build read) keys one class per hook and cannot carry a
+ * conditional selector or a plain declaration. Fold both into the hook's own `@apply` as Tailwind variants:
+ * `.cn-x:has(> [a=b]) { @apply u }` becomes `has-[>[a=b]]:u` on `.cn-x`, and each touch field gets `pointer-coarse:text-[16px]`.
+ */
+function foldIntoApply(css: string): string {
+  const addTo = (out: string, hook: string, tokens: string) =>
+    out.replace(new RegExp(`(\\.${hook} \\{[^}]*@apply [^;]+)(;)`), (_m, head: string, semi: string) => `${head} ${tokens}${semi}`);
+  let out = css;
+  for (const [whole, hook, attr, list] of css.matchAll(HAS_RULE)) {
+    out = out.replace(whole, "\n");
+    const variant = `has-[>${attr}]:`;
+    out = addTo(out, hook.slice(1), list.trim().split(/\s+/).map((t) => variant + t).join(" "));
+  }
+  for (const hook of TOUCH_FIELD_HOOKS) out = addTo(out, hook, "pointer-coarse:text-[16px]");
+  return out;
+}
+
 export function buildStyleCss(vega: string): { css: string; report: string } {
   const unwrapped = unwrapStyle(vega);
   const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, LISTED_HOOKS);
@@ -196,14 +216,7 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
     "@custom-variant dark (&:is(.dark, .dark *):not(.dark .light, .dark .light *));",
     "",
     ...extras.flatMap((e) => [e, ""]),
-    mapped.trim(),
-    "",
-    "/* Touch: editable fields stay at 16px so iOS does not zoom on focus. Last in the file so it wins over the body-size text utilities above. */",
-    "@media (pointer: coarse) {",
-    `  ${TOUCH_FIELD_HOOKS.map((h) => `.${h}`).join(",\n  ")} {`,
-    "    font-size: 16px;",
-    "  }",
-    "}",
+    foldIntoApply(mapped).trim(),
     "",
   ].join("\n");
 
@@ -229,7 +242,8 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
     "",
     "- `@custom-variant dark (&:is(.dark, .dark *):not(.dark .light, .dark .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and the nearest theme class wins for one nesting level: a `.light` island nested in `.dark` uses the light values, a `.dark` box in `.light` the dark ones.",
     "- Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` (overlay backdrops) and `bg-white` (slider thumb) are kept: no shadcn or Fluid token exists for a theme-independent scrim or thumb, and the test guard allow-lists exactly those two.",
-    `- Touch (\`@media (pointer: coarse)\`): editable fields (${TOUCH_FIELD_HOOKS.map((h) => `\`${h}\``).join(", ")}) are set to a plain 16px at the end of style.css, because the body size (13px) would make iOS zoom on focus. The select and combobox triggers are buttons, not fields, and stay on the body size.`,
+    `- Touch (\`@media (pointer: coarse)\`): editable fields (${TOUCH_FIELD_HOOKS.map((h) => `\`${h}\``).join(", ")}) get \`pointer-coarse:text-[16px]\` in their own \`@apply\` (a plain 16px, so line-height is unchanged), because the body size (13px) would make iOS zoom on focus. The select and combobox triggers are buttons, not fields, and stay on the body size.`,
+    "- Folded: Vega's `.cn-card-content:has(> [data-slot=questionnaire-choices])` rule is merged into `.cn-card-content` as `has-[>[data-slot=questionnaire-choices]]:` utilities, because the registry's style map keeps one class per hook and cannot carry a conditional selector.",
     "- Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.",
     "",
     "## Size, spacing and radius utilities left per hook (Phase 4)",

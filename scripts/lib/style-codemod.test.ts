@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONTROL_HOOKS, ROW_HOOKS, TOUCH_FIELD_HOOKS, buildStyleCss, mapSizeUtilities, unwrapStyle } from "./style-codemod";
+import { CONTROL_HOOKS, ROW_HOOKS, TOUCH_FIELD_HOOKS, buildStyleCss, hookTokens, mapSizeUtilities, unwrapStyle } from "./style-codemod";
 
 const hooks = { ...CONTROL_HOOKS, ...ROW_HOOKS };
 const map = (css: string) => mapSizeUtilities(css, hooks);
@@ -163,19 +163,19 @@ describe("buildStyleCss", () => {
     expect(css).toMatch(/\.cn-dropdown-menu-item \{[^}]*px-\(--item-px\)/);
   });
 
-  it("keeps editable fields at 16px on touch, in a block after every hook rule", () => {
-    const start = css.indexOf("@media (pointer: coarse)");
-    expect(start).toBeGreaterThan(-1);
-    const block = css.slice(start, css.indexOf("\n}\n", start));
-    for (const hook of TOUCH_FIELD_HOOKS) {
-      expect(css, hook).toMatch(new RegExp(`\\.${hook} \\{`));
-      expect(block, hook).toContain(`.${hook}`);
-    }
-    expect(block).toMatch(/font-size: 16px;/);
+  it("keeps editable fields at 16px on touch through a variant in each hook's own @apply", () => {
+    expect(css).not.toContain("@media (pointer: coarse)");
+    const tokens = hookTokens(css);
+    for (const hook of TOUCH_FIELD_HOOKS) expect(tokens[hook], hook).toContain("pointer-coarse:text-[16px]");
     expect(TOUCH_FIELD_HOOKS).toEqual(expect.arrayContaining(["cn-input", "cn-textarea", "cn-native-select", "cn-input-group-input", "cn-input-otp-slot"]));
     expect(TOUCH_FIELD_HOOKS).not.toContain("cn-select-trigger");
-    expect(start).toBeGreaterThan(css.lastIndexOf("@apply")); // later source order wins at equal specificity
-    expect(report).toContain("pointer: coarse");
+    expect(report).toContain("pointer-coarse:text-[16px]");
+  });
+
+  it("folds the conditional card rule into the hook's @apply", () => {
+    expect(css).not.toMatch(/^\.cn-[a-z0-9-]+:has\(/m);
+    const tokens = hookTokens(css)["cn-card-content"];
+    for (const u of ["flex", "flex-col", "gap-3"]) expect(tokens).toContain(`has-[>[data-slot=questionnaire-choices]]:${u}`);
   });
 
   it("lists mapped and Phase 4 hooks in the report", () => {

@@ -271,11 +271,7 @@
 }
 
 .cn-card-content {
-  @apply px-(--card-spacing);
-}
-
-.cn-card-content:has(> [data-slot=questionnaire-choices]) {
-  @apply flex flex-col gap-3;
+  @apply px-(--card-spacing) has-[>[data-slot=questionnaire-choices]]:flex has-[>[data-slot=questionnaire-choices]]:flex-col has-[>[data-slot=questionnaire-choices]]:gap-3;
 }
 
 .cn-card-footer {
@@ -392,7 +388,7 @@
 }
 
 .cn-command-input {
-  @apply w-full text-sm;
+  @apply w-full text-sm pointer-coarse:text-[16px];
 }
 
 .cn-command-list {
@@ -692,7 +688,7 @@
 
 /* MARK: Input */
 .cn-input {
-  @apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-(--control) rounded-md border bg-transparent px-(--px) py-1 text-(length:--fs-body) leading-(--lh-body) shadow-xs transition-[color,box-shadow] file:h-7 file:text-(length:--fs-body) file:leading-(--lh-body) file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-(length:--fs-body) md:leading-(--lh-body);
+  @apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-(--control) rounded-md border bg-transparent px-(--px) py-1 text-(length:--fs-body) leading-(--lh-body) shadow-xs transition-[color,box-shadow] file:h-7 file:text-(length:--fs-body) file:leading-(--lh-body) file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-(length:--fs-body) md:leading-(--lh-body) pointer-coarse:text-[16px];
 }
 
 /* MARK: Input OTP */
@@ -705,7 +701,7 @@
 }
 
 .cn-input-otp-slot {
-  @apply dark:bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9 border-y border-r text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:ring-3;
+  @apply dark:bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9 border-y border-r text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:ring-3 pointer-coarse:text-[16px];
 }
 
 .cn-input-otp-caret-line {
@@ -915,7 +911,7 @@
 
 /* MARK: Native Select */
 .cn-native-select {
-  @apply border-input placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 w-full min-w-0 appearance-none rounded-md border bg-transparent py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] select-none focus-visible:ring-3 aria-invalid:ring-3 data-[size=sm]:h-8;
+  @apply border-input placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 w-full min-w-0 appearance-none rounded-md border bg-transparent py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] select-none focus-visible:ring-3 aria-invalid:ring-3 data-[size=sm]:h-8 pointer-coarse:text-[16px];
 }
 
 .cn-native-select-icon {
@@ -1352,7 +1348,7 @@
 
 /* MARK: Textarea */
 .cn-textarea {
-  @apply border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
+  @apply border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] focus-visible:ring-3 aria-invalid:ring-3 md:text-sm pointer-coarse:text-[16px];
 }
 
 /* MARK: Toggle */
@@ -1456,11 +1452,11 @@
 }
 
 .cn-input-group-input {
-  @apply rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent;
+  @apply rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent pointer-coarse:text-[16px];
 }
 
 .cn-input-group-textarea {
-  @apply rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent;
+  @apply rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent pointer-coarse:text-[16px];
 }
 
 /* MARK: Menu Translucent */
@@ -1669,7 +1665,7 @@
 }
 
 .cn-questionnaire-input {
-  @apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
+  @apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:ring-3 aria-invalid:ring-3 md:text-sm pointer-coarse:text-[16px];
 }
 
 .cn-questionnaire-error {
@@ -1838,18 +1834,4 @@
 
 .cn-dropdown-menu-sub-content-aria {
   @apply ring-foreground/10 bg-popover text-popover-foreground min-w-[96px] rounded-md p-1 shadow-lg ring-1 duration-100;
-}
-
-/* Touch: editable fields stay at 16px so iOS does not zoom on focus. Last in the file so it wins over the body-size text utilities above. */
-@media (pointer: coarse) {
-  .cn-input,
-  .cn-textarea,
-  .cn-native-select,
-  .cn-input-group-input,
-  .cn-input-group-textarea,
-  .cn-input-otp-slot,
-  .cn-command-input,
-  .cn-questionnaire-input {
-    font-size: 16px;
-  }
 }

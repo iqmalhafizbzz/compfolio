@@ -14,7 +14,8 @@ Hooks in style.css: 440. Mapped onto size tokens: 14 (cn-button-size-default, cn
 
 - `@custom-variant dark (&:is(.dark, .dark *):not(.dark .light, .dark .light *))`: Vega's `dark:` utilities follow the `.dark` class set by the docs shell, not only the OS preference, and the nearest theme class wins for one nesting level: a `.light` island nested in `.dark` uses the light values, a `.dark` box in `.light` the dark ones.
 - Colours: style.css defines none. Sidebar colours come from semantic.css (token-values.ts). Vega's literal `bg-black/10` (overlay backdrops) and `bg-white` (slider thumb) are kept: no shadcn or Fluid token exists for a theme-independent scrim or thumb, and the test guard allow-lists exactly those two.
-- Touch (`@media (pointer: coarse)`): editable fields (`cn-input`, `cn-textarea`, `cn-native-select`, `cn-input-group-input`, `cn-input-group-textarea`, `cn-input-otp-slot`, `cn-command-input`, `cn-questionnaire-input`) are set to a plain 16px at the end of style.css, because the body size (13px) would make iOS zoom on focus. The select and combobox triggers are buttons, not fields, and stay on the body size.
+- Touch (`@media (pointer: coarse)`): editable fields (`cn-input`, `cn-textarea`, `cn-native-select`, `cn-input-group-input`, `cn-input-group-textarea`, `cn-input-otp-slot`, `cn-command-input`, `cn-questionnaire-input`) get `pointer-coarse:text-[16px]` in their own `@apply` (a plain 16px, so line-height is unchanged), because the body size (13px) would make iOS zoom on focus. The select and combobox triggers are buttons, not fields, and stay on the body size.
+- Folded: Vega's `.cn-card-content:has(> [data-slot=questionnaire-choices])` rule is merged into `.cn-card-content` as `has-[>[data-slot=questionnaire-choices]]:` utilities, because the registry's style map keeps one class per hook and cannot carry a conditional selector.
 - Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.
 
 ## Size, spacing and radius utilities left per hook (Phase 4)
@@ -74,7 +75,7 @@ Hooks in style.css: 440. Mapped onto size tokens: 14 (cn-button-size-default, cn
 - `cn-calendar`: `p-3`
 - `cn-calendar-caption-label`: `h-8` `pr-1` `pl-2`
 - `cn-card`: `gap-(--card-spacing)` `rounded-xl` `py-(--card-spacing)` `text-sm` `*:[img:first-child]:rounded-t-xl` `*:[img:last-child]:rounded-b-xl`
-- `cn-card-content`: `px-(--card-spacing)`
+- `cn-card-content`: `px-(--card-spacing)` `has-[>[data-slot=questionnaire-choices]]:gap-3`
 - `cn-card-description`: `text-sm`
 - `cn-card-footer`: `rounded-b-xl` `px-(--card-spacing)` `[.border-t]:pt-(--card-spacing)`
 - `cn-card-header`: `gap-1` `rounded-t-xl` `px-(--card-spacing)` `[.border-b]:pb-(--card-spacing)`
