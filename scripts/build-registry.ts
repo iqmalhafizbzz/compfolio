@@ -50,12 +50,12 @@ Before using or changing a Compfolio component, read the rules in .compfolio/ (l
 
 ## Styles
 
-The install also writes the CSS files under \`styles/\`. Import them from your global CSS, for example:
+The install also writes the CSS files under \`styles/\`. Import them from your global CSS file. The paths below are relative to that file, so adjust them to where it lives (for example, from \`app/globals.css\` use \`../styles/primitives.css\`):
 
 \`\`\`css
-@import "./styles/primitives.css";
-@import "./styles/semantic.css";
-@import "./styles/style.css";
+@import "../styles/primitives.css";
+@import "../styles/semantic.css";
+@import "../styles/style.css";
 \`\`\`
 
 Add an import for each other \`styles/*.css\` file that was installed.
