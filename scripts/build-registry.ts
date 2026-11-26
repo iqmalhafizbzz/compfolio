@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
+import { createStyleMap, transformStyle } from "shadcn/utils";
 import type { z } from "zod";
 import { buildDocsData } from "./gen-docs-data";
 import { listPieceDirs, readMeta } from "./lib/meta";
@@ -61,12 +62,103 @@ The install also writes the CSS files under \`styles/\`. Import them from your g
 Add an import for each other \`styles/*.css\` file that was installed.
 `;
 
+/**
+ * shadcn's CLI strips every `cn-*` class marker from installed sources (except cn-font-heading), so the registry
+ * ships sources with the hooks already resolved through the style map built from style.css (what shadcn's own
+ * registry build does). Hooks listed here have no style rule to resolve and are stripped by the CLI anyway.
+ */
+export const HOOK_ALLOW_LIST: Record<string, string[]> = {
+  "marker hook with no rule in style.css (shadcn's own Vega style has none either), so there is nothing to bake and the CLI's strip loses no styling": [
+  "cn-accordion",
+  "cn-accordion-trigger-icon",
+  "cn-alert-dialog-action",
+  "cn-alert-dialog-cancel",
+  "cn-alert-dialog-footer",
+  "cn-attachment-action",
+  "cn-attachment-media-variant-icon",
+  "cn-avatar-group",
+  "cn-breadcrumb",
+  "cn-calendar-caption",
+  "cn-calendar-day-button",
+  "cn-card-action",
+  "cn-chart",
+  "cn-code-block-code",
+  "cn-code-block-copy-button",
+  "cn-code-block-line-variant-default",
+  "cn-combobox-chip-indicator-icon",
+  "cn-combobox-chip-input",
+  "cn-combobox-clear",
+  "cn-combobox-clear-icon",
+  "cn-combobox-group",
+  "cn-combobox-input",
+  "cn-combobox-item-indicator-icon",
+  "cn-command-item-indicator",
+  "cn-context-menu-trigger",
+  "cn-drawer-content-base",
+  "cn-field-orientation-horizontal",
+  "cn-field-orientation-responsive",
+  "cn-field-orientation-vertical",
+  "cn-input-group-button-size-sm",
+  "cn-input-otp-caret",
+  "cn-input-otp-input",
+  "cn-marker-variant-default",
+  "cn-message-scroller",
+  "cn-message-scroller-button",
+  "cn-message-scroller-item",
+  "cn-message-scroller-viewport",
+  "cn-native-select-wrapper",
+  "cn-navigation-menu-item",
+  "cn-pagination",
+  "cn-pagination-link",
+  "cn-pagination-next-text",
+  "cn-pagination-previous-text",
+  "cn-progress-root",
+  "cn-questionnaire-choice-input",
+  "cn-questionnaire-choice-label",
+  "cn-questionnaire-choice-shortcut",
+  "cn-questionnaire-next",
+  "cn-questionnaire-previous",
+  "cn-questionnaire-skip",
+  "cn-questionnaire-submit",
+  "cn-resizable-handle",
+  "cn-resizable-panel-group",
+  "cn-scroll-area",
+  "cn-scroll-area-viewport",
+  "cn-select-item-indicator-icon",
+  "cn-sidebar-trigger",
+  "cn-tabs-list-variant-default",
+  "cn-tabs-list-variant-line",
+  "cn-trace-collapsible",
+  "cn-trace-description",
+  "cn-trace-title",
+  ],
+  "shadcn's behaviour marker, consumed by the CLI's own rtl/menu transformers (not style hooks); Compfolio has no rule for it, so the final strip loses nothing": [
+  "cn-menu-target",
+  "cn-rtl-flip",
+  ],
+};
+export const KEPT_MARKERS = new Set(["cn-font-heading"]);
+/** The CLI's own rule for what it strips. */
+export const HOOK_PATTERN = /\bcn-[a-z-]+\b/g;
+export const hooksIn = (code: string) => [...new Set(code.match(HOOK_PATTERN) ?? [])].filter((h) => !KEPT_MARKERS.has(h));
+
 const posix = (p: string) => p.split(sep).join("/");
 const ns = (name: string) => `${NAMESPACE}/${name}`;
 
 type Built = { index: Registry; items: Map<string, RegistryItem>; examples: Map<string, ExamplesFile> };
 
-export function buildRegistry(root: string): Built {
+export async function buildRegistry(root: string): Promise<Built> {
+  const styleMap = createStyleMap(readFileSync(resolve(root, "system/tokens/style.css"), "utf8"));
+  const bake = async (code: string) => {
+    if (hooksIn(code).length === 0) return code;
+    // transformStyle resolves className/cva/cn() strings; the second pass covers the forms it skips
+    // (containerClassName, classNames objects, nested ternaries, the kept menu marker).
+    return (await transformStyle(code, { styleMap })).replace(HOOK_PATTERN, (hook) => {
+      if (KEPT_MARKERS.has(hook) || !(hook in styleMap)) return hook;
+      if (/["'`\\]/.test(styleMap[hook])) throw new Error(`cannot inline ${hook}: its utilities contain a quote`);
+      return styleMap[hook];
+    });
+  };
   const docs = buildDocsData(root);
   const items = new Map<string, RegistryItem>();
   const examples = new Map<string, ExamplesFile>();
@@ -79,12 +171,12 @@ export function buildRegistry(root: string): Built {
     const registryDependencies = [...meta.registryDeps.map(ns), ns(RULES_ITEM)];
     if (meta.layer !== "system") registryDependencies.push(ns("tokens"));
 
-    const files: NonNullable<RegistryItem["files"]> = meta.files.map((f) => ({
-      path: `${rel}/${f.path}`,
-      type: f.type as never,
-      target: f.target,
-      content: readFileSync(resolve(dir, f.path), "utf8"),
-    }));
+    const files: NonNullable<RegistryItem["files"]> = [];
+    for (const f of meta.files) {
+      const source = readFileSync(resolve(dir, f.path), "utf8");
+      const isCode = /\.tsx?$/.test(f.path);
+      files.push({ path: `${rel}/${f.path}`, type: f.type as never, target: f.target, content: isCode ? await bake(source) : source });
+    }
     if (existsSync(resolve(dir, "AGENTS.md"))) {
       files.push({ path: `${rel}/AGENTS.md`, type: "registry:file", target: `${LIBRARY}/${meta.name}.md`, content: doc.agentsMd });
     }
@@ -148,9 +240,9 @@ export function registryOutputs({ index, items, examples }: Built): Record<strin
   return out;
 }
 
-function main() {
+async function main() {
   const root = resolve(fileURLToPath(import.meta.url), "../..");
-  const out = registryOutputs(buildRegistry(root));
+  const out = registryOutputs(await buildRegistry(root));
   const dir = resolve(root, REGISTRY_DIR);
   mkdirSync(dir, { recursive: true });
   for (const f of readdirSync(dir)) if (!(`${REGISTRY_DIR}/${f}` in out)) rmSync(resolve(dir, f), { recursive: true, force: true });
@@ -162,4 +254,4 @@ function main() {
   console.log(`${REGISTRY_DIR}: registry.json, ${Object.keys(out).length - 1} item files`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

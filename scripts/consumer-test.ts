@@ -66,15 +66,6 @@ function add(project: string, ...extra: string[]): Promise<void> {
   });
 }
 
-// shadcn's CLI always strips `cn-*` class markers (except cn-font-heading) from className/cva strings on install.
-// Compare both sides after the same normalisation so only that known rewrite is tolerated.
-const normalise = (code: string) =>
-  code
-    .replace(/\bcn-(?!font-heading\b)[a-z-]+\b/g, "")
-    .replace(/(["'`]) +/g, "$1")
-    .replace(/ +(["'`])/g, "$1")
-    .replace(/ {2,}/g, " ");
-
 const read = (project: string, rel: string) => readFileSync(join(project, rel), "utf8");
 const close = (server: Server) => new Promise<void>((ok) => server.close(() => ok()));
 type Item = { files: { target?: string; content?: string }[] };
@@ -114,7 +105,7 @@ async function run(scratch: string, servers: Server[]) {
   ] as const) {
     const expected = served(readItem(publicDir, name), target);
     const actual = existsSync(join(project, target)) ? read(project, target) : undefined;
-    check(`${target} matches r/${name}.json (ignoring CLI cn-* stripping)`, expected !== undefined && actual !== undefined && normalise(actual) === normalise(expected));
+    check(`${target} equals r/${name}.json content`, expected !== undefined && actual !== undefined && actual === expected);
   }
   check("every request is under /r/", requests.length > 0 && requests.every((p) => p.startsWith("/r/")), requests.join(", "));
   for (const name of ["button", "utils", "tokens", "compfolio-rules"]) {

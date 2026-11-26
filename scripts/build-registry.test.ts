@@ -4,10 +4,44 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
-import { REGISTRY_DIR, buildRegistry, registryOutputs } from "./build-registry";
+import { createStyleMap } from "shadcn/utils";
+import { HOOK_ALLOW_LIST, REGISTRY_DIR, buildRegistry, hooksIn, registryOutputs } from "./build-registry";
 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
-const reg = buildRegistry(repo);
+const reg = await buildRegistry(repo);
+
+describe("baked style hooks", () => {
+  const styleMap = createStyleMap(readFileSync(resolve(repo, "system/tokens/style.css"), "utf8"));
+  const shipped = [...reg.items.values()].flatMap((i) => (i.files ?? []).filter((f) => /\.tsx?$/.test(f.path)).map((f) => ({ item: i.name, file: f })));
+
+  it("leaves no cn-* hook the CLI would strip in any shipped TS/TSX file", () => {
+    const allowed = new Set(Object.values(HOOK_ALLOW_LIST).flat());
+    const left = shipped.flatMap(({ item, file }) => hooksIn(file.content ?? "").filter((h) => !allowed.has(h)).map((h) => `${item}: ${file.path}: ${h}`));
+    expect(left).toEqual([]);
+  });
+
+  it("every hook used by the repo sources has a style rule, or is on the documented allow-list", () => {
+    const used = new Set<string>();
+    for (const item of reg.items.values()) {
+      for (const f of item.files ?? []) {
+        if (!/\.tsx?$/.test(f.path)) continue;
+        for (const h of hooksIn(readFileSync(resolve(repo, f.path), "utf8"))) used.add(h);
+      }
+    }
+    expect(used.size).toBeGreaterThan(100);
+    const allowed = new Set(Object.values(HOOK_ALLOW_LIST).flat());
+    expect([...used].filter((h) => !(h in styleMap) && !allowed.has(h))).toEqual([]);
+    // an allow-listed hook that gained a rule (or is no longer used) must come off the list
+    expect([...allowed].filter((h) => h in styleMap || !used.has(h))).toEqual([]);
+    for (const reason of Object.keys(HOOK_ALLOW_LIST)) expect(reason.length).toBeGreaterThan(20);
+  });
+
+  it("button.tsx ships with its hooks resolved to utility classes", () => {
+    const code = reg.items.get("button")!.files!.find((f) => f.target === "components/ui/button.tsx")!.content!;
+    expect(code).not.toContain("cn-button");
+    expect(code).toContain("inline-flex");
+  });
+});
 
 describe("buildRegistry", () => {
   it("has one item per piece plus compfolio-rules", () => {
