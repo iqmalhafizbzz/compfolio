@@ -73,7 +73,7 @@
 </div>
 
 <script>
-  const UPDATED = "2026-11-26, Phase 3 complete; planning Phase 5";
+  const UPDATED = "2026-11-26, Phase 5 Task 2 in progress";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
@@ -100,7 +100,11 @@
     { col: "done", title: "P3 Task 4 · Stylelint", note: "No raw colours or timings in authored CSS; generated token files exempt. Review clean.", tag: "Phase 3" },
     { col: "done", title: "P3 Task 5 · check, hook, CI", note: "pnpm check (catches stale and missing generated files), stock lint report, pre-commit hook, CI workflow. One fix round.", tag: "Phase 3" },
     { col: "done", title: "Phase 3 final review", note: "Planted violations caught end to end; one fix wave. Phase 3 complete.", tag: "Review" },
-    { col: "doing", title: "Phase 5 plan · Registry + MCP", note: "Started before Phase 4: non-visual; Phase 4 styling waits for you.", tag: "Planning" },
+    { col: "done", title: "Phase 5 plan · Registry + MCP", note: "4 tasks. Started before Phase 4: non-visual; Phase 4 styling waits for you.", tag: "Planning" },
+    { col: "done", title: "P5 Task 1 · Build the registry", note: "73 pieces as shadcn registry items (@compfolio/…), checked against shadcn’s schema; rule files install into .compfolio/library/. Review clean.", tag: "Phase 5" },
+    { col: "doing", title: "P5 Task 2 · Consumer round trip", note: "Install into a test project, add an override, update: the override survives.", tag: "Phase 5" },
+    { col: "next", title: "P5 Task 3 · MCP server (repo)", note: "list_components, get_component (layered rules), get_tokens, get_rules.", tag: "Phase 5" },
+    { col: "next", title: "P5 Task 4 · MCP consumer mode + docs", note: "Reads .compfolio/ in your projects; works without the registry running.", tag: "Phase 5" },
 
     { col: "later", title: "Phase 4 · Personalise (waiting for you)", note: "Styling pass: fluid hover, scrollbars, reveal, components onto the System. You direct the look.", tag: "Phase 4" },
     { col: "later", title: "Phase 6 · Code → Figma", note: "Variables, components, Code Connect. Spike first.", tag: "Phase 6" },
@@ -132,9 +136,9 @@
     col.appendChild(list);
     board.appendChild(col);
   }
-  const p1 = cards.filter(k => k.tag === "Phase 3");
+  const p1 = cards.filter(k => k.tag === "Phase 5");
   const p1done = p1.filter(k => k.col === "done").length;
-  document.getElementById("pct").textContent = `Phase 3: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("pct").textContent = `Phase 5: ${p1done} of ${p1.length} tasks done`;
   document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
   document.getElementById("updated").textContent = `Updated ${UPDATED}`;
 </script>

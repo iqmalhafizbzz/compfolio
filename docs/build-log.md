@@ -10,6 +10,17 @@ The durable record of each phase: what landed, the decisions taken on your behal
 3. **Chart colours.** `chart-1…5` are interim: `chart-1` is your brand colour and `chart-2…5` rotate its hue by 72° steps. Pick a real palette in Phase 4.
 4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
 
+## Phase 5 — Registry + MCP (in progress)
+
+Branch `phase-5` (from `phase-3`). Plan: `docs/superpowers/plans/2026-11-26-phase-5-registry-mcp.md`.
+
+- **Task 1 — registry (done, `2154834`).** `pnpm gen:registry` writes a shadcn-compatible registry into `apps/docs/public/r/`: `registry.json`, one `<name>.json` per piece (73) plus `compfolio-rules.json`, and `<name>.examples.json` for the MCP. Every item is validated with shadcn's own schema. Items depend on each other as `@compfolio/<name>`; every item brings `compfolio-rules` (global + motion rules and a `.compfolio/README.md`), and ui pieces bring `tokens`. Each item installs its agent notes as `.compfolio/library/<name>.md`. Review clean.
+
+### Decisions I made (Phase 5)
+
+- Installed files land where each `meta.json` already says (`styles/primitives.css`, `lib/utils.ts`, …) instead of the plan's `styles/compfolio/` folder: one source of truth. — Consumers get a plain `styles/` folder.
+- shadcn CLI 4.23.0 pinned (4.23.1 was under 24 hours old). — A version bump later.
+
 ## Phase 3 — Checks (complete)
 
 Branch `phase-3`, commits `559d314..9145959`. 813 unit tests, 195 browser checks; `pnpm check` passes from a clean checkout.
