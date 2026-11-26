@@ -1,11 +1,12 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { stripTypeScriptTypes } from "node:module";
-import { dirname, relative, resolve, sep } from "node:path";
+import { createRequire, stripTypeScriptTypes } from "node:module";
+import { dirname, isAbsolute, posix as posixPath, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { createStyleMap, transformStyle } from "shadcn/utils";
 import type { z } from "zod";
 import { buildDocsData } from "./gen-docs-data";
+import { shadcnCommand } from "../apps/docs/lib/install";
 import { listPieceDirs, readMeta } from "./lib/meta";
 
 export const REGISTRY_DIR = "apps/docs/public/r";
@@ -16,18 +17,31 @@ const HOMEPAGE = "http://localhost:3000";
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const INDEX_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
 const LIBRARY = ".compfolio/library";
+/** Library-wide rules (`rules/global.md`, `rules/motion.md`), kept apart from the per-piece notes `<name>.md`. */
+const LIBRARY_RULES = `${LIBRARY}/rules`;
 
 export type RegistryItem = z.infer<typeof registryItemSchema>;
 export type Registry = z.infer<typeof registrySchema>;
 export type ExamplesFile = { name: string; examples: { name: string; title: string; code: string }[] };
 
-export const RULES_README = `# .compfolio
+/** The order `styles/*.css` is imported in: Tailwind and the primitives first, then the semantic tokens, the other System sheets, and Compfolio's own style rules last (the docs site uses the same order). */
+export const STYLE_ORDER = ["primitives", "semantic", "motion", "typography", "sizes", "surfaces", "style"];
+
+/** `.compfolio/README.md`: layers, overrides, the one line for the agent file, the styles to import, lint. `styles` are the installed `styles/<name>.css` names. */
+export function rulesReadme(styles: string[]): string {
+  const unknown = styles.filter((s) => !STYLE_ORDER.includes(s));
+  if (unknown.length) throw new Error(`styles/${unknown[0]}.css is not in STYLE_ORDER (scripts/build-registry.ts): say where it goes in the import order`);
+  const imports = STYLE_ORDER.filter((s) => styles.includes(s)).map((s) => `@import "../styles/${s}.css";`);
+  return README_TEMPLATE.replace("{{STYLE_IMPORTS}}", imports.join("\n"));
+}
+
+const README_TEMPLATE = `# .compfolio
 
 Compfolio keeps its agent rules in this folder.
 
 ## .compfolio/library/
 
-Rules that ship with Compfolio: \`global.md\`, \`motion.md\`, and one \`<name>.md\` per installed piece. Compfolio overwrites this folder on every install or update, so do not edit it.
+Rules that ship with Compfolio: \`rules/global.md\` and \`rules/motion.md\` apply to the whole library, and each installed piece adds one \`<name>.md\` note. Compfolio overwrites this folder on every install or update, so do not edit it.
 
 ## .compfolio/overrides/
 
@@ -37,8 +51,8 @@ Yours. Put your own rules in \`overrides/global.md\` (applies everywhere) and \`
 
 An agent reads the layers in this order, and a later layer wins when two disagree:
 
-1. \`library/global.md\`
-2. \`library/motion.md\`
+1. \`library/rules/global.md\`
+2. \`library/rules/motion.md\`
 3. the System pieces a piece depends on, \`library/<name>.md\`
 4. the piece itself, \`library/<name>.md\`
 5. \`overrides/global.md\`, then \`overrides/<name>.md\`
@@ -51,17 +65,19 @@ Add this line to your own \`AGENTS.md\` or \`CLAUDE.md\`:
 Before using or changing a Compfolio component, read the rules in .compfolio/ (library/ first, then overrides/).
 \`\`\`
 
+## Update
+
+Run the same command again with \`--overwrite\`, for example \`${shadcnCommand("add @compfolio/<name> --overwrite")}\`. It refreshes \`library/\` and the installed files; your \`overrides/\` stay as they are.
+
 ## Styles
 
-The install also writes the CSS files under \`styles/\`. Import them from your global CSS file. The paths below are relative to that file, so adjust them to where it lives (for example, from \`app/globals.css\` use \`../styles/primitives.css\`):
+The install also writes the CSS files under \`styles/\`. Import them from your global CSS file, in this order. The paths below are relative to that file, so adjust them to where it lives (for example, from \`app/globals.css\` use \`../styles/primitives.css\`):
 
 \`\`\`css
-@import "../styles/primitives.css";
-@import "../styles/semantic.css";
-@import "../styles/style.css";
+{{STYLE_IMPORTS}}
 \`\`\`
 
-Add an import for each other \`styles/*.css\` file that was installed.
+\`primitives.css\` already imports \`tailwindcss\` and \`tw-animate-css\`, so replace your own \`@import "tailwindcss"\` with these lines instead of adding a second one. Import only the files that exist in your \`styles/\` folder: \`motion.css\` and \`surfaces.css\` arrive only with the pieces that use them.
 
 ## Lint
 
@@ -179,6 +195,53 @@ export const HOOK_ALLOW_LIST: Record<string, string[]> = {
   "cn-rtl-flip",
   ],
 };
+/**
+ * Custom properties a shipped file reads but that no Compfolio CSS file defines: Base UI sets them on the DOM at
+ * runtime (positioner, panel, drawer and toast state) or a library writes them inline (Shiki). Keyed by reason.
+ */
+export const RUNTIME_VARS: Record<string, string[]> = {
+  "Base UI sets these on the positioner/popup element at runtime (anchor geometry and transform origin)": [
+    "--available-height",
+    "--available-width",
+    "--anchor-width",
+    "--transform-origin",
+  ],
+  "Base UI sets the measured panel size on collapsible and accordion panels at runtime": ["--accordion-panel-height", "--collapsible-panel-height"],
+  "Base UI sets the navigation menu's measured positioner and popup size at runtime": [
+    "--positioner-height",
+    "--positioner-width",
+    "--popup-width",
+    "--popup-height",
+  ],
+  "Base UI sets the drawer's stacking, snap and swipe state at runtime": [
+    "--drawer-height",
+    "--drawer-frontmost-height",
+    "--nested-drawers",
+    "--drawer-snap-point-offset",
+    "--drawer-swipe-movement-x",
+    "--drawer-swipe-movement-y",
+    "--drawer-swipe-progress",
+    "--drawer-swipe-strength",
+  ],
+  "Base UI sets the toast's stacking and swipe state at runtime": [
+    "--toast-index",
+    "--toast-height",
+    "--toast-frontmost-height",
+    "--toast-offset-y",
+    "--toast-swipe-movement-x",
+    "--toast-swipe-movement-y",
+  ],
+  "Shiki writes these inline on every highlighted token (dual light/dark themes)": ["--shiki-light", "--shiki-dark"],
+};
+/** The CSS the System pieces ship defines the custom properties baked classes read; this finds which piece defines which. */
+const DEFINES_VAR = /(?<![\w-])(--[a-z][\w-]*)["']?\s*:/g;
+/** `var(--x)` and Tailwind's `h-(--x)` shorthand; `fallback` is true for `var(--x, 0px)`. A `\(` is a regex literal, not a reference. */
+const READS_VAR = /(?<!\\)\(\s*(--[a-z][\w-]*)\s*([,)])/g;
+/** `--color-${key}:` style names built at runtime: the item defines every property with that prefix. */
+const DYNAMIC_VAR = /(--[a-z][\w-]*)\$\{/g;
+const withoutComments = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const isShippedCode = (f: { target?: string }) => /\.(tsx?|css)$/.test(f.target ?? "") && !(f.target ?? "").startsWith(".compfolio/");
+
 export const KEPT_MARKERS = new Set(["cn-font-heading"]);
 /** The CLI's own rule for what it strips. */
 export const HOOK_PATTERN = /\bcn-[a-z-]+\b/g;
@@ -248,6 +311,97 @@ function lintItem(root: string, items: Map<string, RegistryItem>): RegistryItem 
   } as RegistryItem;
 }
 
+/** `{ var -> piece }` for every custom property the pieces' shipped CSS defines, plus the Tailwind theme (which `primitives.css` imports). */
+function cssProviders(root: string, items: Map<string, RegistryItem>): Map<string, string> {
+  const providers = new Map<string, string>();
+  const theme = createRequire(resolve(root, "package.json")).resolve("tailwindcss/theme.css");
+  for (const m of readFileSync(theme, "utf8").matchAll(DEFINES_VAR)) providers.set(m[1], "tokens");
+  for (const [name, item] of items) {
+    for (const f of item.files ?? []) {
+      if (!f.target?.endsWith(".css") || f.target.startsWith(".compfolio/")) continue;
+      for (const m of withoutComments(f.content ?? "").matchAll(DEFINES_VAR)) {
+        const prior = providers.get(m[1]);
+        if (prior && prior !== name && prior !== "tokens") throw new Error(`${m[1]} is defined by two items' CSS: ${prior} and ${name}`);
+        providers.set(m[1], name);
+      }
+    }
+  }
+  return providers;
+}
+
+/**
+ * Adds `@compfolio/<piece>` for every System CSS piece that defines a custom property one of the item's shipped
+ * files reads (so `button` brings `sizes.css` and `typography.css`). Properties the item sets itself and the
+ * documented runtime ones (RUNTIME_VARS) need nothing; a property nothing defines and that has no CSS fallback throws.
+ */
+function addCssDependencies(root: string, items: Map<string, RegistryItem>, pieceNames: string[]) {
+  const providers = cssProviders(root, items);
+  const runtime = new Set(Object.values(RUNTIME_VARS).flat());
+  for (const name of pieceNames) {
+    const item = items.get(name)!;
+    const files = (item.files ?? []).filter(isShippedCode).map((f) => withoutComments(f.content ?? ""));
+    const own = new Set(files.flatMap((c) => [...c.matchAll(DEFINES_VAR)].map((m) => m[1])));
+    const prefixes = files.flatMap((c) => [...c.matchAll(DYNAMIC_VAR)].map((m) => m[1]));
+    const needs = new Set<string>();
+    for (const c of files) {
+      for (const [, v, tail] of c.matchAll(READS_VAR)) {
+        const provider = providers.get(v);
+        if (provider && provider !== name && !own.has(v)) needs.add(provider);
+        else if (!provider && !own.has(v) && !runtime.has(v) && !prefixes.some((p) => v.startsWith(p)) && tail !== ",") {
+          throw new Error(`${name} reads ${v}, which no Compfolio CSS defines, the item does not set, and RUNTIME_VARS does not list`);
+        }
+      }
+    }
+    const deps = new Set(item.registryDependencies ?? []);
+    for (const piece of [...needs].sort()) deps.add(ns(piece));
+    item.registryDependencies = [...deps].filter((d) => d !== ns(name));
+  }
+}
+
+/** Names of the `styles/<name>.css` files an install can write. */
+function installedStyles(items: Map<string, RegistryItem>): string[] {
+  return [...new Set([...items.values()].flatMap((i) => (i.files ?? []).map((f) => f.target?.match(/^styles\/([\w-]+)\.css$/)?.[1]).filter((n): n is string => !!n)))];
+}
+
+/** The path a `meta.files` entry reads, which must stay inside the piece's own folder. */
+export function pieceFile(dir: string, path: string): string {
+  const abs = resolve(dir, path);
+  if (relative(dir, abs).startsWith("..") || isAbsolute(relative(dir, abs))) throw new Error(`${dir}: meta.files path "${path}" resolves outside the piece folder`);
+  return abs;
+}
+
+/**
+ * What an install must never do (spec §7.2): write the same file from two items, write the consumer's overrides
+ * or their own AGENTS.md/CLAUDE.md, or collide with the library-wide `rules/` folder.
+ */
+export function assertRegistryTargets(items: Map<string, RegistryItem>) {
+  const owner = new Map<string, string>();
+  for (const [name, item] of items) {
+    if (name === "rules") throw new Error(`a piece may not be named "rules": .compfolio/library/rules/ holds the library-wide rules`);
+    for (const f of item.files ?? []) {
+      const target = posixNormalize(f.target ?? "");
+      if (!target) throw new Error(`${name}: ${f.path} has no target`);
+      if (target.startsWith(".compfolio/overrides/")) throw new Error(`${name}: ${target} is in .compfolio/overrides/, which is the consumer's and never written`);
+      if (target === "AGENTS.md" || target === "CLAUDE.md") throw new Error(`${name}: ${target} is the consumer's own agent file and never written`);
+      const prior = owner.get(target);
+      if (prior) throw new Error(`${target} is written by two files: ${prior} and ${name}`);
+      owner.set(target, name);
+    }
+  }
+}
+const posixNormalize = (p: string) => posixPath.normalize(p).replace(/^\.\//, "");
+
+function assertAcyclic(items: Map<string, RegistryItem>) {
+  const done = new Set<string>();
+  const visit = (name: string, path: string[]) => {
+    if (done.has(name)) return;
+    if (path.includes(name)) throw new Error(`registry dependency cycle: ${[...path.slice(path.indexOf(name)), name].join(" -> ")}`);
+    for (const d of items.get(name)?.registryDependencies ?? []) visit(d.slice(NAMESPACE.length + 1), [...path, name]);
+    done.add(name);
+  };
+  for (const name of items.keys()) visit(name, []);
+}
+
 type Built = { index: Registry; items: Map<string, RegistryItem>; examples: Map<string, ExamplesFile> };
 
 export async function buildRegistry(root: string): Promise<Built> {
@@ -279,7 +433,7 @@ export async function buildRegistry(root: string): Promise<Built> {
 
     const files: NonNullable<RegistryItem["files"]> = [];
     for (const f of meta.files) {
-      const source = readFileSync(resolve(dir, f.path), "utf8");
+      const source = readFileSync(pieceFile(dir, f.path), "utf8");
       const isCode = /\.tsx?$/.test(f.path);
       files.push({ path: `${rel}/${f.path}`, type: f.type as never, target: f.target, content: isCode ? await bake(source) : source });
     }
@@ -302,10 +456,12 @@ export async function buildRegistry(root: string): Promise<Built> {
     if (doc.examples.length > 0) examples.set(meta.name, { name: meta.name, examples: doc.examples });
   }
 
+  addCssDependencies(root, items, [...items.keys()]);
+
   const rules = (file: string) => ({
     path: `rules/${file}`,
     type: "registry:file" as const,
-    target: `${LIBRARY}/${file}`,
+    target: `${LIBRARY_RULES}/${file}`,
     content: readFileSync(resolve(root, "rules", file), "utf8"),
   });
   items.set(RULES_ITEM, {
@@ -317,11 +473,13 @@ export async function buildRegistry(root: string): Promise<Built> {
     files: [
       rules("global.md"),
       rules("motion.md"),
-      { path: ".compfolio/README.md", type: "registry:file", target: ".compfolio/README.md", content: RULES_README },
+      { path: ".compfolio/README.md", type: "registry:file", target: ".compfolio/README.md", content: rulesReadme(installedStyles(items)) },
     ],
   } as RegistryItem);
 
   items.set(LINT_ITEM, lintItem(root, items));
+  assertRegistryTargets(items);
+  assertAcyclic(items);
 
   const index = {
     $schema: INDEX_SCHEMA,

@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/accordion
+npx shadcn@4.23.0 add @compfolio/accordion
 ```
 
 Prompt: Add the Compfolio Accordion component (@compfolio/accordion) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

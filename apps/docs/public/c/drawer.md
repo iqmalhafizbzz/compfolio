@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/drawer
+npx shadcn@4.23.0 add @compfolio/drawer
 ```
 
 Prompt: Add the Compfolio Drawer component (@compfolio/drawer) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

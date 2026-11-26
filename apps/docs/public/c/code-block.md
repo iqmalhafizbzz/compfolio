@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/code-block
+npx shadcn@4.23.0 add @compfolio/code-block
 ```
 
 Prompt: Add the Compfolio Code Block component (@compfolio/code-block) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

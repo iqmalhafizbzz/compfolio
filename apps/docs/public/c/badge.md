@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/badge
+npx shadcn@4.23.0 add @compfolio/badge
 ```
 
 Prompt: Add the Compfolio Badge component (@compfolio/badge) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

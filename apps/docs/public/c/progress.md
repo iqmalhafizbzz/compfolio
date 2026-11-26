@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/progress
+npx shadcn@4.23.0 add @compfolio/progress
 ```
 
 Prompt: Add the Compfolio Progress component (@compfolio/progress) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

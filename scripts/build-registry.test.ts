@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, posix, resolve } from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import stylelint from "stylelint";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
 import { createStyleMap } from "shadcn/utils";
-import { LINT_ITEM, HOOK_ALLOW_LIST, REGISTRY_DIR, buildRegistry, hooksIn, registryOutputs } from "./build-registry";
+import { LINT_ITEM, HOOK_ALLOW_LIST, RUNTIME_VARS, REGISTRY_DIR, assertRegistryTargets, buildRegistry, hooksIn, pieceFile, registryOutputs, type RegistryItem } from "./build-registry";
 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
 const posixJoin = posix.join;
@@ -117,7 +118,7 @@ describe("buildRegistry", () => {
   });
 
   it("tokens does not depend on itself; system items skip tokens; rules has no deps", () => {
-    expect(reg.items.get("tokens")!.registryDependencies).toEqual(["@compfolio/compfolio-rules"]);
+    expect(reg.items.get("tokens")!.registryDependencies).not.toContain("@compfolio/tokens");
     expect(reg.items.get("utils")!.registryDependencies).not.toContain("@compfolio/tokens");
     expect(reg.items.get("compfolio-rules")!.registryDependencies ?? []).toEqual([]);
   });
@@ -136,7 +137,7 @@ describe("buildRegistry", () => {
 
   it("compfolio-rules carries the rules and the README", () => {
     const files = reg.items.get("compfolio-rules")!.files!;
-    expect(files.map((f) => f.target).sort()).toEqual([".compfolio/README.md", ".compfolio/library/global.md", ".compfolio/library/motion.md"]);
+    expect(files.map((f) => f.target).sort()).toEqual([".compfolio/README.md", ".compfolio/library/rules/global.md", ".compfolio/library/rules/motion.md"]);
     const readme = files.find((f) => f.target === ".compfolio/README.md")!.content!;
     expect(readme).toContain(".compfolio/overrides/");
     expect(readme).toContain("AGENTS.md");
@@ -155,6 +156,153 @@ describe("buildRegistry", () => {
   it("examples json lists the same example names as docs data", () => {
     expect(reg.examples.get("button")!.examples.map((e) => e.name)).toEqual(pieces["button"].examples.map((e) => e.name));
     expect(reg.examples.has("compfolio-rules")).toBe(false);
+  });
+});
+
+describe("install targets", () => {
+  const item = (name: string, ...targets: string[]) => ({ name, type: "registry:file", files: targets.map((target) => ({ path: `x/${target}`, type: "registry:file", target })) }) as unknown as RegistryItem;
+  const map = (...items: RegistryItem[]) => new Map(items.map((i) => [i.name, i]));
+
+  it("no two items, and no item twice, write the same target", () => {
+    const seen = new Map<string, string>();
+    for (const i of reg.items.values()) {
+      for (const f of i.files ?? []) {
+        expect(seen.get(f.target!), `${f.target} is written by ${seen.get(f.target!)} and ${i.name}`).toBeUndefined();
+        seen.set(f.target!, i.name);
+      }
+    }
+  });
+
+  it("library-wide rules and the motion piece's note land in different files", () => {
+    const motion = reg.items.get("motion")!.files!.map((f) => f.target);
+    expect(motion).toContain(".compfolio/library/motion.md");
+    const rules = reg.items.get("compfolio-rules")!.files!.map((f) => f.target);
+    expect(rules).toEqual(expect.arrayContaining([".compfolio/library/rules/global.md", ".compfolio/library/rules/motion.md"]));
+    expect(rules).not.toContain(".compfolio/library/motion.md");
+  });
+
+  it("the guard throws on a target used by two items or twice in one item", () => {
+    expect(() => assertRegistryTargets(map(item("a", "lib/x.ts"), item("b", "lib/x.ts")))).toThrow(/lib\/x\.ts.*a.*b/);
+    expect(() => assertRegistryTargets(map(item("a", "lib/x.ts", "lib/x.ts")))).toThrow(/lib\/x\.ts/);
+    expect(() => assertRegistryTargets(map(item("a", "lib/x.ts"), item("b", "lib/y.ts")))).not.toThrow();
+  });
+
+  it("the guard throws on overrides targets, AGENTS.md/CLAUDE.md at the project root, and a piece named rules", () => {
+    expect(() => assertRegistryTargets(map(item("a", ".compfolio/overrides/button.md")))).toThrow(/overrides/);
+    expect(() => assertRegistryTargets(map(item("a", "AGENTS.md")))).toThrow(/AGENTS\.md/);
+    expect(() => assertRegistryTargets(map(item("a", "./CLAUDE.md")))).toThrow(/CLAUDE\.md/);
+    expect(() => assertRegistryTargets(map(item("a", "x/../AGENTS.md")))).toThrow(/AGENTS\.md/);
+    expect(() => assertRegistryTargets(map(item("rules", "lib/r.ts")))).toThrow(/rules/);
+    expect(() => assertRegistryTargets(map(item("a", "docs/AGENTS.md")))).not.toThrow(); // only the project root's agent files are protected
+  });
+
+  it("a meta.files path may not leave its piece folder", () => {
+    const dir = resolve(repo, "ui/button");
+    expect(pieceFile(dir, "button.tsx")).toBe(resolve(dir, "button.tsx"));
+    expect(() => pieceFile(dir, "../input/input.tsx")).toThrow(/outside/);
+    expect(() => pieceFile(dir, "/etc/passwd")).toThrow(/outside/);
+  });
+});
+
+describe("the .compfolio/README", () => {
+  const readme = reg.items.get("compfolio-rules")!.files!.find((f) => f.target === ".compfolio/README.md")!.content!;
+
+  it("names the library-wide rules under library/rules/ and keeps the layer order", () => {
+    expect(readme).toContain("library/rules/global.md");
+    expect(readme).toContain("library/rules/motion.md");
+    expect(readme).not.toMatch(/(?<!rules\/)(?:library\/)?global\.md`\n2\./);
+    expect(readme.indexOf("library/rules/global.md")).toBeLessThan(readme.indexOf("library/rules/motion.md"));
+  });
+
+  it("the update command pins the tested shadcn version", () => {
+    expect(readme).toContain("npx shadcn@4.23.0 add @compfolio/<name> --overwrite");
+  });
+
+  it("the Styles section imports every installed System stylesheet, in order, replacing the project's own tailwind import", () => {
+    const css = readme.match(/## Styles[\s\S]*?```css\n([\s\S]*?)```/)![1];
+    const imported = [...css.matchAll(/@import "\.\.\/styles\/([\w-]+)\.css"/g)].map((m) => m[1]);
+    const installed = new Set([...reg.items.values()].flatMap((i) => (i.files ?? []).map((f) => f.target!.match(/^styles\/([\w-]+)\.css$/)?.[1]).filter(Boolean) as string[]));
+    expect([...imported].sort()).toEqual([...installed].sort());
+    expect(imported.slice(0, 2)).toEqual(["primitives", "semantic"]);
+    expect(imported.at(-1)).toBe("style");
+    expect(readme).toContain("`primitives.css` already imports `tailwindcss` and `tw-animate-css`");
+    expect(readFileSync(resolve(repo, "system/tokens/primitives.css"), "utf8")).toMatch(/@import "tailwindcss";\s*@import "tw-animate-css";/);
+  });
+});
+
+describe("System CSS dependencies", () => {
+  // Deliberately independent of the build's own derivation: re-reads every shipped file and checks the result.
+  const noComments = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const files = (name: string) =>
+    (reg.items.get(name)!.files ?? [])
+      .filter((f) => /\.(tsx?|css)$/.test(f.target ?? "") && !f.target!.startsWith(".compfolio/"))
+      .map((f) => ({ ...f, content: noComments(f.content!) }));
+  const theme = new Set([...readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8").matchAll(/(?<![\w-])(--[a-z][\w-]*)["']?\s*:/g)].map((m) => m[1]));
+  const DEFINE = /(?<![\w-])(--[a-z][\w-]*)["']?\s*:/g;
+  const defined = (name: string) =>
+    new Set(files(name).flatMap((f) => (f.target!.endsWith(".css") ? [...f.content!.matchAll(DEFINE)].map((m) => m[1]) : [])));
+  const selfSet = (name: string) => new Set(files(name).flatMap((f) => [...f.content!.matchAll(DEFINE)].map((m) => m[1])));
+  const dynamicPrefixes = (name: string) => files(name).flatMap((f) => [...f.content!.matchAll(/(--[a-z][\w-]*)\$\{/g)].map((m) => m[1]));
+  /** `var(--x)` and Tailwind's `h-(--x)`; a reference with a fallback (`--x,`) does not need a definition. */
+  const refs = (name: string) =>
+    files(name).flatMap((f) => [...f.content!.matchAll(/(?<!\\)\(\s*(--[a-z][\w-]*)\s*([,)])/g)].map((m) => ({ v: m[1], fallback: m[2] === "," })));
+  const closure = (name: string, seen = new Set<string>()): Set<string> => {
+    if (seen.has(name)) return seen;
+    seen.add(name);
+    for (const d of reg.items.get(name)!.registryDependencies ?? []) closure(d.replace("@compfolio/", ""), seen);
+    return seen;
+  };
+  const runtime = new Set(Object.values(RUNTIME_VARS).flat());
+  const pieceNames = [...reg.items.keys()].filter((n) => n !== "lint" && n !== "compfolio-rules");
+
+  it("every custom property a shipped file reads is defined in its dependency closure, set by the item itself, or on the runtime allow-list", () => {
+    const problems: string[] = [];
+    for (const name of pieceNames) {
+      const near = closure(name);
+      const fromCss = new Set([...near].flatMap((n) => [...defined(n)]));
+      const inTheme = near.has("tokens");
+      const own = selfSet(name);
+      const prefixes = dynamicPrefixes(name);
+      for (const { v, fallback } of refs(name)) {
+        if (fromCss.has(v) || own.has(v) || runtime.has(v) || (inTheme && theme.has(v)) || prefixes.some((p) => v.startsWith(p))) continue;
+        if (!fallback) problems.push(`${name}: ${v}`);
+      }
+    }
+    expect([...new Set(problems)]).toEqual([]);
+  });
+
+  it("button installs the sizes and typography CSS its baked classes use", () => {
+    const near = closure("button");
+    expect(near.has("sizes")).toBe(true);
+    expect(near.has("typography")).toBe(true);
+    expect(reg.items.get("button")!.registryDependencies).toContain("@compfolio/sizes");
+  });
+
+  it("tokens pulls in the sizes and typography CSS its style.css reads", () => {
+    expect(reg.items.get("tokens")!.registryDependencies).toEqual(expect.arrayContaining(["@compfolio/sizes", "@compfolio/typography"]));
+  });
+
+  it("no item depends on itself and the @compfolio dependency graph has no cycle", () => {
+    const state = new Map<string, "open" | "done">();
+    const visit = (name: string, path: string[]) => {
+      if (state.get(name) === "done") return;
+      expect(state.get(name), `cycle: ${[...path, name].join(" -> ")}`).toBeUndefined();
+      state.set(name, "open");
+      for (const d of reg.items.get(name)!.registryDependencies ?? []) {
+        const dep = d.replace("@compfolio/", "");
+        expect(reg.items.has(dep), `${name} depends on unknown ${dep}`).toBe(true);
+        visit(dep, [...path, name]);
+      }
+      state.set(name, "done");
+    };
+    for (const name of reg.items.keys()) visit(name, []);
+  });
+
+  it("every runtime allow-list entry is still read by some shipped file and defined by no CSS", () => {
+    const read = new Set(pieceNames.flatMap((n) => refs(n).map((r) => r.v)));
+    const cssDefined = new Set(pieceNames.flatMap((n) => [...defined(n)]));
+    expect([...runtime].filter((v) => !read.has(v) || cssDefined.has(v))).toEqual([]);
+    for (const reason of Object.keys(RUNTIME_VARS)) expect(reason.length).toBeGreaterThan(20);
   });
 });
 
@@ -260,7 +408,9 @@ describe("the lint item", () => {
         return (await stylelint.lint({ files: file, cwd: dir })).results[0] ?? { ignored: true, warnings: [] };
       };
       expect((await lint("app/globals.css")).warnings).toHaveLength(1);
-      for (const f of ["styles/semantic.css", "styles/primitives.css", "styles/style.css"]) expect((await lint(f)).ignored, f).toBe(true);
+      const installedCss = [...reg.items.values()].flatMap((i) => (i.files ?? []).map((f) => f.target!)).filter((t) => t.endsWith(".css") && !t.startsWith(".compfolio/"));
+      expect(installedCss).toEqual(expect.arrayContaining(["styles/semantic.css", "styles/primitives.css", "styles/style.css", "styles/sizes.css", "styles/typography.css"]));
+      for (const f of installedCss) expect((await lint(f)).ignored, f).toBe(true);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

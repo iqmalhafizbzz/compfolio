@@ -30,8 +30,6 @@ const isItem = (value: unknown) => {
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
 const RULES_ITEM = "compfolio-rules";
 const LAYER_BY_TYPE: Record<string, Layer> = { "registry:ui": "ui", "registry:block": "composite", "registry:lib": "system" };
-/** Rule files in `library/` that are not pieces. */
-const NOT_PIECES = new Set(["global", "motion"]);
 
 /** Top-level comma split of `a, b` (commas inside parentheses stay). */
 function splitPair(value: string): [string, string] | null {
@@ -107,7 +105,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
       ? readdirSync(library)
           .filter((f) => f.endsWith(".md"))
           .map((f) => f.slice(0, -3))
-          .filter((n) => NAME.test(n) && !NOT_PIECES.has(n))
+          .filter((n) => NAME.test(n))
       : [];
 
   const summary = (item: RegistryItem): PieceSummary => ({
@@ -183,7 +181,7 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
     },
 
     globalRules() {
-      return [...readLayer("Library global", ".compfolio/library/global.md"), ...readLayer("Library motion", ".compfolio/library/motion.md")];
+      return [...readLayer("Library global", ".compfolio/library/rules/global.md"), ...readLayer("Library motion", ".compfolio/library/rules/motion.md")];
     },
 
     overrides(name) {

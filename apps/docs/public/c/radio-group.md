@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/radio-group
+npx shadcn@4.23.0 add @compfolio/radio-group
 ```
 
 Prompt: Add the Compfolio Radio Group component (@compfolio/radio-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

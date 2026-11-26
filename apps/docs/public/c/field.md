@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/field
+npx shadcn@4.23.0 add @compfolio/field
 ```
 
 Prompt: Add the Compfolio Field component (@compfolio/field) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

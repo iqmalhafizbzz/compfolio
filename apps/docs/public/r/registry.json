@@ -154,7 +154,9 @@
         "tw-animate-css"
       ],
       "registryDependencies": [
-        "@compfolio/compfolio-rules"
+        "@compfolio/compfolio-rules",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "system",
@@ -593,7 +595,8 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes"
       ],
       "meta": {
         "layer": "ui",
@@ -874,7 +877,9 @@
         "@compfolio/input-group",
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -907,7 +912,9 @@
         "@compfolio/input-group",
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -938,7 +945,9 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -1060,7 +1069,9 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -1182,7 +1193,9 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -1397,7 +1410,9 @@
         "@compfolio/dropdown-menu",
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -1763,7 +1778,9 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -1864,7 +1881,9 @@
         "@compfolio/use-mobile",
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -2072,7 +2091,9 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes",
+        "@compfolio/typography"
       ],
       "meta": {
         "layer": "ui",
@@ -2163,7 +2184,8 @@
       "registryDependencies": [
         "@compfolio/utils",
         "@compfolio/compfolio-rules",
-        "@compfolio/tokens"
+        "@compfolio/tokens",
+        "@compfolio/sizes"
       ],
       "meta": {
         "layer": "ui",
@@ -2284,12 +2306,12 @@
         {
           "path": "rules/global.md",
           "type": "registry:file",
-          "target": ".compfolio/library/global.md"
+          "target": ".compfolio/library/rules/global.md"
         },
         {
           "path": "rules/motion.md",
           "type": "registry:file",
-          "target": ".compfolio/library/motion.md"
+          "target": ".compfolio/library/rules/motion.md"
         },
         {
           "path": ".compfolio/README.md",

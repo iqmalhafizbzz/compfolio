@@ -7,8 +7,12 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
-import { HOOK_ALLOW_LIST, KEPT_MARKERS } from "./build-registry";
 import { fileURLToPath } from "node:url";
+import { compile } from "tailwindcss";
+import { SHADCN_VERSION } from "../apps/docs/lib/install";
+import { connectInProcess } from "../packages/mcp/src/in-process";
+import { createConsumerSource } from "../packages/mcp/src/sources/consumer";
+import { HOOK_ALLOW_LIST, KEPT_MARKERS } from "./build-registry";
 
 const root = resolve(fileURLToPath(import.meta.url), "../..");
 const ADD_TIMEOUT_MS = 180_000;
@@ -44,6 +48,7 @@ function setRegistryUrl(project: string, server: Server) {
 // Async spawn: the registry server runs in this process, so the event loop must stay free while the CLI fetches.
 function add(project: string, names: string[], ...extra: string[]): Promise<void> {
   return new Promise((ok, fail) => {
+    // The CLI version the docs tell users to run (`npx shadcn@<version> add ...`): the repo's own devDependency, pinned to the same version.
     const child = spawn("pnpm", ["exec", "shadcn", "add", ...names.map((n) => `@compfolio/${n}`), "--cwd", project, "--yes", ...extra], {
       cwd: root,
       detached: true,
@@ -97,6 +102,10 @@ async function run(scratch: string, servers: Server[]) {
   servers.push(first);
   setRegistryUrl(project, first);
 
+  // The docs tell users to run this CLI version; it must be the one this test drives.
+  const cliVersion = (await exec("pnpm", ["exec", "shadcn", "--version"], root)).trim().split("\n").pop();
+  check(`the CLI under test is shadcn ${SHADCN_VERSION}`, cliVersion === SHADCN_VERSION, cliVersion);
+
   // 1. install
   await add(project, ["button"]);
   for (const rel of [
@@ -107,13 +116,19 @@ async function run(scratch: string, servers: Server[]) {
     "styles/style.css",
     ".compfolio/library/button.md",
     ".compfolio/library/utils.md",
-    ".compfolio/library/global.md",
-    ".compfolio/library/motion.md",
+    "styles/sizes.css",
+    "styles/typography.css",
+    ".compfolio/library/rules/global.md",
+    ".compfolio/library/rules/motion.md",
     ".compfolio/library/tokens.md",
+    ".compfolio/library/sizes.md",
+    ".compfolio/library/typography.md",
     ".compfolio/README.md",
   ]) {
     check(`install writes ${rel}`, existsSync(join(project, rel)));
   }
+
+  await cssCheck(project);
 
   // Provenance: installed files are Compfolio's, byte for byte, not shadcn's official ones.
   for (const [name, target] of [
@@ -167,8 +182,10 @@ async function run(scratch: string, servers: Server[]) {
   check("marker absent after first install", !read(project, ".compfolio/library/button.md").includes(marker));
   const overrideRel = ".compfolio/overrides/button.md";
   mkdirSync(join(project, ".compfolio/overrides"), { recursive: true });
+  writeFileSync(join(project, ".compfolio/overrides/global.md"), "# House rules\n\nNo emoji.\n");
   const override = "# My button rules\n\nNever use the destructive variant here.\n";
   writeFileSync(join(project, overrideRel), override);
+  await mcpCheck(project, first);
 
   // 3. update: serve a copy of the registry whose button rules changed
   const updated = join(scratch, "public-updated");
@@ -188,6 +205,64 @@ async function run(scratch: string, servers: Server[]) {
   check("button.tsx still present", existsSync(join(project, "components/ui/button.tsx")));
 
   await lintRoundTrip(project, publicDir);
+}
+
+// The README's Styles section is what a user follows: write its imports as the project's global CSS, compile with Tailwind, check the sizes are defined.
+async function compileGlobalCss(project: string): Promise<string> {
+  const readme = read(project, ".compfolio/README.md");
+  const block = readme.match(/## Styles[\s\S]*?```css\n([\s\S]*?)```/)?.[1];
+  if (!block) throw new Error("README has no Styles css block");
+  // As the README says: only the files that exist in styles/ (motion.css and surfaces.css come with the pieces that use them).
+  const css = block.split("\n").filter((line) => !line.startsWith("@import") || existsSync(join(project, "app", line.match(/"(.+)"/)![1]))).join("\n");
+  writeFileSync(join(project, "app/globals.css"), css); // replaces the fixture's own `@import "tailwindcss"`, as the README says
+  const fromProject = (rel: string) => (existsSync(join(project, "node_modules", rel)) ? join(project, "node_modules", rel) : join(root, "node_modules", rel));
+  const entry: Record<string, string> = { tailwindcss: "tailwindcss/index.css", "tw-animate-css": "tw-animate-css/dist/tw-animate.css" };
+  const compiler = await compile(css, {
+    base: join(project, "app"),
+    loadStylesheet: async (id, base) => {
+      const path = id.startsWith(".") ? resolve(base, id) : id in entry ? fromProject(entry[id]) : id.startsWith("tailwindcss/") ? fromProject(id) : "";
+      if (!path || !existsSync(path)) throw new Error(`cannot load stylesheet ${id} from ${base}`);
+      return { path, base: resolve(path, ".."), content: readFileSync(path, "utf8") };
+    },
+  });
+  const classes = [...new Set(read(project, "components/ui/button.tsx").match(/[^\s"'`]+/g))];
+  return compiler.build(classes);
+}
+
+async function cssCheck(project: string) {
+  const readme = read(project, ".compfolio/README.md");
+  for (const sheet of ["primitives", "semantic", "typography", "sizes", "style"]) check(`README imports styles/${sheet}.css`, readme.includes(`@import "../styles/${sheet}.css";`));
+  try {
+    const out = await compileGlobalCss(project);
+    check("compiled button CSS uses var(--control)", out.includes("var(--control"));
+    for (const v of ["--control", "--px", "--gap", "--item-px", "--icon", "--fs-body", "--lh-body"]) {
+      check(`compiled CSS defines ${v} wherever it reads it`, !out.includes(`var(${v}`) || new RegExp(`${v}\\s*:`).test(out));
+    }
+  } catch (error) {
+    check("compile the project's global CSS with Tailwind", false, error instanceof Error ? error.stack : String(error));
+  }
+
+}
+
+// The consumer MCP over the real installed files plus the user's overrides: labelled layers in order, each file once.
+async function mcpCheck(project: string, server: Server) {
+  const registry = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const call = await connectInProcess(createConsumerSource({ cwd: project, registry }));
+  const { text, isError } = await call("get_component", { name: "button" });
+  const labels = [
+    "## Library global (from .compfolio/library/rules/global.md)",
+    "## Library motion (from .compfolio/library/rules/motion.md)",
+    "## System notes: ",
+    "## Component rules: button (from .compfolio/library/button.md)",
+    "## Your overrides: global (from .compfolio/overrides/global.md)",
+    "## Your overrides: button (from .compfolio/overrides/button.md)",
+  ];
+  const at = labels.map((l) => text.indexOf(l));
+  check("consumer MCP get_component answers", !isError && text.includes("# button"), text.slice(0, 300));
+  check("consumer MCP layers in order: library global, library motion, System notes, button, your overrides", at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1])), `${at.join(", ")}\n${text.slice(0, 600)}`);
+  const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  check("consumer MCP shows each layer once", new Set(headings).size === headings.length, headings.join("\n"));
+  check("consumer MCP lists motion as a piece, not a rules file", /\| motion \|/.test((await call("list_components")).text));
 }
 
 // 4. lint: install the lint config, wire it in as .compfolio/README.md says, then turn a rule off in the consumer's own config.

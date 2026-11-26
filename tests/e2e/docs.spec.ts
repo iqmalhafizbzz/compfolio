@@ -66,7 +66,7 @@ test.describe("piece page", () => {
     await expect(page.locator('main [data-slot="badge"]', { hasText: /^stock$/ })).toBeVisible();
     await expect(page.locator('main a[href="/c/' + piece.prev + '"]')).toBeVisible();
     await expect(page.locator('main a[href="/c/' + piece.next + '"]')).toBeVisible();
-    await expect(page.getByText("npx shadcn@latest add @compfolio/button")).toBeVisible();
+    await expect(page.getByText("npx shadcn@4.23.0 add @compfolio/button")).toBeVisible();
     await expect(page.getByText(/registry goes live/i)).toHaveCount(0);
     const setup = page.locator("main details", { hasText: "One-time setup" });
     await setup.getByText("One-time setup").click();
@@ -169,7 +169,7 @@ test.describe("preview tools", () => {
 
   test("install block comes before the playground and examples", async ({ page }) => {
     await page.goto("/c/button");
-    const install = await page.getByText("npx shadcn@latest add @compfolio/button").evaluate((el) => el.getBoundingClientRect().top);
+    const install = await page.getByText("npx shadcn@4.23.0 add @compfolio/button").evaluate((el) => el.getBoundingClientRect().top);
     const playground = await page.locator("[data-playground]").first().evaluate((el) => el.getBoundingClientRect().top);
     const example = await page.locator("section[data-example]").first().evaluate((el) => el.getBoundingClientRect().top);
     expect(install).toBeLessThan(playground);

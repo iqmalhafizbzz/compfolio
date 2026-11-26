@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/native-select
+npx shadcn@4.23.0 add @compfolio/native-select
 ```
 
 Prompt: Add the Compfolio Native Select component (@compfolio/native-select) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

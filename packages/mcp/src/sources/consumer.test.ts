@@ -46,8 +46,9 @@ async function connect(registryUrl: string, cwd = project) {
 }
 
 beforeAll(async () => {
-  put(".compfolio/library/global.md", "# Global rules\n\nLIB-GLOBAL-MARK\n");
-  put(".compfolio/library/motion.md", "# Motion\n\nLIB-MOTION-MARK\n");
+  put(".compfolio/library/rules/global.md", "# Global rules\n\nLIB-GLOBAL-MARK\n");
+  put(".compfolio/library/rules/motion.md", "# Motion\n\nLIB-MOTION-MARK\n");
+  put(".compfolio/library/motion.md", "# Motion piece\n\nSYS-MOTION-MARK\n");
   put(".compfolio/library/utils.md", "# Utils\n\nSYS-UTILS-MARK\n");
   put(".compfolio/library/tokens.md", "# Tokens\n\nSYS-TOKENS-MARK\n");
   put(".compfolio/library/button.md", "# Button\n\nPIECE-BUTTON-MARK\n");
@@ -74,8 +75,8 @@ describe("consumer source with the registry up", () => {
     expect(isError).toBe(false);
     expect(
       ascending(text, [
-        "## Library global (from .compfolio/library/global.md)",
-        "## Library motion (from .compfolio/library/motion.md)",
+        "## Library global (from .compfolio/library/rules/global.md)",
+        "## Library motion (from .compfolio/library/rules/motion.md)",
         "## System notes: utils (from .compfolio/library/utils.md)",
         "## System notes: tokens (from .compfolio/library/tokens.md)",
         "## Component rules: button (from .compfolio/library/button.md)",
@@ -107,6 +108,20 @@ describe("consumer source with the registry up", () => {
     const system = await call("list_components", { layer: "system" });
     expect(system.text).toMatch(/\| utils \| system \|/);
     expect(system.text).not.toMatch(/\| button \|/);
+  });
+
+  it("the motion piece's note and the library-wide motion rules are two different layers", async () => {
+    const call = await connect(registry);
+    const piece = await call("get_component", { name: "motion" });
+    expect(piece.isError).toBe(false);
+    expect(piece.text).toContain("## Component rules: motion (from .compfolio/library/motion.md)");
+    expect(piece.text).toContain("SYS-MOTION-MARK");
+    expect(piece.text).toContain("## Library motion (from .compfolio/library/rules/motion.md)");
+    expect(piece.text).toContain("LIB-MOTION-MARK");
+    expect(piece.text).not.toContain("### .compfolio/library/motion.md");
+    const rules = await call("get_rules");
+    expect(rules.text).toContain("LIB-MOTION-MARK");
+    expect(rules.text).not.toContain("SYS-MOTION-MARK");
   });
 
   it("get_rules is global + motion + global overrides", async () => {
@@ -165,6 +180,8 @@ describe("consumer source with the registry down", () => {
 
     const list = await call("list_components");
     expect(list.text).toContain("button");
+    expect(list.text).toMatch(/\| motion \|/); // a piece again: the library-wide rules live in library/rules/
+    expect(list.text).not.toMatch(/\| (global|rules) \|/);
     expect(list.text).toContain("not reachable");
 
     const rules = await call("get_rules");

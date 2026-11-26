@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/aspect-ratio
+npx shadcn@4.23.0 add @compfolio/aspect-ratio
 ```
 
 Prompt: Add the Compfolio Aspect Ratio component (@compfolio/aspect-ratio) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/toggle
+npx shadcn@4.23.0 add @compfolio/toggle
 ```
 
 Prompt: Add the Compfolio Toggle component (@compfolio/toggle) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

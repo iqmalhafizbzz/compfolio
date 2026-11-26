@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/calendar
+npx shadcn@4.23.0 add @compfolio/calendar
 ```
 
 Prompt: Add the Compfolio Calendar component (@compfolio/calendar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

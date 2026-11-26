@@ -15,7 +15,7 @@ describe("genPieceMd", () => {
     expect(md).toContain("# Button");
     expect(md).toMatch(/```tsx\nexport function/);
     expect(md).toContain("## Agent rules");
-    expect(md).toContain("npx shadcn@latest add @compfolio/button");
+    expect(md).toContain("npx shadcn@4.23.0 add @compfolio/button");
   });
   it("demotes agent-rule headings under ## Agent rules", () => {
     const rules = md.slice(md.indexOf("## Agent rules") + 3);

@@ -13,7 +13,9 @@
     "@compfolio/input-group",
     "@compfolio/utils",
     "@compfolio/compfolio-rules",
-    "@compfolio/tokens"
+    "@compfolio/tokens",
+    "@compfolio/sizes",
+    "@compfolio/typography"
   ],
   "meta": {
     "layer": "ui",

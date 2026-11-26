@@ -7,7 +7,7 @@ Status: stock
 ## Install
 
 ```bash
-npx shadcn@latest add @compfolio/avatar
+npx shadcn@4.23.0 add @compfolio/avatar
 ```
 
 Prompt: Add the Compfolio Avatar component (@compfolio/avatar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.

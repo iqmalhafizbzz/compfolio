@@ -322,7 +322,7 @@ Later layers win on conflict. Merged output keeps each layer under a labelled he
 ### 7.2 Distribution to consumers
 - Each registry item installs its rules as a file at `.compfolio/library/<name>.md`. The library owns this file and overwrites it on update (`--overwrite`).
 - Overrides live in `.compfolio/overrides/`, which the library never writes to. So updates never touch the consumer's rules.
-- A registry item `compfolio-rules` installs `rules/global.md` → `.compfolio/library/global.md`, plus `.compfolio/README.md`, which explains the layers and gives the one line to add to the consumer's own `AGENTS.md`/`CLAUDE.md`. It **never writes the consumer's `AGENTS.md`**, because shadcn overwrites rather than appends.
+- A registry item `compfolio-rules` installs `rules/global.md` → `.compfolio/library/rules/global.md` and `rules/motion.md` → `.compfolio/library/rules/motion.md`, plus `.compfolio/README.md`, which explains the layers and gives the one line to add to the consumer's own `AGENTS.md`/`CLAUDE.md`. It **never writes the consumer's `AGENTS.md`**, because shadcn overwrites rather than appends.
 - The lint config (§7.3) ships the same way, and consumers extend it and turn rules down or off in their own config, mirroring rule overrides.
 
 ### 7.3 Enforcement
