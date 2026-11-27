@@ -22,6 +22,8 @@ const config = {
   ignoreFiles: [
     "**/node_modules/**",
     "**/.next/**",
+    "apps/docs/out/**",
+    "**/.wrangler/**",
     "scripts/fixtures/**",
     "**/scripts/fixtures/**",
     "**/system/tokens/semantic.css",

@@ -107,8 +107,8 @@ describe("buildRegistry", () => {
     expect(new Set(deps).size).toBe(deps.length);
   });
 
-  it("the index homepage is the docs dev server", () => {
-    expect(reg.index.homepage).toBe("http://localhost:3000");
+  it("the index homepage is the hosted docs site", () => {
+    expect(reg.index.homepage).toBe("https://compfolio-docs.compfolio-docs.workers.dev");
   });
 
   it("every piece carries its layer and status in meta (the MCP consumer source lists from it)", () => {

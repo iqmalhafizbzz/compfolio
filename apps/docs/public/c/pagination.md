@@ -10,7 +10,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/pagination
 ```
 
-Prompt: Add the Compfolio Pagination component (@compfolio/pagination) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Pagination component (@compfolio/pagination) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Pagination Basic
 

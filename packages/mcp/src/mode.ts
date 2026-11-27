@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-export const DEFAULT_REGISTRY = "http://localhost:3000";
+/** The hosted docs site (kept equal to `SITE_URL` in apps/docs/lib/install.ts by a test). Pass `--registry http://localhost:3000` to use a local docs server. */
+export const DEFAULT_REGISTRY = "https://compfolio-docs.compfolio-docs.workers.dev";
 
 export type Args = { source?: "repo" | "consumer"; registry?: string; cwd?: string };
 

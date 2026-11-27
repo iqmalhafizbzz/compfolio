@@ -33,7 +33,7 @@ Picking the source: `--source repo|consumer` wins. Without it, the server uses r
 | Option | Meaning | Default |
 | --- | --- | --- |
 | `--source repo\|consumer` | Which content source to use. | Detected, see above. |
-| `--registry <url>` | Where the registry is served (consumer mode): a base URL. The `components.json` form `http://localhost:3000/r/{name}.json` is accepted and cut back to the base; anything that is not an http(s) URL is an error. | `http://localhost:3000` (the docs dev server: `pnpm --dir apps/docs dev`) |
+| `--registry <url>` | Where the registry is served (consumer mode): a base URL. The `components.json` form `http://localhost:3000/r/{name}.json` is accepted and cut back to the base; anything that is not an http(s) URL is an error. | `https://compfolio-docs.compfolio-docs.workers.dev` (the hosted docs site; use `http://localhost:3000` for a local docs server: `pnpm --dir apps/docs dev`) |
 | `--cwd <dir>` | The project whose `.compfolio/` is read. | The process working directory. |
 
 ## Register with Claude Code
@@ -49,7 +49,7 @@ claude mcp add compfolio -- pnpm --silent --dir "<path to Compfolio>" mcp
 Consumer mode, with the docs server running (`pnpm --dir "<path to Compfolio>/apps/docs" dev`):
 
 ```sh
-claude mcp add compfolio -- pnpm --silent --dir "<path to Compfolio>" mcp --source consumer --cwd "<path to your project>" --registry http://localhost:3000
+claude mcp add compfolio -- pnpm --silent --dir "<path to Compfolio>" mcp --source consumer --cwd "<path to your project>" --registry https://compfolio-docs.compfolio-docs.workers.dev
 ```
 
 `--silent` keeps pnpm's own banner off stdout, where the protocol runs.

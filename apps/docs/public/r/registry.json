@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "compfolio",
-  "homepage": "http://localhost:3000",
+  "homepage": "https://compfolio-docs.compfolio-docs.workers.dev",
   "items": [
     {
       "name": "highlighter",

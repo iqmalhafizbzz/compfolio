@@ -70,7 +70,7 @@ test.describe("piece page", () => {
     await expect(page.getByText(/registry goes live/i)).toHaveCount(0);
     const setup = page.locator("main details", { hasText: "One-time setup" });
     await setup.getByText("One-time setup").click();
-    await expect(setup.getByText('"@compfolio": "http://localhost:3000/r/{name}.json"')).toBeVisible();
+    await expect(setup.getByText('"@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json"')).toBeVisible();
     const rules = page.locator("#agent-rules");
     await expect(rules.getByRole("heading", { name: "Button", level: 3 })).toBeVisible();
   });
@@ -81,7 +81,7 @@ test.describe("piece page", () => {
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toContain("Add the Compfolio Button component (@compfolio/button) to this project and follow its agent rules.");
-    expect(copied).toContain('"@compfolio": "http://localhost:3000/r/{name}.json"');
+    expect(copied).toContain('"@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json"');
   });
 
   test("each example has Preview and Code tabs; Code shows only that export", async ({ page }) => {

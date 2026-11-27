@@ -10,7 +10,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/highlighter
 ```
 
-Prompt: Add the Compfolio Highlighter component (@compfolio/highlighter) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Highlighter component (@compfolio/highlighter) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Default
 
@@ -44,7 +44,7 @@ Status: personalised
 npx shadcn@4.23.0 add @compfolio/motion
 ```
 
-Prompt: Add the Compfolio Motion component (@compfolio/motion) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Motion component (@compfolio/motion) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Tiers
 
@@ -106,7 +106,7 @@ Status: personalised
 npx shadcn@4.23.0 add @compfolio/sizes
 ```
 
-Prompt: Add the Compfolio Sizes component (@compfolio/sizes) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Sizes component (@compfolio/sizes) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Control Heights
 
@@ -165,7 +165,7 @@ Status: personalised
 npx shadcn@4.23.0 add @compfolio/surfaces
 ```
 
-Prompt: Add the Compfolio Surfaces component (@compfolio/surfaces) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Surfaces component (@compfolio/surfaces) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Nesting
 
@@ -235,7 +235,7 @@ Status: personalised
 npx shadcn@4.23.0 add @compfolio/tokens
 ```
 
-Prompt: Add the Compfolio Tokens component (@compfolio/tokens) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Tokens component (@compfolio/tokens) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Swatches
 
@@ -304,7 +304,7 @@ Status: personalised
 npx shadcn@4.23.0 add @compfolio/typography
 ```
 
-Prompt: Add the Compfolio Typography component (@compfolio/typography) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Typography component (@compfolio/typography) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Roles
 
@@ -356,7 +356,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/use-highlighted-code
 ```
 
-Prompt: Add the Compfolio Use Highlighted Code component (@compfolio/use-highlighted-code) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Use Highlighted Code component (@compfolio/use-highlighted-code) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Default
 
@@ -390,7 +390,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/use-mobile
 ```
 
-Prompt: Add the Compfolio Use Mobile component (@compfolio/use-mobile) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Use Mobile component (@compfolio/use-mobile) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Default
 
@@ -425,7 +425,7 @@ Status: personalised
 npx shadcn@4.23.0 add @compfolio/utils
 ```
 
-Prompt: Add the Compfolio Utils component (@compfolio/utils) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Utils component (@compfolio/utils) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Merge Classes
 
@@ -464,7 +464,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/accordion
 ```
 
-Prompt: Add the Compfolio Accordion component (@compfolio/accordion) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Accordion component (@compfolio/accordion) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Accordion Basic
 
@@ -817,7 +817,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/alert
 ```
 
-Prompt: Add the Compfolio Alert component (@compfolio/alert) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Alert component (@compfolio/alert) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Alert Example1
 
@@ -1011,7 +1011,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/alert-dialog
 ```
 
-Prompt: Add the Compfolio Alert Dialog component (@compfolio/alert-dialog) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Alert Dialog component (@compfolio/alert-dialog) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Alert Dialog Basic
 
@@ -1241,7 +1241,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/aspect-ratio
 ```
 
-Prompt: Add the Compfolio Aspect Ratio component (@compfolio/aspect-ratio) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Aspect Ratio component (@compfolio/aspect-ratio) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Aspect Ratio16x9
 
@@ -1364,7 +1364,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/attachment
 ```
 
-Prompt: Add the Compfolio Attachment component (@compfolio/attachment) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Attachment component (@compfolio/attachment) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Attachment Files
 
@@ -2517,7 +2517,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/avatar
 ```
 
-Prompt: Add the Compfolio Avatar component (@compfolio/avatar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Avatar component (@compfolio/avatar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Avatar Sizes
 
@@ -2990,7 +2990,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/badge
 ```
 
-Prompt: Add the Compfolio Badge component (@compfolio/badge) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Badge component (@compfolio/badge) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Badge Variants
 
@@ -3259,7 +3259,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/breadcrumb
 ```
 
-Prompt: Add the Compfolio Breadcrumb component (@compfolio/breadcrumb) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Breadcrumb component (@compfolio/breadcrumb) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Breadcrumb Basic
 
@@ -3390,7 +3390,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/bubble
 ```
 
-Prompt: Add the Compfolio Bubble component (@compfolio/bubble) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Bubble component (@compfolio/bubble) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Bubble Variants
 
@@ -3893,7 +3893,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/button
 ```
 
-Prompt: Add the Compfolio Button component (@compfolio/button) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Button component (@compfolio/button) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Button Variants And Sizes
 
@@ -4441,7 +4441,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/button-group
 ```
 
-Prompt: Add the Compfolio Button Group component (@compfolio/button-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Button Group component (@compfolio/button-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Button Group Basic
 
@@ -5007,7 +5007,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/calendar
 ```
 
-Prompt: Add the Compfolio Calendar component (@compfolio/calendar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Calendar component (@compfolio/calendar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Calendar In Card
 
@@ -5549,7 +5549,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/card
 ```
 
-Prompt: Add the Compfolio Card component (@compfolio/card) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Card component (@compfolio/card) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Card Content Edge To Edge
 
@@ -6026,7 +6026,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/carousel
 ```
 
-Prompt: Add the Compfolio Carousel component (@compfolio/carousel) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Carousel component (@compfolio/carousel) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Carousel Basic
 
@@ -6154,7 +6154,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/chart
 ```
 
-Prompt: Add the Compfolio Chart component (@compfolio/chart) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Chart component (@compfolio/chart) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Chart Area Example
 
@@ -6565,7 +6565,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/checkbox
 ```
 
-Prompt: Add the Compfolio Checkbox component (@compfolio/checkbox) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Checkbox component (@compfolio/checkbox) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Checkbox Basic
 
@@ -6821,7 +6821,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/code-block
 ```
 
-Prompt: Add the Compfolio Code Block component (@compfolio/code-block) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Code Block component (@compfolio/code-block) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Code Block Plain
 
@@ -7763,7 +7763,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/collapsible
 ```
 
-Prompt: Add the Compfolio Collapsible component (@compfolio/collapsible) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Collapsible component (@compfolio/collapsible) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Collapsible File Tree
 
@@ -7981,7 +7981,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/combobox
 ```
 
-Prompt: Add the Compfolio Combobox component (@compfolio/combobox) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Combobox component (@compfolio/combobox) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Combobox Basic
 
@@ -8809,7 +8809,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/command
 ```
 
-Prompt: Add the Compfolio Command component (@compfolio/command) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Command component (@compfolio/command) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Command Inline
 
@@ -9189,7 +9189,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/context-menu
 ```
 
-Prompt: Add the Compfolio Context Menu component (@compfolio/context-menu) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Context Menu component (@compfolio/context-menu) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Context Menu Basic
 
@@ -9728,7 +9728,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/dialog
 ```
 
-Prompt: Add the Compfolio Dialog component (@compfolio/dialog) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Dialog component (@compfolio/dialog) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Dialog With Form
 
@@ -10253,7 +10253,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/direction
 ```
 
-Prompt: Add the Compfolio Direction component (@compfolio/direction) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Direction component (@compfolio/direction) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Default
 
@@ -10299,7 +10299,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/drawer
 ```
 
-Prompt: Add the Compfolio Drawer component (@compfolio/drawer) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Drawer component (@compfolio/drawer) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Drawer Demo
 
@@ -10800,7 +10800,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/dropdown-menu
 ```
 
-Prompt: Add the Compfolio Dropdown Menu component (@compfolio/dropdown-menu) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Dropdown Menu component (@compfolio/dropdown-menu) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Dropdown Menu Basic
 
@@ -11569,7 +11569,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/empty
 ```
 
-Prompt: Add the Compfolio Empty component (@compfolio/empty) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Empty component (@compfolio/empty) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Empty Basic
 
@@ -11807,7 +11807,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/field
 ```
 
-Prompt: Add the Compfolio Field component (@compfolio/field) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Field component (@compfolio/field) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Input Fields
 
@@ -12836,7 +12836,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/hover-card
 ```
 
-Prompt: Add the Compfolio Hover Card component (@compfolio/hover-card) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Hover Card component (@compfolio/hover-card) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Hover Card Sides
 
@@ -12945,7 +12945,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/input
 ```
 
-Prompt: Add the Compfolio Input component (@compfolio/input) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Input component (@compfolio/input) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Input Basic
 
@@ -13245,7 +13245,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/input-group
 ```
 
-Prompt: Add the Compfolio Input Group component (@compfolio/input-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Input Group component (@compfolio/input-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Input Group Basic
 
@@ -13825,7 +13825,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/input-otp
 ```
 
-Prompt: Add the Compfolio Input OTP component (@compfolio/input-otp) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Input OTP component (@compfolio/input-otp) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Input OTP Simple
 
@@ -14124,7 +14124,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/item
 ```
 
-Prompt: Add the Compfolio Item component (@compfolio/item) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Item component (@compfolio/item) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Default Variant Items
 
@@ -15938,7 +15938,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/kbd
 ```
 
-Prompt: Add the Compfolio Kbd component (@compfolio/kbd) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Kbd component (@compfolio/kbd) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Kbd Basic
 
@@ -16130,7 +16130,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/label
 ```
 
-Prompt: Add the Compfolio Label component (@compfolio/label) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Label component (@compfolio/label) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Label With Checkbox
 
@@ -16224,7 +16224,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/marker
 ```
 
-Prompt: Add the Compfolio Marker component (@compfolio/marker) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Marker component (@compfolio/marker) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Marker Example
 
@@ -16479,7 +16479,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/menubar
 ```
 
-Prompt: Add the Compfolio Menubar component (@compfolio/menubar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Menubar component (@compfolio/menubar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Menubar Basic
 
@@ -17119,7 +17119,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/message
 ```
 
-Prompt: Add the Compfolio Message component (@compfolio/message) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Message component (@compfolio/message) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Message Default
 
@@ -17883,7 +17883,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/message-scroller
 ```
 
-Prompt: Add the Compfolio Message Scroller component (@compfolio/message-scroller) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Message Scroller component (@compfolio/message-scroller) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Message Scroller Demo
 
@@ -17979,7 +17979,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/native-select
 ```
 
-Prompt: Add the Compfolio Native Select component (@compfolio/native-select) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Native Select component (@compfolio/native-select) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Native Select Basic
 
@@ -18138,7 +18138,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/navigation-menu
 ```
 
-Prompt: Add the Compfolio Navigation Menu component (@compfolio/navigation-menu) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Navigation Menu component (@compfolio/navigation-menu) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Navigation Menu Basic
 
@@ -18260,7 +18260,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/pagination
 ```
 
-Prompt: Add the Compfolio Pagination component (@compfolio/pagination) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Pagination component (@compfolio/pagination) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Pagination Basic
 
@@ -18399,7 +18399,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/popover
 ```
 
-Prompt: Add the Compfolio Popover component (@compfolio/popover) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Popover component (@compfolio/popover) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Popover Basic
 
@@ -18617,7 +18617,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/progress
 ```
 
-Prompt: Add the Compfolio Progress component (@compfolio/progress) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Progress component (@compfolio/progress) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Progress Values
 
@@ -18768,7 +18768,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/questionnaire
 ```
 
-Prompt: Add the Compfolio Questionnaire component (@compfolio/questionnaire) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Questionnaire component (@compfolio/questionnaire) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Questionnaire Disabled
 
@@ -18972,7 +18972,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/radio-group
 ```
 
-Prompt: Add the Compfolio Radio Group component (@compfolio/radio-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Radio Group component (@compfolio/radio-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Radio Group Basic
 
@@ -19223,7 +19223,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/resizable
 ```
 
-Prompt: Add the Compfolio Resizable component (@compfolio/resizable) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Resizable component (@compfolio/resizable) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Resizable Horizontal
 
@@ -19403,7 +19403,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/scroll-area
 ```
 
-Prompt: Add the Compfolio Scroll Area component (@compfolio/scroll-area) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Scroll Area component (@compfolio/scroll-area) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Scroll Area Vertical
 
@@ -19494,7 +19494,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/select
 ```
 
-Prompt: Add the Compfolio Select component (@compfolio/select) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Select component (@compfolio/select) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Select Basic
 
@@ -20192,7 +20192,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/separator
 ```
 
-Prompt: Add the Compfolio Separator component (@compfolio/separator) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Separator component (@compfolio/separator) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Separator Horizontal
 
@@ -20326,7 +20326,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/sheet
 ```
 
-Prompt: Add the Compfolio Sheet component (@compfolio/sheet) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Sheet component (@compfolio/sheet) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Sheet With Form
 
@@ -20481,7 +20481,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/sidebar
 ```
 
-Prompt: Add the Compfolio Sidebar component (@compfolio/sidebar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Sidebar component (@compfolio/sidebar) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Sidebar Example
 
@@ -20755,7 +20755,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/skeleton
 ```
 
-Prompt: Add the Compfolio Skeleton component (@compfolio/skeleton) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Skeleton component (@compfolio/skeleton) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Skeleton Avatar
 
@@ -20892,7 +20892,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/slider
 ```
 
-Prompt: Add the Compfolio Slider component (@compfolio/slider) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Slider component (@compfolio/slider) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Slider Basic
 
@@ -21030,7 +21030,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/sonner
 ```
 
-Prompt: Add the Compfolio Sonner component (@compfolio/sonner) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Sonner component (@compfolio/sonner) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Sonner Basic
 
@@ -21098,7 +21098,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/spinner
 ```
 
-Prompt: Add the Compfolio Spinner component (@compfolio/spinner) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Spinner component (@compfolio/spinner) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Spinner Basic
 
@@ -21261,7 +21261,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/switch
 ```
 
-Prompt: Add the Compfolio Switch component (@compfolio/switch) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Switch component (@compfolio/switch) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Switch Basic
 
@@ -21394,7 +21394,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/table
 ```
 
-Prompt: Add the Compfolio Table component (@compfolio/table) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Table component (@compfolio/table) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Table Basic
 
@@ -21803,7 +21803,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/tabs
 ```
 
-Prompt: Add the Compfolio Tabs component (@compfolio/tabs) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Tabs component (@compfolio/tabs) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Tabs Basic
 
@@ -22172,7 +22172,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/textarea
 ```
 
-Prompt: Add the Compfolio Textarea component (@compfolio/textarea) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Textarea component (@compfolio/textarea) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Textarea Basic
 
@@ -22289,7 +22289,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/toast
 ```
 
-Prompt: Add the Compfolio Toast component (@compfolio/toast) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Toast component (@compfolio/toast) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Toast Basic
 
@@ -22403,7 +22403,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/toggle
 ```
 
-Prompt: Add the Compfolio Toggle component (@compfolio/toggle) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Toggle component (@compfolio/toggle) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Toggle Basic
 
@@ -22673,7 +22673,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/toggle-group
 ```
 
-Prompt: Add the Compfolio Toggle Group component (@compfolio/toggle-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Toggle Group component (@compfolio/toggle-group) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Toggle Group Basic
 
@@ -23163,7 +23163,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/tooltip
 ```
 
-Prompt: Add the Compfolio Tooltip component (@compfolio/tooltip) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Tooltip component (@compfolio/tooltip) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Tooltip Basic
 
@@ -23379,7 +23379,7 @@ Status: stock
 npx shadcn@4.23.0 add @compfolio/trace
 ```
 
-Prompt: Add the Compfolio Trace component (@compfolio/trace) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "http://localhost:3000/r/{name}.json" first.
+Prompt: Add the Compfolio Trace component (@compfolio/trace) to this project and follow its agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" first.
 
 ## Trace Rows
 

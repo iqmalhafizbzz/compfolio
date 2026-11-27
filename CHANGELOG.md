@@ -2,7 +2,7 @@
 
 ## Phase 5: registry and MCP server
 
-- A shadcn-compatible registry served by the docs site at `/r/`: add `"registries": { "@compfolio": "http://localhost:3000/r/{name}.json" }` to a project's `components.json`, then `npx shadcn@4.23.0 add @compfolio/<name>`.
+- A shadcn-compatible registry served by the docs site at `/r/`: add `"registries": { "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" }` to a project's `components.json`, then `npx shadcn@4.23.0 add @compfolio/<name>`.
 - Installed components arrive with Compfolio's styles baked in, plus the System CSS and agent rules they need.
 - Agent rules install into `.compfolio/library/`; your own `.compfolio/overrides/` are never touched by updates.
 - `@compfolio/lint`: the lint config for your projects, which you extend and turn down in your own config.

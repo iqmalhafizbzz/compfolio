@@ -13,6 +13,8 @@ export interface LintScope {
 export const IGNORED = [
   "**/node_modules/**",
   "**/.next/**",
+  "apps/docs/out/**",
+  "**/.wrangler/**",
   ".superpowers/**",
   "test-results/**",
   "apps/docs/lib/generated/**",

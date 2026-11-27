@@ -1,4 +1,6 @@
-export const REGISTRY_URL = "http://localhost:3000/r/{name}.json";
+/** Where the docs site (and so the registry under `/r/`) is hosted: Cloudflare Workers static assets, see apps/docs/wrangler.jsonc. Running the docs locally serves the same files at http://localhost:3000. */
+export const SITE_URL = "https://compfolio-docs.compfolio-docs.workers.dev";
+export const REGISTRY_URL = `${SITE_URL}/r/{name}.json`;
 
 /** The one-time `components.json` entry the `@compfolio/<name>` form needs. */
 export const registriesEntry = `{\n  "registries": {\n    "@compfolio": "${REGISTRY_URL}"\n  }\n}`;

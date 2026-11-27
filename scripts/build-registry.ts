@@ -6,14 +6,14 @@ import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { createStyleMap, transformStyle } from "shadcn/utils";
 import type { z } from "zod";
 import { buildDocsData } from "./gen-docs-data";
-import { shadcnCommand } from "../apps/docs/lib/install";
+import { SITE_URL, shadcnCommand } from "../apps/docs/lib/install";
 import { listPieceDirs, readMeta } from "./lib/meta";
 
 export const REGISTRY_DIR = "apps/docs/public/r";
 export const NAMESPACE = "@compfolio";
 export const RULES_ITEM = "compfolio-rules";
 export const LINT_ITEM = "lint";
-const HOMEPAGE = "http://localhost:3000";
+const HOMEPAGE = SITE_URL;
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const INDEX_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
 const LIBRARY = ".compfolio/library";

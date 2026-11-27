@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { normalizeRegistry, parseArgs, selectMode } from "./mode";
+import { SITE_URL } from "../../../apps/docs/lib/install";
+import { DEFAULT_REGISTRY, normalizeRegistry, parseArgs, selectMode } from "./mode";
 
 const base = realpathSync(mkdtempSync(join(tmpdir(), "compfolio-mode-")));
 afterAll(() => rmSync(base, { recursive: true, force: true }));
@@ -17,6 +18,12 @@ const dir = (rel: string, files: string[] = []) => {
   return abs;
 };
 const REPO = ["pnpm-workspace.yaml", "packages/mcp/src/index.ts"];
+
+describe("DEFAULT_REGISTRY", () => {
+  it("is the hosted docs site", () => {
+    expect(DEFAULT_REGISTRY).toBe(SITE_URL);
+  });
+});
 
 describe("parseArgs", () => {
   it("reads --source, --registry and --cwd, in both `--flag value` and `--flag=value` forms", () => {
@@ -39,7 +46,7 @@ describe("selectMode", () => {
   });
   it("is consumer when .compfolio/ exists and the cwd is not the repo, with the default registry", () => {
     const project = dir("project", [".compfolio/README.md"]);
-    expect(selectMode({ args: {}, cwd: project })).toEqual({ source: "consumer", cwd: project, registry: "http://localhost:3000" });
+    expect(selectMode({ args: {}, cwd: project })).toEqual({ source: "consumer", cwd: project, registry: DEFAULT_REGISTRY });
   });
   it("prefers the repo over .compfolio/ when both are there", () => {
     const repo = dir("repo-with-dot", [...REPO, ".compfolio/README.md"]);

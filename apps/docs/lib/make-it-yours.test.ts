@@ -58,7 +58,7 @@ describe("installPrompt", () => {
     expect(p).toContain("--primary: #ff0000");
     expect(p).toContain("@compfolio/");
     expect(p).toContain('"registries"');
-    expect(p).toContain("http://localhost:3000/r/{name}.json");
+    expect(p).toContain("https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json");
   });
   it("says defaults are used when nothing is overridden", () => {
     expect(installPrompt("")).toContain("default tokens");
