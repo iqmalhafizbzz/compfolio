@@ -10,6 +10,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SIDEBAR_KEY, readOpenSections, type SectionId } from "../lib/sidebar-state";
+import { GETTING_STARTED, SECTION_LABELS } from "../lib/nav-labels";
 import type { NavSlice } from "./nav-slice";
 
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -25,13 +26,6 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
     </Link>
   );
 }
-
-const SECTION_LABELS: Record<string, string> = { system: "System", ui: "Components", composite: "Composites" };
-const GETTING_STARTED = [
-  { href: "/", label: "Introduction" },
-  { href: "/changelog", label: "Changelog" },
-  { href: "/rules", label: "Rules" },
-];
 
 /** Open/closed state per section. Renders all open (as the server does), then applies the saved state after hydration. */
 function useOpenSections() {

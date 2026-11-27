@@ -3,7 +3,7 @@ import type { ComponentDoc } from "../lib/generated/props";
 
 export function ApiTable({ doc }: { doc: ComponentDoc }) {
   return (
-    <section id="api" className="flex flex-col gap-2">
+    <section id="api-table" className="flex flex-col gap-2">
       <h2 className="text-lg font-medium">API</h2>
       {doc.props.length > 0 ? (
         <Table>

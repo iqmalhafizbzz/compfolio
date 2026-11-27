@@ -6,6 +6,7 @@ import { SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
+import { GETTING_STARTED, SECTION_LABELS } from "../lib/nav-labels";
 import type { NavSlice } from "./nav-slice";
 
 export function SiteSearch({ groups }: { groups: NavSlice }) {
@@ -51,15 +52,14 @@ export function SiteSearch({ groups }: { groups: NavSlice }) {
           <CommandList>
             <CommandEmpty>No results.</CommandEmpty>
             <CommandGroup heading="Pages">
-              <CommandItem value="Introduction" onSelect={() => go("/")}>
-                Introduction
-              </CommandItem>
-              <CommandItem value="Changelog" onSelect={() => go("/changelog")}>
-                Changelog
-              </CommandItem>
+              {GETTING_STARTED.map((l) => (
+                <CommandItem key={l.href} value={l.label} onSelect={() => go(l.href)}>
+                  {l.label}
+                </CommandItem>
+              ))}
             </CommandGroup>
             {groups.map((group) => (
-              <CommandGroup key={group.layer} heading={group.label}>
+              <CommandGroup key={group.layer} heading={SECTION_LABELS[group.layer] ?? group.label}>
                 {group.items.map((item) => (
                   <CommandItem key={item.name} value={`${item.title} ${item.name}`} onSelect={() => go(`/c/${item.name}`)}>
                     {item.title}

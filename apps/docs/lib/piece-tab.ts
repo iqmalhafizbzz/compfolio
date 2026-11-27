@@ -18,3 +18,8 @@ export function availableTabs(p: { hasPlayground: boolean; hasExamples: boolean;
   };
   return ORDER.filter((t) => has[t]);
 }
+
+/** Tabs other than the default (Playground); each has a rule in globals.css and is read by the pre-paint script in layout.tsx. */
+export const NON_DEFAULT_TABS = ["api", "rules"] as const;
+/** Piece pages live under this path; the pre-paint script only reads a tab hash there. */
+export const PIECE_PATH_PREFIX = "/c/";

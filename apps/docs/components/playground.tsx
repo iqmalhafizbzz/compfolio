@@ -84,7 +84,7 @@ export function Playground({
   const passed = Object.fromEntries(Object.entries(state).filter(([, v]) => v !== undefined && v !== ""));
   const hasChildren = !(doc.inherits?.kind === "element" && VOID.has(doc.inherits.name));
   return (
-    <section id="playground" data-playground hidden={hidden} className="flex flex-col gap-2">
+    <section id="playground-preview" data-playground hidden={hidden} className="flex flex-col gap-2">
       <h2 className="text-lg font-medium">Playground</h2>
       <div className="flex min-h-24 items-center justify-center rounded-lg border p-6">
         <PreviewBoundary>

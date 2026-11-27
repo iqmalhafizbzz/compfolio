@@ -16,7 +16,7 @@ function Prose({ html }: { html: string }) {
 export default function RulesPage() {
   return (
     <main className="flex flex-col gap-6 p-6 text-sm">
-      <h1 className="text-lg font-medium">Rules</h1>
+      <h1 className="text-2xl font-semibold">Rules</h1>
       <section className="flex flex-col gap-3" aria-labelledby="layers">
         <h2 id="layers" className="text-lg font-medium">How rules layer</h2>
         <Prose html={rulesPage.layersHtml} />
@@ -31,7 +31,9 @@ export default function RulesPage() {
       </section>
       <section className="flex flex-col gap-3" aria-labelledby="lint">
         <h2 id="lint" className="text-lg font-medium">Lint rules</h2>
-        <p>{LINT_INTRO}</p>
+        <p>
+          {LINT_INTRO.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}
+        </p>
         <Table>
           <TableHeader>
             <TableRow>
@@ -47,7 +49,10 @@ export default function RulesPage() {
                   <code>{row.rule}</code>
                 </TableCell>
                 <TableCell className="whitespace-normal">{row.message}</TableCell>
-                <TableCell>{row.yours ? <span aria-label="Yes">✓</span> : null}</TableCell>
+                <TableCell>{row.yours ? <>
+                      <span aria-hidden="true">✓</span>
+                      <span className="sr-only">Yes</span>
+                    </> : null}</TableCell>
               </TableRow>
             ))}
           </TableBody>
