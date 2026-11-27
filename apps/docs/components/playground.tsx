@@ -66,7 +66,7 @@ export function Playground({ name, title, doc }: { name: string; title: string; 
           </React.Suspense>
         </PreviewBoundary>
       </div>
-      <RightPanelPortal slot="page">
+      <RightPanelPortal slot="controls">
         <div data-playground-controls className="flex flex-col gap-4">
           <h2 className="text-sm font-medium">Playground</h2>
           {controls.map((p) => {

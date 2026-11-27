@@ -205,6 +205,8 @@ test.describe("style.css", () => {
     await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
     expect(await height()).toBe(36);
 
+    // The size control lives in the Styler tab; Controls is selected on /c/button.
+    await page.locator("aside").getByRole("tab", { name: "Styler" }).click();
     await page.locator('[data-size-option="compact"]').click();
     await expect.poll(height).toBe(28);
     expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);

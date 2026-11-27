@@ -3,35 +3,65 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 
-type Slot = "top" | "page";
+import { usePathname } from "next/navigation";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+type Slot = "styler" | "controls";
 type Targets = Record<Slot, HTMLElement | null>;
 
 const RightPanelSlot = React.createContext<{
   targets: Targets;
   register: (slot: Slot, el: HTMLElement | null) => void;
+  /** How many portals are currently filling the Controls slot (0 on the server and on first render). */
+  controlsCount: number;
+  countControls: (delta: number) => void;
 } | null>(null);
 
 export function RightPanelProvider({ children }: { children: React.ReactNode }) {
-  const [targets, setTargets] = React.useState<Targets>({ top: null, page: null });
+  const [targets, setTargets] = React.useState<Targets>({ styler: null, controls: null });
+  const [controlsCount, setControlsCount] = React.useState(0);
   const register = React.useCallback(
     (slot: Slot, el: HTMLElement | null) => setTargets((prev) => (prev[slot] === el ? prev : { ...prev, [slot]: el })),
     [],
   );
-  const value = React.useMemo(() => ({ targets, register }), [targets, register]);
+  const countControls = React.useCallback((delta: number) => setControlsCount((n) => n + delta), []);
+  const value = React.useMemo(() => ({ targets, register, controlsCount, countControls }), [targets, register, controlsCount, countControls]);
   return <RightPanelSlot.Provider value={value}>{children}</RightPanelSlot.Provider>;
 }
 
-/** Right column. `top` is global (Task 7); `page` is filled per page (Task 6) through `RightPanelPortal`. */
+/**
+ * Right column: a Styler slot (global) and a Controls slot (filled per page through `RightPanelPortal`). Both slot
+ * elements are always mounted so portals always have a target; the tab list only exists while something fills Controls,
+ * and then Controls is the selected tab.
+ */
 export function RightPanel() {
   const ctx = React.useContext(RightPanelSlot);
   if (!ctx) throw new Error("RightPanel must be inside RightPanelProvider");
-  const { register } = ctx;
-  const topRef = React.useCallback((el: HTMLElement | null) => register("top", el), [register]);
-  const pageRef = React.useCallback((el: HTMLElement | null) => register("page", el), [register]);
+  const { register, controlsCount } = ctx;
+  const hasControls = controlsCount > 0;
+  const pathname = usePathname();
+  const [tab, setTab] = React.useState<Slot>("styler");
+  React.useEffect(() => {
+    if (hasControls) setTab("controls");
+  }, [hasControls, pathname]);
+  const stylerRef = React.useCallback((el: HTMLElement | null) => register("styler", el), [register]);
+  const controlsRef = React.useCallback((el: HTMLElement | null) => register("controls", el), [register]);
   return (
     <aside aria-label="Page controls" className="flex flex-col gap-6 border-t p-6 lg:w-70 lg:shrink-0 lg:border-t-0 lg:border-l">
-      <div data-slot="top" ref={topRef} />
-      <div data-slot="page" ref={pageRef} />
+      <Tabs value={hasControls ? tab : "styler"} onValueChange={(v) => setTab(v as Slot)} className="gap-4">
+        {hasControls && (
+          <TabsList className="w-full">
+            <TabsTrigger value="styler">Styler</TabsTrigger>
+            <TabsTrigger value="controls">Controls</TabsTrigger>
+          </TabsList>
+        )}
+        <TabsContent value="styler" keepMounted>
+          <div data-slot="styler" ref={stylerRef} />
+        </TabsContent>
+        <TabsContent value="controls" keepMounted>
+          <div data-slot="controls" ref={controlsRef} />
+        </TabsContent>
+      </Tabs>
     </aside>
   );
 }
@@ -39,6 +69,12 @@ export function RightPanel() {
 /** Renders its children into one of the right panel's slots. */
 export function RightPanelPortal({ slot, children }: { slot: Slot; children: React.ReactNode }) {
   const ctx = React.useContext(RightPanelSlot);
+  const countControls = ctx?.countControls;
+  React.useEffect(() => {
+    if (slot !== "controls" || !countControls) return;
+    countControls(1);
+    return () => countControls(-1);
+  }, [slot, countControls]);
   const target = ctx?.targets[slot];
   return target ? createPortal(children, target) : null;
 }

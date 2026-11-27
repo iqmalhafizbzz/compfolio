@@ -119,9 +119,9 @@ export function MakeItYours() {
   const css = overridesToCss(o);
 
   return (
-    <RightPanelPortal slot="top">
-      <section data-make-it-yours aria-label="Make it yours" className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium">Make it yours</h2>
+    <RightPanelPortal slot="styler">
+      <section data-make-it-yours aria-label="Styler" className="flex flex-col gap-4">
+        <h2 className="text-sm font-medium">Styler</h2>
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="miy-brand-hex">Brand colour</Label>

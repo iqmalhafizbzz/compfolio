@@ -376,11 +376,78 @@ test.describe("props playground and API table", () => {
   });
 });
 
+test.describe("right panel: Styler and Controls", () => {
+  const aside = "aside[aria-label='Page controls']";
+
+  test("/c/button shows Styler and Controls tabs with Controls selected, and the controls drive the preview", async ({ page }) => {
+    await page.goto("/c/button");
+    const tabs = page.locator(aside).getByRole("tab");
+    await expect(tabs).toHaveText(["Styler", "Controls"]);
+    await expect(page.locator(aside).getByRole("tab", { name: "Controls" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(`${aside} [data-playground-controls]`)).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "variant" })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "size" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copy tokens" })).toBeHidden();
+
+    const preview = page.locator("#playground [data-slot='button']");
+    await page.getByRole("combobox", { name: "variant" }).click();
+    await page.getByRole("option", { name: "outline" }).click();
+    await expect(preview).toHaveClass(/cn-button-variant-outline/);
+
+    await page.locator(aside).getByRole("tab", { name: "Styler" }).click();
+    await expect(page.getByRole("textbox", { name: "Brand colour hex" })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Radius" })).toBeVisible();
+    await expect(page.locator(aside).locator("[data-size-option='compact']")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copy tokens" })).toBeVisible();
+    await expect(page.locator(`${aside} [data-playground-controls]`)).toBeHidden();
+  });
+
+  for (const path of ["/", "/c/use-mobile"]) {
+    test(`${path} has no tab list; the Styler shows directly`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator(aside).getByRole("tab")).toHaveCount(0);
+      await expect(page.locator(aside).getByRole("tablist")).toHaveCount(0);
+      await expect(page.getByRole("textbox", { name: "Brand colour hex" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Copy tokens" })).toBeVisible();
+    });
+  }
+
+  test("Controls appears and disappears with client navigation, selected each time, with no console errors", async ({ page }) => {
+    const bad: string[] = [];
+    page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && bad.push(m.text()));
+    page.on("pageerror", (e) => bad.push(e.message));
+    await page.goto("/c/use-mobile");
+    await expect(page.locator(aside).getByRole("tab")).toHaveCount(0);
+    await page.locator('nav[aria-label="Sidebar"] a[href="/c/button"]').click();
+    await expect(page.locator(aside).getByRole("tab", { name: "Controls" })).toHaveAttribute("aria-selected", "true");
+    await page.locator(aside).getByRole("tab", { name: "Styler" }).click();
+    await page.locator('nav[aria-label="Sidebar"] a[href="/c/use-mobile"]').click();
+    await expect(page.locator(aside).getByRole("tab")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Copy tokens" })).toBeVisible();
+    await page.locator('nav[aria-label="Sidebar"] a[href="/c/button"]').click();
+    await expect(page.locator(aside).getByRole("tab", { name: "Controls" })).toHaveAttribute("aria-selected", "true");
+    expect(bad).toEqual([]);
+  });
+
+  test("at 375px the panel stacks under the page and the tabs fit", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/c/button");
+    const main = await page.locator("main").first().boundingBox();
+    const panel = await page.locator(aside).boundingBox();
+    expect(panel!.y).toBeGreaterThanOrEqual(main!.y + main!.height - 1);
+    const list = await page.locator(aside).getByRole("tablist").boundingBox();
+    expect(list!.x + list!.width).toBeLessThanOrEqual(375);
+  });
+});
+
 test.describe("make it yours", () => {
   // Compared lower-cased: the stylesheet pipeline may normalise the default's case (#6B97FF in source).
   const primary = async (page: import("@playwright/test").Page) =>
     (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary").trim())).toLowerCase();
   const setBrand = async (page: import("@playwright/test").Page, hex: string) => {
+    // These pages have controls, so the Controls tab is selected on load; the Styler lives behind its tab.
+    const styler = page.locator("aside[aria-label='Page controls']").getByRole("tab", { name: "Styler" });
+    await styler.click();
     const input = page.getByRole("textbox", { name: "Brand colour hex" });
     await input.fill(hex);
     await input.blur();
@@ -400,6 +467,8 @@ test.describe("make it yours", () => {
     await expect(page).toHaveURL(/\/c\/card$/);
     await expect.poll(() => primary(page)).toBe("#1e40af");
 
+    const stylerTab = page.locator("aside[aria-label='Page controls']").getByRole("tab", { name: "Styler" });
+    await stylerTab.click();
     await page.getByRole("button", { name: "Reset all" }).click();
     await expect.poll(() => primary(page)).toBe("#6b97ff");
     await page.reload();
@@ -434,6 +503,8 @@ test.describe("make it yours", () => {
     await expect(card).toBeVisible();
     const radius = () => card.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
     const before = await radius();
+    const stylerTab = page.locator("aside[aria-label='Page controls']").getByRole("tab", { name: "Styler" });
+    await stylerTab.click();
     await page.getByRole("combobox", { name: "Radius" }).click();
     await page.getByRole("option", { name: "1rem" }).click();
     await expect.poll(radius).toBeGreaterThan(before);
@@ -445,7 +516,8 @@ test.describe("make it yours", () => {
   test("size lives in the panel, theme in the top bar, and Copy tokens copies the changed tokens", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/c/button");
-    const panel = page.locator("aside [data-slot='top']");
+    const panel = page.locator("aside [data-slot='styler']");
+    await page.locator("aside").getByRole("tab", { name: "Styler" }).click();
     await expect(panel.locator('[data-size-option="compact"]')).toBeVisible();
     // The theme control moved to the top bar and is no longer repeated in the panel.
     await expect(panel.locator("[data-theme-option]")).toHaveCount(0);
@@ -459,7 +531,7 @@ test.describe("make it yours", () => {
   test("Copy install prompt includes the brand override", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/c/button");
-    const panel = page.locator("aside [data-slot='top']");
+    const panel = page.locator("aside [data-slot='styler']");
     await setBrand(page, "#1e40af");
     await panel.getByRole("button", { name: "Copy install prompt" }).click();
     const text = await page.evaluate(() => navigator.clipboard.readText());
