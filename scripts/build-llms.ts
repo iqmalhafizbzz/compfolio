@@ -43,7 +43,7 @@ export function genPieceMd(piece: PieceDoc, doc: ComponentDoc | null): string {
 }
 
 /** The Rules page as Markdown: layer order, the two rules files, and the lint table. */
-export function genRulesMd(layers: string, globalMd: string, motionMd: string, lint: { rule: string; message: string }[]): string {
+export function genRulesMd(layers: string, globalMd: string, motionMd: string, lint: { rule: string; message: string; yours: boolean }[]): string {
   const body = (md: string) => demoteMarkdown(md.replace(/^# .*\n+/, ""), 1).trim();
   return (
     [
@@ -51,7 +51,7 @@ export function genRulesMd(layers: string, globalMd: string, motionMd: string, l
       `## How rules layer\n\n${layers}`,
       `## Global rules\n\n${body(globalMd)}`,
       `## Motion\n\n${body(motionMd)}`,
-      `## Lint rules\n\n${LINT_INTRO}\n\n| Rule | Message |\n| --- | --- |\n${lint.map((r) => `| \`${r.rule}\` | ${cell(r.message)} |`).join("\n")}`,
+      `## Lint rules\n\n${LINT_INTRO}\n\n| Rule | Message | Your projects |\n| --- | --- | --- |\n${lint.map((r) => `| \`${r.rule}\` | ${cell(r.message)} | ${r.yours ? "✓" : ""} |`).join("\n")}`,
     ].join("\n\n") + "\n"
   );
 }

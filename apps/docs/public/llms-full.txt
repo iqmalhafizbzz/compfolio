@@ -136,80 +136,80 @@ How anything in the library moves. One sentence plus its reason per rule. These 
 
 ## Lint rules
 
-In this repo these are errors on personalised pieces and warnings on stock pieces; in your projects `@compfolio/lint` makes them errors.
+In this repo these are errors on personalised pieces and warnings on stock pieces. Rules ticked under “Your projects” are errors in projects that install `@compfolio/lint`.
 
-| Rule | Message |
-| --- | --- |
-| `better-tailwindcss/no-restricted-classes` | Raw height `$0` bypasses the size tokens. Use `h-(--control)` (the control height token) instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw control-sized `$0` bypasses the size tokens. Use `h-(--control)` (or `size-(--control)` for a square) instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw square size `$0` bypasses the size tokens. Use `size-(--icon)` (the icon size token) instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw horizontal padding `$0` bypasses the size tokens. Use `px-(--px)` (the control padding token) instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw side padding `$0` bypasses the size tokens. Use `px-(--px)` (the control padding token) instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw vertical padding `$0` bypasses the size tokens. Let the control height set it with `h-(--control)`, or use `py-[calc((var(--control)-var(--lh-body))/2)]`. |
-| `better-tailwindcss/no-restricted-classes` | Raw gap `$0` bypasses the size tokens. Use `gap-(--gap)` (the gap token) instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw axis gap `$0` bypasses the size tokens. Use `gap-(--gap)` (the gap token) instead. |
-| `better-tailwindcss/no-restricted-classes` | Font size `$0` is not a type role. Use `typeClass()` or `text-(length:--fs-<role>) leading-(--lh-<role>)` with a role from the type scale. |
-| `better-tailwindcss/no-restricted-classes` | Palette colour `$0` is not a semantic token. Use a semantic token such as `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border` or `ring-ring`. |
-| `better-tailwindcss/no-restricted-classes` | Do not dim text with opacity (`$0`). Use `text-muted-foreground` for secondary text and `text-foreground` otherwise. |
-| `better-tailwindcss/no-restricted-classes` | Border colour `$0` is not allowed. Use `border-border` (or `border-input` for form controls); only `aria-invalid:border-destructive` and the focus borders `focus-visible:border-ring` / `focus-visible:border-foreground/40` are exceptions (spec §6.6). |
-| `better-tailwindcss/no-restricted-classes` | Drop shadow `$0` is not a surface. Only floating things get shadows: wrap the element in `<Elevated offset={n}>` instead. |
-| `better-tailwindcss/no-restricted-classes` | Raw duration `$0` is not a motion tier. Use `duration-(--spring-fast-duration) ease-(--spring-fast-ease)` (or `--spring-moderate-*` / `--spring-slow-*`). |
-| `better-tailwindcss/no-restricted-classes` | Do not draw focus with a `ring-*` utility (`$0`). Use the focus indicator described in rules/global.md: a 1px outline in the `ring` colour, drawn with a small gap. |
-| `better-tailwindcss/no-restricted-classes` | Arbitrary value `$0` is not a named token. Add or use a named token (a size, type or colour token) instead of a one-off value. |
-| `better-tailwindcss/no-restricted-classes` | Do not hard-code a surface level (`$0`). Wrap the element in `<Elevated offset={n}>` so it lifts from whatever it sits on. |
-| `compfolio/motion` | Hand-written transition `{{what}}`. Use `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving). Spread a tier to add `delay`; `{ duration: 0 }` is the only allowed snap. |
-| `compfolio/motion` | Never use ease-in. Use `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving); for a custom curve elsewhere use ease-out. |
-| `compfolio/motion` | `ease-in` is banned. Use `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving) for movement, or `ease-out` in a CSS transition. |
-| `compfolio/motion` | `transition-all` is banned. Name the property (`transition-colors`, `transition-opacity`, `transition-transform`) or animate with `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving). |
-| `boundaries/dependencies` | `system` is the lowest layer and may not import `ui` or `composites`. Move the shared code into `system/`, or pass it in as a prop. |
-| `boundaries/dependencies` | `ui` may not import `composites`. Composites build on ui, not the other way round: move the shared part into `ui/` or `system/`. |
-| `jsx-a11y/alt-text` | Enforce all elements that require alternative text have meaningful information to relay back to end user. |
-| `jsx-a11y/anchor-has-content` | Enforce all anchors to contain accessible content. |
-| `jsx-a11y/anchor-is-valid` | Enforce all anchors are valid, navigable elements. |
-| `jsx-a11y/aria-activedescendant-has-tabindex` | Enforce elements with aria-activedescendant are tabbable. |
-| `jsx-a11y/aria-props` | Enforce all `aria-*` props are valid. |
-| `jsx-a11y/aria-proptypes` | Enforce ARIA state and property values are valid. |
-| `jsx-a11y/aria-role` | Enforce that elements with ARIA roles must use a valid, non-abstract ARIA role. |
-| `jsx-a11y/aria-unsupported-elements` | Enforce that elements that do not support ARIA roles, states, and properties do not have those attributes. |
-| `jsx-a11y/autocomplete-valid` | Enforce that autocomplete attributes are used correctly. |
-| `jsx-a11y/click-events-have-key-events` | Enforce a clickable non-interactive element has at least one keyboard event listener. |
-| `jsx-a11y/heading-has-content` | Enforce heading (`h1`, `h2`, etc) elements contain accessible content. |
-| `jsx-a11y/html-has-lang` | Enforce `<html>` element has `lang` prop. |
-| `jsx-a11y/iframe-has-title` | Enforce iframe elements have a title attribute. |
-| `jsx-a11y/img-redundant-alt` | Enforce `<img>` alt prop does not contain the word "image", "picture", or "photo". |
-| `jsx-a11y/interactive-supports-focus` | Enforce that elements with interactive handlers like `onClick` must be focusable. |
-| `jsx-a11y/label-has-associated-control` | Enforce that a `label` tag has a text label and an associated control. |
-| `jsx-a11y/media-has-caption` | Enforces that `<audio>` and `<video>` elements must have a `<track>` for captions. |
-| `jsx-a11y/mouse-events-have-key-events` | Enforce that `onMouseOver`/`onMouseOut` are accompanied by `onFocus`/`onBlur` for keyboard-only users. |
-| `jsx-a11y/no-access-key` | Enforce that the `accessKey` prop is not used on any element to avoid complications with keyboard commands used by a screen reader. |
-| `jsx-a11y/no-autofocus` | Enforce autoFocus prop is not used. |
-| `jsx-a11y/no-distracting-elements` | Enforce distracting elements are not used. |
-| `jsx-a11y/no-interactive-element-to-noninteractive-role` | Interactive elements should not be assigned non-interactive roles. |
-| `jsx-a11y/no-noninteractive-element-interactions` | Non-interactive elements should not be assigned mouse or keyboard event listeners. |
-| `jsx-a11y/no-noninteractive-element-to-interactive-role` | Non-interactive elements should not be assigned interactive roles. |
-| `jsx-a11y/no-noninteractive-tabindex` | `tabIndex` should only be declared on interactive elements. |
-| `jsx-a11y/no-redundant-roles` | Enforce explicit role property is not the same as implicit/default role property on element. |
-| `jsx-a11y/no-static-element-interactions` | Enforce that non-interactive, visible elements (such as `<div>`) that have click handlers use the role attribute. |
-| `jsx-a11y/role-has-required-aria-props` | Enforce that elements with ARIA roles must have all required attributes for that role. |
-| `jsx-a11y/role-supports-aria-props` | Enforce that elements with explicit or implicit roles defined contain only `aria-*` properties supported by that `role`. |
-| `jsx-a11y/scope` | Enforce `scope` prop is only used on `<th>` elements. |
-| `jsx-a11y/tabindex-no-positive` | Enforce `tabIndex` value is not greater than zero. |
-| `react-hooks/rules-of-hooks` | enforces the Rules of Hooks |
-| `react-hooks/exhaustive-deps` | verifies the list of dependencies for Hooks like useEffect and similar |
-| `react-hooks/static-components` | Validates that components are static, not recreated every render. Components that are recreated dynamically can reset state and trigger excessive re-rendering |
-| `react-hooks/use-memo` | Validates usage of the useMemo() hook against common mistakes. See [`useMemo()` docs](https://react.dev/reference/react/useMemo) for more information. |
-| `react-hooks/preserve-manual-memoization` | Validates that existing manual memoized is preserved by the compiler. React Compiler will only compile components and hooks if its inference [matches or exceeds the existing manual memoization](https://react.dev/learn/react-compiler/introduction#what-should-i-do-about-usememo-usecallback-and-reactmemo) |
-| `react-hooks/incompatible-library` | Validates against usage of libraries which are incompatible with memoization (manual or automatic) |
-| `react-hooks/immutability` | Validates against mutating props, state, and other values that [are immutable](https://react.dev/reference/rules/components-and-hooks-must-be-pure#props-and-state-are-immutable) |
-| `react-hooks/globals` | Validates against assignment/mutation of globals during render, part of ensuring that [side effects must render outside of render](https://react.dev/reference/rules/components-and-hooks-must-be-pure#side-effects-must-run-outside-of-render) |
-| `react-hooks/refs` | Validates correct usage of refs, not reading/writing during render. See the "pitfalls" section in [`useRef()` usage](https://react.dev/reference/react/useRef#usage) |
-| `react-hooks/set-state-in-effect` | Validates against calling setState synchronously in an effect. This can indicate non-local derived data, a derived event pattern, or improper external data synchronization. |
-| `react-hooks/error-boundaries` | Validates usage of error boundaries instead of try/catch for errors in child components |
-| `react-hooks/purity` | Validates that [components/hooks are pure](https://react.dev/reference/rules/components-and-hooks-must-be-pure) by checking that they do not call known-impure functions |
-| `react-hooks/set-state-in-render` | Validates against setting state during render, which can trigger additional renders and potential infinite render loops |
-| `react-hooks/unsupported-syntax` | Validates against syntax that we do not plan to support in React Compiler |
-| `react-hooks/config` | Validates the compiler configuration options |
-| `react-hooks/gating` | Validates configuration of [gating mode](https://react.dev/reference/react-compiler/gating) |
+| Rule | Message | Your projects |
+| --- | --- | --- |
+| `better-tailwindcss/no-restricted-classes` | Raw height `<class>` bypasses the size tokens. Use `h-(--control)` (the control height token) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw control-sized `<class>` bypasses the size tokens. Use `h-(--control)` (or `size-(--control)` for a square) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw square size `<class>` bypasses the size tokens. Use `size-(--icon)` (the icon size token) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw horizontal padding `<class>` bypasses the size tokens. Use `px-(--px)` (the control padding token) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw side padding `<class>` bypasses the size tokens. Use `px-(--px)` (the control padding token) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw vertical padding `<class>` bypasses the size tokens. Let the control height set it with `h-(--control)`, or use `py-[calc((var(--control)-var(--lh-body))/2)]`. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw gap `<class>` bypasses the size tokens. Use `gap-(--gap)` (the gap token) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw axis gap `<class>` bypasses the size tokens. Use `gap-(--gap)` (the gap token) instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Font size `<class>` is not a type role. Use `typeClass()` or `text-(length:--fs-<role>) leading-(--lh-<role>)` with a role from the type scale. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Palette colour `<class>` is not a semantic token. Use a semantic token such as `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border` or `ring-ring`. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Do not dim text with opacity (`<class>`). Use `text-muted-foreground` for secondary text and `text-foreground` otherwise. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Border colour `<class>` is not allowed. Use `border-border` (or `border-input` for form controls); only `aria-invalid:border-destructive` and the focus borders `focus-visible:border-ring` / `focus-visible:border-foreground/40` are exceptions (spec §6.6). | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Drop shadow `<class>` is not a surface. Only floating things get shadows: wrap the element in `<Elevated offset={n}>` instead. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Raw duration `<class>` is not a motion tier. Use `duration-(--spring-fast-duration) ease-(--spring-fast-ease)` (or `--spring-moderate-*` / `--spring-slow-*`). | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Do not draw focus with a `ring-*` utility (`<class>`). Use the focus indicator described in rules/global.md: a 1px outline in the `ring` colour, drawn with a small gap. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Arbitrary value `<class>` is not a named token. Add or use a named token (a size, type or colour token) instead of a one-off value. | ✓ |
+| `better-tailwindcss/no-restricted-classes` | Do not hard-code a surface level (`<class>`). Wrap the element in `<Elevated offset={n}>` so it lifts from whatever it sits on. | ✓ |
+| `compfolio/motion` | Hand-written transition `<what>`. Use `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving). Spread a tier to add `delay`; `{ duration: 0 }` is the only allowed snap. | ✓ |
+| `compfolio/motion` | Never use ease-in. Use `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving); for a custom curve elsewhere use ease-out. | ✓ |
+| `compfolio/motion` | `ease-in` is banned. Use `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving) for movement, or `ease-out` in a CSS transition. | ✓ |
+| `compfolio/motion` | `transition-all` is banned. Name the property (`transition-colors`, `transition-opacity`, `transition-transform`) or animate with `spring.fast`, `spring.moderate` or `spring.slow` (from `@/lib/springs`, e.g. `transition={spring.fast}`, or `spring.slow.exit` when leaving). | ✓ |
+| `boundaries/dependencies` | `system` is the lowest layer and may not import `ui` or `composites`. Move the shared code into `system/`, or pass it in as a prop. |  |
+| `boundaries/dependencies` | `ui` may not import `composites`. Composites build on ui, not the other way round: move the shared part into `ui/` or `system/`. |  |
+| `jsx-a11y/alt-text` | Enforce all elements that require alternative text have meaningful information to relay back to end user. | ✓ |
+| `jsx-a11y/anchor-has-content` | Enforce all anchors to contain accessible content. | ✓ |
+| `jsx-a11y/anchor-is-valid` | Enforce all anchors are valid, navigable elements. | ✓ |
+| `jsx-a11y/aria-activedescendant-has-tabindex` | Enforce elements with aria-activedescendant are tabbable. | ✓ |
+| `jsx-a11y/aria-props` | Enforce all `aria-*` props are valid. | ✓ |
+| `jsx-a11y/aria-proptypes` | Enforce ARIA state and property values are valid. | ✓ |
+| `jsx-a11y/aria-role` | Enforce that elements with ARIA roles must use a valid, non-abstract ARIA role. | ✓ |
+| `jsx-a11y/aria-unsupported-elements` | Enforce that elements that do not support ARIA roles, states, and properties do not have those attributes. | ✓ |
+| `jsx-a11y/autocomplete-valid` | Enforce that autocomplete attributes are used correctly. | ✓ |
+| `jsx-a11y/click-events-have-key-events` | Enforce a clickable non-interactive element has at least one keyboard event listener. | ✓ |
+| `jsx-a11y/heading-has-content` | Enforce heading (`h1`, `h2`, etc) elements contain accessible content. | ✓ |
+| `jsx-a11y/html-has-lang` | Enforce `<html>` element has `lang` prop. | ✓ |
+| `jsx-a11y/iframe-has-title` | Enforce iframe elements have a title attribute. | ✓ |
+| `jsx-a11y/img-redundant-alt` | Enforce `<img>` alt prop does not contain the word "image", "picture", or "photo". | ✓ |
+| `jsx-a11y/interactive-supports-focus` | Enforce that elements with interactive handlers like `onClick` must be focusable. | ✓ |
+| `jsx-a11y/label-has-associated-control` | Enforce that a `label` tag has a text label and an associated control. | ✓ |
+| `jsx-a11y/media-has-caption` | Enforces that `<audio>` and `<video>` elements must have a `<track>` for captions. | ✓ |
+| `jsx-a11y/mouse-events-have-key-events` | Enforce that `onMouseOver`/`onMouseOut` are accompanied by `onFocus`/`onBlur` for keyboard-only users. | ✓ |
+| `jsx-a11y/no-access-key` | Enforce that the `accessKey` prop is not used on any element to avoid complications with keyboard commands used by a screen reader. | ✓ |
+| `jsx-a11y/no-autofocus` | Enforce autoFocus prop is not used. | ✓ |
+| `jsx-a11y/no-distracting-elements` | Enforce distracting elements are not used. | ✓ |
+| `jsx-a11y/no-interactive-element-to-noninteractive-role` | Interactive elements should not be assigned non-interactive roles. | ✓ |
+| `jsx-a11y/no-noninteractive-element-interactions` | Non-interactive elements should not be assigned mouse or keyboard event listeners. | ✓ |
+| `jsx-a11y/no-noninteractive-element-to-interactive-role` | Non-interactive elements should not be assigned interactive roles. | ✓ |
+| `jsx-a11y/no-noninteractive-tabindex` | `tabIndex` should only be declared on interactive elements. | ✓ |
+| `jsx-a11y/no-redundant-roles` | Enforce explicit role property is not the same as implicit/default role property on element. | ✓ |
+| `jsx-a11y/no-static-element-interactions` | Enforce that non-interactive, visible elements (such as `<div>`) that have click handlers use the role attribute. | ✓ |
+| `jsx-a11y/role-has-required-aria-props` | Enforce that elements with ARIA roles must have all required attributes for that role. | ✓ |
+| `jsx-a11y/role-supports-aria-props` | Enforce that elements with explicit or implicit roles defined contain only `aria-*` properties supported by that `role`. | ✓ |
+| `jsx-a11y/scope` | Enforce `scope` prop is only used on `<th>` elements. | ✓ |
+| `jsx-a11y/tabindex-no-positive` | Enforce `tabIndex` value is not greater than zero. | ✓ |
+| `react-hooks/rules-of-hooks` | enforces the Rules of Hooks |  |
+| `react-hooks/exhaustive-deps` | verifies the list of dependencies for Hooks like useEffect and similar |  |
+| `react-hooks/static-components` | Validates that components are static, not recreated every render. Components that are recreated dynamically can reset state and trigger excessive re-rendering |  |
+| `react-hooks/use-memo` | Validates usage of the useMemo() hook against common mistakes. See `useMemo()` docs for more information. |  |
+| `react-hooks/preserve-manual-memoization` | Validates that existing manual memoized is preserved by the compiler. React Compiler will only compile components and hooks if its inference matches or exceeds the existing manual memoization |  |
+| `react-hooks/incompatible-library` | Validates against usage of libraries which are incompatible with memoization (manual or automatic) |  |
+| `react-hooks/immutability` | Validates against mutating props, state, and other values that are immutable |  |
+| `react-hooks/globals` | Validates against assignment/mutation of globals during render, part of ensuring that side effects must render outside of render |  |
+| `react-hooks/refs` | Validates correct usage of refs, not reading/writing during render. See the "pitfalls" section in `useRef()` usage |  |
+| `react-hooks/set-state-in-effect` | Validates against calling setState synchronously in an effect. This can indicate non-local derived data, a derived event pattern, or improper external data synchronization. |  |
+| `react-hooks/error-boundaries` | Validates usage of error boundaries instead of try/catch for errors in child components |  |
+| `react-hooks/purity` | Validates that components/hooks are pure by checking that they do not call known-impure functions |  |
+| `react-hooks/set-state-in-render` | Validates against setting state during render, which can trigger additional renders and potential infinite render loops |  |
+| `react-hooks/unsupported-syntax` | Validates against syntax that we do not plan to support in React Compiler |  |
+| `react-hooks/config` | Validates the compiler configuration options |  |
+| `react-hooks/gating` | Validates configuration of gating mode |  |
 
 # Highlighter
 
