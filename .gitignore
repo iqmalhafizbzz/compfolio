@@ -10,3 +10,4 @@ playwright-report/
 .import-*/
 next-env.d.ts
 out/
+.wrangler/
