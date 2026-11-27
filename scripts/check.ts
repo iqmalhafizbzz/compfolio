@@ -16,6 +16,7 @@ export const GENERATED_PATHS = [
   "apps/docs/public/llms.txt",
   "apps/docs/public/llms-full.txt",
   "apps/docs/public/c",
+  "apps/docs/public/rules.md",
   "apps/docs/public/r",
   "system/tokens/semantic.css",
   "system/tokens/style.css",

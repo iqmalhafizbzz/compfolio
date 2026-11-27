@@ -35,6 +35,15 @@ export function rulesReadme(styles: string[]): string {
   return README_TEMPLATE.replace("{{STYLE_IMPORTS}}", imports.join("\n"));
 }
 
+/** The layer-order paragraph of `.compfolio/README.md`; the docs Rules page shows the same text. */
+export const LAYERS_TEXT = `An agent reads the layers in this order, and a later layer wins when two disagree:
+
+1. \`library/rules/global.md\`
+2. \`library/rules/motion.md\`
+3. the System pieces a piece depends on, \`library/<name>.md\`
+4. the piece itself, \`library/<name>.md\`
+5. \`overrides/global.md\`, then \`overrides/<name>.md\``;
+
 const README_TEMPLATE = `# .compfolio
 
 Compfolio keeps its agent rules in this folder.
@@ -49,13 +58,7 @@ Yours. Put your own rules in \`overrides/global.md\` (applies everywhere) and \`
 
 ## Layer order
 
-An agent reads the layers in this order, and a later layer wins when two disagree:
-
-1. \`library/rules/global.md\`
-2. \`library/rules/motion.md\`
-3. the System pieces a piece depends on, \`library/<name>.md\`
-4. the piece itself, \`library/<name>.md\`
-5. \`overrides/global.md\`, then \`overrides/<name>.md\`
+${LAYERS_TEXT}
 
 ## Point your agent here
 

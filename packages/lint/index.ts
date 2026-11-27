@@ -18,6 +18,8 @@ export type { LintScope } from "./scope";
 export { classRules, surfaceClassRule } from "./class-rules";
 export { motion } from "./rules/motion";
 export { consumerConfig } from "./consumer";
+/** The plugins the config composes, so the docs can list their rule sets by name. */
+export { jsxA11y, reactHooks };
 export type { ConsumerOptions } from "./consumer";
 
 const SOURCE = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];

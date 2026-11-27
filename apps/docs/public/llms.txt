@@ -2,6 +2,10 @@
 
 > Compfolio is a component library built on shadcn/ui and Base UI. Each page below is available as Markdown with install command, examples, props and agent rules.
 
+## Getting started
+
+- [Rules](/rules.md): How the rule layers stack, the global and motion rules, and the lint rules.
+
 ## System
 
 - [Highlighter](/c/highlighter.md): shadcn helper highlighter.

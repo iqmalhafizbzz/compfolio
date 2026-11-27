@@ -605,6 +605,25 @@ test.describe("machine-readable outputs", () => {
   });
 });
 
+test.describe("rules page", () => {
+  test("renders the layers, global, motion and lint sections, reachable from the sidebar", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(`${sidebar} a[href="/rules"]`).click();
+    await expect(page).toHaveURL(/\/rules$/);
+    for (const name of ["How rules layer", "Global rules", "Motion", "Lint rules"]) {
+      await expect(page.getByRole("heading", { name, exact: true, level: 2 })).toBeVisible();
+    }
+    await expect(page.getByRole("heading", { name: "Borders" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "compfolio/motion" }).first()).toBeVisible();
+  });
+
+  test("GET /rules.md returns the markdown page", async ({ request }) => {
+    const res = await request.get("/rules.md");
+    expect(res.status()).toBe(200);
+    expect(await res.text()).toContain("## Lint rules");
+  });
+});
+
 test.describe("piece tabs: Playground, API, Rules", () => {
   const tabs = (page: import("@playwright/test").Page) => page.getByRole("tablist", { name: "Piece" });
   const aside = "aside[aria-label='Page controls']";

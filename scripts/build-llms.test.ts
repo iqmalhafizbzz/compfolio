@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
 import { props } from "../apps/docs/lib/generated/props";
-import { LLMS_DIR, buildOutputs, genLlmsFull, genLlmsTxt, genPieceMd } from "./build-llms";
+import { LLMS_DIR, buildOutputs, buildRulesMd, genLlmsFull, genLlmsTxt, genPieceMd } from "./build-llms";
 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
 const read = (p: string) => readFileSync(resolve(repo, p), "utf8");
@@ -47,7 +47,7 @@ describe("llms-full.txt", () => {
 });
 
 describe("committed generated files", () => {
-  const out = buildOutputs(pieces, props, order);
+  const out = buildOutputs(pieces, props, order, buildRulesMd(repo));
   it("every output equals the committed file", () => {
     for (const [path, text] of Object.entries(out)) expect(read(path)).toBe(text);
   });
@@ -56,5 +56,13 @@ describe("committed generated files", () => {
     if (!existsSync(dir)) return;
     const have = readdirSync(dir).map((f) => `${LLMS_DIR}/c/${f}`).sort();
     expect(have).toEqual(Object.keys(out).filter((p) => p.includes("/c/")).sort());
+  });
+});
+
+describe("rules page markdown", () => {
+  it("is written to rules.md and listed in llms.txt", () => {
+    expect(read(`${LLMS_DIR}/rules.md`)).toContain("## Lint rules");
+    expect(read(`${LLMS_DIR}/llms.txt`)).toContain("(/rules.md)");
+    expect(read(`${LLMS_DIR}/llms-full.txt`)).toContain("## How rules layer");
   });
 });
