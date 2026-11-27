@@ -15,9 +15,9 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 The docs site is on Cloudflare (your account, Workers static assets): https://compfolio-docs.compfolio-docs.workers.dev — public to anyone with the link. Redeploy: `pnpm --filter @compfolio/docs build:static`, then `npx wrangler@4.168.0 deploy` from `apps/docs`. Install commands and the registry point at this hosted URL (`SITE_URL` in `apps/docs/lib/install.ts`); a local docs server serves the same registry at `http://localhost:3000`.
 
-## Phase 4 — Personalise (planning)
+## Phase 4 — Personalise (4a in progress)
 
-Split into four plans, run in order: **4a** docs layout v2 (stock look), **4b** System behaviour pieces (fluid hover, scrollbars, reveal), **4c** personalising components in batches (you direct the look), **4d** the Edit inspector. Plan for 4a: `docs/superpowers/plans/2026-11-27-phase-4a-docs-layout-v2.md` (branch `phase-4a`, from `phase-5`) — waiting for your review.
+Split into four plans, run in order: **4a** docs layout v2 (stock look), **4b** System behaviour pieces (fluid hover, scrollbars, reveal), **4c** personalising components in batches (you direct the look), **4d** the Edit inspector. Plan for 4a: `docs/superpowers/plans/2026-11-27-phase-4a-docs-layout-v2.md` (branch `phase-4a`, from `phase-5`) — approved 2026-11-27; building.
 
 ## Phase 5 — Registry + MCP (complete)
 
