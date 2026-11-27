@@ -16,7 +16,10 @@ html[data-tab="rules"]:has([data-piece-panel="rules"]) [data-piece-panel]:not([d
   display: none !important;
 }
 
-html[data-tab="api"] [data-piece-panel="api"],
-html[data-tab="rules"] [data-piece-panel="rules"] {
-  display: block !important;
+/* In @layer base on purpose: preflight's [hidden] rule is a layered !important, which beats an unlayered one. */
+@layer base {
+  html[data-tab="api"] [data-piece-panel="api"],
+  html[data-tab="rules"] [data-piece-panel="rules"] {
+    display: block !important;
+  }
 }

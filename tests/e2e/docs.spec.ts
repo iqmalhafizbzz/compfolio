@@ -742,7 +742,8 @@ test.describe("piece tabs: Playground, API, Rules", () => {
           .map((el) => el.dataset.piecePanel);
         const controls = document.querySelector("[data-playground-controls]") ? "+controls" : "";
         const frame = visible.join(",") + controls;
-        if (visible.length && w.__frames.at(-1) !== frame) w.__frames.push(frame);
+        // Frames with no visible panel count too (a blank panel area), once the panels exist in the document.
+        if (document.querySelector("[data-piece-panel]") && w.__frames.at(-1) !== frame) w.__frames.push(frame);
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
