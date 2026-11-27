@@ -9,7 +9,10 @@ export function playgroundCode(componentName: string, values: Record<string, unk
   for (const [key, value] of Object.entries(values)) {
     if (value === undefined || value === "" || value === defaults[key]) continue;
     if (typeof value === "boolean") attrs.push(value ? key : `${key}={false}`);
-    else attrs.push(`${key}="${String(value).replaceAll('"', "&quot;")}"`);
+    else {
+      const text = String(value);
+      attrs.push(/["&{]/.test(text) ? `${key}={${JSON.stringify(text)}}` : `${key}="${text}"`);
+    }
   }
   return `<${componentName}${attrs.map((a) => ` ${a}`).join("")} />`;
 }

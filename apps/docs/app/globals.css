@@ -8,3 +8,15 @@
 
 @source "../../../system";
 @source "../../../ui";
+
+/* Deep link to a piece tab (#api, #rules): the layout's pre-paint script sets data-tab; show that panel before React
+   hydrates. Only when the page really has the panel, so /c/direction#api keeps its Playground. */
+html[data-tab="api"]:has([data-piece-panel="api"]) [data-piece-panel]:not([data-piece-panel="api"]),
+html[data-tab="rules"]:has([data-piece-panel="rules"]) [data-piece-panel]:not([data-piece-panel="rules"]) {
+  display: none !important;
+}
+
+html[data-tab="api"] [data-piece-panel="api"],
+html[data-tab="rules"] [data-piece-panel="rules"] {
+  display: block !important;
+}

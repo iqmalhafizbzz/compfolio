@@ -8,6 +8,8 @@ import { CopyButton } from "./copy-button";
 import { Playground, usePlaygroundState } from "./playground";
 import { useActivePieceTab } from "./piece-tabs";
 
+const NO_DOC: ComponentDoc = { component: "", inherits: null, playground: false, props: [] };
+
 type Mode = "single" | "variants" | "code";
 const MODES: { value: Mode; label: string }[] = [
   { value: "single", label: "Single" },
@@ -42,7 +44,7 @@ export function PiecePlayground({
   const [mode, setMode] = React.useState<Mode>("single");
   const activeTab = useActivePieceTab();
   // Hooks run unconditionally; `doc` is only read when the piece has a live playground.
-  const live = usePlaygroundState(doc ?? { component: "", inherits: null, playground: false, props: [] });
+  const live = usePlaygroundState(doc ?? NO_DOC);
   const code = doc
     ? playgroundCode(doc.component, live.state, live.defaults)
     : exampleCode;
@@ -74,9 +76,12 @@ export function PiecePlayground({
           hidden={mode !== "single"}
         />
       ) : (
-        <div data-single hidden={mode !== "single"} className="flex min-h-24 items-center justify-center rounded-lg border p-6">
-          {single}
-        </div>
+        // Mounted only while selected: the first example also appears in Variants, and its fixed ids must not be duplicated.
+        mode === "single" && (
+          <div data-single className="flex min-h-24 items-center justify-center rounded-lg border p-6">
+            {single}
+          </div>
+        )
       )}
       <div data-variants hidden={mode !== "variants"} className="flex flex-col gap-10">
         {children}

@@ -714,6 +714,53 @@ test.describe("piece tabs: Playground, API, Rules", () => {
     await expect(page.locator("[data-code-view] pre code")).toHaveText(first.code);
   });
 
+  test("in Variants the first example's ids are unique, and a label activates the visible checkbox", async ({ page }) => {
+    await page.goto("/c/checkbox");
+    await openVariants(page);
+    const dupes = await page.evaluate(() => {
+      const seen = new Map<string, number>();
+      for (const el of document.querySelectorAll("[id]")) seen.set(el.id, (seen.get(el.id) ?? 0) + 1);
+      return [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+    });
+    expect(dupes).toEqual([]);
+    const label = page.locator("section[data-example]").first().getByText(/Accept terms/).first();
+    const box = page.locator("section[data-example]").first().getByRole("checkbox").first();
+    await expect(box).not.toBeChecked();
+    await label.click();
+    await expect(box).toBeChecked();
+  });
+
+  test("a #api deep link never paints the Playground panel or the Controls tab on the way to API", async ({ page }) => {
+    // Records, every frame from the first one, which piece panels take up space and whether Controls content exists.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __frames: string[] };
+      w.__frames = [];
+      const tick = () => {
+        const visible = [...document.querySelectorAll<HTMLElement>("[data-piece-panel]")]
+          .filter((el) => el.getClientRects().length > 0)
+          .map((el) => el.dataset.piecePanel);
+        const controls = document.querySelector("[data-playground-controls]") ? "+controls" : "";
+        const frame = visible.join(",") + controls;
+        if (visible.length && w.__frames.at(-1) !== frame) w.__frames.push(frame);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.goto("/c/button#api");
+    await expect(page.getByRole("tab", { name: "API" })).toHaveAttribute("aria-selected", "true");
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => (window as unknown as { __frames: string[] }).__frames)).toEqual(["api"]);
+    await expect(page.locator("aside[aria-label='Page controls']").getByRole("tab")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.dataset.tab)).toBeUndefined();
+    await openTab(page, "Playground");
+    await expect(page.locator("#playground")).toBeVisible();
+  });
+
+  test("/c/direction#api keeps its Playground (no panel is blanked)", async ({ page }) => {
+    await page.goto("/c/direction#api");
+    await expect(page.locator("[data-single]")).toBeVisible();
+  });
+
   test("keyboard: arrow keys move between the tabs", async ({ page }) => {
     await page.goto("/c/button");
     const playground = page.getByRole("tab", { name: "Playground" });
