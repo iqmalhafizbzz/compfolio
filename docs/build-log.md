@@ -11,6 +11,10 @@ The durable record of each phase: what landed, the decisions taken on your behal
 6. **Hook styles vs a component's own classes.** In this repo `style.css` is loaded so its styles beat a component's own utility classes; in an installed project (baked classes merged by `cn`) the component's own classes win, which is how shadcn intends it. Today that makes two pieces differ slightly between the docs and an installed copy: combobox (max height/min width) and navigation-menu (transition). Fix: load `style.css` in the components layer in the docs too — a visual change, so it waits for you / Phase 4.
 4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
 
+## Hosted preview (2026-11-27)
+
+The docs site is on Cloudflare (your account, Workers static assets): https://compfolio-docs.compfolio-docs.workers.dev — public to anyone with the link. Redeploy: `pnpm --filter @compfolio/docs build:static`, then `npx wrangler@4.168.0 deploy` from `apps/docs`. The install commands on it still point at `localhost:3000`.
+
 ## Phase 4 — Personalise (planning)
 
 Split into four plans, run in order: **4a** docs layout v2 (stock look), **4b** System behaviour pieces (fluid hover, scrollbars, reveal), **4c** personalising components in batches (you direct the look), **4d** the Edit inspector. Plan for 4a: `docs/superpowers/plans/2026-11-27-phase-4a-docs-layout-v2.md` (branch `phase-4a`, from `phase-5`) — waiting for your review.
