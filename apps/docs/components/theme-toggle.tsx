@@ -32,6 +32,7 @@ export function ThemeToggle() {
   return (
     <ToggleGroup
       variant="outline"
+      size="sm"
       aria-label="Theme"
       value={[theme]}
       onValueChange={(v) => {

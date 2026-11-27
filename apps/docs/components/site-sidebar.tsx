@@ -36,25 +36,28 @@ const GETTING_STARTED = [
 /** Open/closed state per section. Renders all open (as the server does), then applies the saved state after hydration. */
 function useOpenSections() {
   const [open, setOpen] = React.useState(() => readOpenSections(null));
+  const [ready, setReady] = React.useState(false);
   React.useEffect(() => {
     try {
       setOpen(readOpenSections(localStorage.getItem(SIDEBAR_KEY)));
     } catch {
       /* storage unavailable: everything stays open */
     }
+    setReady(true);
   }, []);
-  const toggle = React.useCallback((id: SectionId, next: boolean) => {
-    setOpen((prev) => {
-      const merged = { ...prev, [id]: next };
+  const setSection = React.useCallback(
+    (id: SectionId, next: boolean) => {
+      const merged = { ...open, [id]: next };
+      setOpen(merged);
       try {
         localStorage.setItem(SIDEBAR_KEY, JSON.stringify(merged));
       } catch {
         /* storage unavailable: lasts for this page view only */
       }
-      return merged;
-    });
-  }, []);
-  return [open, toggle] as const;
+    },
+    [open],
+  );
+  return [open, setSection, ready] as const;
 }
 
 function Section({
@@ -87,10 +90,20 @@ function Section({
 
 function SidebarNav({ groups }: { groups: NavSlice }) {
   const pathname = usePathname();
-  const [saved, toggle] = useOpenSections();
+  const [saved, toggle, ready] = useOpenSections();
   const currentPiece = pathname.startsWith("/c/") ? pathname.slice(3) : null;
   const currentLayer = currentPiece ? groups.find((g) => g.items.some((i) => i.name === currentPiece))?.layer : undefined;
-  const isOpen = (id: SectionId) => saved[id] || id === currentLayer || (id === "getting-started" && GETTING_STARTED.some((l) => l.href === pathname));
+  const currentSection: SectionId | undefined = currentLayer
+    ? (currentLayer as SectionId)
+    : GETTING_STARTED.some((l) => l.href === pathname)
+      ? "getting-started"
+      : undefined;
+  // Navigating into a section opens it; after that the user can collapse it again until the next navigation.
+  React.useEffect(() => {
+    if (ready && currentSection && !saved[currentSection]) toggle(currentSection, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on navigation only, not on the saved state
+  }, [pathname, currentSection, ready]);
+  const isOpen = (id: SectionId) => saved[id];
   return (
     <nav aria-label="Sidebar" className="flex flex-col gap-2 p-4">
       <Section id="getting-started" label="Getting started" count={GETTING_STARTED.length} open={isOpen("getting-started")} onOpenChange={toggle}>

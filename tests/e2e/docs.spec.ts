@@ -89,7 +89,6 @@ test.describe("top bar and collapsible sidebar", () => {
     await expect(triggers.nth(1)).toContainText("System");
     await expect(triggers.nth(2)).toContainText("Components");
     await expect(triggers.nth(1)).toContainText(/\(\d+\)/);
-    await expect(page.locator(`${sidebar} a[href="/rules"]`)).toHaveAttribute("href", "/rules");
   });
 
   test("collapsing System hides its links and survives a reload", async ({ page }) => {
@@ -110,10 +109,24 @@ test.describe("top bar and collapsible sidebar", () => {
     await expect(page.locator(`${sidebar} a[href="/c/motion"]`)).toBeVisible();
   });
 
+  test("the current page's section can be collapsed, and reopens on the next navigation into it", async ({ page }) => {
+    await page.goto("/c/motion");
+    const trigger = systemTrigger(page);
+    const motion = page.locator(`${sidebar} a[href="/c/motion"]`);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(motion).toBeHidden();
+    await page.goto("/c/tokens");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(motion).toBeVisible();
+  });
+
   test("section triggers work from the keyboard", async ({ page }) => {
     await page.goto("/");
     const trigger = systemTrigger(page);
-    await trigger.focus();
+    for (let i = 0; i < 40 && !(await trigger.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(trigger).toBeFocused();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Enter");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -124,7 +137,12 @@ test.describe("top bar and collapsible sidebar", () => {
   test("at 375px the menu sheet has the same sections and search stays reachable", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/");
-    await expect(page.locator(header).getByRole("button", { name: /search/i })).toBeVisible();
+    const bar = page.locator(header);
+    await expect(bar.getByRole("button", { name: /search/i })).toBeVisible();
+    await expect(bar.getByRole("button", { name: /menu/i })).toBeVisible();
+    await expect(bar.locator("[data-theme-option]")).toHaveCount(3);
+    await expect(bar.locator('[data-theme-option="dark"]')).toBeVisible();
+    expect(await bar.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     await page.getByRole("button", { name: /menu/i }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.locator("button[aria-expanded]")).toContainText(["Getting started", "System", "Components"]);

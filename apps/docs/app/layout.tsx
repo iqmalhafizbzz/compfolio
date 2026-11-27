@@ -36,14 +36,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-background text-foreground min-h-screen antialiased">
         <Providers>
           <RightPanelProvider>
-            <header className="bg-background sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b px-4">
+            <header className="bg-background sticky top-0 z-10 flex h-14 items-center justify-between gap-2 border-b px-2 sm:px-4">
               <div className="flex items-center gap-2">
                 <MobileSidebar groups={groups} />
                 <Link href="/" className="text-sm font-medium">
                   Compfolio
                 </Link>
               </div>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 sm:gap-4">
                 <ThemeToggle />
                 <SiteSearch groups={groups} />
               </div>

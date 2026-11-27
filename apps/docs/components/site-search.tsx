@@ -43,7 +43,7 @@ export function SiteSearch({ groups }: { groups: NavSlice }) {
       <Button ref={trigger} variant="outline" onClick={() => setOpen(true)} aria-label="Search" data-ready={ready ? "true" : undefined}>
         <SearchIcon />
         <span className="hidden sm:inline">Search</span>
-        <Kbd>{mac ? "⌘K" : "Ctrl K"}</Kbd>
+        <Kbd className="hidden sm:inline-flex">{mac ? "⌘K" : "Ctrl K"}</Kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={onOpenChange} title="Search" description="Search every page">
         <Command>
