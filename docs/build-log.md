@@ -19,7 +19,6 @@ The docs site is on Cloudflare (your account, Workers static assets): https://co
 
 Split into four plans, run in order: **4a** docs layout v2 (stock look), **4b** System behaviour pieces (fluid hover, scrollbars, reveal), **4c** personalising components in batches (you direct the look), **4d** the Edit inspector. Plan for 4a: `docs/superpowers/plans/2026-11-27-phase-4a-docs-layout-v2.md` (branch `phase-4a`, from `phase-5`) — approved 2026-11-27; building.
 
-- **Paused during 4a Task 2** (you asked). Task 2's half-done edits are uncommitted in the working tree (`right-panel.tsx`, `make-it-yours.tsx`, `playground.tsx`, `tests/e2e/docs.spec.ts`); nothing for it is committed yet.
 - **4a Task 1 — top bar + sidebar (done, `0ee187b`, `1dab073`).** Theme toggle (System/Light/Dark) moved to the top bar; sidebar sections (Getting started with Introduction/Changelog/Rules, System, Components, Composites when it has items) collapse and remember it; the current page's section opens when you navigate to it and can still be collapsed. Review found a dead toggle on the current section and the top bar overflowing at phone width — both fixed. 203 browser tests.
 
 ## Phase 5 — Registry + MCP (complete)
