@@ -429,6 +429,33 @@ test.describe("right panel: Styler and Controls", () => {
     expect(bad).toEqual([]);
   });
 
+  test("Controls is selected only when it appears; a chosen Styler survives moving between pieces, with no flash", async ({ page }) => {
+    // Records every aria-selected state of the Controls tab as it is painted into the DOM.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __states: string[] };
+      w.__states = [];
+      new MutationObserver(() => {
+        const t = [...document.querySelectorAll("aside [role=tab]")].find((e) => e.textContent === "Styler");
+        if (t) w.__states.push(t.getAttribute("aria-selected") ?? "");
+      }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-selected"] });
+    });
+    const tab = (name: string) => page.locator(aside).getByRole("tab", { name });
+    await page.goto("/c/button");
+    await expect(tab("Controls")).toHaveAttribute("aria-selected", "true");
+    expect(await page.evaluate(() => (window as unknown as { __states: string[] }).__states)).not.toContain("true");
+    await tab("Styler").click();
+    await page.locator('nav[aria-label="Sidebar"] a[href="/c/card"]').click();
+    await expect(page).toHaveURL(/\/c\/card$/);
+    await expect(page.locator(`${aside} [data-playground-controls]`)).toHaveCount(1);
+    await expect(tab("Styler")).toHaveAttribute("aria-selected", "true");
+    await page.locator('nav[aria-label="Sidebar"] a[href="/"]').click();
+    await expect(page.locator(aside).getByRole("tab")).toHaveCount(0);
+    await page.locator('nav[aria-label="Sidebar"] a[href="/c/button"]').click();
+    await expect(tab("Controls")).toHaveAttribute("aria-selected", "true");
+    // After arriving back on a controls page the last painted Styler state is unselected.
+    expect(await page.evaluate(() => (window as unknown as { __states: string[] }).__states.slice(-1)[0])).toBe("false");
+  });
+
   test("at 375px the panel stacks under the page and the tabs fit", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/c/button");

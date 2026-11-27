@@ -3,7 +3,6 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 
-import { usePathname } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type Slot = "styler" | "controls";
@@ -39,18 +38,21 @@ export function RightPanel() {
   if (!ctx) throw new Error("RightPanel must be inside RightPanelProvider");
   const { register, controlsCount } = ctx;
   const hasControls = controlsCount > 0;
-  const pathname = usePathname();
   const [tab, setTab] = React.useState<Slot>("styler");
-  React.useEffect(() => {
+  // Adjust state during render (no effect, so the tab list never paints with Styler selected): Controls is selected
+  // only when it newly appears; while it stays present across navigation the user's choice is kept.
+  const [hadControls, setHadControls] = React.useState(false);
+  if (hasControls !== hadControls) {
+    setHadControls(hasControls);
     if (hasControls) setTab("controls");
-  }, [hasControls, pathname]);
+  }
   const stylerRef = React.useCallback((el: HTMLElement | null) => register("styler", el), [register]);
   const controlsRef = React.useCallback((el: HTMLElement | null) => register("controls", el), [register]);
   return (
     <aside aria-label="Page controls" className="flex flex-col gap-6 border-t p-6 lg:w-70 lg:shrink-0 lg:border-t-0 lg:border-l">
       <Tabs value={hasControls ? tab : "styler"} onValueChange={(v) => setTab(v as Slot)} className="gap-4">
         {hasControls && (
-          <TabsList className="w-full">
+          <TabsList aria-label="Right panel" className="w-full">
             <TabsTrigger value="styler">Styler</TabsTrigger>
             <TabsTrigger value="controls">Controls</TabsTrigger>
           </TabsList>
