@@ -1,0 +1,10 @@
+// Hosts the static docs build (`pnpm --filter @compfolio/docs build:static` → out/) on Cloudflare Workers static assets.
+// Deploy: `npx wrangler@4.168.0 deploy` from apps/docs.
+{
+  "name": "compfolio-docs",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
