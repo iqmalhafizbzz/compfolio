@@ -151,7 +151,8 @@
       "description": "Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.",
       "dependencies": [
         "tailwindcss",
-        "tw-animate-css"
+        "tw-animate-css",
+        "shadcn@4.23.0"
       ],
       "registryDependencies": [
         "@compfolio/compfolio-rules",

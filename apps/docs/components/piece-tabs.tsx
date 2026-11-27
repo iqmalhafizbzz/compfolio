@@ -65,7 +65,7 @@ export function PieceTabs({ tabs, panels }: { tabs: PieceTab[]; panels: Partial<
   if (tabs.length === 1) return <ActiveTab.Provider value={ready ? active : null}>{panels[active]}</ActiveTab.Provider>;
   return (
     <ActiveTab.Provider value={ready ? active : null}>
-      <Tabs value={active} onValueChange={(v) => select(v as PieceTab)} className="flex-col gap-4">
+      <Tabs value={active} onValueChange={(v) => select(v as PieceTab)} className="gap-4">
         <TabsList aria-label="Piece">
           {tabs.map((t) => (
             <TabsTrigger key={t} value={t}>

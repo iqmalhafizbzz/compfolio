@@ -292,3 +292,53 @@ test.describe("style.css", () => {
     expect(bg.dark).not.toBe("rgba(0, 0, 0, 0)"); // dark:bg-input/30 applies in the .dark box
   });
 });
+
+test.describe("shadcn data-* variants (shadcn/tailwind.css)", () => {
+  test("a horizontal Separator is a 1px line", async ({ page }) => {
+    await page.goto("/c/separator");
+    await openVariants(page);
+    const sep = page.locator("[data-example] [data-slot=separator][data-orientation=horizontal]").first();
+    await expect(sep).toBeAttached();
+    expect(await sep.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(0);
+  });
+
+  test("a cmdk item with data-selected=false does not get the selected background", async ({ page }) => {
+    await page.goto("/c/command");
+    await openVariants(page);
+    const items = page.locator("[data-example] [data-slot=command-item]");
+    await expect(items.first()).toBeVisible();
+    const bgs = await items.evaluateAll((els) =>
+      els.map((el) => [el.getAttribute("data-selected"), getComputedStyle(el).backgroundColor] as const),
+    );
+    const selected = bgs.filter(([s]) => s === "true");
+    const unselected = bgs.filter(([s]) => s === "false");
+    expect(unselected.length).toBeGreaterThan(0);
+    expect(selected.length).toBeGreaterThan(0);
+    for (const [, bg] of unselected) expect(bg).not.toBe(selected[0][1]);
+  });
+
+  test("a Tabs root lays out as a column", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.locator("[data-slot=tabs]").first()).toBeVisible();
+    expect(await page.locator("[data-slot=tabs]").first().evaluate((el) => getComputedStyle(el).flexDirection)).toBe("column");
+  });
+
+  test("calendar: a single selected day is filled with the brand colour; an unselected cell is transparent", async ({ page }) => {
+    await page.goto("/c/calendar");
+    await openVariants(page);
+    const root = page.locator("[data-example] [data-slot=calendar]");
+    const selected = root.locator("button[data-selected-single=true]").first();
+    await expect(selected).toBeVisible();
+    const primary = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.backgroundColor = "var(--primary)";
+      document.body.append(probe);
+      const bg = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return bg;
+    });
+    expect(await selected.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(primary);
+    const plain = root.locator("[role=gridcell]:not([data-selected])").first();
+    expect(await plain.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+  });
+});

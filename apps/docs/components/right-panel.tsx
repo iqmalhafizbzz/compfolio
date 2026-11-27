@@ -50,7 +50,7 @@ export function RightPanel() {
   const controlsRef = React.useCallback((el: HTMLElement | null) => register("controls", el), [register]);
   return (
     <aside aria-label="Page controls" className="flex flex-col gap-6 border-t p-6 lg:w-70 lg:shrink-0 lg:border-t-0 lg:border-l">
-      <Tabs value={hasControls ? tab : "styler"} onValueChange={(v) => setTab(v as Slot)} className="flex-col gap-4">
+      <Tabs value={hasControls ? tab : "styler"} onValueChange={(v) => setTab(v as Slot)} className="gap-4">
         {hasControls && (
           <TabsList aria-label="Right panel" className="w-full">
             <TabsTrigger value="styler">Styler</TabsTrigger>

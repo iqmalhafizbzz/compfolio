@@ -216,7 +216,7 @@ async function compileGlobalCss(project: string): Promise<string> {
   const css = block.split("\n").filter((line) => !line.startsWith("@import") || existsSync(join(project, "app", line.match(/"(.+)"/)![1]))).join("\n");
   writeFileSync(join(project, "app/globals.css"), css); // replaces the fixture's own `@import "tailwindcss"`, as the README says
   const fromProject = (rel: string) => (existsSync(join(project, "node_modules", rel)) ? join(project, "node_modules", rel) : join(root, "node_modules", rel));
-  const entry: Record<string, string> = { tailwindcss: "tailwindcss/index.css", "tw-animate-css": "tw-animate-css/dist/tw-animate.css" };
+  const entry: Record<string, string> = { tailwindcss: "tailwindcss/index.css", "tw-animate-css": "tw-animate-css/dist/tw-animate.css", "shadcn/tailwind.css": "shadcn/dist/tailwind.css" };
   const compiler = await compile(css, {
     base: join(project, "app"),
     loadStylesheet: async (id, base) => {

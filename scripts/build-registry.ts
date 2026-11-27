@@ -77,7 +77,7 @@ The install also writes the CSS files under \`styles/\`. Import them from your g
 {{STYLE_IMPORTS}}
 \`\`\`
 
-\`primitives.css\` already imports \`tailwindcss\` and \`tw-animate-css\`, so replace your own \`@import "tailwindcss"\` with these lines instead of adding a second one. Import only the files that exist in your \`styles/\` folder: \`motion.css\` and \`surfaces.css\` arrive only with the pieces that use them.
+\`primitives.css\` already imports \`tailwindcss\`, \`tw-animate-css\` and \`shadcn/tailwind.css\` (the data-state variants the components rely on), so replace your own \`@import "tailwindcss"\` and \`@import "shadcn/tailwind.css"\` lines with these instead of adding second copies. Import only the files that exist in your \`styles/\` folder: \`motion.css\` and \`surfaces.css\` arrive only with the pieces that use them.
 
 ## Lint
 

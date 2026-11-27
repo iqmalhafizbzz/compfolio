@@ -31,7 +31,7 @@ export function ExampleBlock({
   return (
     <section data-example={exampleName} className="flex flex-col gap-2">
       <h2 className="text-sm font-medium">{title}</h2>
-      <Tabs defaultValue="preview" className="flex-col">
+      <Tabs defaultValue="preview">
         <TabsList>
           <TabsTrigger value="preview">Preview</TabsTrigger>
           <TabsTrigger value="code">Code</TabsTrigger>

@@ -548,6 +548,7 @@ test.describe("make it yours", () => {
     const card = page.locator("[data-slot='card']").first();
     await expect(card).toBeVisible();
     const radius = () => card.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+    await expect.poll(radius).toBeGreaterThan(0); // the dev server can paint the card a moment before its stylesheet lands
     const before = await radius();
     const stylerTab = page.locator("aside[aria-label='Page controls']").getByRole("tab", { name: "Styler" });
     await stylerTab.click();

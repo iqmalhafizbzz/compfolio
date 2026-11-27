@@ -225,8 +225,8 @@ describe("the .compfolio/README", () => {
     expect([...imported].sort()).toEqual([...installed].sort());
     expect(imported.slice(0, 2)).toEqual(["primitives", "semantic"]);
     expect(imported.at(-1)).toBe("style");
-    expect(readme).toContain("`primitives.css` already imports `tailwindcss` and `tw-animate-css`");
-    expect(readFileSync(resolve(repo, "system/tokens/primitives.css"), "utf8")).toMatch(/@import "tailwindcss";\s*@import "tw-animate-css";/);
+    expect(readme).toContain("`primitives.css` already imports `tailwindcss`, `tw-animate-css` and `shadcn/tailwind.css`");
+    expect(readFileSync(resolve(repo, "system/tokens/primitives.css"), "utf8")).toMatch(/@import "tailwindcss";\s*@import "tw-animate-css";\s*@import "shadcn\/tailwind.css";/);
   });
 });
 
