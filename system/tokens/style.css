@@ -1835,3 +1835,8 @@
 .cn-dropdown-menu-sub-content-aria {
   @apply ring-foreground/10 bg-popover text-popover-foreground min-w-[96px] rounded-md p-1 shadow-lg ring-1 duration-100;
 }
+
+/* shadcn's CLI keeps this marker on installed headings and maps it to the `font-heading` utility (our `--font-heading` token). */
+.cn-font-heading {
+  @apply font-heading;
+}

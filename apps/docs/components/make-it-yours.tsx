@@ -11,6 +11,7 @@ import { useSizeContext } from "@/lib/size-context";
 import {
   DEFAULT_OVERRIDES,
   DEFAULT_RADIUS,
+  FONTS,
   KNOWN_VARS,
   STORAGE_VERSION,
   parseSaved,
@@ -27,6 +28,8 @@ import { RightPanelPortal } from "./right-panel";
 
 const SIZES: Overrides["size"][] = ["default", "compact"];
 const DEFAULT_BRAND = "#6B97FF";
+const SANS_FONTS = FONTS.filter((f) => f.kind === "sans");
+const MONO_FONTS = FONTS.filter((f) => f.kind === "mono");
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
 function applyTheme(theme: Overrides["theme"]) {
@@ -42,6 +45,44 @@ function load(): Overrides {
   } catch {
     return DEFAULT_OVERRIDES;
   }
+}
+
+const DEFAULT_FONT = "default";
+
+/** One font Select: `null` (the default stack) is the first option. */
+function FontSelect({
+  id,
+  label,
+  fonts,
+  defaultLabel,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  fonts: typeof FONTS;
+  defaultLabel: string;
+  value: string | null;
+  onChange: (id: string | null) => void;
+}) {
+  const items = [{ label: defaultLabel, value: DEFAULT_FONT }, ...fonts.map((f) => ({ label: f.label, value: f.id }))];
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <Select items={items} value={value ?? DEFAULT_FONT} onValueChange={(v) => v && onChange(v === DEFAULT_FONT ? null : v)}>
+        <SelectTrigger id={id} aria-label={label} className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {items.map((i) => (
+            <SelectItem key={i.value} value={i.value}>
+              {i.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
 }
 
 /** Header-less panel section: brand, radius and size, applied to <html> and remembered across pages and reloads. */
@@ -165,6 +206,17 @@ export function MakeItYours() {
           </Select>
         </div>
 
+        <FontSelect id="miy-font" label="Font" fonts={SANS_FONTS} defaultLabel="System (default)" value={o.fontSans} onChange={(v) => update({ fontSans: v })} />
+        <FontSelect
+          id="miy-font-heading"
+          label="Heading font"
+          fonts={SANS_FONTS}
+          defaultLabel="Same as font (default)"
+          value={o.fontHeading}
+          onChange={(v) => update({ fontHeading: v })}
+        />
+        <FontSelect id="miy-font-mono" label="Code font" fonts={MONO_FONTS} defaultLabel="System (default)" value={o.fontMono} onChange={(v) => update({ fontMono: v })} />
+
         <div className="flex flex-col gap-2">
           <Label>Size</Label>
           <ToggleGroup
@@ -183,7 +235,7 @@ export function MakeItYours() {
 
         <div className="flex flex-wrap gap-2">
           <CopyButton text={css} label="Copy tokens" />
-          <CopyButton text={installPrompt(css)} label="Copy install prompt" />
+          <CopyButton text={installPrompt(css, o)} label="Copy install prompt" />
           <Button type="button" variant="outline" size="sm" onClick={reset}>
             Reset all
           </Button>

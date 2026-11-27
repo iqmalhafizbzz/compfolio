@@ -1,5 +1,18 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_OVERRIDES, installPrompt, overridesToCss, parseSaved, overridesToCssVars, type Overrides } from "./make-it-yours";
+import {
+  DEFAULT_OVERRIDES,
+  FONTS,
+  KNOWN_VARS,
+  STORAGE_VERSION,
+  installPrompt,
+  migrateOverrides,
+  overridesToCss,
+  overridesToCssVars,
+  parseSaved,
+  type Overrides,
+} from "./make-it-yours";
 
 const base: Overrides = { ...DEFAULT_OVERRIDES };
 
@@ -36,9 +49,9 @@ describe("overridesToCss", () => {
 });
 
 describe("parseSaved", () => {
-  const ok = { v: 1, theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact" };
+  const ok = { v: STORAGE_VERSION, theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact" };
   it("reads current-version data", () => {
-    expect(parseSaved(JSON.stringify(ok))).toEqual({ theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact" });
+    expect(parseSaved(JSON.stringify(ok))).toEqual({ ...DEFAULT_OVERRIDES, theme: "dark", brand: "#1e40af", radius: "1rem", size: "compact" });
   });
   it("ignores missing or old versions and junk", () => {
     expect(parseSaved(JSON.stringify({ ...ok, v: undefined }))).toBeNull();
@@ -54,13 +67,80 @@ describe("parseSaved", () => {
 describe("installPrompt", () => {
   it("includes the overrides css", () => {
     const css = overridesToCss({ ...DEFAULT_OVERRIDES, brand: "#ff0000" });
-    const p = installPrompt(css);
+    const p = installPrompt(css, DEFAULT_OVERRIDES);
     expect(p).toContain("--primary: #ff0000");
     expect(p).toContain("@compfolio/");
     expect(p).toContain('"registries"');
     expect(p).toContain("https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json");
   });
   it("says defaults are used when nothing is overridden", () => {
-    expect(installPrompt("")).toContain("default tokens");
+    expect(installPrompt("", DEFAULT_OVERRIDES)).toContain("default tokens");
+  });
+});
+
+describe("fonts", () => {
+  const docsPkg = JSON.parse(readFileSync(resolve(__dirname, "../package.json"), "utf8")) as { dependencies: Record<string, string> };
+  it("every listed font is an installed @fontsource-variable package", () => {
+    expect(FONTS.length).toBeGreaterThanOrEqual(12);
+    for (const f of FONTS) {
+      expect(f.package).toMatch(/^@fontsource-variable\//);
+      expect(docsPkg.dependencies[f.package], f.package).toMatch(/^\d+\.\d+\.\d+$/);
+    }
+    expect(new Set(FONTS.map((f) => f.id)).size).toBe(FONTS.length);
+    expect(FONTS.filter((f) => f.kind === "mono").length).toBeGreaterThanOrEqual(2);
+  });
+  it("globals.css imports every listed package", () => {
+    const css = readFileSync(resolve(__dirname, "../app/globals.css"), "utf8");
+    for (const f of FONTS) expect(css, f.package).toContain(`@import "${f.package}";`);
+  });
+  it("maps a chosen font to Tailwind's font variables", () => {
+    expect(overridesToCssVars({ ...base, fontSans: "inter" })["--font-sans"]).toMatch(/^"Inter Variable", /);
+    expect(overridesToCssVars({ ...base, fontHeading: "figtree" })["--font-heading"]).toMatch(/^"Figtree Variable", /);
+    expect(overridesToCssVars({ ...base, fontMono: "jetbrains-mono" })["--font-mono"]).toMatch(/^"JetBrains Mono Variable", /);
+    expect(overridesToCssVars({ ...base, fontSans: "nope" })).toEqual({});
+  });
+  it("lists the font variables as known so the restore script applies them", () => {
+    expect(KNOWN_VARS).toEqual(expect.arrayContaining(["--font-sans", "--font-heading", "--font-mono"]));
+  });
+  it("copy tokens includes the font variables", () => {
+    expect(overridesToCss({ ...base, fontSans: "inter" })).toContain('--font-sans: "Inter Variable"');
+  });
+  it("the install prompt adds each chosen package and its CSS import", () => {
+    const o = { ...base, fontSans: "inter", fontHeading: "inter", fontMono: "geist-mono" };
+    const p = installPrompt(overridesToCss(o), o);
+    expect(p).toContain("npm i @fontsource-variable/inter");
+    expect(p).toContain("npm i @fontsource-variable/geist-mono");
+    expect(p).toContain('@import "@fontsource-variable/inter";');
+    expect(p.match(/npm i @fontsource-variable\/inter/g)).toHaveLength(1);
+    expect(installPrompt("", base)).not.toContain("fontsource");
+  });
+});
+
+describe("migrateOverrides", () => {
+  it("keeps v1 data and fills the font fields with null", () => {
+    expect(migrateOverrides({ v: 1, theme: "dark", brand: "#e11d48", radius: "0.5rem", size: "compact" })).toEqual({
+      theme: "dark",
+      brand: "#e11d48",
+      radius: "0.5rem",
+      size: "compact",
+      fontSans: null,
+      fontHeading: null,
+      fontMono: null,
+    });
+  });
+  it("reads v2 fonts, dropping unknown ids and wrong-kind ids", () => {
+    const v2 = { v: 2, theme: "system", brand: null, radius: null, size: "default" };
+    expect(migrateOverrides({ ...v2, fontSans: "inter", fontHeading: "figtree", fontMono: "geist-mono" })).toMatchObject({
+      fontSans: "inter",
+      fontHeading: "figtree",
+      fontMono: "geist-mono",
+    });
+    expect(migrateOverrides({ ...v2, fontSans: "nope", fontMono: "inter" })).toMatchObject({ fontSans: null, fontMono: null });
+  });
+  it("rejects other versions and junk", () => {
+    expect(migrateOverrides({ v: 3 })).toBeNull();
+    expect(migrateOverrides({ v: 0 })).toBeNull();
+    expect(migrateOverrides(null)).toBeNull();
+    expect(migrateOverrides("x")).toBeNull();
   });
 });

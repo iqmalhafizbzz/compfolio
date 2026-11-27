@@ -138,6 +138,10 @@ describe("buildStyleCss", () => {
   const vega = readFileSync(new URL("../fixtures/style-vega.css", import.meta.url), "utf8");
   const { css, report } = buildStyleCss(vega);
 
+  it("maps the kept heading marker onto the font-heading utility", () => {
+    expect(css).toMatch(/\.cn-font-heading \{\s*@apply font-heading;\s*\}/);
+  });
+
   it("has no wrapper, no style-<name>: variants", () => {
     expect(css).not.toContain(".style-vega");
     expect(css).not.toMatch(/\bstyle-[a-z]+:/);

@@ -278,6 +278,13 @@ describe("System CSS dependencies", () => {
     expect(reg.items.get("button")!.registryDependencies).toContain("@compfolio/sizes");
   });
 
+  it("shipped semantic.css defines the font tokens, including --font-heading for the CLI's kept heading marker", () => {
+    const semantic = reg.items.get("tokens")!.files!.find((f) => f.target === "styles/semantic.css")!.content!;
+    expect(semantic).toMatch(/--font-sans:/);
+    expect(semantic).toMatch(/--font-mono:/);
+    expect(semantic).toMatch(/--font-heading: var\(--font-sans\)/);
+  });
+
   it("tokens pulls in the sizes and typography CSS its style.css reads", () => {
     expect(reg.items.get("tokens")!.registryDependencies).toEqual(expect.arrayContaining(["@compfolio/sizes", "@compfolio/typography"]));
   });

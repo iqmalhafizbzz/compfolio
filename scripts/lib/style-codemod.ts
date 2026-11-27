@@ -218,6 +218,9 @@ export function buildStyleCss(vega: string): { css: string; report: string } {
     ...extras.flatMap((e) => [e, ""]),
     foldIntoApply(mapped).trim(),
     "",
+    "/* shadcn's CLI keeps this marker on installed headings and maps it to the `font-heading` utility (our `--font-heading` token). */",
+    ".cn-font-heading {\n  @apply font-heading;\n}",
+    "",
   ].join("\n");
 
   // Report: leftover size/spacing/radius utilities per hook (the Phase 4 to-do list).

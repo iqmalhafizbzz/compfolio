@@ -543,6 +543,66 @@ test.describe("make it yours", () => {
     await expect(page.locator("html")).not.toHaveClass(/dark/);
   });
 
+  test("picking a sans font changes the body font and survives a reload with the variable set before first paint", async ({ page }) => {
+    await page.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        (window as unknown as { __fontAtDcl: string }).__fontAtDcl = document.documentElement.style.getPropertyValue("--font-sans");
+      });
+    });
+    await page.goto("/c/card");
+    const bodyFont = () => page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(await bodyFont()).not.toContain("Inter Variable");
+    await page.locator("aside").getByRole("tab", { name: "Styler" }).click();
+    await page.getByRole("combobox", { name: "Font", exact: true }).click();
+    await page.getByRole("option", { name: "Inter", exact: true }).click();
+    await expect.poll(bodyFont).toContain("Inter Variable");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    expect(await page.evaluate(() => (window as unknown as { __fontAtDcl: string }).__fontAtDcl)).toContain("Inter Variable");
+    await expect.poll(bodyFont).toContain("Inter Variable");
+  });
+
+  test("heading and mono fonts apply to titles and code, and Copy tokens includes them", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/c/card");
+    await page.locator("aside").getByRole("tab", { name: "Styler" }).click();
+    await page.getByRole("combobox", { name: "Heading font" }).click();
+    await page.getByRole("option", { name: "Space Grotesk" }).click();
+    await page.getByRole("combobox", { name: "Code font" }).click();
+    await page.getByRole("option", { name: "JetBrains Mono" }).click();
+    const fontOf = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).fontFamily);
+    await expect.poll(() => fontOf("[data-slot='card-title']")).toContain("Space Grotesk Variable");
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--font-mono"))).toContain("JetBrains Mono Variable");
+    await page.locator("aside [data-slot='styler']").getByRole("button", { name: "Copy tokens" }).click();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain('--font-heading: "Space Grotesk Variable"');
+    expect(text).toContain('--font-mono: "JetBrains Mono Variable"');
+  });
+
+  test("saved v1 preferences are kept after the upgrade and applied before first paint", async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("__seeded")) {
+        localStorage.setItem("__seeded", "1");
+        localStorage.setItem(
+          "compfolio-overrides",
+          JSON.stringify({ v: 1, theme: "dark", brand: "#e11d48", radius: "0.5rem", size: "compact", vars: { "--primary": "#e11d48", "--ring": "#e11d48", "--primary-foreground": "#ffffff", "--radius": "0.5rem" } }),
+        );
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        const r = document.documentElement;
+        (window as unknown as { __atDcl: unknown }).__atDcl = { primary: r.style.getPropertyValue("--primary"), dark: r.classList.contains("dark") };
+      });
+    });
+    await page.goto("/c/button");
+    expect(await page.evaluate(() => (window as unknown as { __atDcl: unknown }).__atDcl)).toEqual({ primary: "#e11d48", dark: true });
+    await expect
+      .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("compfolio-overrides") ?? "null")))
+      .toMatchObject({ v: 2, theme: "dark", brand: "#e11d48", radius: "0.5rem", size: "compact", fontSans: null, fontHeading: null, fontMono: null });
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.locator("aside").getByRole("tab", { name: "Styler" }).click();
+    await expect(page.getByRole("combobox", { name: "Radius" })).toContainText("0.5rem");
+    await expect(page.locator('[data-size-option="compact"]')).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("radius 1rem changes a card's border radius", async ({ page }) => {
     await page.goto("/c/card");
     const card = page.locator("[data-slot='card']").first();
