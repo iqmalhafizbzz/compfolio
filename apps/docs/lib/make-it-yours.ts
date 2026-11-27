@@ -13,6 +13,9 @@ export const DEFAULT_OVERRIDES: Overrides = { theme: "system", brand: null, radi
 /** One localStorage key holds `{ …overrides, vars }`; `vars` is `overridesToCssVars` precomputed at save time so the pre-hydration script needs no contrast maths. */
 export const STORAGE_KEY = "compfolio-overrides";
 
+/** Fired on `window` with the new theme (`detail`) by the top-bar toggle and by Reset, so the toggle and the Styler's saved state stay in step. */
+export const THEME_EVENT = "compfolio:theme";
+
 /** shadcn's default radius, as shipped in semantic.css. */
 export const DEFAULT_RADIUS = "0.625rem";
 export const RADIUS_OPTIONS = ["0", "0.25rem", "0.5rem", "0.625rem", "0.75rem", "1rem"] as const;

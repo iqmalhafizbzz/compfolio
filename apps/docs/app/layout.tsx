@@ -5,6 +5,7 @@ import { MakeItYours } from "../components/make-it-yours";
 import { RightPanel, RightPanelProvider } from "../components/right-panel";
 import { MobileSidebar, SiteSidebar } from "../components/site-sidebar";
 import { SiteSearch } from "../components/site-search";
+import { ThemeToggle } from "../components/theme-toggle";
 import type { NavSlice } from "../components/nav-slice";
 import { KNOWN_VARS, STORAGE_VERSION } from "../lib/make-it-yours";
 import { nav } from "../lib/generated/docs-data";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               </div>
               <div className="flex items-center gap-4">
+                <ThemeToggle />
                 <SiteSearch groups={groups} />
               </div>
             </header>

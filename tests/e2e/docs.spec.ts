@@ -9,6 +9,7 @@ test.describe("docs shell", () => {
     await expect(page.locator(`${sidebar} a[href^="/c/"]`)).toHaveCount(order.length);
     await expect(page.locator(`${sidebar} a[href="/"]`)).toBeVisible();
     await expect(page.locator(`${sidebar} a[href="/changelog"]`)).toBeVisible();
+    await expect(page.locator(`${sidebar} a[href="/rules"]`)).toBeVisible();
   });
 
   test("clicking Button opens /c/button and marks it current", async ({ page }) => {
@@ -53,6 +54,81 @@ test.describe("docs shell", () => {
     await dialog.locator('a[href="/c/button"]').click();
     await expect(page).toHaveURL(/\/c\/button$/);
     await expect(dialog).toBeHidden();
+  });
+});
+
+test.describe("top bar and collapsible sidebar", () => {
+  const header = "header";
+  const systemTrigger = (page_: import("@playwright/test").Page) => page_.locator(`${sidebar} button[aria-expanded]`, { hasText: "System" });
+
+  test("top bar has the brand, a System/Light/Dark toggle and search", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(header).getByRole("link", { name: "Compfolio" })).toBeVisible();
+    const group = page.locator(header).getByRole("group", { name: "Theme" });
+    await expect(group.getByRole("button")).toHaveText(["System", "Light", "Dark"]);
+    await expect(page.locator(header).getByRole("button", { name: /search/i })).toBeVisible();
+  });
+
+  test("choosing Dark sets html.dark and survives a reload; the Styler has no theme control", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/c/button");
+    await page.locator(`${header} [data-theme-option="dark"]`).click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator(`${header} [data-theme-option="dark"]`)).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator(`${header} [data-theme-option="dark"]`)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("aside[aria-label='Page controls'] [data-theme-option]")).toHaveCount(0);
+    await expect(page.locator("[data-make-it-yours]").getByText("Theme", { exact: true })).toHaveCount(0);
+  });
+
+  test("sections: Getting started, System, Components, with counts", async ({ page }) => {
+    await page.goto("/");
+    const triggers = page.locator(`${sidebar} button[aria-expanded]`);
+    await expect(triggers.nth(0)).toContainText("Getting started");
+    await expect(triggers.nth(1)).toContainText("System");
+    await expect(triggers.nth(2)).toContainText("Components");
+    await expect(triggers.nth(1)).toContainText(/\(\d+\)/);
+    await expect(page.locator(`${sidebar} a[href="/rules"]`)).toHaveAttribute("href", "/rules");
+  });
+
+  test("collapsing System hides its links and survives a reload", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator(`${sidebar} a[href="/c/motion"]`);
+    await expect(link).toBeVisible();
+    await systemTrigger(page).click();
+    await expect(link).toBeHidden();
+    await page.reload();
+    await expect(systemTrigger(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(link).toBeHidden();
+  });
+
+  test("the section holding the current page is open even when saved closed", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("compfolio-sidebar", JSON.stringify({ system: false })));
+    await page.goto("/c/motion");
+    await expect(systemTrigger(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(`${sidebar} a[href="/c/motion"]`)).toBeVisible();
+  });
+
+  test("section triggers work from the keyboard", async ({ page }) => {
+    await page.goto("/");
+    const trigger = systemTrigger(page);
+    await trigger.focus();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Enter");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Enter");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("at 375px the menu sheet has the same sections and search stays reachable", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/");
+    await expect(page.locator(header).getByRole("button", { name: /search/i })).toBeVisible();
+    await page.getByRole("button", { name: /menu/i }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator("button[aria-expanded]")).toContainText(["Getting started", "System", "Components"]);
+    await expect(dialog.locator('a[href="/rules"]')).toBeVisible();
   });
 });
 
@@ -348,13 +424,14 @@ test.describe("make it yours", () => {
     await expect.poll(radius).toBeGreaterThan(before);
   });
 
-  test("theme and size controls live in the panel and Copy tokens copies the changed tokens", async ({ page, context }) => {
+  test("size lives in the panel, theme in the top bar, and Copy tokens copies the changed tokens", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/c/button");
     const panel = page.locator("aside [data-slot='top']");
-    await expect(panel.locator('[data-theme-option="dark"]')).toBeVisible();
     await expect(panel.locator('[data-size-option="compact"]')).toBeVisible();
-    await expect(page.locator("header [data-theme-option]")).toHaveCount(0);
+    // The theme control moved to the top bar and is no longer repeated in the panel.
+    await expect(panel.locator("[data-theme-option]")).toHaveCount(0);
+    await expect(page.locator("header [data-theme-option]")).toHaveCount(3);
     await setBrand(page, "#1e40af");
     await panel.getByRole("button", { name: "Copy tokens" }).click();
     const text = await page.evaluate(() => navigator.clipboard.readText());

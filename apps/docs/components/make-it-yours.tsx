@@ -16,6 +16,7 @@ import {
   parseSaved,
   RADIUS_OPTIONS,
   STORAGE_KEY,
+  THEME_EVENT,
   installPrompt,
   overridesToCss,
   overridesToCssVars,
@@ -24,7 +25,6 @@ import {
 import { CopyButton } from "./copy-button";
 import { RightPanelPortal } from "./right-panel";
 
-const THEMES: Overrides["theme"][] = ["light", "dark", "system"];
 const SIZES: Overrides["size"][] = ["default", "compact"];
 const DEFAULT_BRAND = "#6B97FF";
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
@@ -44,7 +44,7 @@ function load(): Overrides {
   }
 }
 
-/** Header-less panel section: theme, brand, radius and size, applied to <html> and remembered across pages and reloads. */
+/** Header-less panel section: brand, radius and size, applied to <html> and remembered across pages and reloads. */
 export function MakeItYours() {
   const [o, setO] = React.useState<Overrides>(DEFAULT_OVERRIDES);
   const [hex, setHex] = React.useState(DEFAULT_BRAND);
@@ -61,6 +61,13 @@ export function MakeItYours() {
     setSize(saved.size);
     setReady(true);
   }, [setSize]);
+
+  // The top-bar ThemeToggle announces its choice here; theme stays part of the saved overrides.
+  React.useEffect(() => {
+    const onTheme = (e: Event) => setO((prev) => ({ ...prev, theme: (e as CustomEvent<Overrides["theme"]>).detail }));
+    window.addEventListener(THEME_EVENT, onTheme);
+    return () => window.removeEventListener(THEME_EVENT, onTheme);
+  }, []);
 
   React.useEffect(() => {
     if (!ready) return;
@@ -104,6 +111,7 @@ export function MakeItYours() {
 
   function reset() {
     setO(DEFAULT_OVERRIDES);
+    window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: DEFAULT_OVERRIDES.theme }));
     setHex(DEFAULT_BRAND);
     setSize("default");
   }
@@ -114,22 +122,6 @@ export function MakeItYours() {
     <RightPanelPortal slot="top">
       <section data-make-it-yours aria-label="Make it yours" className="flex flex-col gap-4">
         <h2 className="text-sm font-medium">Make it yours</h2>
-
-        <div className="flex flex-col gap-2">
-          <Label>Theme</Label>
-          <ToggleGroup
-            variant="outline"
-            aria-label="Theme"
-            value={[o.theme]}
-            onValueChange={(v) => v[0] && update({ theme: v[0] as Overrides["theme"] })}
-          >
-            {THEMES.map((t) => (
-              <ToggleGroupItem key={t} value={t} data-theme-option={t} className="capitalize">
-                {t}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </div>
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="miy-brand-hex">Brand colour</Label>
