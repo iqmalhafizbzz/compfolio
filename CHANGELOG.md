@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 4a: docs layout v2
+
+- Top bar with the theme toggle (System / Light / Dark) and search; collapsible sidebar sections, including a new Rules page.
+- Piece pages as Playground · API · Rules tabs, with links straight to a tab (`/c/button#api`); Playground has Single, Variants and Code views and an Inspect overlay that shows each part's style hooks and token classes.
+- Right panel split into Styler (brand, radius, size, fonts) and Controls.
+- Font picker: 10 body fonts and 2 code fonts, self-hosted.
+- Fixed across the library: shadcn's `shadcn/tailwind.css` is now imported, so separators, orientation styles and Command menus look as shadcn intends.
+
 ## Phase 5: registry and MCP server
 
 - A shadcn-compatible registry served by the docs site at `/r/`: add `"registries": { "@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json" }` to a project's `components.json`, then `npx shadcn@4.23.0 add @compfolio/<name>`.
