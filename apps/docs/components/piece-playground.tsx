@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
+import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { playgroundCode } from "../lib/controllable";
 import type { ComponentDoc } from "../lib/generated/props";
 import { CopyButton } from "./copy-button";
 import { Playground, usePlaygroundState } from "./playground";
 import { useActivePieceTab } from "./piece-tabs";
+import { InspectOverlay } from "./inspect-overlay";
 
 const NO_DOC: ComponentDoc = { component: "", inherits: null, playground: false, props: [] };
 
@@ -42,6 +44,8 @@ export function PiecePlayground({
   children: React.ReactNode;
 }) {
   const [mode, setMode] = React.useState<Mode>("single");
+  const [inspect, setInspect] = React.useState(false);
+  const [previewRoot, setPreviewRoot] = React.useState<HTMLElement | null>(null);
   const activeTab = useActivePieceTab();
   // Hooks run unconditionally; `doc` is only read when the piece has a live playground.
   const live = usePlaygroundState(doc ?? NO_DOC);
@@ -50,13 +54,13 @@ export function PiecePlayground({
     : exampleCode;
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-2">
       <ToggleGroup
         aria-label="Playground view"
         value={[mode]}
         onValueChange={(v) => v[0] && setMode(v[0] as Mode)}
         variant="outline"
         size="sm"
-        className="self-start"
       >
         {MODES.map(({ value, label }) => (
           <ToggleGroupItem key={value} value={value}>
@@ -64,6 +68,12 @@ export function PiecePlayground({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
+        <Toggle variant="outline" size="sm" pressed={inspect && mode === "single"} disabled={mode !== "single"} onPressedChange={setInspect}>
+          Inspect
+        </Toggle>
+      </div>
+      <div className="relative">
+        <div ref={setPreviewRoot}>
       {doc ? (
         <Playground
           name={name}
@@ -83,6 +93,9 @@ export function PiecePlayground({
           </div>
         )
       )}
+        </div>
+        {inspect && mode === "single" && <InspectOverlay root={previewRoot} />}
+      </div>
       <div data-variants hidden={mode !== "variants"} className="flex flex-col gap-10">
         {children}
       </div>

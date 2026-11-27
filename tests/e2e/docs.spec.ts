@@ -891,3 +891,63 @@ test.describe("piece tabs: Playground, API, Rules", () => {
     expect(bad).toEqual([]);
   });
 });
+
+test.describe("Inspect overlay", () => {
+  const inspect = (page: import("@playwright/test").Page) => page.getByRole("button", { name: "Inspect", exact: true });
+  const turnOn = async (page: import("@playwright/test").Page, path = "/c/button") => {
+    await page.goto(path);
+    await expect(async () => {
+      await inspect(page).click();
+      await expect(inspect(page)).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+    }).toPass();
+  };
+
+  test("is off by default and on shows a labelled outline per slot", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(inspect(page)).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("[data-inspect-slot]")).toHaveCount(0);
+    await turnOn(page);
+    await expect(page.getByRole("button", { name: "Inspect slot button" })).toBeVisible();
+  });
+
+  test("hovering a slot shows its hooks and token classes", async ({ page }) => {
+    await turnOn(page);
+    await page.locator("#playground [data-slot='button']").hover();
+    const panel = page.getByRole("region", { name: "Inspect details" });
+    await expect(panel).toContainText("cn-button");
+    await expect(panel).toContainText("h-(--control)");
+  });
+
+  test("Tab moves between slot labels and shows the focused slot", async ({ page }) => {
+    await turnOn(page, "/c/tabs");
+    const labels = page.locator("[data-inspect-slot]");
+    await expect.poll(() => labels.count()).toBeGreaterThan(1);
+    await labels.first().focus();
+    const first = await labels.first().getAttribute("data-inspect-slot");
+    const details = page.getByRole("region", { name: "Inspect details" });
+    await expect(details).toContainText(`${first}`);
+    await page.keyboard.press("Tab");
+    const next = await page.locator("[data-inspect-slot]:focus").getAttribute("data-inspect-slot");
+    expect(next).not.toBe(first);
+    await expect(details).toContainText(`${next}`);
+  });
+
+  test("turning it off removes every outline", async ({ page }) => {
+    await turnOn(page);
+    await inspect(page).click();
+    await expect(inspect(page)).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("[data-inspect-slot]")).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Inspect details" })).toHaveCount(0);
+  });
+
+  test("axe passes with Inspect on", async ({ page }) => {
+    await turnOn(page);
+    await expect(page.getByRole("button", { name: "Inspect slot button" })).toBeVisible();
+    await page.addScriptTag({ path: createRequire(`${process.cwd()}/apps/docs/`).resolve("axe-core/axe.min.js") });
+    const ids = await page.evaluate(async () => {
+      const axe = (window as unknown as { axe: { run: (c: Document) => Promise<{ violations: { id: string }[] }> } }).axe;
+      return (await axe.run(document)).violations.map((v) => v.id);
+    });
+    expect(ids).toEqual([]);
+  });
+});
