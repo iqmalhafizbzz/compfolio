@@ -65,15 +65,31 @@ function useHtmlClass() {
   return cls;
 }
 
+/** Whether the target takes up space (not inside a hidden tab or view); axe results for hidden content are not meaningful. */
+function useRendered(target: RefObject<HTMLElement | null>) {
+  const [rendered, setRendered] = useState(false);
+  useEffect(() => {
+    const el = target.current;
+    if (!el) return;
+    const read = () => setRendered(el.getClientRects().length > 0);
+    read();
+    const observer = new ResizeObserver(read);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+  return rendered;
+}
+
 /** `conditions` is anything about how the example is rendered (viewport, themes); a change re-runs axe. */
 export function A11yBadge({ target, conditions }: { target: RefObject<HTMLElement | null>; conditions: string }) {
   const [state, setState] = useState<State>({ status: "running" });
   const { size } = useSizeContext();
   const htmlClass = useHtmlClass();
+  const rendered = useRendered(target);
 
   useEffect(() => {
     const el = target.current;
-    if (!el) return;
+    if (!el || !rendered) return;
     let cancelled = false;
     setState({ status: "running" });
     // Debounced so rapid toggles queue one run, not many.
@@ -87,7 +103,7 @@ export function A11yBadge({ target, conditions }: { target: RefObject<HTMLElemen
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [target, conditions, size, htmlClass]);
+  }, [target, conditions, size, htmlClass, rendered]);
 
   if (state.status === "running") {
     return <Badge variant="outline" data-a11y-badge data-state="running">a11y …</Badge>;

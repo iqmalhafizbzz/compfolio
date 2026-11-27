@@ -1,5 +1,7 @@
+import { createRequire } from "node:module";
 import { expect, test } from "@playwright/test";
 import { order, pieces } from "../../apps/docs/lib/generated/docs-data";
+import { openTab, openVariants } from "./helpers";
 
 const sidebar = 'nav[aria-label="Sidebar"]';
 
@@ -165,6 +167,7 @@ test.describe("piece page", () => {
     const setup = page.locator("main details", { hasText: "One-time setup" });
     await setup.getByText("One-time setup").click();
     await expect(setup.getByText('"@compfolio": "https://compfolio-docs.compfolio-docs.workers.dev/r/{name}.json"')).toBeVisible();
+    await openTab(page, "Rules");
     const rules = page.locator("#agent-rules");
     await expect(rules.getByRole("heading", { name: "Button", level: 3 })).toBeVisible();
   });
@@ -181,6 +184,7 @@ test.describe("piece page", () => {
   test("each example has Preview and Code tabs; Code shows only that export", async ({ page }) => {
     const [first, second] = pieces["button"].examples;
     await page.goto("/c/button");
+    await openVariants(page);
     const sections = page.locator("section[data-example]");
     await expect(sections).toHaveCount(pieces["button"].examples.length);
     for (const s of await sections.all()) {
@@ -199,6 +203,7 @@ test.describe("piece page", () => {
 
   test("examples render in pieces.button.examples order", async ({ page }) => {
     await page.goto("/c/button");
+    await openVariants(page);
     const names = await page.locator("section[data-example]").evaluateAll((els) => els.map((e) => e.getAttribute("data-example")));
     expect(names).toEqual(pieces["button"].examples.map((e) => e.name));
   });
@@ -208,6 +213,7 @@ test.describe("piece page", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/c/direction");
     await expect(page.getByRole("heading", { level: 1, name: "Direction" })).toBeVisible();
+    await openVariants(page);
     await expect(page.locator('section[data-example="Default"]')).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -219,6 +225,7 @@ test.describe("preview tools", () => {
 
   test("the mobile toggle makes the preview container 375px wide", async ({ page }) => {
     await page.goto("/c/button");
+    await openVariants(page);
     const sec = section(page);
     await sec.getByRole("button", { name: "Mobile" }).click();
     await expect.poll(() => sec.locator("[data-preview]").first().evaluate((el) => el.getBoundingClientRect().width)).toBe(375);
@@ -228,6 +235,7 @@ test.describe("preview tools", () => {
 
   test("Light + dark renders two previews with different backgrounds", async ({ page }) => {
     await page.goto("/c/button");
+    await openVariants(page);
     const sec = section(page);
     await expect(sec.locator("[data-preview]")).toHaveCount(1);
     await sec.getByRole("button", { name: "Light + dark" }).click();
@@ -241,6 +249,7 @@ test.describe("preview tools", () => {
 
   test("size matrix shows the first example at 36px and 28px", async ({ page }) => {
     await page.goto("/c/button");
+    await openVariants(page);
     const matrix = page.locator("#size-matrix");
     await expect(matrix.getByText("default", { exact: true })).toBeVisible();
     await expect(matrix.getByText("compact", { exact: true })).toBeVisible();
@@ -253,6 +262,7 @@ test.describe("preview tools", () => {
   test("pieces without a size prop render no size matrix", async ({ page }) => {
     await page.goto("/c/badge");
     await expect(page.getByRole("heading", { level: 1, name: "Badge" })).toBeVisible();
+    await openVariants(page);
     await expect(page.locator("#size-matrix")).toHaveCount(0);
   });
 
@@ -261,23 +271,31 @@ test.describe("preview tools", () => {
     await expect(page).toHaveTitle(/Button/);
   });
 
-  test("install block comes before the playground and examples", async ({ page }) => {
+  test("install block sits directly under the header and above the tabs", async ({ page }) => {
     await page.goto("/c/button");
-    const install = await page.getByText("npx shadcn@4.23.0 add @compfolio/button").evaluate((el) => el.getBoundingClientRect().top);
-    const playground = await page.locator("[data-playground]").first().evaluate((el) => el.getBoundingClientRect().top);
-    const example = await page.locator("section[data-example]").first().evaluate((el) => el.getBoundingClientRect().top);
-    expect(install).toBeLessThan(playground);
-    expect(playground).toBeLessThan(example);
+    const top = (loc: import("@playwright/test").Locator) => loc.evaluate((el) => el.getBoundingClientRect().top);
+    const header = await top(page.getByRole("heading", { level: 1, name: "Button" }));
+    const install = await top(page.getByText("npx shadcn@4.23.0 add @compfolio/button"));
+    const tabs = await top(page.getByRole("tab", { name: "Playground" }));
+    expect(header).toBeLessThan(install);
+    expect(install).toBeLessThan(tabs);
+    // Nothing between the header and the install block but the header's own row.
+    const between = await page.evaluate(() => {
+      const h = document.querySelector("main header")!;
+      return h.nextElementSibling?.querySelector("code")?.textContent ?? "";
+    });
+    expect(between).toContain("add @compfolio/button");
   });
 
   test("agent rules contain no h2 (headings are demoted)", async ({ page }) => {
-    await page.goto("/c/button");
+    await page.goto("/c/button#rules");
     await expect(page.locator("#agent-rules h2")).toHaveCount(1); // only the section's own heading
     await expect(page.locator("#agent-rules div h2")).toHaveCount(0);
   });
 
   test("every example shows an a11y badge", async ({ page }) => {
     await page.goto("/c/button");
+    await openVariants(page);
     const sections = page.locator("section[data-example]");
     for (const s of await sections.all()) {
       await expect(s.locator("[data-a11y-badge]")).toHaveText(/^a11y (✓|\d+)$/);
@@ -352,6 +370,7 @@ test.describe("props playground and API table", () => {
   test("controls live in the right panel and the API table lists variant", async ({ page }) => {
     await page.goto("/c/button");
     await expect(page.locator('aside[aria-label="Page controls"] [data-playground-controls]')).toBeVisible();
+    await openTab(page, "API");
     const api = page.locator("#api");
     await expect(api.locator('[data-prop="variant"]')).toBeVisible();
     await expect(api.getByText("+ all Base UI Button props")).toBeVisible();
@@ -370,7 +389,7 @@ test.describe("props playground and API table", () => {
   test("a void-element piece (input) plays without errors", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("/c/input");
+    await page.goto("/c/input#api");
     await expect(page.locator("#api")).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -582,5 +601,165 @@ test.describe("machine-readable outputs", () => {
   test("the button page links its markdown version", async ({ page }) => {
     await page.goto("/c/button");
     await expect(page.getByRole("link", { name: "View as Markdown" })).toHaveAttribute("href", "/c/button.md");
+  });
+});
+
+test.describe("piece tabs: Playground, API, Rules", () => {
+  const tabs = (page: import("@playwright/test").Page) => page.getByRole("tablist", { name: "Piece" });
+  const aside = "aside[aria-label='Page controls']";
+  test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+
+  test("/c/button shows Playground, API and Rules with Playground selected", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(tabs(page).getByRole("tab")).toHaveText(["Playground", "API", "Rules"]);
+    await expect(page.getByRole("tab", { name: "Playground" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#playground")).toBeVisible();
+    await expect(page.locator("#api")).toBeHidden();
+    await expect(page.locator("#agent-rules")).toBeHidden();
+  });
+
+  test("/c/button#api opens API, survives a reload, and Back/Forward follow the tabs", async ({ page }) => {
+    await page.goto("/c/button#api");
+    await expect(page.getByRole("tab", { name: "API" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#api")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("tab", { name: "API" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#api")).toBeVisible();
+
+    await openTab(page, "Rules");
+    await expect(page).toHaveURL(/#rules$/);
+    await expect(page.locator("#agent-rules")).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole("tab", { name: "API" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#api")).toBeVisible();
+    await page.goForward();
+    await expect(page.getByRole("tab", { name: "Rules" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("an unknown hash falls back to Playground; an unavailable tab does too", async ({ page }) => {
+    await page.goto("/c/button#nope");
+    await expect(page.getByRole("tab", { name: "Playground" })).toHaveAttribute("aria-selected", "true");
+    await page.goto("/c/direction#api");
+    await expect(page.getByRole("tab", { name: "Playground" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("every panel is in the server HTML: the API table and the rules text", async ({ request }) => {
+    const html = await (await request.get("/c/button")).text();
+    expect(html).toContain('data-prop="variant"');
+    expect(html.replaceAll("<!-- -->", "")).toContain("+ all Base UI Button props");
+    expect(html).toContain('id="agent-rules"');
+    expect(html).toContain("Imported from shadcn/ui (Base UI) at");
+  });
+
+  test("pieces with less content show no empty tabs", async ({ page }) => {
+    await page.goto("/c/use-mobile");
+    await expect(tabs(page).getByRole("tab")).toHaveText(["Playground", "Rules"]);
+    await page.goto("/c/direction");
+    await expect(tabs(page).getByRole("tab")).toHaveText(["Playground", "Rules"]);
+    await page.goto("/c/motion");
+    await expect(tabs(page).getByRole("tab")).toHaveText(["Playground", "Rules"]);
+  });
+
+  test("Single shows the live playground; Variants shows the example blocks and the Controls tab goes away", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.locator("#playground [data-slot='button']")).toBeVisible();
+    await expect(page.locator("section[data-example]").first()).toBeHidden();
+    await expect(page.locator(`${aside} [data-playground-controls]`)).toBeVisible();
+    await openVariants(page);
+    await expect(page.locator("#playground [data-slot='button']")).toBeHidden();
+    await expect(page.locator("section[data-example]")).toHaveCount(pieces["button"].examples.length);
+    await expect(page.getByRole("button", { name: "Copy tokens" })).toBeVisible();
+    await expect(page.locator(aside).getByRole("tab")).toHaveCount(0);
+    await page.getByRole("button", { name: "Single", exact: true }).click();
+    await expect(page.locator("#playground [data-slot='button']")).toBeVisible();
+    await expect(page.locator(aside).getByRole("tab", { name: "Controls" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("the playground keeps its values across Single, Variants and back", async ({ page }) => {
+    await page.goto("/c/button");
+    const preview = page.locator("#playground [data-slot='button']");
+    await page.getByRole("combobox", { name: "variant" }).click();
+    await page.getByRole("option", { name: "outline" }).click();
+    await expect(preview).toHaveClass(/cn-button-variant-outline/);
+    await openVariants(page);
+    await page.getByRole("button", { name: "Single", exact: true }).click();
+    await expect(preview).toHaveClass(/cn-button-variant-outline/);
+  });
+
+  test("Code shows only the changed props and copies them", async ({ page }) => {
+    await page.goto("/c/button");
+    await page.getByRole("combobox", { name: "variant" }).click();
+    await page.getByRole("option", { name: "outline" }).click();
+    const code = page.getByRole("button", { name: "Code", exact: true });
+    await expect(async () => {
+      await code.click();
+      await expect(code).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+    }).toPass();
+    await expect(page.locator("[data-code-view] pre code")).toHaveText('<Button variant="outline" />');
+    await page.locator("[data-code-view]").getByRole("button", { name: "Copy" }).click();
+    await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('<Button variant="outline" />');
+  });
+
+  test("a piece without a playground shows its first example in Single, and Code is that example", async ({ page }) => {
+    await page.goto("/c/direction");
+    const first = pieces["direction"].examples[0];
+    await expect(page.locator("#playground")).toHaveCount(0);
+    await expect(page.locator("[data-single]")).toBeVisible();
+    const code = page.getByRole("button", { name: "Code", exact: true });
+    await expect(async () => {
+      await code.click();
+      await expect(code).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+    }).toPass();
+    await expect(page.locator("[data-code-view] pre code")).toHaveText(first.code);
+  });
+
+  test("keyboard: arrow keys move between the tabs", async ({ page }) => {
+    await page.goto("/c/button");
+    const playground = page.getByRole("tab", { name: "Playground" });
+    await expect(async () => {
+      await playground.focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(page.getByRole("tab", { name: "API" })).toBeFocused({ timeout: 500 });
+    }).toPass();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("tab", { name: "API" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("View as Markdown sits in the header row", async ({ page }) => {
+    await page.goto("/c/button");
+    await expect(page.locator("main header").getByRole("link", { name: "View as Markdown" })).toHaveAttribute("href", "/c/button.md");
+  });
+
+  test("at 375px the tab list fits the viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/c/button");
+    const box = await tabs(page).boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(375);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= 375)).toBe(true);
+  });
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`axe passes on /c/button in ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/c/button");
+      await expect(page.locator("#playground [data-slot='button']")).toBeVisible();
+      await page.addScriptTag({ path: createRequire(`${process.cwd()}/apps/docs/`).resolve("axe-core/axe.min.js") });
+      const ids = await page.evaluate(async () => {
+        const axe = (window as unknown as { axe: { run: (c: Document) => Promise<{ violations: { id: string }[] }> } }).axe;
+        return (await axe.run(document)).violations.map((v) => v.id);
+      });
+      expect(ids).toEqual([]);
+    });
+  }
+
+  test("no hydration warnings on a hashed deep link", async ({ page }) => {
+    const bad: string[] = [];
+    page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && bad.push(m.text()));
+    page.on("pageerror", (e) => bad.push(e.message));
+    await page.goto("/c/button#rules");
+    await expect(page.locator("#agent-rules")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(bad).toEqual([]);
   });
 });

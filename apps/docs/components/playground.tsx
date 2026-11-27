@@ -49,15 +49,42 @@ function initial(props: PropDoc[]): Record<string, Value> {
   );
 }
 
-export function Playground({ name, title, doc }: { name: string; title: string; doc: ComponentDoc }) {
+export type PlaygroundState = Record<string, Value>;
+
+/** Live prop values for a piece's Playground; held by the parent so they survive switching views. */
+export function usePlaygroundState(doc: ComponentDoc) {
+  const [state, setState] = React.useState<PlaygroundState>(() => initial(doc.props));
+  const set = React.useCallback((key: string, value: Value) => setState((s) => ({ ...s, [key]: value })), []);
+  const reset = React.useCallback(() => setState(initial(doc.props)), [doc]);
+  return { state, set, reset, defaults: React.useMemo(() => initial(doc.props), [doc]) };
+}
+
+export function Playground({
+  name,
+  title,
+  doc,
+  state,
+  set,
+  reset,
+  controlsActive,
+  hidden,
+}: {
+  name: string;
+  title: string;
+  doc: ComponentDoc;
+  state: PlaygroundState;
+  set: (key: string, value: Value) => void;
+  reset: () => void;
+  /** Whether the controls are shown in the right panel (only while the live preview is the thing on screen). */
+  controlsActive: boolean;
+  hidden: boolean;
+}) {
   const controls = doc.props.filter(controllable);
-  const [state, setState] = React.useState(() => initial(doc.props));
-  const set = (key: string, value: Value) => setState((s) => ({ ...s, [key]: value }));
   const Component = lazyComponent(name);
   const passed = Object.fromEntries(Object.entries(state).filter(([, v]) => v !== undefined && v !== ""));
   const hasChildren = !(doc.inherits?.kind === "element" && VOID.has(doc.inherits.name));
   return (
-    <section id="playground" data-playground className="flex flex-col gap-2">
+    <section id="playground" data-playground hidden={hidden} className="flex flex-col gap-2">
       <h2 className="text-lg font-medium">Playground</h2>
       <div className="flex min-h-24 items-center justify-center rounded-lg border p-6">
         <PreviewBoundary>
@@ -66,6 +93,7 @@ export function Playground({ name, title, doc }: { name: string; title: string; 
           </React.Suspense>
         </PreviewBoundary>
       </div>
+      {controlsActive && (
       <RightPanelPortal slot="controls">
         <div data-playground-controls className="flex flex-col gap-4">
           <h2 className="text-sm font-medium">Playground</h2>
@@ -99,11 +127,12 @@ export function Playground({ name, title, doc }: { name: string; title: string; 
               </div>
             );
           })}
-          <Button variant="outline" size="sm" onClick={() => setState(initial(doc.props))}>
+          <Button variant="outline" size="sm" onClick={reset}>
             Reset
           </Button>
         </div>
       </RightPanelPortal>
+      )}
     </section>
   );
 }

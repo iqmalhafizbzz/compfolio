@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { examples } from "../../apps/docs/lib/examples-index";
+import { openVariants } from "./helpers";
 
 for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`examples render in ${colorScheme}`, () => {
@@ -14,7 +15,7 @@ for (const colorScheme of ["light", "dark"] as const) {
         });
 
         await page.goto(`/c/${name}`);
-        await expect(page.locator("[data-example]").first()).toBeVisible();
+        await openVariants(page);
         await page.waitForLoadState("networkidle");
         await expect(page.locator("html")).toHaveClass(colorScheme === "dark" ? /dark/ : /^(?!.*dark)/);
 
@@ -29,7 +30,7 @@ test.describe("tokens", () => {
 
   test("a .light box inside a dark page resolves its own surface and brand", async ({ page }) => {
     await page.goto("/c/tokens");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
 
     const probe = await page.evaluate(() => {
       const resolve = (el: Element, prop: string) => getComputedStyle(el).getPropertyValue(prop);
@@ -92,7 +93,7 @@ test.describe("tokens", () => {
 test.describe("charts", () => {
   test("a bar or area on /c/chart paints with a real fill, not black or none", async ({ page }) => {
     await page.goto("/c/chart");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     const shape = page.locator("[data-slot=chart] .recharts-bar-rectangle path, [data-slot=chart] .recharts-area-area").first();
     await expect(shape).toBeAttached();
     await expect.poll(() => shape.evaluate((el) => getComputedStyle(el).fill)).not.toMatch(/^(none|rgb\(0, 0, 0\))$/);
@@ -102,7 +103,7 @@ test.describe("charts", () => {
 test.describe("typography", () => {
   test("default-size roles resolve their font-size and line-height", async ({ page }) => {
     await page.goto("/c/typography");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     const size = (role: string) =>
       page
         .locator("[data-example]")
@@ -120,8 +121,8 @@ test.describe("typography", () => {
 test.describe("sizes", () => {
   test("switching to compact changes --control inside the content without a reload", async ({ page }) => {
     await page.goto("/c/sizes");
+    await openVariants(page);
     const content = page.locator("[data-example]").first();
-    await expect(content).toBeVisible();
     const control = () => content.evaluate((el) => getComputedStyle(el).getPropertyValue("--control").trim());
 
     await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
@@ -139,11 +140,11 @@ test.describe("sizes", () => {
 test.describe("nested sizes", () => {
   test("a default SizeProvider region inside a compact shell resets, a sibling compact region stays compact", async ({ page }) => {
     await page.goto("/c/sizes");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     await page.locator('[data-size-option="compact"]').click();
 
     const measure = (region: string) =>
-      page.locator(`[data-region="${region}"]`).evaluate((el) => {
+      page.locator(`[data-variants] [data-region="${region}"]`).evaluate((el) => {
         const box = el.lastElementChild as HTMLElement;
         const s = getComputedStyle(box);
         return { control: s.getPropertyValue("--control").trim(), height: box.getBoundingClientRect().height, fontSize: s.fontSize };
@@ -171,7 +172,7 @@ test.describe("surfaces", () => {
   test("a .dark box on a light page gets the dark inner ring", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/c/surfaces");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     const dark = await shadowIn(page, "dark");
     expect(dark).toContain("rgba(255, 255, 255, 0.02)");
     expect(dark).toContain("rgba(0, 0, 0, 0.12)");
@@ -181,7 +182,7 @@ test.describe("surfaces", () => {
   test("a .light box on a dark page gets the light shadow colour", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/c/surfaces");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     const light = await shadowIn(page, "light");
     expect(light).toContain("rgba(0, 0, 0, 0.06)");
     expect(light).not.toContain("rgba(255, 255, 255, 0.02)");
@@ -190,6 +191,7 @@ test.describe("surfaces", () => {
 
 test("Elevated's shadow-surface class resolves to a box-shadow", async ({ page }) => {
   await page.goto("/c/surfaces");
+  await openVariants(page);
   const shadow = await page.locator("[data-example] [class*='shadow-surface-']").first().evaluate((el) => getComputedStyle(el).boxShadow);
   expect(shadow).not.toBe("none");
   expect(shadow).not.toBe("");
@@ -198,15 +200,14 @@ test("Elevated's shadow-surface class resolves to a box-shadow", async ({ page }
 test.describe("style.css", () => {
   test("a default-size button is 36px tall and 28px in compact, without a reload", async ({ page }) => {
     await page.goto("/c/button");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     const button = page.locator("[data-example] .cn-button-size-default").first();
     const height = () => button.evaluate((el) => el.getBoundingClientRect().height);
 
     await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
     expect(await height()).toBe(36);
 
-    // The size control lives in the Styler tab; Controls is selected on /c/button.
-    await page.locator("aside").getByRole("tab", { name: "Styler" }).click();
+    // Variants has no Controls tab, so the Styler (and its size control) shows directly.
     await page.locator('[data-size-option="compact"]').click();
     await expect.poll(height).toBe(28);
     expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
@@ -220,7 +221,7 @@ test.describe("style.css", () => {
 
     test("an input's text is 16px so iOS does not zoom on focus", async ({ page }) => {
       await page.goto("/c/input");
-      await expect(page.locator("[data-example]").first()).toBeVisible();
+      await openVariants(page);
       expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
       const input = page.locator("[data-example] .cn-input").first();
       await expect(input).toBeVisible();
@@ -230,6 +231,7 @@ test.describe("style.css", () => {
 
   test("an input's text is the 13px body size with a fine pointer", async ({ page }) => {
     await page.goto("/c/input");
+    await openVariants(page);
     const input = page.locator("[data-example] .cn-input").first();
     await expect(input).toBeVisible();
     expect(await input.evaluate((el) => getComputedStyle(el).fontSize)).toBe("13px");
@@ -238,7 +240,7 @@ test.describe("style.css", () => {
   test("dark: utilities do not apply inside a .light island on a dark page", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/c/input");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     await expect(page.locator("html")).toHaveClass(/dark/); // the docs shell applies .dark in an effect after hydration
     // .cn-input carries `dark:bg-input/30`; the same element is measured on the dark page and in a .light box.
     const bg = await page.evaluate(() => {
@@ -265,7 +267,7 @@ test.describe("style.css", () => {
   test("dark: utilities apply inside a .dark box on a light page", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/c/input");
-    await expect(page.locator("[data-example]").first()).toBeVisible();
+    await openVariants(page);
     await expect(page.locator("html")).not.toHaveClass(/dark/);
     const bg = await page.evaluate(() => {
       document.documentElement.classList.add("light"); // an explicitly light page, as apps that set .light have

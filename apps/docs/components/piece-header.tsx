@@ -12,6 +12,7 @@ export function PieceHeader({
   links,
   prev,
   next,
+  markdownHref,
 }: {
   title: string;
   description: string;
@@ -21,6 +22,7 @@ export function PieceHeader({
   links: Record<string, string>;
   prev: Neighbour;
   next: Neighbour;
+  markdownHref: string;
 }) {
   return (
     <header className="flex flex-col gap-3">
@@ -36,6 +38,7 @@ export function PieceHeader({
             View in Figma
           </a>
         )}
+        <a href={markdownHref}>View as Markdown</a>
         {Object.entries(links).map(([label, href]) => (
           <a key={label} href={href} target="_blank" rel="noreferrer">
             {label}
