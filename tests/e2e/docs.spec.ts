@@ -932,6 +932,29 @@ test.describe("Inspect overlay", () => {
     await expect(details).toContainText(`${next}`);
   });
 
+  test("Tab from the toggle reaches the first slot label; Escape turns Inspect off and refocuses the toggle", async ({ page }) => {
+    await turnOn(page, "/c/tabs");
+    await expect.poll(() => page.locator("[data-inspect-slot]").count()).toBeGreaterThan(1);
+    await inspect(page).focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("[data-inspect-slot]").first()).toBeFocused();
+    await expect(page.locator("[data-inspect-live]")).not.toHaveText("");
+    await page.keyboard.press("Escape");
+    await expect(inspect(page)).toBeFocused();
+    await expect(inspect(page)).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("[data-inspect-slot]")).toHaveCount(0);
+  });
+
+  test("leaving Single switches Inspect off and the disabled toggle says why", async ({ page }) => {
+    await turnOn(page);
+    await openVariants(page);
+    await expect(inspect(page)).toBeDisabled();
+    await expect(inspect(page)).toHaveAttribute("title", "Inspect works in Single view");
+    await page.getByRole("button", { name: "Single", exact: true }).click();
+    await expect(inspect(page)).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator("[data-inspect-slot]")).toHaveCount(0);
+  });
+
   test("turning it off removes every outline", async ({ page }) => {
     await turnOn(page);
     await inspect(page).click();
