@@ -9,3 +9,4 @@ playwright-report/
 *.tsbuildinfo
 .import-*/
 next-env.d.ts
+out/

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:static": "COMPFOLIO_STATIC=1 next build"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4.3.5",
