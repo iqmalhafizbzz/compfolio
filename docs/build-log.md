@@ -13,7 +13,7 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 ## Hosted preview (2026-11-27)
 
-The docs site is on Cloudflare (your account, Workers static assets): https://compfolio-docs.compfolio-docs.workers.dev — public to anyone with the link. Redeploy: `pnpm --filter @compfolio/docs build:static`, then `npx wrangler@4.168.0 deploy` from `apps/docs`. The install commands on it still point at `localhost:3000`.
+The docs site is on Cloudflare (your account, Workers static assets): https://compfolio-docs.compfolio-docs.workers.dev — public to anyone with the link. Redeploy: `pnpm --filter @compfolio/docs build:static`, then `npx wrangler@4.168.0 deploy` from `apps/docs`. Install commands and the registry point at this hosted URL (`SITE_URL` in `apps/docs/lib/install.ts`); a local docs server serves the same registry at `http://localhost:3000`.
 
 ## Phase 4 — Personalise (planning)
 
