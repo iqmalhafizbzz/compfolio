@@ -49,14 +49,20 @@ export type FluidHover = {
 }
 
 type Box = { x: number; y: number; width: number; height: number }
+type Source = "pointer" | "keyboard"
 type HighlightState = {
   index: number | null
   box: Box
   state: FluidHoverHighlightProps["data-state"]
   motion: FluidHoverHighlightProps["data-motion"]
+  /** What placed the highlight; kept apart from `motion` so a resize snap does not turn a mouse placement into a keyboard one. */
+  source: Source | null
 }
 
-const HIDDEN: HighlightState = { index: null, box: { x: 0, y: 0, width: 0, height: 0 }, state: "hidden", motion: "fade" }
+const HIDDEN: HighlightState = { index: null, box: { x: 0, y: 0, width: 0, height: 0 }, state: "hidden", motion: "fade", source: null }
+
+/** `<html data-fluid-hover="off">`: no highlight and no gap routing anywhere. */
+const isOff = () => typeof document !== "undefined" && document.documentElement.dataset.fluidHover === "off"
 
 /** The item's box relative to the container's padding box, which is what `absolute top-0 left-0` starts from. */
 function measure(container: HTMLElement, item: HTMLElement): Box {
@@ -71,11 +77,12 @@ function measure(container: HTMLElement, item: HTMLElement): Box {
 }
 
 const sameBox = (a: Box, b: Box) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
+const edges = (b: Box): DOMRectLike => ({ left: b.x, top: b.y, right: b.x + b.width, bottom: b.y + b.height })
 
 /**
  * One highlight that follows the mouse across a list's items. Mouse only: touch and pen keep their native
  * behaviour. Keyboard focus moves it with no animation. With `nearest`, the pointer in a gap targets the
- * closest item, and a mouse click in a gap clicks that item.
+ * closest item, and a mouse click that starts and ends in the same gap clicks that item.
  */
 export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): FluidHover {
   const containerRef = React.useRef<HTMLElement | null>(null)
@@ -83,52 +90,95 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
   const refCallbacks = React.useRef(new Map<number, React.RefCallback<HTMLElement>>())
   const focusHandlers = React.useRef(new Map<number, React.FocusEventHandler>())
   const observer = React.useRef<ResizeObserver | null>(null)
-  const lastPointerType = React.useRef("")
+  /** Item boxes in container coordinates, measured on demand and dropped on resize or (un)registration. */
+  const boxes = React.useRef<Map<number, Box> | null>(null)
+  /** The press that may become a gap click: its pointer type and the gap's nearest item (null: not a gap). */
+  const press = React.useRef<{ type: string; gapIndex: number | null } | null>(null)
+  const lastPointer = React.useRef<{ x: number; y: number } | null>(null)
+  /** The current highlight, readable from event handlers without re-creating them. */
+  const latest = React.useRef<HighlightState>(HIDDEN)
   const [highlight, setHighlight] = React.useState<HighlightState>(HIDDEN)
 
-  /** Show the highlight at item `index`, measured now. */
-  const showAt = React.useCallback((index: number, how: "pointer" | "keyboard") => {
+  const commit = React.useCallback((next: HighlightState) => {
+    latest.current = next
+    setHighlight(next)
+  }, [])
+
+  const boxOf = React.useCallback((index: number): Box | undefined => {
     const container = containerRef.current
-    const item = items.current.get(index)
-    if (!container || !item) return
-    const box = measure(container, item)
-    setHighlight((prev) => {
-      const motion = how === "keyboard" ? "none" : prev.state === "hidden" ? "fade" : prev.index === index && prev.motion !== "none" ? prev.motion : "slide"
-      if (prev.state === "visible" && prev.index === index && prev.motion === motion && sameBox(prev.box, box)) return prev
-      return { index, box, state: "visible", motion }
-    })
+    if (!container) return undefined
+    if (!boxes.current) {
+      boxes.current = new Map([...items.current].map(([i, el]) => [i, measure(container, el)]))
+    }
+    return boxes.current.get(index)
   }, [])
 
-  const hide = React.useCallback((motion: "fade" | "none") => {
-    setHighlight((prev) => (prev.state === "hidden" && prev.motion === motion ? prev : { ...prev, index: null, state: "hidden", motion }))
+  /** A viewport point in container coordinates (one container measure). */
+  const toLocal = React.useCallback((x: number, y: number) => {
+    const container = containerRef.current!
+    const c = container.getBoundingClientRect()
+    return { x: x - c.left - container.clientLeft + container.scrollLeft, y: y - c.top - container.clientTop + container.scrollTop }
   }, [])
 
-  /** Registered items in index order, for gap lookups. */
-  const sortedItems = React.useCallback(() => [...items.current.entries()].sort(([a], [b]) => a - b), [])
-
-  /** The registered item the event is over, else (with `nearest`) the closest one, else null. */
-  const targetIndex = React.useCallback(
-    (target: EventTarget | null, point: { x: number; y: number }): number | null => {
-      for (const [index, el] of items.current) if (target instanceof Node && el.contains(target)) return index
+  /** The item whose box holds the point; else, with `nearest`, the closest one; else null. */
+  const indexAt = React.useCallback(
+    (point: { x: number; y: number }): number | null => {
+      const entries = [...items.current.keys()].sort((a, b) => a - b).flatMap((i) => {
+        const box = boxOf(i)
+        return box ? [[i, edges(box)] as const] : []
+      })
+      const inside = entries.find(([, r]) => point.x >= r.left && point.x <= r.right && point.y >= r.top && point.y <= r.bottom)
+      if (inside) return inside[0]
       if (!nearest) return null
-      const entries = sortedItems()
-      const found = nearestIndex(entries.map(([, el]) => el.getBoundingClientRect()), point)
+      const found = nearestIndex(entries.map(([, r]) => r), point)
       return found === -1 ? null : entries[found][0]
     },
-    [nearest, sortedItems],
+    [boxOf, nearest],
+  )
+
+  const itemContaining = React.useCallback((target: EventTarget | null): number | null => {
+    if (!(target instanceof Node)) return null
+    for (const [index, el] of items.current) if (el.contains(target)) return index
+    return null
+  }, [])
+
+  /** Put the highlight on item `index`. Same item: no re-measure, only the source is updated. */
+  const place = React.useCallback(
+    (index: number, source: Source) => {
+      if (isOff()) return
+      const prev = latest.current
+      if (prev.state === "visible" && prev.index === index) {
+        if (prev.source !== source) commit({ ...prev, source, motion: source === "keyboard" ? "none" : prev.motion })
+        return
+      }
+      const box = boxOf(index)
+      if (!box) return
+      const motion = source === "keyboard" ? "none" : prev.state === "hidden" ? "fade" : "slide"
+      commit({ index, box, state: "visible", motion, source })
+    },
+    [boxOf, commit],
+  )
+
+  /** Hide the highlight, but only if `source` (when given) is what placed it. */
+  const hide = React.useCallback(
+    (motion: "fade" | "none", source?: Source) => {
+      const prev = latest.current
+      if (prev.state === "hidden" || (source && prev.source !== source)) return
+      commit({ ...prev, index: null, state: "hidden", motion, source: null })
+    },
+    [commit],
   )
 
   // Re-measure when the container or an item changes size; never per frame.
   React.useEffect(() => {
     if (typeof ResizeObserver === "undefined") return
     const ro = new ResizeObserver(() => {
-      setHighlight((prev) => {
-        const container = containerRef.current
-        const item = prev.index === null ? undefined : items.current.get(prev.index)
-        if (prev.state === "hidden" || !container || !item) return prev
-        const box = measure(container, item)
-        return sameBox(prev.box, box) ? prev : { ...prev, box, motion: "none" }
-      })
+      boxes.current = null
+      const prev = latest.current
+      if (prev.state === "hidden" || prev.index === null) return
+      const box = boxOf(prev.index)
+      if (!box) hide("none")
+      else if (!sameBox(prev.box, box)) commit({ ...prev, box, motion: "none" })
     })
     observer.current = ro
     if (containerRef.current) ro.observe(containerRef.current)
@@ -137,11 +187,12 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
       ro.disconnect()
       observer.current = null
     }
-  }, [])
+  }, [boxOf, commit, hide])
 
   const containerRefCallback = React.useCallback((el: HTMLElement | null) => {
     if (containerRef.current) observer.current?.unobserve(containerRef.current)
     containerRef.current = el
+    boxes.current = null
     if (el) observer.current?.observe(el)
   }, [])
 
@@ -152,10 +203,15 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
         ref = (el: HTMLElement | null) => {
           const prev = items.current.get(index)
           if (prev) observer.current?.unobserve(prev)
+          boxes.current = null
           if (el) {
             items.current.set(index, el)
             observer.current?.observe(el)
-          } else items.current.delete(index)
+          } else {
+            items.current.delete(index)
+            // The highlighted item went away: never leave the highlight on its stale box.
+            if (latest.current.index === index) hide("none")
+          }
         }
         refCallbacks.current.set(index, ref)
       }
@@ -163,43 +219,62 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
       if (!onFocus) {
         onFocus = (e: React.FocusEvent) => {
           // Only keyboard focus (`:focus-visible`) moves the highlight; a mouse click's focus is already under it.
-          if (e.currentTarget.matches(":focus-visible")) showAt(index, "keyboard")
+          if (!e.currentTarget.matches(":focus-visible")) return
+          boxes.current = null // focus is rare; measure fresh
+          place(index, "keyboard")
         }
         focusHandlers.current.set(index, onFocus)
       }
       return { ref, onFocus }
     },
-    [showAt],
+    [hide, place],
   )
 
   const containerProps = React.useMemo<FluidHover["containerProps"]>(
     () => ({
       ref: containerRefCallback,
+      onPointerEnter: (e) => {
+        if (e.pointerType === "mouse") boxes.current = null // a fresh entry measures fresh
+      },
       onPointerMove: (e) => {
         if (e.pointerType !== "mouse") return
-        const index = targetIndex(e.target, { x: e.clientX, y: e.clientY })
-        if (index !== null) showAt(index, "pointer")
+        lastPointer.current = { x: e.clientX, y: e.clientY }
+        const index = itemContaining(e.target) ?? (nearest ? indexAt(toLocal(e.clientX, e.clientY)) : null)
+        if (index !== null) place(index, "pointer")
       },
       onPointerLeave: (e) => {
-        if (e.pointerType === "mouse") hide("fade")
+        if (e.pointerType !== "mouse") return
+        lastPointer.current = null
+        hide("fade", "pointer")
+      },
+      onScroll: () => {
+        // The list moved under a still mouse: re-target from the cached boxes.
+        const p = lastPointer.current
+        if (!p || latest.current.source !== "pointer" || latest.current.state === "hidden") return
+        const index = indexAt(toLocal(p.x, p.y))
+        if (index !== null) place(index, "pointer")
       },
       onPointerDown: (e) => {
-        lastPointerType.current = e.pointerType
+        const inGap = nearest && itemContaining(e.target) === null
+        press.current = { type: e.pointerType, gapIndex: inGap ? indexAt(toLocal(e.clientX, e.clientY)) : null }
       },
       onClick: (e) => {
-        // Route a mouse click in a gap to the nearest item; touch and pen taps stay native.
-        if (!nearest || lastPointerType.current !== "mouse") return
-        for (const el of items.current.values()) if (e.target instanceof Node && el.contains(e.target)) return
-        const index = targetIndex(null, { x: e.clientX, y: e.clientY })
-        if (index !== null) items.current.get(index)?.click()
+        // Route a mouse click to the nearest item only when it both started and ended in the same gap.
+        // Touch and pen taps stay native; keyboard-generated clicks (`detail` 0) are never gap clicks.
+        const started = press.current
+        press.current = null
+        if (!nearest || isOff() || e.detail === 0 || !started || started.type !== "mouse" || started.gapIndex === null) return
+        if (itemContaining(e.target) !== null) return
+        const index = indexAt(toLocal(e.clientX, e.clientY))
+        if (index === started.gapIndex) items.current.get(index)?.click()
       },
       onBlur: (e) => {
-        // Keyboard focus leaving the list takes the highlight with it, with no animation.
+        // Keyboard focus leaving the list takes a keyboard-placed highlight with it, with no animation.
         if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return
-        setHighlight((prev) => (prev.motion === "none" && prev.state === "visible" ? { ...prev, index: null, state: "hidden" } : prev))
+        hide("none", "keyboard")
       },
     }),
-    [containerRefCallback, hide, nearest, showAt, targetIndex],
+    [containerRefCallback, hide, indexAt, itemContaining, nearest, place, toLocal],
   )
 
   const { box, state, motion, index } = highlight

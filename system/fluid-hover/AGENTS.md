@@ -13,12 +13,13 @@ API (`fluid-hover.tsx`):
   - Spread `containerProps` on the container and give it `relative isolate`, so the highlight sits behind the items.
   - Spread `registerItem(i)` on each item (its `ref` and `onFocus`), with `i` the item's position.
   - `activeIndex` is the item under the highlight, or `null` when it is hidden.
-  - `nearest: true` is for gap-free lists and grids: with the mouse in a gap the highlight goes to the closest item, and a mouse click in a gap clicks that item. Without it, gaps do nothing.
+  - `nearest: true` is for gap-free lists and grids: with the mouse in a gap the highlight goes to the closest item, and a mouse click that starts and ends in the same gap clicks that item. A press on one item released elsewhere, a touch or pen tap, and a keyboard-generated click are never routed. Without `nearest`, gaps do nothing.
+  - The spreads own handlers. `containerProps` sets `ref`, `onPointerEnter`, `onPointerMove`, `onPointerLeave`, `onPointerDown`, `onClick`, `onScroll` and `onBlur`; `registerItem(i)` sets `ref` and `onFocus`. A prop written after the spread replaces the hook's, so to add your own, call both: `const reg = hover.registerItem(i)` then `onFocus={(e) => { reg.onFocus(e); mine(e) }}`. Merge a ref of your own the same way (call both in one callback). `onClick` on an item is yours: the hook does not set it.
 - `<FluidHoverHighlight {...highlightProps} />`: render once, inside the container. `className` restyles it (default `rounded-md bg-accent`).
 - `nearestIndex(rects, point)`: the index of the rect closest to a point, by distance to its edges; ties go to the lower index.
 
 Rules:
 - Do not also give the items their own `hover:` background; the highlight is the hover.
 - Keep a visible focus indicator on the items: the highlight is hidden when fluid hover is off.
-- `<html data-fluid-hover="off">` hides every highlight.
-- Motion: opacity on the fast tier to appear and the fast exit duration to leave; transform plus the measured width and height on the fast tier to move (the measured-size exception recorded in `rules/motion.md`); keyboard snaps; under reduced motion it fades but never slides. Item rects are measured on pointer events and on resize, never per frame.
+- `<html data-fluid-hover="off">` hides every highlight and turns off gap clicks.
+- Motion: opacity on the fast tier to appear and the fast exit duration to leave; transform plus the measured width and height on the fast tier to move (the measured-size exception recorded in `rules/motion.md`); keyboard snaps; under reduced motion it fades but never slides. Item boxes are measured when the pointer enters, on keyboard focus and on resize (a `ResizeObserver`), cached in between, and never per frame. If the highlighted item unmounts, the highlight hides.

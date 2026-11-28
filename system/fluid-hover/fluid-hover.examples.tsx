@@ -15,16 +15,19 @@ export function VerticalList() {
   const labels = ["Profile", "Billing", "Team", "Settings", "Keyboard shortcuts"]
   return (
     <div className="flex flex-col items-start gap-(--gap)">
-      <ul {...hover.containerProps} className="relative isolate flex w-56 flex-col rounded-lg border p-1">
+      {/* The highlight is a div, which a <ul> may not hold, so the container wraps the list. */}
+      <div {...hover.containerProps} className="relative isolate w-56 rounded-lg border p-1">
         <FluidHoverHighlight {...hover.highlightProps} />
-        {labels.map((label, i) => (
-          <li key={label}>
-            <button type="button" className={item} {...hover.registerItem(i)} onClick={() => setClicked(label)}>
-              {label}
-            </button>
-          </li>
-        ))}
-      </ul>
+        <ul className="flex flex-col">
+          {labels.map((label, i) => (
+            <li key={label}>
+              <button type="button" className={item} {...hover.registerItem(i)} onClick={() => setClicked(label)}>
+                {label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
       <Clicked value={clicked} />
     </div>
   )

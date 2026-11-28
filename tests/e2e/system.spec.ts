@@ -26,6 +26,13 @@ test.describe("fluid hover", () => {
   /** Two frames, so React has committed whatever the last event changed (a polling assertion could pass before it). */
   const settle = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
+  /** Bounding boxes of the grid's first two tiles (Inbox, Drafts), which have a gap between them. */
+  async function gridPair(grid: Locator) {
+    const boxes = [(await grid.getByRole("button", { name: "Inbox" }).boundingBox())!, (await grid.getByRole("button", { name: "Drafts" }).boundingBox())!];
+    expect(boxes[1].x - (boxes[0].x + boxes[0].width)).toBeGreaterThan(3);
+    return boxes;
+  }
+
   const style = (el: Locator, prop: "opacity" | "transitionProperty" | "transitionDuration" | "display") =>
     el.evaluate((node, p) => getComputedStyle(node)[p], prop);
 
@@ -90,6 +97,7 @@ test.describe("fluid hover", () => {
     const item2 = list.getByRole("button", { name: "Billing" });
     await expect(item2).toBeFocused();
     expect(await style(highlight, "transitionDuration")).toBe("0s");
+    expect(await style(highlight, "transitionProperty")).toBe("none");
     await expectOver(highlight, item2);
     expect(await style(highlight, "opacity")).toBe("1");
 
@@ -107,6 +115,7 @@ test.describe("fluid hover", () => {
     await page.mouse.move(p2.x, p2.y);
     const p3 = await center(list.getByRole("button", { name: "Team" }));
     await page.mouse.move(p3.x, p3.y);
+    await expect(highlight).toHaveAttribute("data-motion", "slide"); // the move really is a slide
     const moving = await style(highlight, "transitionProperty");
     expect(moving).not.toContain("transform");
     expect(moving).toContain("opacity");
@@ -118,7 +127,39 @@ test.describe("fluid hover", () => {
     const list = example(page, "VerticalList");
     const p = await center(list.getByRole("button", { name: "Billing" }));
     await page.mouse.move(p.x, p.y);
+    await settle(page);
     expect(await style(highlightOf(list), "display")).toBe("none");
+    expect(await highlightOf(list).getAttribute("data-state")).toBe("hidden");
+  });
+
+  test("with data-fluid-hover=off a click in a nearest gap clicks nothing", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => document.documentElement.setAttribute("data-fluid-hover", "off"));
+    const grid = example(page, "NearestGrid");
+    await grid.scrollIntoViewIfNeeded();
+    const [ba, bb] = await gridPair(grid);
+    await page.mouse.click(ba.x + ba.width + (bb.x - ba.x - ba.width) * 0.25, ba.y + ba.height / 2);
+    await settle(page);
+    expect(await grid.locator("output").textContent()).toBe("Clicked: none");
+  });
+
+  test("nearest: a press on one item released on another clicks nothing", async ({ page }) => {
+    await open(page);
+    const grid = example(page, "NearestGrid");
+    await grid.scrollIntoViewIfNeeded();
+    const [ba, bb] = await gridPair(grid);
+    const y = ba.y + ba.height / 2;
+    await page.mouse.move(ba.x + ba.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(bb.x + bb.width / 2, y, { steps: 4 });
+    await page.mouse.up();
+    // and a press on Inbox dragged into the gap
+    await page.mouse.move(ba.x + ba.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(ba.x + ba.width + 2, y, { steps: 4 });
+    await page.mouse.up();
+    await settle(page);
+    expect(await grid.locator("output").textContent()).toBe("Clicked: none");
   });
 
   test("nearest: hovering a gap highlights the nearest item, and a click there clicks it", async ({ page }) => {
@@ -171,6 +212,33 @@ test.describe("fluid hover", () => {
       await settle(page);
       expect(await highlightOf(list).getAttribute("data-state")).toBe("hidden");
       expect(await style(highlightOf(list), "opacity")).toBe("0");
+    });
+
+    test("a touch tap in a nearest gap is never routed by the hook", async ({ page }) => {
+      await open(page);
+      const grid = example(page, "NearestGrid");
+      await grid.scrollIntoViewIfNeeded();
+      const [ba, bb] = await gridPair(grid);
+      const y = ba.y + ba.height / 2;
+      const gapX = bb.x - (bb.x - ba.x - ba.width) * 0.25; // gap, nearer Drafts
+      // The hook routes with item.click(), an untrusted click on a tile; count those.
+      await grid.evaluate((el) => {
+        (window as unknown as { routed: number }).routed = 0;
+        el.addEventListener("click", (e) => { if (!e.isTrusted && (e.target as Element).closest("button")) (window as unknown as { routed: number }).routed++; }, true);
+      });
+      const routed = () => page.evaluate(() => (window as unknown as { routed: number }).routed);
+
+      // A real tap. Chromium's own touch adjustment may retarget it onto the adjacent tile: that is native, not the hook.
+      await page.touchscreen.tap(gapX, y);
+      await settle(page);
+      expect(await routed()).toBe(0);
+
+      // The same tap as events whose target is the gap itself, so only the hook could route it.
+      const container = highlightOf(grid).locator(".."); // the element carrying containerProps
+      await container.dispatchEvent("pointerdown", { pointerType: "touch", clientX: gapX, clientY: y, bubbles: true });
+      await container.dispatchEvent("click", { clientX: gapX, clientY: y, detail: 1, bubbles: true });
+      await settle(page);
+      expect(await routed()).toBe(0);
     });
 
     test("a pen hover shows no highlight", async ({ page }) => {

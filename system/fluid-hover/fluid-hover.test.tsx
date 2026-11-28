@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FluidHoverHighlight, nearestIndex, useFluidHover } from "./fluid-hover";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  document.documentElement.removeAttribute("data-fluid-hover");
+  vi.unstubAllGlobals();
+});
 
 const r = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
 
@@ -33,9 +37,16 @@ describe("nearestIndex", () => {
   });
 });
 
-function List({ nearest, onPick }: { nearest?: boolean; onPick?: (label: string) => void }) {
+function List({
+  nearest,
+  onPick,
+  labels = ["One", "Two", "Three"],
+}: {
+  nearest?: boolean;
+  onPick?: (label: string) => void;
+  labels?: string[];
+}) {
   const hover = useFluidHover({ nearest });
-  const labels = ["One", "Two", "Three"];
   return (
     <div data-testid="container" {...hover.containerProps}>
       <FluidHoverHighlight {...hover.highlightProps} />
@@ -125,6 +136,75 @@ describe("useFluidHover", () => {
     expect(highlight().dataset.motion).toBe("none");
   });
 
+  it("hides when the highlighted item unmounts", () => {
+    const { rerender } = render(<List labels={["One", "Two", "Three"]} />);
+    move(screen.getByText("Three"), "mouse");
+    expect(highlight().dataset.state).toBe("visible");
+    rerender(<List labels={["One", "Two"]} />);
+    expect(highlight().dataset.state).toBe("hidden");
+    expect(screen.getByTestId("active").textContent).toBe("null");
+  });
+
+  it("does not re-measure while the pointer stays on the same item", () => {
+    render(<List />);
+    const two = screen.getByText("Two");
+    stubRect(two, 0, 0, 80, 40);
+    move(two, "mouse");
+    const spy = vi.spyOn(two, "getBoundingClientRect");
+    spy.mockClear();
+    move(two, "mouse");
+    move(two, "mouse");
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it("a mouse leaving does not hide a highlight that keyboard focus placed", () => {
+    render(<List />);
+    act(() => screen.getByText("Two").focus());
+    fireEvent.pointerLeave(screen.getByTestId("container"), { pointerType: "mouse" });
+    expect(highlight().dataset.state).toBe("visible");
+  });
+
+  it("blur does not hide a mouse-placed highlight, even after a resize snapped it", () => {
+    let resized: () => void = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: () => void) {
+          resized = cb;
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    render(
+      <>
+        <List />
+        <button type="button">Outside</button>
+      </>,
+    );
+    const two = screen.getByText("Two");
+    stubRect(two, 0, 0, 80, 40);
+    move(two, "mouse");
+    stubRect(two, 0, 0, 120, 40);
+    act(() => resized());
+    expect(highlight().dataset.motion).toBe("none");
+    expect(highlight().style.width).toBe("120px");
+    fireEvent.blur(two, { relatedTarget: screen.getByText("Outside") });
+    expect(highlight().dataset.state).toBe("visible");
+  });
+
+  describe('with <html data-fluid-hover="off">', () => {
+    beforeEach(() => document.documentElement.setAttribute("data-fluid-hover", "off"));
+
+    it("never shows the highlight", () => {
+      render(<List />);
+      move(screen.getByText("Two"), "mouse");
+      act(() => screen.getByText("Three").focus());
+      expect(highlight().dataset.state).toBe("hidden");
+    });
+  });
+
   describe("gaps", () => {
     function layout() {
       stubRect(screen.getByTestId("container"), 0, 0, 300, 40);
@@ -147,7 +227,7 @@ describe("useFluidHover", () => {
       layout();
       const container = screen.getByTestId("container");
       fireEvent.pointerDown(container, { pointerType: "mouse", clientX: 84, clientY: 20 });
-      fireEvent.click(container, { clientX: 84, clientY: 20 });
+      fireEvent.click(container, { clientX: 84, clientY: 20, detail: 1 });
       expect(onPick).toHaveBeenCalledExactlyOnceWith("One");
     });
 
@@ -157,7 +237,7 @@ describe("useFluidHover", () => {
       layout();
       const container = screen.getByTestId("container");
       fireEvent.pointerDown(container, { pointerType: "touch", clientX: 84, clientY: 20 });
-      fireEvent.click(container, { clientX: 84, clientY: 20 });
+      fireEvent.click(container, { clientX: 84, clientY: 20, detail: 1 });
       expect(onPick).not.toHaveBeenCalled();
     });
 
@@ -169,7 +249,48 @@ describe("useFluidHover", () => {
       move(container, "mouse", { clientX: 95, clientY: 20 });
       expect(highlight().dataset.state).toBe("hidden");
       fireEvent.pointerDown(container, { pointerType: "mouse", clientX: 84, clientY: 20 });
-      fireEvent.click(container, { clientX: 84, clientY: 20 });
+      fireEvent.click(container, { clientX: 84, clientY: 20, detail: 1 });
+      expect(onPick).not.toHaveBeenCalled();
+    });
+
+    it("a press on one item released on another (or in a gap) routes nothing", () => {
+      const onPick = vi.fn();
+      render(<List nearest onPick={onPick} />);
+      layout();
+      const container = screen.getByTestId("container");
+      fireEvent.pointerDown(screen.getByText("One"), { pointerType: "mouse", clientX: 40, clientY: 20 });
+      fireEvent.click(container, { clientX: 84, clientY: 20, detail: 1 }); // released in the gap
+      expect(onPick).not.toHaveBeenCalled();
+    });
+
+    it("a press in a gap released in a different gap routes nothing", () => {
+      const onPick = vi.fn();
+      render(<List nearest onPick={onPick} />);
+      layout();
+      const container = screen.getByTestId("container");
+      fireEvent.pointerDown(container, { pointerType: "mouse", clientX: 84, clientY: 20 });
+      fireEvent.click(container, { clientX: 196, clientY: 20, detail: 1 });
+      expect(onPick).not.toHaveBeenCalled();
+    });
+
+    it("a keyboard-generated click (detail 0) is not routed", () => {
+      const onPick = vi.fn();
+      render(<List nearest onPick={onPick} />);
+      layout();
+      const container = screen.getByTestId("container");
+      fireEvent.pointerDown(container, { pointerType: "mouse", clientX: 84, clientY: 20 });
+      fireEvent.click(container, { clientX: 84, clientY: 20, detail: 0 });
+      expect(onPick).not.toHaveBeenCalled();
+    });
+
+    it('routes nothing when <html data-fluid-hover="off">', () => {
+      document.documentElement.setAttribute("data-fluid-hover", "off");
+      const onPick = vi.fn();
+      render(<List nearest onPick={onPick} />);
+      layout();
+      const container = screen.getByTestId("container");
+      fireEvent.pointerDown(container, { pointerType: "mouse", clientX: 84, clientY: 20 });
+      fireEvent.click(container, { clientX: 84, clientY: 20, detail: 1 });
       expect(onPick).not.toHaveBeenCalled();
     });
 
@@ -178,7 +299,7 @@ describe("useFluidHover", () => {
       render(<List nearest onPick={onPick} />);
       layout();
       fireEvent.pointerDown(screen.getByText("Two"), { pointerType: "mouse" });
-      fireEvent.click(screen.getByText("Two"));
+      fireEvent.click(screen.getByText("Two"), { detail: 1 });
       expect(onPick).toHaveBeenCalledExactlyOnceWith("Two");
     });
   });

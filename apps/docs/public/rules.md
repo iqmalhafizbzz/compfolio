@@ -110,7 +110,7 @@ How anything in the library moves. One sentence plus its reason per rule. These 
 
 ### What may animate
 
-- Animate only `transform` and `opacity`; the only exceptions are a measured pixel height and `clip-path`, because those are the properties the compositor can run without layout.
+- Animate only `transform` and `opacity`, because the compositor runs them without layout; the only exceptions are a measured pixel height, `clip-path`, and the fluid-hover highlight's measured pixel width and height (one small box, measured once per move, not per frame).
 - Never use `transition-all`, because it animates properties you did not intend.
 - Never read the DOM on every frame, since it forces layout.
 - Do not animate actions triggered by keyboard or done a hundred times a day; speed beats delight there.
@@ -120,7 +120,7 @@ How anything in the library moves. One sentence plus its reason per rule. These 
 - Hover effects only apply on hover-capable devices (Tailwind's `hover:` already does this), so touch users never see a stuck hover.
 - Touch devices get native behaviour, not custom gestures.
 - On menus and lists, hover uses a single moving highlight (fluid hover), but keyboard moves snap with no animation, because keyboard users repeat moves quickly and a delay feels laggy.
-- Build that highlight with the `fluid-hover` piece (`useFluidHover` and `FluidHoverHighlight`), so mouse-only, keyboard snapping and gap handling come for free; its highlight is the one place a measured pixel width animates too, beside height.
+- Build that highlight with the `fluid-hover` piece (`useFluidHover` and `FluidHoverHighlight`), so mouse-only, keyboard snapping and gap handling come for free.
 
 ### Stagger and reveal
 
