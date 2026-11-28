@@ -1001,3 +1001,47 @@ test.describe("Inspect overlay", () => {
     expect(ids).toEqual([]);
   });
 });
+
+test.describe("Styler: fluid hover switch", () => {
+  const highlight = '[data-slot="fluid-hover-highlight"]';
+
+  async function openStyler(page: import("@playwright/test").Page) {
+    await page.goto("/c/fluid-hover");
+    await openVariants(page);
+    return page.getByRole("switch", { name: "Fluid hover" });
+  }
+
+  test("off hides the highlight, survives a reload with the attribute pre-paint, and on restores it", async ({ page }) => {
+    const sw = await openStyler(page);
+    await expect(sw).toBeChecked();
+    const list = page.locator('[data-example="VerticalList"]');
+    const item = list.getByRole("button", { name: "Billing" });
+
+    await item.hover();
+    await expect(list.locator(highlight)).toBeVisible();
+
+    await sw.click();
+    await expect(sw).not.toBeChecked();
+    await expect(page.locator("html")).toHaveAttribute("data-fluid-hover", "off");
+    await item.hover();
+    await expect(list.locator(highlight)).toBeHidden();
+    // Items keep a plain hover style of their own when fluid hover is off.
+    await expect(item).toHaveCSS("background-color", /^(?!rgba\(0, 0, 0, 0\)|transparent)/);
+
+    // The attribute is present at DOMContentLoaded, before hydration.
+    await page.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        (window as unknown as { __fh: string | null }).__fh = document.documentElement.getAttribute("data-fluid-hover");
+      });
+    });
+    await page.reload();
+    expect(await page.evaluate(() => (window as unknown as { __fh: string | null }).__fh)).toBe("off");
+    await expect(page.getByRole("switch", { name: "Fluid hover" })).not.toBeChecked();
+
+    await page.getByRole("switch", { name: "Fluid hover" }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-fluid-hover", "off");
+    await openVariants(page);
+    await page.locator('[data-example="VerticalList"]').getByRole("button", { name: "Billing" }).hover();
+    await expect(page.locator('[data-example="VerticalList"]').locator(highlight)).toBeVisible();
+  });
+});

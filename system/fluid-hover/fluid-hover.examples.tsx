@@ -3,7 +3,8 @@
 import * as React from "react"
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover"
 
-const item = "flex h-(--control) w-full items-center rounded-md px-(--px) text-start"
+const off = "[html[data-fluid-hover=off]_&]:hover:bg-accent"
+const item = `${off} flex h-(--control) w-full items-center rounded-md px-(--px) text-start`
 
 function Clicked({ value }: { value: string }) {
   return <output className="text-muted-foreground">Clicked: {value}</output>
@@ -46,7 +47,7 @@ export function TabRow() {
             key={label}
             type="button"
             aria-pressed={clicked === label}
-            className="flex h-(--control) items-center rounded-md px-(--px) aria-pressed:font-medium"
+            className={`${off} flex h-(--control) items-center rounded-md px-(--px) aria-pressed:font-medium`}
             {...hover.registerItem(i)}
             onClick={() => setClicked(label)}
           >

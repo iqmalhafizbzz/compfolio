@@ -10,9 +10,11 @@ export type Overrides = {
   fontSans: string | null;
   fontHeading: string | null;
   fontMono: string | null;
+  /** Behaviour, not a token: false sets `<html data-fluid-hover="off">`. */
+  fluidHover: boolean;
 };
 
-export const DEFAULT_OVERRIDES: Overrides = { theme: "system", brand: null, radius: null, size: "default", fontSans: null, fontHeading: null, fontMono: null };
+export const DEFAULT_OVERRIDES: Overrides = { theme: "system", brand: null, radius: null, size: "default", fontSans: null, fontHeading: null, fontMono: null, fluidHover: true };
 
 export type Font = { id: string; label: string; family: string; package: string; kind: "sans" | "mono" };
 
@@ -98,7 +100,7 @@ export const KNOWN_VARS = ["--primary", "--ring", "--primary-foreground", "--rad
 
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
-/** Validates stored data of any accepted version into the current shape; null for anything else. v1 gets null font fields. */
+/** Validates stored data of any accepted version into the current shape; null for anything else. v1 gets null font fields; a missing `fluidHover` is true. */
 export function migrateOverrides(raw: unknown): Overrides | null {
   if (!raw || typeof raw !== "object") return null;
   const s = raw as Partial<Record<keyof Overrides, unknown>> & { v?: unknown };
@@ -111,6 +113,7 @@ export function migrateOverrides(raw: unknown): Overrides | null {
     fontSans: fontOf(s.fontSans as string, "sans")?.id ?? null,
     fontHeading: fontOf(s.fontHeading as string, "sans")?.id ?? null,
     fontMono: fontOf(s.fontMono as string, "mono")?.id ?? null,
+    fluidHover: s.fluidHover !== false,
   };
 }
 
@@ -137,5 +140,5 @@ export function installPrompt(css: string, o: Overrides = DEFAULT_OVERRIDES): st
   const tokens = css
     ? `Apply these token overrides in the project's global CSS:\n\n\`\`\`css\n${css.trimEnd()}\n\`\`\``
     : "Use Compfolio's default tokens (no overrides).";
-  return `Add the Compfolio components I ask for to this project with \`${shadcnCommand("add @compfolio/<name>")}\` and follow each component's agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "${REGISTRY_URL}" first.\n\n${tokens}${fontInstructions(o)}`;
+  return `Add the Compfolio components I ask for to this project with \`${shadcnCommand("add @compfolio/<name>")}\` and follow each component's agent rules. If components.json has no "@compfolio" entry under "registries", add "@compfolio": "${REGISTRY_URL}" first.\n\n${tokens}${fontInstructions(o)}${o.fluidHover ? "" : "\n\nTurn fluid hover off: set `data-fluid-hover=\"off\"` on the <html> element."}`;
 }

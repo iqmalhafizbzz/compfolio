@@ -65,6 +65,13 @@ describe("parseSaved", () => {
 });
 
 describe("installPrompt", () => {
+  it("mentions fluid hover only when it is off", () => {
+    expect(installPrompt("", DEFAULT_OVERRIDES)).not.toContain("fluid hover");
+    expect(installPrompt("", { ...DEFAULT_OVERRIDES, fluidHover: false })).toContain("fluid hover off");
+  });
+  it("leaves the token css unchanged by fluidHover", () => {
+    expect(overridesToCss({ ...DEFAULT_OVERRIDES, fluidHover: false })).toBe("");
+  });
   it("includes the overrides css", () => {
     const css = overridesToCss({ ...DEFAULT_OVERRIDES, brand: "#ff0000" });
     const p = installPrompt(css, DEFAULT_OVERRIDES);
@@ -126,7 +133,15 @@ describe("migrateOverrides", () => {
       fontSans: null,
       fontHeading: null,
       fontMono: null,
+      fluidHover: true,
     });
+  });
+  it("fills a missing fluidHover with true and keeps an explicit false, for v1 and v2", () => {
+    const v2 = { v: 2, theme: "system", brand: null, radius: null, size: "default" };
+    expect(migrateOverrides(v2)?.fluidHover).toBe(true);
+    expect(migrateOverrides({ v: 1 })?.fluidHover).toBe(true);
+    expect(migrateOverrides({ ...v2, fluidHover: false })?.fluidHover).toBe(false);
+    expect(migrateOverrides({ ...v2, fluidHover: "no" })?.fluidHover).toBe(true);
   });
   it("reads v2 fonts, dropping unknown ids and wrong-kind ids", () => {
     const v2 = { v: 2, theme: "system", brand: null, radius: null, size: "default" };

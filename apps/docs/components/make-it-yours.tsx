@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useSizeContext } from "@/lib/size-context";
 import {
@@ -126,6 +127,8 @@ export function MakeItYours() {
     for (const name of applied.current) if (!(name in vars)) root.style.removeProperty(name);
     for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
     applied.current = Object.keys(vars);
+    if (o.fluidHover) delete root.dataset.fluidHover;
+    else root.dataset.fluidHover = "off";
     try {
       if (JSON.stringify(o) === JSON.stringify(DEFAULT_OVERRIDES)) localStorage.removeItem(STORAGE_KEY);
       else localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: STORAGE_VERSION, ...o, vars }));
@@ -230,6 +233,11 @@ export function MakeItYours() {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <Label htmlFor="miy-fluid-hover">Fluid hover</Label>
+          <Switch id="miy-fluid-hover" checked={o.fluidHover} onCheckedChange={(v) => update({ fluidHover: v })} />
         </div>
 
         <div className="flex flex-wrap gap-2">
