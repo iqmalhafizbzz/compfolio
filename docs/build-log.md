@@ -4,12 +4,16 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 ## Open questions for you
 
-1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` (so `phase-3` contains all three). Nothing has been merged.
-5. **Phase 4c (personalising components) waits for you.** 4a (docs layout) is done; 4b (fluid hover, scrollbars, reveal) needs nothing from you. 4c is the styling pass you direct — I'll show each batch in light/dark × default/compact for you to pick from.
-2. **A backdrop colour token?** Dialog/sheet/drawer backdrops use a literal `bg-black/10` and the slider thumb a literal `bg-white`, because neither shadcn nor Fluid has a token name for them. Do you want a token (and what name), or keep the two documented exceptions?
-3. **Chart colours.** `chart-1…5` are interim: `chart-1` is your brand colour and `chart-2…5` rotate its hue by 72° steps. Pick a real palette in Phase 4.
-6. **Hook styles vs a component's own classes.** In this repo `style.css` is loaded so its styles beat a component's own utility classes; in an installed project (baked classes merged by `cn`) the component's own classes win, which is how shadcn intends it. Today that makes two pieces differ slightly between the docs and an installed copy: combobox (max height/min width) and navigation-menu (transition). Fix: load `style.css` in the components layer in the docs too — a visual change, so it waits for you / Phase 4.
-4. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (445 so far, moved into `.superpowers/icloud-duplicates/`). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
+1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` → `phase-5` → `phase-4a` → `phase-4b` (so `phase-4b` contains everything). Nothing has been merged or pushed.
+2. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (moved into `.superpowers/icloud-duplicates/`; one even blocked the dev server once). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
+3. **Phase 4c (personalising components) waits for you.** I'll show each batch in light/dark × default/compact for you to pick from.
+
+### Answered (2026-11-28)
+
+- **Backdrop colour:** keep shadcn's literal `bg-black/10` (and the slider thumb's `bg-white`) as documented exceptions — no new token.
+- **Chart colours:** five lightness steps of the brand colour (replacing the hue rotation). Built in 4c.
+- **Hook styles vs a component's own classes:** the docs load `style.css` in the components layer, so the docs show exactly what an install gives you (combobox and navigation-menu change slightly in the docs). Built in 4c.
+- **Icons:** Lucide only, as shadcn's default; revisit if a project needs another library.
 
 ## Hosted preview (2026-11-27)
 
