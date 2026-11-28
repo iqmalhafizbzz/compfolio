@@ -454,8 +454,11 @@ test.describe("scrollbars", () => {
     await open(page);
     const area = example(page, "Scrollbar").locator('[data-slot="scroll-area"]');
     const bar = area.locator('[data-slot="scroll-area-scrollbar"]');
-    await area.hover();
-    await page.mouse.wheel(0, 40);
+    // The pointer stays outside the area, so data-hovering cannot be what shows it.
+    await page.mouse.move(0, 0);
+    await area.locator('[data-slot="scroll-area-viewport"]').focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(bar).not.toHaveAttribute("data-hovering", "");
     await expect(bar).toHaveAttribute("data-scrolling", "");
     await expect.poll(() => opacity(bar)).toBe(1);
     expect((await bar.boundingBox())!.width).toBe(10);
@@ -475,18 +478,20 @@ test.describe("scrollbars", () => {
     await context.close();
   });
 
-  // The fade lengths are registered custom properties, so their computed values are the animated ones. They can be a
-  // calc() over a percentage size (the default is min(12%, 2.5rem)): "no fade" is a plain 0px or a calc that scales the size by 0.
+  // The fade lengths are registered custom properties, so their computed values are the animated ones. The fixtures set
+  // --scroll-fade-size to 40px, so "no fade" is exactly 0px.
+  const size = (el: Locator) => el.evaluate((n) => n.style.setProperty("--scroll-fade-size", "40px"));
   const fades = (el: Locator) =>
     el.evaluate((n) => {
       const s = getComputedStyle(n);
-      const on = (name: string) => { const v = s.getPropertyValue(name).trim(); return v !== "0px" && !/\(0 \* /.test(v); };
+      const on = (name: string) => s.getPropertyValue(name).trim() !== "0px";
       return { top: on("--scroll-fade-t"), bottom: on("--scroll-fade-b"), start: on("--scroll-fade-s"), end: on("--scroll-fade-e"), mask: s.maskImage };
     });
 
   test("scroll-fade (vertical): no top mask at the top, no bottom mask at the bottom", async ({ page }) => {
     await open(page);
     const list = example(page, "FadeVertical").locator("[data-fade]");
+    await size(list);
     await list.evaluate((n) => { n.scrollTop = 0; });
     await expect.poll(async () => (await fades(list)).bottom).toBe(true);
     let f = await fades(list);
@@ -504,6 +509,7 @@ test.describe("scrollbars", () => {
   test("scroll-fade (horizontal): the same on the inline axis", async ({ page }) => {
     await open(page);
     const list = example(page, "FadeHorizontal").locator("[data-fade]");
+    await size(list);
     await list.evaluate((n) => { n.scrollLeft = 0; });
     await expect.poll(async () => (await fades(list)).end).toBe(true);
     expect((await fades(list)).start).toBe(false);
@@ -512,19 +518,58 @@ test.describe("scrollbars", () => {
     expect((await fades(list)).start).toBe(true);
   });
 
-  test("scroll-fade pixels: the top row is fully visible at the top and the bottom row is faded", async ({ page }) => {
+  test("scroll-fade pixels: the top row is unmasked at the top and the bottom row is faded", async ({ page }) => {
     await open(page);
     const list = example(page, "FadeVertical").locator("[data-fade]");
+    await size(list);
     await list.evaluate((n) => { n.scrollTop = 0; });
     await expect.poll(async () => (await fades(list)).bottom).toBe(true);
-    // Same container twice: masked, and with the mask switched off, compared on the first and last pixel rows.
     await list.scrollIntoViewIfNeeded();
     const box = (await list.boundingBox())!;
-    const shot = async () => page.screenshot({ clip: { x: box.x + 20, y: box.y + 1, width: 4, height: box.height - 2 } });
-    const masked = await shot();
+    const strip = (top: boolean) =>
+      page.screenshot({ clip: { x: box.x + 12, y: top ? box.y + 1 : box.y + box.height - 25, width: 120, height: 24 } });
+    const [maskedTop, maskedBottom] = [await strip(true), await strip(false)];
     await list.evaluate((n) => { n.style.maskImage = "none"; });
-    const plain = await shot();
-    expect(Buffer.compare(masked, plain)).not.toBe(0);
+    const [plainTop, plainBottom] = [await strip(true), await strip(false)];
+    expect(Buffer.compare(maskedTop, plainTop)).toBe(0);
+    expect(Buffer.compare(maskedBottom, plainBottom)).not.toBe(0);
+  });
+
+  test("scroll-fade-none switches the fade off", async ({ page }) => {
+    await open(page);
+    const mask = await page.evaluate(() => {
+      const el = document.createElement("div");
+      el.className = "scroll-fade scroll-fade-none h-40 overflow-auto";
+      document.body.append(el);
+      const out = getComputedStyle(el).maskImage;
+      el.remove();
+      return out;
+    });
+    expect(mask).toBe("none");
+  });
+
+  test("without scroll timelines the whole scroll-fade family gets no mask", async ({ page }) => {
+    await open(page);
+    const found = await page.evaluate(() => {
+      const walk = (rules: CSSRuleList): string[] =>
+        [...rules].flatMap((r) => {
+          if (r instanceof CSSSupportsRule && /not/.test(r.conditionText) && /animation-timeline/.test(r.conditionText)) return [r.cssText];
+          return "cssRules" in r ? walk((r as CSSGroupingRule).cssRules) : [];
+        });
+      const all = [...document.styleSheets].flatMap((sheet) => { try { return walk(sheet.cssRules); } catch { return []; } });
+      return all.filter((t) => t.includes("--scroll-fade-mask: none"));
+    });
+    expect(found.length).toBeGreaterThan(0);
+    for (const name of ["", "-x", "-y", "-t", "-b", "-l", "-r", "-s", "-e"]) expect(found.join("")).toContain(`.scroll-fade${name}`);
+  });
+
+  test("a faded ScrollArea viewport shows its focus ring on the unmasked root", async ({ page }) => {
+    await open(page);
+    const area = example(page, "ScrollAreaFade").locator('[data-slot="scroll-area"]');
+    await page.keyboard.press("Shift"); // the next programmatic focus counts as keyboard focus
+    await area.locator('[data-slot="scroll-area-viewport"]').focus();
+    await expect.poll(() => area.evaluate((n) => getComputedStyle(n).boxShadow)).not.toBe("none");
+    expect(await area.evaluate((n) => getComputedStyle(n).outlineStyle)).toBe("solid");
   });
 
   test("a container that does not overflow gets no fade", async ({ page }) => {
