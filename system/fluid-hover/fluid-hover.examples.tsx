@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover"
 
 const off = "[html[data-fluid-hover=off]_&]:hover:bg-accent"
@@ -80,6 +81,38 @@ export function NearestGrid() {
           </button>
         ))}
       </div>
+      <Clicked value={clicked} />
+    </div>
+  )
+}
+
+// The container sits inside the Scroll Area viewport, so the highlight scrolls, clips and fades with the items.
+// A system piece cannot import ui, so this mirrors the stock Scroll Area's slots with Base UI directly.
+export function InScrollArea() {
+  const hover = useFluidHover()
+  const [clicked, setClicked] = React.useState("none")
+  const labels = Array.from({ length: 20 }, (_, i) => `Project ${i + 1}`)
+  return (
+    <div className="flex flex-col items-start gap-(--gap)">
+      <ScrollAreaPrimitive.Root data-slot="scroll-area" className="relative h-48 w-56 rounded-lg border">
+        <ScrollAreaPrimitive.Viewport data-slot="scroll-area-viewport" className="scroll-fade size-full rounded-[inherit] outline-none">
+          <div {...hover.containerProps} className="relative isolate p-1">
+            <FluidHoverHighlight {...hover.highlightProps} />
+            <ul className="flex flex-col">
+              {labels.map((label, i) => (
+                <li key={label}>
+                  <button type="button" className={item} {...hover.registerItem(i)} onClick={() => setClicked(label)}>
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </ScrollAreaPrimitive.Viewport>
+        <ScrollAreaPrimitive.Scrollbar data-slot="scroll-area-scrollbar" orientation="vertical" className="flex h-full w-2.5 touch-none p-px select-none">
+          <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="relative flex-1 rounded-full bg-border" />
+        </ScrollAreaPrimitive.Scrollbar>
+      </ScrollAreaPrimitive.Root>
       <Clicked value={clicked} />
     </div>
   )

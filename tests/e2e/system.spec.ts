@@ -220,6 +220,28 @@ test.describe("fluid hover", () => {
     expect(await row.locator("output").textContent()).toBe("Clicked: All");
   });
 
+  test("inside a Scroll Area viewport, a wheel scroll under a still mouse keeps the highlight on the item under it", async ({ page }) => {
+    await open(page);
+    const ex = example(page, "InScrollArea");
+    await ex.scrollIntoViewIfNeeded();
+    const highlight = highlightOf(ex);
+    const viewport = ex.locator('[data-slot="scroll-area-viewport"]');
+    const start = ex.getByRole("button", { name: "Project 2", exact: true });
+    const p = await center(start);
+    await page.mouse.move(p.x, p.y);
+    await expectOver(highlight, start);
+
+    await page.mouse.wheel(0, 120); // the mouse stays at p
+    await expect.poll(() => viewport.evaluate((n) => n.scrollTop)).toBeGreaterThan(60);
+    // Whatever item is now under the pointer, the highlight is over it (not riding away on Project 2).
+    await expect(async () => {
+      const under = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest("button")?.textContent ?? null, p);
+      expect(under).not.toBeNull();
+      expect(under).not.toBe("Project 2");
+      await expectOver(highlight, ex.getByRole("button", { name: under!, exact: true }));
+    }).toPass();
+  });
+
   test.describe("touch and pen", () => {
     test.use({ hasTouch: true });
 
@@ -377,6 +399,25 @@ test.describe("reveal", () => {
     for (const t of timing) expect(t.delay + t.duration).toBeLessThan(300);
   });
 
+  test("a fluid-hover highlight inside reveal-items neither animates nor takes a step", async ({ page }) => {
+    await open(page);
+    const result = await example(page, "Items").locator("[data-items]").evaluate((list) => {
+      const h = document.createElement("div");
+      h.dataset.slot = "fluid-hover-highlight";
+      list.prepend(h);
+      const out = {
+        highlight: getComputedStyle(h).animationName,
+        first: parseFloat(getComputedStyle(list.children[1]).animationDelay),
+        second: parseFloat(getComputedStyle(list.children[2]).animationDelay),
+      };
+      h.remove();
+      return out;
+    });
+    expect(result.highlight).toBe("none");
+    expect(result.first).toBe(0); // the first real item still starts at once
+    expect(result.second).toBeGreaterThan(0);
+  });
+
   test("a skeleton shown for under the grace period never appears; a longer one does", async ({ page }) => {
     await open(page);
     const swap = example(page, "Swap").locator("[data-swap]");
@@ -448,6 +489,35 @@ test.describe("scrollbars", () => {
     await expect.poll(() => opacity(bar)).toBe(1);
     await page.mouse.move(0, 0);
     await expect.poll(() => opacity(bar)).toBe(0);
+  });
+
+  test("the scrollbar enters on the fast tier and leaves on the fast exit duration", async ({ page }) => {
+    await open(page);
+    const area = example(page, "Scrollbar").locator('[data-slot="scroll-area"]');
+    const bar = area.locator('[data-slot="scroll-area-scrollbar"]');
+    const timing = () => bar.evaluate((n) => { const s = getComputedStyle(n); return [s.transitionDuration, s.transitionTimingFunction]; });
+    const fastEase = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--spring-fast-ease").trim());
+    await page.mouse.move(0, 0);
+    await expect.poll(() => opacity(bar)).toBe(0);
+    expect((await timing())[0]).toBe("0.06s");
+    await area.hover();
+    await expect(bar).toHaveAttribute("data-hovering", "");
+    const [duration, ease] = await timing();
+    expect(duration).toBe("0.08s");
+    expect(ease.startsWith("linear(")).toBe(true);
+    expect(fastEase.startsWith("linear(")).toBe(true);
+  });
+
+  test("under reduced motion the scrollbar still fades in and out", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page);
+    const area = example(page, "Scrollbar").locator('[data-slot="scroll-area"]');
+    const bar = area.locator('[data-slot="scroll-area-scrollbar"]');
+    await page.mouse.move(0, 0);
+    await expect.poll(() => opacity(bar)).toBe(0);
+    await area.hover();
+    await expect.poll(() => opacity(bar)).toBe(1);
+    expect(await bar.evaluate((n) => getComputedStyle(n).transitionProperty)).toBe("opacity");
   });
 
   test("the scrollbar shows while scrolling and keeps the stock thickness", async ({ page }) => {

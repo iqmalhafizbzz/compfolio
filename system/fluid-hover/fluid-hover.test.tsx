@@ -194,6 +194,16 @@ describe("useFluidHover", () => {
     expect(highlight().dataset.state).toBe("visible");
   });
 
+  it("a mouse pointerover (a wheel scroll under a still mouse) moves the highlight like a pointermove", () => {
+    render(<List />);
+    fireEvent.pointerOver(screen.getByText("Two"), { pointerType: "mouse" });
+    expect(screen.getByTestId("active").textContent).toBe("1");
+    fireEvent.pointerOver(screen.getByText("Three"), { pointerType: "mouse" });
+    expect(screen.getByTestId("active").textContent).toBe("2");
+    fireEvent.pointerOver(screen.getByText("One"), { pointerType: "touch" });
+    expect(screen.getByTestId("active").textContent).toBe("2");
+  });
+
   describe("box refresh", () => {
     function Scrolling() {
       const hover = useFluidHover();
@@ -357,6 +367,54 @@ describe("useFluidHover", () => {
       fireEvent.pointerDown(container, { pointerType: "mouse", clientX: 84, clientY: 20 });
       fireEvent.click(container, { clientX: 84, clientY: 20, detail: 1 });
       expect(onPick).not.toHaveBeenCalled();
+    });
+
+    describe("a press on a control inside the container is not a gap press", () => {
+      function WithControls({ onPick }: { onPick: (label: string) => void }) {
+        const hover = useFluidHover({ nearest: true });
+        return (
+          <div data-testid="container" {...hover.containerProps}>
+            <FluidHoverHighlight {...hover.highlightProps} />
+            <input data-testid="search" aria-label="Search" />
+            {["One", "Two", "Three"].map((label, i) => (
+              <button key={label} type="button" {...hover.registerItem(i)} onClick={() => onPick(label)}>
+                {label}
+              </button>
+            ))}
+            <div data-testid="scrollbar" data-slot="scroll-area-scrollbar">
+              <div data-testid="track" />
+            </div>
+          </div>
+        );
+      }
+      const pressAndClick = (el: Element, x: number) => {
+        fireEvent.pointerDown(el, { pointerType: "mouse", clientX: x, clientY: 20 });
+        fireEvent.click(el, { clientX: x, clientY: 20, detail: 1 });
+      };
+
+      it("a click in an input routes nothing", () => {
+        const onPick = vi.fn();
+        render(<WithControls onPick={onPick} />);
+        layout();
+        pressAndClick(screen.getByTestId("search"), 84);
+        expect(onPick).not.toHaveBeenCalled();
+      });
+
+      it("a click on a scrollbar track routes nothing", () => {
+        const onPick = vi.fn();
+        render(<WithControls onPick={onPick} />);
+        layout();
+        pressAndClick(screen.getByTestId("track"), 84);
+        expect(onPick).not.toHaveBeenCalled();
+      });
+
+      it("a click in a true gap is still routed", () => {
+        const onPick = vi.fn();
+        render(<WithControls onPick={onPick} />);
+        layout();
+        pressAndClick(screen.getByTestId("container"), 84);
+        expect(onPick).toHaveBeenCalledExactlyOnceWith("One");
+      });
     });
 
     it("a click on an item is not routed a second time", () => {

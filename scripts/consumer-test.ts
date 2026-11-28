@@ -144,9 +144,11 @@ async function run(scratch: string, servers: Server[]) {
     check(`/r/${name}.json was requested`, requests.includes(`/r/${name}.json`));
   }
 
-  // Wider coverage: pieces whose sources use the forms the bake had to handle (menus, calendar, sonner).
-  const wider = ["dropdown-menu", "calendar", "sonner"];
+  // Wider coverage: pieces whose sources use the forms the bake had to handle (menus, calendar, sonner), plus the
+  // System behaviour pieces, which bring motion.css, reveal.css and scrollbars.css.
+  const wider = ["dropdown-menu", "calendar", "sonner", "scroll-area", "fluid-hover", "reveal"];
   await add(project, wider);
+  await behaviourCssCheck(project);
   const stripped = new Set([...Object.values(HOOK_ALLOW_LIST).flat()]);
   const withoutMarkers = (code: string) =>
     code
@@ -208,11 +210,11 @@ async function run(scratch: string, servers: Server[]) {
 }
 
 // The README's Styles section is what a user follows: write its imports as the project's global CSS, compile with Tailwind, check the sizes are defined.
-async function compileGlobalCss(project: string): Promise<string> {
+async function compileGlobalCss(project: string, extraClasses: string[] = []): Promise<string> {
   const readme = read(project, ".compfolio/README.md");
   const block = readme.match(/## Styles[\s\S]*?```css\n([\s\S]*?)```/)?.[1];
   if (!block) throw new Error("README has no Styles css block");
-  // As the README says: only the files that exist in styles/ (motion.css and surfaces.css come with the pieces that use them).
+  // As the README says: only the files that exist in styles/ (motion.css, surfaces.css, reveal.css and scrollbars.css come with the pieces that use them).
   const css = block.split("\n").filter((line) => !line.startsWith("@import") || existsSync(join(project, "app", line.match(/"(.+)"/)![1]))).join("\n");
   writeFileSync(join(project, "app/globals.css"), css); // replaces the fixture's own `@import "tailwindcss"`, as the README says
   const fromProject = (rel: string) => (existsSync(join(project, "node_modules", rel)) ? join(project, "node_modules", rel) : join(root, "node_modules", rel));
@@ -225,7 +227,7 @@ async function compileGlobalCss(project: string): Promise<string> {
       return { path, base: resolve(path, ".."), content: readFileSync(path, "utf8") };
     },
   });
-  const classes = [...new Set(read(project, "components/ui/button.tsx").match(/[^\s"'`]+/g))];
+  const classes = [...new Set([...(read(project, "components/ui/button.tsx").match(/[^\s"'`]+/g) ?? []), ...extraClasses])];
   return compiler.build(classes);
 }
 
@@ -242,6 +244,25 @@ async function cssCheck(project: string) {
     check("compile the project's global CSS with Tailwind", false, error instanceof Error ? error.stack : String(error));
   }
 
+}
+
+// After the System behaviour pieces are installed: their styles are written, the README imports them, and they compile.
+async function behaviourCssCheck(project: string) {
+  const readme = read(project, ".compfolio/README.md");
+  for (const sheet of ["motion", "reveal", "scrollbars"]) {
+    check(`install writes styles/${sheet}.css`, existsSync(join(project, `styles/${sheet}.css`)));
+    check(`README imports styles/${sheet}.css`, readme.includes(`@import "../styles/${sheet}.css";`));
+  }
+  check("install writes lib/fluid-hover.tsx", existsSync(join(project, "lib/fluid-hover.tsx")));
+  check("install writes components/ui/scroll-area.tsx", existsSync(join(project, "components/ui/scroll-area.tsx")));
+  try {
+    const out = await compileGlobalCss(project, ["scroll-fade", "reveal-product"]);
+    check("compiled CSS has the scroll-fade utility", /\.scroll-fade\s*\{/.test(out));
+    check("compiled CSS has the reveal-product class", /\.reveal-product\s*[{,]/.test(out));
+    check("compiled CSS has the scrollbar slot rules", out.includes('[data-slot="scroll-area-scrollbar"]'));
+  } catch (error) {
+    check("compile the global CSS with the behaviour styles", false, error instanceof Error ? error.stack : String(error));
+  }
 }
 
 // The consumer MCP over the real installed files plus the user's overrides: labelled layers in order, each file once.

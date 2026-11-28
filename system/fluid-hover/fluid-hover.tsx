@@ -76,6 +76,17 @@ function measure(container: HTMLElement, item: HTMLElement): Box {
   }
 }
 
+/** Controls of their own: a press on one of these inside the container is theirs, never a gap press. */
+const INTERACTIVE =
+  "a, button, input, select, textarea, label, [role=scrollbar], [data-slot=scroll-area-scrollbar], [tabindex], [contenteditable]"
+
+/** Whether `target` is, or sits inside, an interactive element that is itself inside `container`. */
+function isInteractiveWithin(target: EventTarget | null, container: Element): boolean {
+  if (!(target instanceof Element)) return false
+  const hit = target.closest(INTERACTIVE)
+  return hit !== null && hit !== container && container.contains(hit)
+}
+
 const isHighlight = (target: EventTarget | null) =>
   target instanceof Element && target.getAttribute("data-slot") === "fluid-hover-highlight"
 const sameBox = (a: Box, b: Box) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
@@ -247,18 +258,26 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
     if (index !== prev.index || !sameBox(prev.box, box)) commit({ ...prev, index, box, motion: "none" })
   }, [boxOf, commit, hide, indexAt, toLocal])
 
+  /** The mouse is over `e.target` at this point: put the highlight on that item (or, with `nearest`, the closest). */
+  const track = React.useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== "mouse") return
+      lastPointer.current = { x: e.clientX, y: e.clientY }
+      const index = itemContaining(e.target) ?? (nearest ? indexAt(toLocal(e.clientX, e.clientY)) : null)
+      if (index !== null) place(index, "pointer")
+    },
+    [indexAt, itemContaining, nearest, place, toLocal],
+  )
+
   const containerProps = React.useMemo<FluidHover["containerProps"]>(
     () => ({
       ref: containerRefCallback,
       onPointerEnter: (e) => {
         if (e.pointerType === "mouse") boxes.current = null // a fresh entry measures fresh
       },
-      onPointerMove: (e) => {
-        if (e.pointerType !== "mouse") return
-        lastPointer.current = { x: e.clientX, y: e.clientY }
-        const index = itemContaining(e.target) ?? (nearest ? indexAt(toLocal(e.clientX, e.clientY)) : null)
-        if (index !== null) place(index, "pointer")
-      },
+      onPointerMove: track,
+      // A wheel scroll under a still mouse fires pointerover (not pointermove) on the item that slid under it.
+      onPointerOver: track,
       onPointerLeave: (e) => {
         if (e.pointerType !== "mouse") return
         lastPointer.current = null
@@ -274,7 +293,8 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
         if (!isHighlight(e.target)) refresh()
       },
       onPointerDown: (e) => {
-        const inGap = nearest && itemContaining(e.target) === null
+        // A gap is spacing only: a press on a control of its own (an input, a heading's link, a scrollbar) is not one.
+        const inGap = nearest && itemContaining(e.target) === null && !isInteractiveWithin(e.target, e.currentTarget)
         press.current = { type: e.pointerType, gapIndex: inGap ? indexAt(toLocal(e.clientX, e.clientY)) : null }
       },
       onClick: (e) => {
@@ -283,7 +303,7 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
         const started = press.current
         press.current = null
         if (!nearest || isOff() || e.detail === 0 || !started || started.type !== "mouse" || started.gapIndex === null) return
-        if (itemContaining(e.target) !== null) return
+        if (itemContaining(e.target) !== null || isInteractiveWithin(e.target, e.currentTarget)) return
         const index = indexAt(toLocal(e.clientX, e.clientY))
         if (index === started.gapIndex) items.current.get(index)?.click()
       },
@@ -293,7 +313,7 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
         hide("none", "keyboard")
       },
     }),
-    [containerRefCallback, hide, indexAt, itemContaining, nearest, place, refresh, toLocal],
+    [containerRefCallback, hide, indexAt, itemContaining, nearest, refresh, toLocal, track],
   )
 
   const { box, state, motion, index } = highlight

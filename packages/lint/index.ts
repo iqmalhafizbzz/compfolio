@@ -61,8 +61,9 @@ export function compfolioConfig(root: string): Linter.Config[] {
   const tailwind = (restrict: ClassRule[]): Linter.Config => ({
     ...tailwindPlugin(SOURCE, fileURLToPath(new URL(".", import.meta.url)), join(root, "apps/docs/app/globals.css")),
     rules: {
-      // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index; `style-*:` are stock shadcn style variants.
-      "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-", "^style-"] }],
+      // `cn-*` hook classes are defined by the generated `style.css`, which the plugin does not index; `style-*:` are stock shadcn style variants;
+      // `reveal-*` are the reveal piece's plain CSS classes, not Tailwind utilities, so the plugin does not know them.
+      "better-tailwindcss/no-unknown-classes": ["warn", { ignore: ["^cn-", "^style-", "^reveal-"] }],
       "better-tailwindcss/no-conflicting-classes": "warn",
       ...(restrict.length ? { "better-tailwindcss/no-restricted-classes": ["error", { restrict: toRestrict(restrict) }] } : {}),
     },

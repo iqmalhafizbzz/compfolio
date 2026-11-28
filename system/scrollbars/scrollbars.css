@@ -7,13 +7,15 @@
 
 /* Base UI sets these data attributes on the scrollbar: data-hovering (pointer over the scroll area) and data-scrolling (the user is scrolling). */
 /* The transition shorthand replaces the stock `transition-colors`. These rules are unlayered on purpose, so a utility such as `opacity-100` on the scrollbar will not force it visible. */
+/* Like fluid hover's fade: the hidden state's transition is the exit (fast exit duration), the visible state's the entrance (fast tier). */
 [data-slot="scroll-area-scrollbar"] {
   opacity: 0;
-  transition: opacity var(--spring-fast-duration) var(--ease-out);
+  transition: opacity var(--spring-fast-exit-duration) var(--ease-out);
 }
 
 [data-slot="scroll-area-scrollbar"]:is([data-hovering], [data-scrolling], :active) {
   opacity: 1;
+  transition: opacity var(--spring-fast-duration) var(--spring-fast-ease);
 }
 
 /* Touch: no custom scrollbar. Base UI hides the native one with a class rule; the extra parent selector wins that tie. */

@@ -73,7 +73,7 @@ Status: personalised
 Rules on the stock Scroll Area's slots (`scroll-area-scrollbar`, `scroll-area-thumb`, `scroll-area-viewport`), plus the `scroll-fade` utility. Installing Scroll Area brings this piece. It uses the motion tiers (`--spring-*`).
 
 When to use:
-- Scroll Area: nothing to do. The custom scrollbar is hidden at rest, fades in on the fast tier while the pointer is over the area or the user scrolls, and keeps the thickness the stock style sets.
+- Scroll Area: nothing to do. The custom scrollbar is hidden at rest, fades in on the fast tier (`--spring-fast-duration`, `--spring-fast-ease`) while the pointer is over the area or the user scrolls, fades out on the fast exit duration (`--spring-fast-exit-duration`), as fluid hover's highlight does, and keeps the thickness the stock style sets.
 - `scroll-fade`: add it to a scroll container (a ScrollArea viewport or any `overflow: auto` box) to fade the content at an edge only where more content continues beyond it, on both axes. Set `--scroll-fade-size` to change how far the fade reaches (shadcn's knob; `min(12%, 2.5rem)` by default) and `--scroll-fade-reveal` for the scroll distance it ramps in over (6rem by default).
 When not to: a container that is not scrollable (it just shows normally). A mask clips everything outside the box, including a focus ring. A ScrollArea viewport is handled here: the root draws the ring when a `scroll-fade` viewport has keyboard focus. For a plain `overflow: auto` box that people can focus, wrap it and put a `focus-within` ring on the wrapper.
 

@@ -21,7 +21,7 @@ How anything in the library moves. One sentence plus its reason per rule. These 
 
 ## What may animate
 
-- Animate only `transform` and `opacity`, because the compositor runs them without layout; the only exceptions are a measured pixel height, `clip-path`, and the fluid-hover highlight's measured pixel width and height (one small box, measured once per move, not per frame).
+- Animate only `transform` and `opacity`, because the compositor runs them without layout; the only exceptions are a measured pixel height, `clip-path`, the fluid-hover highlight's measured pixel width and height (one small box, measured once per move, not per frame), `reveal-swap`'s `filter: opacity()` grace on a skeleton (so the skeleton's own opacity pulse keeps working), and `scroll-fade`'s registered mask lengths (driven by a scroll timeline, not per frame in JavaScript).
 - Never use `transition-all`, because it animates properties you did not intend.
 - Never read the DOM on every frame, since it forces layout.
 - Do not animate actions triggered by keyboard or done a hundred times a day; speed beats delight there.

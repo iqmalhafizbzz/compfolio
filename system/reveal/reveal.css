@@ -30,13 +30,13 @@
   .reveal-product,
   .reveal-items,
   .reveal-swap {
-    --reveal-keyframes: reveal-rise;
+    --_reveal-keyframes: reveal-rise;
   }
 
   /* Scroll reveal: progress follows the element entering its nearest scroller; done once it is fully in view. */
   .reveal-landing,
   .reveal-product {
-    animation: var(--reveal-keyframes) var(--ease-out) both;
+    animation: var(--_reveal-keyframes) var(--ease-out) both;
     animation-timeline: view();
     animation-range: entry 0% entry 100%;
   }
@@ -55,29 +55,30 @@
     --reveal-distance: 0.5rem;
   }
 
-  .reveal-items > * {
-    --reveal-delay: calc(var(--reveal-step) * 5);
-    animation: var(--reveal-keyframes) var(--spring-fast-duration) var(--ease-out) var(--reveal-delay) backwards;
+  /* Fluid hover's highlight is not an item: it neither animates nor counts towards a step (the `of` filter skips it). */
+  .reveal-items > :not([data-slot="fluid-hover-highlight"]) {
+    --_reveal-delay: calc(var(--reveal-step) * 5);
+    animation: var(--_reveal-keyframes) var(--spring-fast-duration) var(--ease-out) var(--_reveal-delay) backwards;
   }
 
-  .reveal-items > :nth-child(1) {
-    --reveal-delay: 0s;
+  .reveal-items > :nth-child(1 of :not([data-slot="fluid-hover-highlight"])) {
+    --_reveal-delay: 0s;
   }
 
-  .reveal-items > :nth-child(2) {
-    --reveal-delay: var(--reveal-step);
+  .reveal-items > :nth-child(2 of :not([data-slot="fluid-hover-highlight"])) {
+    --_reveal-delay: var(--reveal-step);
   }
 
-  .reveal-items > :nth-child(3) {
-    --reveal-delay: calc(var(--reveal-step) * 2);
+  .reveal-items > :nth-child(3 of :not([data-slot="fluid-hover-highlight"])) {
+    --_reveal-delay: calc(var(--reveal-step) * 2);
   }
 
-  .reveal-items > :nth-child(4) {
-    --reveal-delay: calc(var(--reveal-step) * 3);
+  .reveal-items > :nth-child(4 of :not([data-slot="fluid-hover-highlight"])) {
+    --_reveal-delay: calc(var(--reveal-step) * 3);
   }
 
-  .reveal-items > :nth-child(5) {
-    --reveal-delay: calc(var(--reveal-step) * 4);
+  .reveal-items > :nth-child(5 of :not([data-slot="fluid-hover-highlight"])) {
+    --_reveal-delay: calc(var(--reveal-step) * 4);
   }
 
   /* Skeleton to content: the skeleton stays invisible for the grace period (the moderate tier's 0.16s), so a fast load never flashes it. */
@@ -101,7 +102,7 @@
     .reveal-landing,
     .reveal-product,
     .reveal-items {
-      --reveal-keyframes: reveal-fade;
+      --_reveal-keyframes: reveal-fade;
     }
   }
 
