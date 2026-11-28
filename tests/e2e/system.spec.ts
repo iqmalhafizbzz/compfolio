@@ -558,34 +558,40 @@ test.describe("scrollbars", () => {
       return { top: on("--scroll-fade-t"), bottom: on("--scroll-fade-b"), start: on("--scroll-fade-s"), end: on("--scroll-fade-e"), mask: s.maskImage };
     });
 
+  // Scroll and read inside one poll, and check both edges together, so late layout (fonts, growing content) can't leave
+  // the list off its target position between the scroll and the read.
+  const fadesAt = (el: Locator, axis: "y" | "x", where: "start" | "end" | number) =>
+    el.evaluate(
+      (n, [axis, where]) => {
+        const max = axis === "y" ? n.scrollHeight : n.scrollWidth;
+        const pos = where === "start" ? 0 : where === "end" ? max : Number(where);
+        if (axis === "y") n.scrollTop = pos;
+        else n.scrollLeft = pos;
+        const s = getComputedStyle(n);
+        const on = (name: string) => s.getPropertyValue(name).trim() !== "0px";
+        return axis === "y" ? [on("--scroll-fade-t"), on("--scroll-fade-b")] : [on("--scroll-fade-s"), on("--scroll-fade-e")];
+      },
+      [axis, where] as const,
+    );
+
   test("scroll-fade (vertical): no top mask at the top, no bottom mask at the bottom", async ({ page }) => {
     await open(page);
+    await page.evaluate(() => document.fonts.ready);
     const list = example(page, "FadeVertical").locator("[data-fade]");
     await size(list);
-    await list.evaluate((n) => { n.scrollTop = 0; });
-    await expect.poll(async () => (await fades(list)).bottom).toBe(true);
-    let f = await fades(list);
-    expect(f.top).toBe(false);
-    expect(f.mask).toContain("linear-gradient");
-    await list.evaluate((n) => { n.scrollTop = n.scrollHeight; });
-    await expect.poll(async () => (await fades(list)).bottom).toBe(false);
-    f = await fades(list);
-    expect(f.top).toBe(true);
-    await list.evaluate((n) => { n.scrollTop = 60; });
-    await expect.poll(async () => (await fades(list)).top).toBe(true);
-    expect((await fades(list)).bottom).toBe(true);
+    await expect.poll(() => fadesAt(list, "y", "start")).toEqual([false, true]);
+    expect((await fades(list)).mask).toContain("linear-gradient");
+    await expect.poll(() => fadesAt(list, "y", "end")).toEqual([true, false]);
+    await expect.poll(() => fadesAt(list, "y", 60)).toEqual([true, true]);
   });
 
   test("scroll-fade (horizontal): the same on the inline axis", async ({ page }) => {
     await open(page);
+    await page.evaluate(() => document.fonts.ready);
     const list = example(page, "FadeHorizontal").locator("[data-fade]");
     await size(list);
-    await list.evaluate((n) => { n.scrollLeft = 0; });
-    await expect.poll(async () => (await fades(list)).end).toBe(true);
-    expect((await fades(list)).start).toBe(false);
-    await list.evaluate((n) => { n.scrollLeft = n.scrollWidth; });
-    await expect.poll(async () => (await fades(list)).end).toBe(false);
-    expect((await fades(list)).start).toBe(true);
+    await expect.poll(() => fadesAt(list, "x", "start")).toEqual([false, true]);
+    await expect.poll(() => fadesAt(list, "x", "end")).toEqual([true, false]);
   });
 
   test("scroll-fade pixels: the top row is unmasked at the top and the bottom row is faded", async ({ page }) => {
