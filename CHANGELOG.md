@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4b: System behaviour pieces
+
+- **Fluid hover** (`fluid-hover`): one highlight slides between list items under the mouse; keyboard moves snap; touch and pen get native taps; `nearest` mode sends clicks in the gaps to the nearest item. On/off in the Styler.
+- **Reveal** (`reveal`): CSS-only `reveal-landing`, `reveal-product`, `reveal-items` and `reveal-swap`; content is never left hidden.
+- **Scrollbars** (`scrollbars`): the ScrollArea scrollbar shows on hover or scroll, native on touch; `scroll-fade` fades only edges with more content.
+
 ## Phase 4a: docs layout v2
 
 - Top bar with the theme toggle (System / Light / Dark) and search; collapsible sidebar sections, including a new Rules page.
