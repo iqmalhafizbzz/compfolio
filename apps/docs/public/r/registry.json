@@ -4,6 +4,34 @@
   "homepage": "https://compfolio-docs.compfolio-docs.workers.dev",
   "items": [
     {
+      "name": "fluid-hover",
+      "type": "registry:lib",
+      "title": "Fluid Hover",
+      "description": "One highlight that follows the mouse across a list's items on the fast spring, snaps for keyboard focus, and leaves touch and pen alone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/utils",
+        "@compfolio/motion",
+        "@compfolio/compfolio-rules"
+      ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
+      "files": [
+        {
+          "path": "system/fluid-hover/fluid-hover.tsx",
+          "type": "registry:lib",
+          "target": "lib/fluid-hover.tsx"
+        },
+        {
+          "path": "system/fluid-hover/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/fluid-hover.md"
+        }
+      ]
+    },
+    {
       "name": "highlighter",
       "type": "registry:lib",
       "title": "Highlighter",

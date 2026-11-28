@@ -18,6 +18,7 @@ export type ComponentDoc = {
 }
 
 export const props: Record<string, ComponentDoc | null> = {
+  "fluid-hover": null,
   "highlighter": null,
   "motion": null,
   "sizes": null,

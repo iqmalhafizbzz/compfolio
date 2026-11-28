@@ -49,6 +49,11 @@ export { Thing }`;
     expect(extractComponentProps("export const x = 1", "x.tsx", "Thing")).toBeNull();
   });
 
+  it("returns null when the PascalCase name is only a type (a hook piece such as fluid-hover)", () => {
+    expect(extractComponentProps("export type Thing = { a: string }", "x.tsx", "Thing")).toBeNull();
+    expect(extractComponentProps("export interface Thing { a: string }", "x.tsx", "Thing")).toBeNull();
+  });
+
   it("returns a result for compound components (Dialog) without crashing", () => {
     const doc = extractComponentProps(read("ui/dialog/dialog.tsx"), "dialog.tsx", "Dialog");
     expect(doc?.component).toBe("Dialog");

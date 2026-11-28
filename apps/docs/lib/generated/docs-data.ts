@@ -23,6 +23,40 @@ export type NavGroup = {
 }
 
 export const pieces: Record<string, PieceDoc> = {
+  "fluid-hover": {
+    "name": "fluid-hover",
+    "title": "Fluid Hover",
+    "layer": "system",
+    "status": "personalised",
+    "description": "One highlight that follows the mouse across a list's items on the fast spring, snaps for keyboard focus, and leaves touch and pen alone.",
+    "links": {},
+    "figmaUrl": null,
+    "registryDeps": [
+      "utils",
+      "motion"
+    ],
+    "agentsHtml": "<h1>Fluid hover</h1>\n<p>Status: personalised</p>\n<p>One highlight that follows the mouse across a list&#39;s items, instead of each item lighting up on its own. It fades in where the pointer enters, slides between items on the fast spring, and fades out on leave. Keyboard focus moves it with no animation. Touch and pen get native behaviour: no highlight, taps click the item as usual.</p>\n<p>When to use: menus, selects, comboboxes, the command menu, tabs, sidebars and lists, where every item is clickable and a slightly wrong click is harmless.</p>\n<p>When not to: lists where only some items are clickable, or where a wrong click would hurt (delete, send, pay). Use plain per-item hover styles there.</p>\n<p>API (<code>fluid-hover.tsx</code>):</p>\n<ul>\n<li><code>useFluidHover({ nearest? })</code> returns <code>{ containerProps, registerItem, activeIndex, highlightProps }</code>.<ul>\n<li>Spread <code>containerProps</code> on the container and give it <code>relative isolate</code>, so the highlight sits behind the items.</li>\n<li>Spread <code>registerItem(i)</code> on each item (its <code>ref</code> and <code>onFocus</code>), with <code>i</code> the item&#39;s position.</li>\n<li><code>activeIndex</code> is the item under the highlight, or <code>null</code> when it is hidden.</li>\n<li><code>nearest: true</code> is for gap-free lists and grids: with the mouse in a gap the highlight goes to the closest item, and a mouse click in a gap clicks that item. Without it, gaps do nothing.</li>\n</ul>\n</li>\n<li><code>&lt;FluidHoverHighlight {...highlightProps} /&gt;</code>: render once, inside the container. <code>className</code> restyles it (default <code>rounded-md bg-accent</code>).</li>\n<li><code>nearestIndex(rects, point)</code>: the index of the rect closest to a point, by distance to its edges; ties go to the lower index.</li>\n</ul>\n<p>Rules:</p>\n<ul>\n<li>Do not also give the items their own <code>hover:</code> background; the highlight is the hover.</li>\n<li>Keep a visible focus indicator on the items: the highlight is hidden when fluid hover is off.</li>\n<li><code>&lt;html data-fluid-hover=&quot;off&quot;&gt;</code> hides every highlight.</li>\n<li>Motion: opacity on the fast tier to appear and the fast exit duration to leave; transform plus the measured width and height on the fast tier to move (the measured-size exception recorded in <code>rules/motion.md</code>); keyboard snaps; under reduced motion it fades but never slides. Item rects are measured on pointer events and on resize, never per frame.</li>\n</ul>\n",
+    "agentsMd": "# Fluid hover\n\nStatus: personalised\n\nOne highlight that follows the mouse across a list's items, instead of each item lighting up on its own. It fades in where the pointer enters, slides between items on the fast spring, and fades out on leave. Keyboard focus moves it with no animation. Touch and pen get native behaviour: no highlight, taps click the item as usual.\n\nWhen to use: menus, selects, comboboxes, the command menu, tabs, sidebars and lists, where every item is clickable and a slightly wrong click is harmless.\n\nWhen not to: lists where only some items are clickable, or where a wrong click would hurt (delete, send, pay). Use plain per-item hover styles there.\n\nAPI (`fluid-hover.tsx`):\n- `useFluidHover({ nearest? })` returns `{ containerProps, registerItem, activeIndex, highlightProps }`.\n  - Spread `containerProps` on the container and give it `relative isolate`, so the highlight sits behind the items.\n  - Spread `registerItem(i)` on each item (its `ref` and `onFocus`), with `i` the item's position.\n  - `activeIndex` is the item under the highlight, or `null` when it is hidden.\n  - `nearest: true` is for gap-free lists and grids: with the mouse in a gap the highlight goes to the closest item, and a mouse click in a gap clicks that item. Without it, gaps do nothing.\n- `<FluidHoverHighlight {...highlightProps} />`: render once, inside the container. `className` restyles it (default `rounded-md bg-accent`).\n- `nearestIndex(rects, point)`: the index of the rect closest to a point, by distance to its edges; ties go to the lower index.\n\nRules:\n- Do not also give the items their own `hover:` background; the highlight is the hover.\n- Keep a visible focus indicator on the items: the highlight is hidden when fluid hover is off.\n- `<html data-fluid-hover=\"off\">` hides every highlight.\n- Motion: opacity on the fast tier to appear and the fast exit duration to leave; transform plus the measured width and height on the fast tier to move (the measured-size exception recorded in `rules/motion.md`); keyboard snaps; under reduced motion it fades but never slides. Item rects are measured on pointer events and on resize, never per frame.\n",
+    "examples": [
+      {
+        "name": "VerticalList",
+        "title": "Vertical List",
+        "code": "export function VerticalList() {\n  const hover = useFluidHover()\n  const [clicked, setClicked] = React.useState(\"none\")\n  const labels = [\"Profile\", \"Billing\", \"Team\", \"Settings\", \"Keyboard shortcuts\"]\n  return (\n    <div className=\"flex flex-col items-start gap-(--gap)\">\n      <ul {...hover.containerProps} className=\"relative isolate flex w-56 flex-col rounded-lg border p-1\">\n        <FluidHoverHighlight {...hover.highlightProps} />\n        {labels.map((label, i) => (\n          <li key={label}>\n            <button type=\"button\" className={item} {...hover.registerItem(i)} onClick={() => setClicked(label)}>\n              {label}\n            </button>\n          </li>\n        ))}\n      </ul>\n      <Clicked value={clicked} />\n    </div>\n  )\n}"
+      },
+      {
+        "name": "TabRow",
+        "title": "Tab Row",
+        "code": "export function TabRow() {\n  const hover = useFluidHover()\n  const [clicked, setClicked] = React.useState(\"none\")\n  const labels = [\"All\", \"Unread\", \"Mentions and replies\", \"Archived\"]\n  return (\n    <div className=\"flex flex-col items-start gap-(--gap)\">\n      <div {...hover.containerProps} className=\"relative isolate flex flex-wrap gap-(--gap)\">\n        <FluidHoverHighlight {...hover.highlightProps} />\n        {labels.map((label, i) => (\n          <button\n            key={label}\n            type=\"button\"\n            aria-pressed={clicked === label}\n            className=\"flex h-(--control) items-center rounded-md px-(--px) aria-pressed:font-medium\"\n            {...hover.registerItem(i)}\n            onClick={() => setClicked(label)}\n          >\n            {label}\n          </button>\n        ))}\n      </div>\n      <Clicked value={clicked} />\n    </div>\n  )\n}"
+      },
+      {
+        "name": "NearestGrid",
+        "title": "Nearest Grid",
+        "code": "export function NearestGrid() {\n  const hover = useFluidHover({ nearest: true })\n  const [clicked, setClicked] = React.useState(\"none\")\n  const labels = [\"Inbox\", \"Drafts\", \"Sent\", \"Starred\", \"Spam\", \"Trash\"]\n  return (\n    <div className=\"flex flex-col items-start gap-(--gap)\">\n      <div {...hover.containerProps} className=\"relative isolate grid w-full max-w-md grid-cols-3 gap-(--gap)\">\n        <FluidHoverHighlight {...hover.highlightProps} />\n        {labels.map((label, i) => (\n          <button\n            key={label}\n            type=\"button\"\n            className={`${item} justify-center border`}\n            {...hover.registerItem(i)}\n            onClick={() => setClicked(label)}\n          >\n            {label}\n          </button>\n        ))}\n      </div>\n      <Clicked value={clicked} />\n    </div>\n  )\n}"
+      }
+    ],
+    "prev": null,
+    "next": "highlighter"
+  },
   "highlighter": {
     "name": "highlighter",
     "title": "Highlighter",
@@ -41,7 +75,7 @@ export const pieces: Record<string, PieceDoc> = {
         "code": "export function Default() {\n  return <code>@/lib/highlighter</code>\n}"
       }
     ],
-    "prev": null,
+    "prev": "fluid-hover",
     "next": "motion"
   },
   "motion": {
@@ -3958,6 +3992,7 @@ export const pieces: Record<string, PieceDoc> = {
 }
 
 export const order: string[] = [
+  "fluid-hover",
   "highlighter",
   "motion",
   "sizes",
@@ -4038,6 +4073,11 @@ export const nav: NavGroup[] = [
     "layer": "system",
     "label": "System",
     "items": [
+      {
+        "name": "fluid-hover",
+        "title": "Fluid Hover",
+        "status": "personalised"
+      },
       {
         "name": "highlighter",
         "title": "Highlighter",

@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "paths": {
+      "@/lib/fluid-hover": [
+        "./system/fluid-hover/fluid-hover.tsx"
+      ],
       "@/lib/highlighter": [
         "./system/highlighter/highlighter.tsx"
       ],

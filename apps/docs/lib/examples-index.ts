@@ -35,6 +35,7 @@ export const examples: Record<string, ExampleEntry> = {
   "dropdown-menu": { layer: "ui", status: "stock", load: () => import("../../../ui/dropdown-menu/dropdown-menu.examples") },
   "empty": { layer: "ui", status: "stock", load: () => import("../../../ui/empty/empty.examples") },
   "field": { layer: "ui", status: "stock", load: () => import("../../../ui/field/field.examples") },
+  "fluid-hover": { layer: "system", status: "personalised", load: () => import("../../../system/fluid-hover/fluid-hover.examples") },
   "highlighter": { layer: "system", status: "stock", load: () => import("../../../system/highlighter/highlighter.examples") },
   "hover-card": { layer: "ui", status: "stock", load: () => import("../../../ui/hover-card/hover-card.examples") },
   "input": { layer: "ui", status: "stock", load: () => import("../../../ui/input/input.examples") },

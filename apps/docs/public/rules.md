@@ -120,6 +120,7 @@ How anything in the library moves. One sentence plus its reason per rule. These 
 - Hover effects only apply on hover-capable devices (Tailwind's `hover:` already does this), so touch users never see a stuck hover.
 - Touch devices get native behaviour, not custom gestures.
 - On menus and lists, hover uses a single moving highlight (fluid hover), but keyboard moves snap with no animation, because keyboard users repeat moves quickly and a delay feels laggy.
+- Build that highlight with the `fluid-hover` piece (`useFluidHover` and `FluidHoverHighlight`), so mouse-only, keyboard snapping and gap handling come for free; its highlight is the one place a measured pixel width animates too, beside height.
 
 ### Stagger and reveal
 

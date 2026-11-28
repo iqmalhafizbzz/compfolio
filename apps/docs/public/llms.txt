@@ -8,6 +8,7 @@
 
 ## System
 
+- [Fluid Hover](/c/fluid-hover.md): One highlight that follows the mouse across a list's items on the fast spring, snaps for keyboard focus, and leaves touch and pen alone.
 - [Highlighter](/c/highlighter.md): shadcn helper highlighter.
 - [Motion](/c/motion.md): Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.
 - [Sizes](/c/sizes.md): Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.

@@ -188,7 +188,11 @@ const project = () => (shared ??= new Project({ useInMemoryFileSystem: true, ski
 /** Own declared props plus cva variants of `component`, from source text only (no type resolution). */
 export function extractComponentProps(source: string, fileName: string, component: string): ComponentDoc | null {
   const file = project().createSourceFile(fileName, source, { overwrite: true });
-  if (!file.getExportedDeclarations().has(component)) return null;
+  // A type that shares the name (`FluidHover` in a hook piece) is not a component.
+  const value = (file.getExportedDeclarations().get(component) ?? []).some(
+    (d) => !Node.isTypeAliasDeclaration(d) && !Node.isInterfaceDeclaration(d),
+  );
+  if (!value) return null;
   const fn = findFunction(file, component);
   const typeNode = (fn as FunctionDeclaration | undefined)?.getParameters()[0]?.getTypeNode();
   const collected: Collected = { props: [], inherits: null };
