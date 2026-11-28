@@ -73,7 +73,7 @@
 </div>
 
 <script>
-  const UPDATED = "2026-11-28, Phase 4a complete";
+  const UPDATED = "2026-11-28, Phase 4b Task 1 in progress";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
@@ -118,7 +118,11 @@
     { col: "done", title: "4a Task 5 · Font picker", note: "10 sans + 2 mono, self-hosted; body/heading/code; saved settings carry over; no flash. Approved first time.", tag: "Phase 4a" },
     { col: "done", title: "4a Task 6 · Inspect", note: "Part outlines with hooks and token classes; keyboard + Escape. One fix round.", tag: "Phase 4a" },
     { col: "done", title: "Phase 4a final review", note: "No serious issues; polish wave; redeployed. Phase 4a complete.", tag: "Review" },
-    { col: "next", title: "Phase 4b · System behaviour", note: "Fluid hover, scrollbars + scroll-fade, reveal; each with a docs page.", tag: "Phase 4" },
+    { col: "done", title: "Phase 4b plan · System behaviour", note: "4 tasks; running straight away as you asked.", tag: "Planning" },
+    { col: "doing", title: "4b Task 1 · Fluid hover", note: "useFluidHover + FluidHoverHighlight: mouse-only sliding highlight, keyboard snaps, nearest mode.", tag: "Phase 4b" },
+    { col: "next", title: "4b Task 2 · Fluid hover on/off", note: "Styler switch; saved; applied before paint.", tag: "Phase 4b" },
+    { col: "next", title: "4b Task 3 · Reveal", note: "CSS-only reveal-landing/product/items/swap; never hides content.", tag: "Phase 4b" },
+    { col: "next", title: "4b Task 4 · Scrollbars", note: "ScrollArea scrollbar on hover/scroll, native on touch; scroll-fade edges.", tag: "Phase 4b" },
     { col: "later", title: "Phase 4c · Personalise components (you direct)", note: "Batches previewed in light/dark × default/compact; backdrop token, chart palette, hook layering, icon library.", tag: "Phase 4" },
     { col: "later", title: "Phase 4d · Edit inspector", note: "Token-bound Edit tab writing patches to style hooks.", tag: "Phase 4" },
     { col: "later", title: "Phase 6 · Code → Figma", note: "Variables, components, Code Connect. Spike first.", tag: "Phase 6" },
@@ -150,9 +154,9 @@
     col.appendChild(list);
     board.appendChild(col);
   }
-  const p1 = cards.filter(k => k.tag === "Phase 4a");
+  const p1 = cards.filter(k => k.tag === "Phase 4b");
   const p1done = p1.filter(k => k.col === "done").length;
-  document.getElementById("pct").textContent = `Phase 4a: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("pct").textContent = `Phase 4b: ${p1done} of ${p1.length} tasks done`;
   document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
   document.getElementById("updated").textContent = `Updated ${UPDATED}`;
 </script>

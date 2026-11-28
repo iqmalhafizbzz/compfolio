@@ -15,9 +15,11 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 The docs site is on Cloudflare (your account, Workers static assets): https://compfolio-docs.compfolio-docs.workers.dev — public to anyone with the link. Redeploy: `pnpm --filter @compfolio/docs build:static`, then `npx wrangler@4.168.0 deploy` from `apps/docs`. Install commands and the registry point at this hosted URL (`SITE_URL` in `apps/docs/lib/install.ts`); a local docs server serves the same registry at `http://localhost:3000`.
 
-## Phase 4 — Personalise (4a complete; 4b next)
+## Phase 4 — Personalise (4a complete; 4b in progress)
 
 Split into four plans, run in order: **4a** docs layout v2 (stock look), **4b** System behaviour pieces (fluid hover, scrollbars, reveal), **4c** personalising components in batches (you direct the look), **4d** the Edit inspector. Plan for 4a: `docs/superpowers/plans/2026-11-27-phase-4a-docs-layout-v2.md` (branch `phase-4a`, from `phase-5`) — approved 2026-11-27; **4a complete** (`0ee187b..97b8f6a`): 942 unit tests, 245 browser tests, `pnpm check` passes, redeployed to the hosted site.
+
+**4b** plan: `docs/superpowers/plans/2026-11-28-phase-4b-system-behaviour.md` (branch `phase-4b`, from `phase-4a`) — you said plan and execute, so it's running without a separate review. Four tasks: fluid hover, its Styler on/off, CSS reveal, scrollbars + `scroll-fade`.
 
 - **4a Task 1 — top bar + sidebar (done, `0ee187b`, `1dab073`).** Theme toggle (System/Light/Dark) moved to the top bar; sidebar sections (Getting started with Introduction/Changelog/Rules, System, Components, Composites when it has items) collapse and remember it; the current page's section opens when you navigate to it and can still be collapsed. Review found a dead toggle on the current section and the top bar overflowing at phone width — both fixed. 203 browser tests.
 - **4a Task 2 — Styler / Controls (done, `0dc3d36`, `d692c04`).** The right panel has Styler (brand, radius, size, copy tokens) and Controls (the playground's props) tabs; Controls only exists on pages with controls and is selected when it appears; if you pick Styler it stays picked while you move between component pages. Review found a one-frame flash of the wrong tab — fixed. 209 browser tests.
