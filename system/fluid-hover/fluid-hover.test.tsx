@@ -194,6 +194,71 @@ describe("useFluidHover", () => {
     expect(highlight().dataset.state).toBe("visible");
   });
 
+  describe("box refresh", () => {
+    function Scrolling() {
+      const hover = useFluidHover();
+      return (
+        <div data-testid="container" {...hover.containerProps}>
+          <FluidHoverHighlight {...hover.highlightProps} />
+          <div data-testid="viewport">
+            {["One", "Two", "Three"].map((label, i) => (
+              <button key={label} type="button" {...hover.registerItem(i)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <output data-testid="active">{String(hover.activeIndex)}</output>
+        </div>
+      );
+    }
+    const layout = (offset: number) => {
+      ["One", "Two", "Three"].forEach((label, i) => stubRect(screen.getByText(label), 0, i * 40 - offset, 80, 40));
+    };
+
+    it("an inner element scrolling drops the cached boxes and re-targets under the still mouse", () => {
+      render(<Scrolling />);
+      stubRect(screen.getByTestId("container"), 0, 0, 80, 120);
+      layout(0);
+      move(screen.getByText("Two"), "mouse", { clientX: 40, clientY: 60 });
+      expect(highlight().style.transform).toBe("translate(0px, 40px)");
+
+      layout(30); // the viewport scrolled 30px: Three is now under the mouse at y 60
+      const spy = vi.spyOn(screen.getByText("Three"), "getBoundingClientRect");
+      fireEvent.scroll(screen.getByTestId("viewport"));
+      expect(spy).toHaveBeenCalled();
+      expect(screen.getByTestId("active").textContent).toBe("2");
+      expect(highlight().style.transform).toBe("translate(0px, 50px)");
+      expect(highlight().dataset.motion).toBe("none");
+    });
+
+    it("an inner scroll keeps a keyboard-placed highlight on its item's new box", () => {
+      render(<Scrolling />);
+      stubRect(screen.getByTestId("container"), 0, 0, 80, 120);
+      layout(0);
+      act(() => screen.getByText("Two").focus());
+      layout(30);
+      fireEvent.scroll(screen.getByTestId("viewport"));
+      expect(screen.getByTestId("active").textContent).toBe("1");
+      expect(highlight().style.transform).toBe("translate(0px, 10px)");
+    });
+
+    // jsdom has no AnimationEvent (React then listens for the prefixed name), so animationend is covered in e2e.
+    it("an item's transitionend refreshes the boxes; the highlight's own does not", () => {
+      render(<Scrolling />);
+      stubRect(screen.getByTestId("container"), 0, 0, 80, 120);
+      layout(0);
+      move(screen.getByText("Two"), "mouse", { clientX: 40, clientY: 60 });
+      const two = screen.getByText("Two");
+      stubRect(two, 0, 44, 80, 40); // it finished animating in 4px lower
+      const spy = vi.spyOn(two, "getBoundingClientRect");
+      spy.mockClear();
+      fireEvent.transitionEnd(highlight());
+      expect(spy).not.toHaveBeenCalled();
+      fireEvent.transitionEnd(two);
+      expect(highlight().style.transform).toBe("translate(0px, 44px)");
+    });
+  });
+
   describe('with <html data-fluid-hover="off">', () => {
     beforeEach(() => document.documentElement.setAttribute("data-fluid-hover", "off"));
 

@@ -76,6 +76,8 @@ function measure(container: HTMLElement, item: HTMLElement): Box {
   }
 }
 
+const isHighlight = (target: EventTarget | null) =>
+  target instanceof Element && target.getAttribute("data-slot") === "fluid-hover-highlight"
 const sameBox = (a: Box, b: Box) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height
 const edges = (b: Box): DOMRectLike => ({ left: b.x, top: b.y, right: b.x + b.width, bottom: b.y + b.height })
 
@@ -230,6 +232,21 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
     [hide, place],
   )
 
+  /**
+   * Items moved (a scroll, an animation ending): drop the cached boxes and, if the highlight is showing,
+   * snap it to the item now under the still mouse (or keep its item, for keyboard) at that item's new box.
+   */
+  const refresh = React.useCallback(() => {
+    boxes.current = null
+    const prev = latest.current
+    if (prev.state === "hidden" || prev.index === null || !containerRef.current) return
+    const p = lastPointer.current
+    const index = (prev.source === "pointer" && p ? indexAt(toLocal(p.x, p.y)) : null) ?? prev.index
+    const box = boxOf(index)
+    if (!box) return hide("none")
+    if (index !== prev.index || !sameBox(prev.box, box)) commit({ ...prev, index, box, motion: "none" })
+  }, [boxOf, commit, hide, indexAt, toLocal])
+
   const containerProps = React.useMemo<FluidHover["containerProps"]>(
     () => ({
       ref: containerRefCallback,
@@ -247,12 +264,14 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
         lastPointer.current = null
         hide("fade", "pointer")
       },
-      onScroll: () => {
-        // The list moved under a still mouse: re-target from the cached boxes.
-        const p = lastPointer.current
-        if (!p || latest.current.source !== "pointer" || latest.current.state === "hidden") return
-        const index = indexAt(toLocal(p.x, p.y))
-        if (index !== null) place(index, "pointer")
+      // Capture phase, so scrolling an inner viewport (which does not bubble) counts too.
+      onScrollCapture: refresh,
+      // Items that finish animating in may have moved; the highlight's own transitions are not news.
+      onAnimationEndCapture: (e) => {
+        if (!isHighlight(e.target)) refresh()
+      },
+      onTransitionEndCapture: (e) => {
+        if (!isHighlight(e.target)) refresh()
       },
       onPointerDown: (e) => {
         const inGap = nearest && itemContaining(e.target) === null
@@ -274,7 +293,7 @@ export function useFluidHover({ nearest = false }: { nearest?: boolean } = {}): 
         hide("none", "keyboard")
       },
     }),
-    [containerRefCallback, hide, indexAt, itemContaining, nearest, place, toLocal],
+    [containerRefCallback, hide, indexAt, itemContaining, nearest, place, refresh, toLocal],
   )
 
   const { box, state, motion, index } = highlight

@@ -106,6 +106,26 @@ test.describe("fluid hover", () => {
     await expectOver(highlight, list.getByRole("button", { name: "Team" }));
   });
 
+  test("an item finishing an animation refreshes the highlight's box", async ({ page }) => {
+    await open(page);
+    const list = example(page, "VerticalList");
+    const highlight = highlightOf(list);
+    const item2 = list.getByRole("button", { name: "Billing" });
+    const p = await center(item2);
+    await page.mouse.move(p.x, p.y);
+    await expectOver(highlight, item2);
+    const before = (await item2.boundingBox())!.y;
+    // A CSS animation that leaves the item 4px lower (a transform: no resize, so only animationend can tell).
+    await item2.evaluate((el) => {
+      const style = document.createElement("style");
+      style.textContent = "@keyframes fh-nudge { to { transform: translateY(4px) } } .fh-nudge { animation: fh-nudge 1ms forwards }";
+      document.head.append(style);
+      el.classList.add("fh-nudge");
+    });
+    await expect.poll(async () => (await item2.boundingBox())!.y - before).toBeCloseTo(4, 0); // it really moved
+    await expectOver(highlight, item2);
+  });
+
   test("reduced motion drops the transform transition and keeps the fade", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page);
