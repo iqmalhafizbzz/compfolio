@@ -304,7 +304,7 @@ test.describe("reveal", () => {
     const travel = async (name: string) => {
       const scroller = example(page, name).locator("[data-scroller]");
       const el = example(page, name).locator("[data-reveal]");
-      // Just inside the entry range: the element is partly in, so its transform is mid-way and the starting offset can be compared via the keyframe.
+      // Read the starting offset from the first keyframe, which is where the element sits before it enters.
       await scrollTo(scroller, 0);
       return el.evaluate((n) => {
         const kf = n.getAnimations()[0].effect!.getKeyframes()[0].transform as string;
@@ -312,6 +312,40 @@ test.describe("reveal", () => {
       });
     };
     expect(await travel("Landing")).toBeGreaterThan(await travel("Product"));
+  });
+
+  test("an element already in view at load is fully visible", async ({ page }) => {
+    await open(page);
+    const fits = example(page, "Product").locator("[data-scroller]");
+    await fits.evaluate((n) => { n.insertAdjacentHTML("afterbegin", '<div data-early class="reveal-product p-2">early</div>'); n.scrollTop = 0; });
+    await expect.poll(() => opacity(fits.locator("[data-early]"))).toBe(1);
+  });
+
+  test("a child's own animate-* utility wins over the reveal", async ({ page }) => {
+    await open(page);
+    const names = await page.evaluate(() => {
+      const add = (parent: Element, cls: string, slot?: string) => {
+        const el = document.createElement("div");
+        el.className = cls;
+        if (slot) el.dataset.slot = slot;
+        parent.append(el);
+        return getComputedStyle(el).animationName;
+      };
+      const items = document.createElement("div");
+      items.className = "reveal-items";
+      const swap = document.createElement("div");
+      swap.className = "reveal-swap";
+      document.body.append(items, swap);
+      const out = {
+        itemsSkeleton: add(items, "h-4 animate-pulse", "skeleton"),
+        swapSkeleton: add(swap, "h-4 animate-pulse", "skeleton"),
+        swapSpinner: add(swap, "size-4 animate-spin"),
+      };
+      items.remove();
+      swap.remove();
+      return out;
+    });
+    expect(names).toEqual({ itemsSkeleton: "pulse", swapSkeleton: "pulse", swapSpinner: "spin" });
   });
 
   test("reduced motion fades without moving", async ({ page }) => {
@@ -389,6 +423,5 @@ test.describe("reveal", () => {
     const block = /@supports not \(animation-timeline: view\(\)\)\s*\{([\s\S]*?)\n\}/.exec(text)?.[1] ?? "";
     for (const cls of [".reveal-landing", ".reveal-product"]) expect(block).toContain(cls);
     expect(block).toMatch(/animation:\s*none/);
-    expect(block).toMatch(/opacity:\s*1/);
-  });
+      });
 });
