@@ -57,6 +57,7 @@ export const examples: Record<string, ExampleEntry> = {
   "questionnaire": { layer: "ui", status: "stock", load: () => import("../../../ui/questionnaire/questionnaire.examples") },
   "radio-group": { layer: "ui", status: "stock", load: () => import("../../../ui/radio-group/radio-group.examples") },
   "resizable": { layer: "ui", status: "stock", load: () => import("../../../ui/resizable/resizable.examples") },
+  "reveal": { layer: "system", status: "personalised", load: () => import("../../../system/reveal/reveal.examples") },
   "scroll-area": { layer: "ui", status: "stock", load: () => import("../../../ui/scroll-area/scroll-area.examples") },
   "select": { layer: "ui", status: "stock", load: () => import("../../../ui/select/select.examples") },
   "separator": { layer: "ui", status: "stock", load: () => import("../../../ui/separator/separator.examples") },

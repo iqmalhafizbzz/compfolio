@@ -1,0 +1,15 @@
+{
+  "name": "reveal",
+  "layer": "system",
+  "status": "personalised",
+  "description": "CSS-only entrance motion: scroll-driven reveal for landing pages and the app, a staggered list entrance, and a skeleton-to-content swap with a grace period.",
+  "deps": [],
+  "registryDeps": ["motion"],
+  "upstream": null,
+  "files": [
+    { "path": "reveal.css", "type": "registry:style", "target": "styles/reveal.css" }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

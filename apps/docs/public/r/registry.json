@@ -93,6 +93,33 @@
       ]
     },
     {
+      "name": "reveal",
+      "type": "registry:lib",
+      "title": "Reveal",
+      "description": "CSS-only entrance motion: scroll-driven reveal for landing pages and the app, a staggered list entrance, and a skeleton-to-content swap with a grace period.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/motion",
+        "@compfolio/compfolio-rules"
+      ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
+      "files": [
+        {
+          "path": "system/reveal/reveal.css",
+          "type": "registry:style",
+          "target": "styles/reveal.css"
+        },
+        {
+          "path": "system/reveal/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/reveal.md"
+        }
+      ]
+    },
+    {
       "name": "sizes",
       "type": "registry:lib",
       "title": "Sizes",

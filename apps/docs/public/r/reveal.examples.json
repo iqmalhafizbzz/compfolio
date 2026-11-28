@@ -1,0 +1,25 @@
+{
+  "name": "reveal",
+  "examples": [
+    {
+      "name": "Landing",
+      "title": "Landing",
+      "code": "export function Landing() {\n  return (\n    <div data-scroller className={scroller}>\n      <p className=\"mb-2 text-xs text-muted-foreground\">Scroll down.</p>\n      <div className=\"h-56\" />\n      <div data-reveal className={`reveal-landing ${card}`}>\n        Landing section: fades in and rises 1.5rem as it enters.\n      </div>\n    </div>\n  )\n}"
+    },
+    {
+      "name": "Product",
+      "title": "Product",
+      "code": "export function Product() {\n  return (\n    <div data-scroller className={scroller}>\n      <p className=\"mb-2 text-xs text-muted-foreground\">Scroll down.</p>\n      <div className=\"h-56\" />\n      <div data-reveal className={`reveal-product ${card}`}>\n        In-app panel: fades in and rises 0.5rem as it enters.\n      </div>\n    </div>\n  )\n}"
+    },
+    {
+      "name": "Items",
+      "title": "Items",
+      "code": "export function Items() {\n  const [run, setRun] = React.useState(0)\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <button type=\"button\" className=\"rounded-md border px-3 py-1 text-sm\" onClick={() => setRun((n) => n + 1)}>\n        Replay\n      </button>\n      <ul key={run} data-items className=\"reveal-items flex w-56 flex-col gap-1 text-sm\">\n        {[\"Inbox\", \"Drafts\", \"Sent\", \"Archive\", \"Spam\", \"Trash\", \"Labels\", \"Settings\"].map((label) => (\n          <li key={label} className=\"rounded-md border px-3 py-1\">\n            {label}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}"
+    },
+    {
+      "name": "Swap",
+      "title": "Swap",
+      "code": "export function Swap() {\n  const [loading, setLoading] = React.useState(true)\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <button type=\"button\" className=\"rounded-md border px-3 py-1 text-sm\" onClick={() => setLoading((v) => !v)}>\n        {loading ? \"Finish loading\" : \"Load again\"}\n      </button>\n      <div data-swap className=\"reveal-swap flex w-56 flex-col gap-2 text-sm\">\n        {loading ? (\n          <>\n            <div data-slot=\"skeleton\" className=\"h-4 w-full animate-pulse rounded-md bg-muted\" />\n            <div data-slot=\"skeleton\" className=\"h-4 w-2/3 animate-pulse rounded-md bg-muted\" />\n          </>\n        ) : (\n          <p>Loaded: a short summary of the data that replaced the skeleton.</p>\n        )}\n      </div>\n    </div>\n  )\n}"
+    }
+  ]
+}

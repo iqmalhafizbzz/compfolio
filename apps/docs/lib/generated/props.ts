@@ -21,6 +21,7 @@ export const props: Record<string, ComponentDoc | null> = {
   "fluid-hover": null,
   "highlighter": null,
   "motion": null,
+  "reveal": null,
   "sizes": null,
   "surfaces": null,
   "tokens": null,

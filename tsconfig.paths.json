@@ -13,6 +13,9 @@
       "@/styles/motion": [
         "./system/motion/motion.css"
       ],
+      "@/styles/reveal": [
+        "./system/reveal/reveal.css"
+      ],
       "@/lib/size-context": [
         "./system/sizes/size-context.tsx"
       ],

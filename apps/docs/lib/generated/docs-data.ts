@@ -97,6 +97,44 @@ export const pieces: Record<string, PieceDoc> = {
       }
     ],
     "prev": "highlighter",
+    "next": "reveal"
+  },
+  "reveal": {
+    "name": "reveal",
+    "title": "Reveal",
+    "layer": "system",
+    "status": "personalised",
+    "description": "CSS-only entrance motion: scroll-driven reveal for landing pages and the app, a staggered list entrance, and a skeleton-to-content swap with a grace period.",
+    "links": {},
+    "figmaUrl": null,
+    "registryDeps": [
+      "motion"
+    ],
+    "agentsHtml": "<h1>Reveal</h1>\n<p>Status: personalised</p>\n<p>CSS-only entrance motion, with no JavaScript. It uses the motion tiers (<code>--spring-*</code>), reads <code>prefers-reduced-motion</code>, and never leaves content invisible.</p>\n<p>When to use:</p>\n<ul>\n<li><code>reveal-landing</code>: a section on a landing page that should fade in and rise as it scrolls into view.</li>\n<li><code>reveal-product</code>: the same inside the app, with a smaller rise. Use it sparingly: panels that appear far below the fold, not things people scan every day.</li>\n<li><code>reveal-items</code>: put it on a container whose direct children should enter one after another (a list, a grid of cards). Steps are 40ms, only the first six children get their own step, and the whole entrance stays under 300ms.</li>\n<li><code>reveal-swap</code>: put it on the container that holds a skeleton and then its content. The skeleton stays invisible for the first 160ms, so a fast load never flashes it, and the content that replaces it fades in on the fast tier.</li>\n</ul>\n<p>When not to: anything people trigger by keyboard or do many times a day, content that must be readable the instant the page loads (headings in the first screen), or long lists (only the first six children stagger; for the rest use no motion).</p>\n<p>Notes:</p>\n<ul>\n<li><code>reveal-landing</code> and <code>reveal-product</code> follow the nearest scrolling ancestor with a view timeline (<code>animation-timeline: view()</code>), so the element must have somewhere to scroll from. An element already fully in view at load shows with no motion.</li>\n<li>Where view timelines are unsupported, <code>@supports not (animation-timeline: view())</code> shows the content as it is, with no animation.</li>\n<li>Under reduced motion every class keeps the opacity fade and drops the rise.</li>\n<li><code>reveal-swap</code> marks a skeleton as any <code>[data-slot=&quot;skeleton&quot;]</code> inside it (the stock Skeleton), and fades in its direct children that are not skeletons. It delays the skeleton with a transition on <code>filter</code>, so the Skeleton&#39;s own pulse keeps working. Where <code>@starting-style</code> is unsupported the skeleton simply shows at once.</li>\n</ul>\n",
+    "agentsMd": "# Reveal\n\nStatus: personalised\n\nCSS-only entrance motion, with no JavaScript. It uses the motion tiers (`--spring-*`), reads `prefers-reduced-motion`, and never leaves content invisible.\n\nWhen to use:\n- `reveal-landing`: a section on a landing page that should fade in and rise as it scrolls into view.\n- `reveal-product`: the same inside the app, with a smaller rise. Use it sparingly: panels that appear far below the fold, not things people scan every day.\n- `reveal-items`: put it on a container whose direct children should enter one after another (a list, a grid of cards). Steps are 40ms, only the first six children get their own step, and the whole entrance stays under 300ms.\n- `reveal-swap`: put it on the container that holds a skeleton and then its content. The skeleton stays invisible for the first 160ms, so a fast load never flashes it, and the content that replaces it fades in on the fast tier.\n\nWhen not to: anything people trigger by keyboard or do many times a day, content that must be readable the instant the page loads (headings in the first screen), or long lists (only the first six children stagger; for the rest use no motion).\n\nNotes:\n- `reveal-landing` and `reveal-product` follow the nearest scrolling ancestor with a view timeline (`animation-timeline: view()`), so the element must have somewhere to scroll from. An element already fully in view at load shows with no motion.\n- Where view timelines are unsupported, `@supports not (animation-timeline: view())` shows the content as it is, with no animation.\n- Under reduced motion every class keeps the opacity fade and drops the rise.\n- `reveal-swap` marks a skeleton as any `[data-slot=\"skeleton\"]` inside it (the stock Skeleton), and fades in its direct children that are not skeletons. It delays the skeleton with a transition on `filter`, so the Skeleton's own pulse keeps working. Where `@starting-style` is unsupported the skeleton simply shows at once.\n",
+    "examples": [
+      {
+        "name": "Landing",
+        "title": "Landing",
+        "code": "export function Landing() {\n  return (\n    <div data-scroller className={scroller}>\n      <p className=\"mb-2 text-xs text-muted-foreground\">Scroll down.</p>\n      <div className=\"h-56\" />\n      <div data-reveal className={`reveal-landing ${card}`}>\n        Landing section: fades in and rises 1.5rem as it enters.\n      </div>\n    </div>\n  )\n}"
+      },
+      {
+        "name": "Product",
+        "title": "Product",
+        "code": "export function Product() {\n  return (\n    <div data-scroller className={scroller}>\n      <p className=\"mb-2 text-xs text-muted-foreground\">Scroll down.</p>\n      <div className=\"h-56\" />\n      <div data-reveal className={`reveal-product ${card}`}>\n        In-app panel: fades in and rises 0.5rem as it enters.\n      </div>\n    </div>\n  )\n}"
+      },
+      {
+        "name": "Items",
+        "title": "Items",
+        "code": "export function Items() {\n  const [run, setRun] = React.useState(0)\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <button type=\"button\" className=\"rounded-md border px-3 py-1 text-sm\" onClick={() => setRun((n) => n + 1)}>\n        Replay\n      </button>\n      <ul key={run} data-items className=\"reveal-items flex w-56 flex-col gap-1 text-sm\">\n        {[\"Inbox\", \"Drafts\", \"Sent\", \"Archive\", \"Spam\", \"Trash\", \"Labels\", \"Settings\"].map((label) => (\n          <li key={label} className=\"rounded-md border px-3 py-1\">\n            {label}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}"
+      },
+      {
+        "name": "Swap",
+        "title": "Swap",
+        "code": "export function Swap() {\n  const [loading, setLoading] = React.useState(true)\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <button type=\"button\" className=\"rounded-md border px-3 py-1 text-sm\" onClick={() => setLoading((v) => !v)}>\n        {loading ? \"Finish loading\" : \"Load again\"}\n      </button>\n      <div data-swap className=\"reveal-swap flex w-56 flex-col gap-2 text-sm\">\n        {loading ? (\n          <>\n            <div data-slot=\"skeleton\" className=\"h-4 w-full animate-pulse rounded-md bg-muted\" />\n            <div data-slot=\"skeleton\" className=\"h-4 w-2/3 animate-pulse rounded-md bg-muted\" />\n          </>\n        ) : (\n          <p>Loaded: a short summary of the data that replaced the skeleton.</p>\n        )}\n      </div>\n    </div>\n  )\n}"
+      }
+    ],
+    "prev": "motion",
     "next": "sizes"
   },
   "sizes": {
@@ -119,7 +157,7 @@ export const pieces: Record<string, PieceDoc> = {
         "code": "export function ControlHeights() {\n  return (\n    <div className=\"flex items-end gap-6\">\n      {([\"default\", \"compact\"] as const).map((size) => (\n        <SizeProvider key={size} size={size}>\n          <div data-region={size} className=\"flex flex-col items-start gap-2\">\n            <code className=\"text-xs text-muted-foreground\">{size}</code>\n            <div\n              className=\"flex items-center rounded border bg-muted px-(--px)\"\n              style={{ height: \"var(--control)\", fontSize: \"var(--fs-body)\" }}\n            >\n              {size} control\n            </div>\n          </div>\n        </SizeProvider>\n      ))}\n    </div>\n  )\n}"
       }
     ],
-    "prev": "motion",
+    "prev": "reveal",
     "next": "surfaces"
   },
   "surfaces": {
@@ -3995,6 +4033,7 @@ export const order: string[] = [
   "fluid-hover",
   "highlighter",
   "motion",
+  "reveal",
   "sizes",
   "surfaces",
   "tokens",
@@ -4086,6 +4125,11 @@ export const nav: NavGroup[] = [
       {
         "name": "motion",
         "title": "Motion",
+        "status": "personalised"
+      },
+      {
+        "name": "reveal",
+        "title": "Reveal",
         "status": "personalised"
       },
       {

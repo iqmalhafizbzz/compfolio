@@ -1,0 +1,117 @@
+/*
+ * Reveal: CSS-only entrance motion. Timings come from the --spring-* and --ease-* tokens in motion.css.
+ * Scroll reveals use view timelines (no JavaScript); the fallbacks at the end keep content visible.
+ */
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveal: progress follows the element entering its nearest scroller; done once it is fully in view. */
+.reveal-landing,
+.reveal-product {
+  animation-name: reveal-rise;
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-out);
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+.reveal-landing {
+  --reveal-distance: 1.5rem;
+}
+
+.reveal-product {
+  --reveal-distance: 0.5rem;
+}
+
+/* Staggered entrance: 40ms steps for the first six children, the rest share the last step; the last one ends at 280ms. */
+.reveal-items {
+  --reveal-step: calc(var(--spring-fast-duration) / 2);
+}
+
+.reveal-items > * {
+  animation-name: reveal-rise;
+  animation-duration: var(--spring-fast-duration);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: backwards;
+  animation-delay: calc(var(--reveal-step) * 5);
+  --reveal-distance: 0.5rem;
+}
+
+.reveal-items > :nth-child(1) {
+  animation-delay: 0s;
+}
+
+.reveal-items > :nth-child(2) {
+  animation-delay: var(--reveal-step);
+}
+
+.reveal-items > :nth-child(3) {
+  animation-delay: calc(var(--reveal-step) * 2);
+}
+
+.reveal-items > :nth-child(4) {
+  animation-delay: calc(var(--reveal-step) * 3);
+}
+
+.reveal-items > :nth-child(5) {
+  animation-delay: calc(var(--reveal-step) * 4);
+}
+
+/* Skeleton to content: the skeleton stays invisible for the grace period (the moderate tier's 0.16s), so a fast load never flashes it. */
+/* It fades in with a transition on `filter`, so the Skeleton's own pulse (an opacity animation) keeps working. */
+.reveal-swap [data-slot="skeleton"] {
+  filter: opacity(1);
+  transition-property: filter;
+  transition-duration: var(--spring-fast-duration);
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--spring-moderate-duration);
+
+  @starting-style {
+    filter: opacity(0);
+  }
+}
+
+/* Content that replaces the skeleton fades in on the fast tier. */
+.reveal-swap > :not([data-slot="skeleton"]) {
+  animation-name: reveal-fade;
+  animation-duration: var(--spring-fast-duration);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: backwards;
+}
+
+/* Reduced motion: keep the fade, drop the rise. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-landing,
+  .reveal-product,
+  .reveal-items > * {
+    animation-name: reveal-fade;
+  }
+}
+
+/* No view timelines: show the content as it is. */
+@supports not (animation-timeline: view()) {
+  .reveal-landing,
+  .reveal-product {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

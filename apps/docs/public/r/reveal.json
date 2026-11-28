@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "type": "registry:lib",
+  "title": "Reveal",
+  "description": "CSS-only entrance motion: scroll-driven reveal for landing pages and the app, a staggered list entrance, and a skeleton-to-content swap with a grace period.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@compfolio/motion",
+    "@compfolio/compfolio-rules"
+  ],
+  "meta": {
+    "layer": "system",
+    "status": "personalised"
+  },
+  "files": [
+    {
+      "path": "system/reveal/reveal.css",
+      "type": "registry:style",
+      "target": "styles/reveal.css",
+      "content": "/*\n * Reveal: CSS-only entrance motion. Timings come from the --spring-* and --ease-* tokens in motion.css.\n * Scroll reveals use view timelines (no JavaScript); the fallbacks at the end keep content visible.\n */\n\n@keyframes reveal-fade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n@keyframes reveal-rise {\n  from {\n    opacity: 0;\n    transform: translateY(var(--reveal-distance));\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n\n/* Scroll reveal: progress follows the element entering its nearest scroller; done once it is fully in view. */\n.reveal-landing,\n.reveal-product {\n  animation-name: reveal-rise;\n  animation-fill-mode: both;\n  animation-timing-function: var(--ease-out);\n  animation-timeline: view();\n  animation-range: entry 0% entry 100%;\n}\n\n.reveal-landing {\n  --reveal-distance: 1.5rem;\n}\n\n.reveal-product {\n  --reveal-distance: 0.5rem;\n}\n\n/* Staggered entrance: 40ms steps for the first six children, the rest share the last step; the last one ends at 280ms. */\n.reveal-items {\n  --reveal-step: calc(var(--spring-fast-duration) / 2);\n}\n\n.reveal-items > * {\n  animation-name: reveal-rise;\n  animation-duration: var(--spring-fast-duration);\n  animation-timing-function: var(--ease-out);\n  animation-fill-mode: backwards;\n  animation-delay: calc(var(--reveal-step) * 5);\n  --reveal-distance: 0.5rem;\n}\n\n.reveal-items > :nth-child(1) {\n  animation-delay: 0s;\n}\n\n.reveal-items > :nth-child(2) {\n  animation-delay: var(--reveal-step);\n}\n\n.reveal-items > :nth-child(3) {\n  animation-delay: calc(var(--reveal-step) * 2);\n}\n\n.reveal-items > :nth-child(4) {\n  animation-delay: calc(var(--reveal-step) * 3);\n}\n\n.reveal-items > :nth-child(5) {\n  animation-delay: calc(var(--reveal-step) * 4);\n}\n\n/* Skeleton to content: the skeleton stays invisible for the grace period (the moderate tier's 0.16s), so a fast load never flashes it. */\n/* It fades in with a transition on `filter`, so the Skeleton's own pulse (an opacity animation) keeps working. */\n.reveal-swap [data-slot=\"skeleton\"] {\n  filter: opacity(1);\n  transition-property: filter;\n  transition-duration: var(--spring-fast-duration);\n  transition-timing-function: var(--ease-out);\n  transition-delay: var(--spring-moderate-duration);\n\n  @starting-style {\n    filter: opacity(0);\n  }\n}\n\n/* Content that replaces the skeleton fades in on the fast tier. */\n.reveal-swap > :not([data-slot=\"skeleton\"]) {\n  animation-name: reveal-fade;\n  animation-duration: var(--spring-fast-duration);\n  animation-timing-function: var(--ease-out);\n  animation-fill-mode: backwards;\n}\n\n/* Reduced motion: keep the fade, drop the rise. */\n@media (prefers-reduced-motion: reduce) {\n  .reveal-landing,\n  .reveal-product,\n  .reveal-items > * {\n    animation-name: reveal-fade;\n  }\n}\n\n/* No view timelines: show the content as it is. */\n@supports not (animation-timeline: view()) {\n  .reveal-landing,\n  .reveal-product {\n    animation: none;\n    opacity: 1;\n    transform: none;\n  }\n}\n"
+    },
+    {
+      "path": "system/reveal/AGENTS.md",
+      "type": "registry:file",
+      "target": ".compfolio/library/reveal.md",
+      "content": "# Reveal\n\nStatus: personalised\n\nCSS-only entrance motion, with no JavaScript. It uses the motion tiers (`--spring-*`), reads `prefers-reduced-motion`, and never leaves content invisible.\n\nWhen to use:\n- `reveal-landing`: a section on a landing page that should fade in and rise as it scrolls into view.\n- `reveal-product`: the same inside the app, with a smaller rise. Use it sparingly: panels that appear far below the fold, not things people scan every day.\n- `reveal-items`: put it on a container whose direct children should enter one after another (a list, a grid of cards). Steps are 40ms, only the first six children get their own step, and the whole entrance stays under 300ms.\n- `reveal-swap`: put it on the container that holds a skeleton and then its content. The skeleton stays invisible for the first 160ms, so a fast load never flashes it, and the content that replaces it fades in on the fast tier.\n\nWhen not to: anything people trigger by keyboard or do many times a day, content that must be readable the instant the page loads (headings in the first screen), or long lists (only the first six children stagger; for the rest use no motion).\n\nNotes:\n- `reveal-landing` and `reveal-product` follow the nearest scrolling ancestor with a view timeline (`animation-timeline: view()`), so the element must have somewhere to scroll from. An element already fully in view at load shows with no motion.\n- Where view timelines are unsupported, `@supports not (animation-timeline: view())` shows the content as it is, with no animation.\n- Under reduced motion every class keeps the opacity fade and drops the rise.\n- `reveal-swap` marks a skeleton as any `[data-slot=\"skeleton\"]` inside it (the stock Skeleton), and fades in its direct children that are not skeletons. It delays the skeleton with a transition on `filter`, so the Skeleton's own pulse keeps working. Where `@starting-style` is unsupported the skeleton simply shows at once.\n"
+    }
+  ]
+}

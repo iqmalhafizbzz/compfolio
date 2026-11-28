@@ -25,7 +25,7 @@ export type Registry = z.infer<typeof registrySchema>;
 export type ExamplesFile = { name: string; examples: { name: string; title: string; code: string }[] };
 
 /** The order `styles/*.css` is imported in: Tailwind and the primitives first, then the semantic tokens, the other System sheets, and Compfolio's own style rules last (the docs site uses the same order). */
-export const STYLE_ORDER = ["primitives", "semantic", "motion", "typography", "sizes", "surfaces", "style"];
+export const STYLE_ORDER = ["primitives", "semantic", "motion", "reveal", "typography", "sizes", "surfaces", "style"];
 
 /** `.compfolio/README.md`: layers, overrides, the one line for the agent file, the styles to import, lint. `styles` are the installed `styles/<name>.css` names. */
 export function rulesReadme(styles: string[]): string {

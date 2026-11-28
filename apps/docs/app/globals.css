@@ -1,6 +1,7 @@
 @import "../../../system/tokens/primitives.css";
 @import "../../../system/tokens/semantic.css";
 @import "../../../system/motion/motion.css";
+@import "../../../system/reveal/reveal.css";
 @import "../../../system/typography/typography.css";
 @import "../../../system/sizes/sizes.css";
 @import "../../../system/surfaces/surfaces.css";
