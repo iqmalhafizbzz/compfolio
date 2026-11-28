@@ -1,0 +1,25 @@
+{
+  "name": "scrollbars",
+  "examples": [
+    {
+      "name": "Scrollbar",
+      "title": "Scrollbar",
+      "code": "export function Scrollbar() {\n  return (\n    <div data-scroll-example>\n      <Area />\n    </div>\n  )\n}"
+    },
+    {
+      "name": "ScrollAreaFade",
+      "title": "Scroll Area Fade",
+      "code": "export function ScrollAreaFade() {\n  return (\n    <div data-scroll-example>\n      <Area fade />\n    </div>\n  )\n}"
+    },
+    {
+      "name": "FadeVertical",
+      "title": "Fade Vertical",
+      "code": "export function FadeVertical() {\n  return (\n    <ul data-fade className=\"scroll-fade h-40 w-56 overflow-auto rounded-lg border p-3 text-sm\">\n      {items.map((item) => (\n        <li key={item} className=\"py-1\">{item}</li>\n      ))}\n    </ul>\n  )\n}"
+    },
+    {
+      "name": "FadeHorizontal",
+      "title": "Fade Horizontal",
+      "code": "export function FadeHorizontal() {\n  return (\n    <ul data-fade className=\"scroll-fade flex w-56 gap-2 overflow-auto rounded-lg border p-3 text-sm\">\n      {items.map((item) => (\n        <li key={item} className=\"shrink-0 rounded-md border px-3 py-1\">{item}</li>\n      ))}\n    </ul>\n  )\n}"
+    }
+  ]
+}

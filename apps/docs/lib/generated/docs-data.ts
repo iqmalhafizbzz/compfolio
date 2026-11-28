@@ -135,6 +135,44 @@ export const pieces: Record<string, PieceDoc> = {
       }
     ],
     "prev": "motion",
+    "next": "scrollbars"
+  },
+  "scrollbars": {
+    "name": "scrollbars",
+    "title": "Scrollbars",
+    "layer": "system",
+    "status": "personalised",
+    "description": "Thin custom scrollbars that show on hover or scroll and give way to native scrolling on touch, plus a scroll-fade utility for edge masks.",
+    "links": {},
+    "figmaUrl": null,
+    "registryDeps": [
+      "motion"
+    ],
+    "agentsHtml": "<h1>Scrollbars</h1>\n<p>Status: personalised</p>\n<p>Rules on the stock Scroll Area&#39;s slots (<code>scroll-area-scrollbar</code>, <code>scroll-area-thumb</code>, <code>scroll-area-viewport</code>), plus the <code>scroll-fade</code> utility. Installing Scroll Area brings this piece. It uses the motion tiers (<code>--spring-*</code>).</p>\n<p>When to use:</p>\n<ul>\n<li>Scroll Area: nothing to do. The custom scrollbar is hidden at rest, fades in on the fast tier while the pointer is over the area or the user scrolls, and keeps the thickness the stock style sets.</li>\n<li><code>scroll-fade</code>: add it to a scroll container (a ScrollArea viewport or any <code>overflow: auto</code> box) to fade the content at an edge only where more content continues beyond it, on both axes. Set <code>--scroll-fade-size</code> to change how far the fade reaches (shadcn&#39;s knob; <code>min(12%, 2.5rem)</code> by default) and <code>--scroll-fade-reveal</code> for the scroll distance it ramps in over (6rem by default).\nWhen not to: a container that is not scrollable (it just shows normally), or a box whose focus ring or outside shadow must stay visible at the edge, because a mask clips outside the box.</li>\n</ul>\n<p>Notes:</p>\n<ul>\n<li>On touch (<code>@media (pointer: coarse)</code>) the custom scrollbar is not displayed and the viewport uses native scrolling and its native scrollbar.</li>\n<li>The attributes come from Base UI: <code>data-hovering</code> and <code>data-scrolling</code> on the scrollbar. Dragging the thumb keeps it visible.</li>\n<li>shadcn&#39;s <code>tailwind.css</code> (imported by <code>primitives.css</code>) already ships <code>scroll-fade-y</code>, <code>scroll-fade-x</code>, <code>scroll-fade-t</code> and friends, with their registered lengths <code>--scroll-fade-t</code>, <code>-b</code>, <code>-s</code>, <code>-e</code> and keyframes. Its plain <code>scroll-fade</code> is vertical only and fades both ends where scroll timelines are missing. This piece overrides <code>scroll-fade</code> alone (in <code>@layer utilities</code>, after Tailwind&#39;s own) to do both axes and to show no mask without timelines; the other shadcn classes are untouched, so use them for a single axis or edge.</li>\n<li><code>scroll-fade</code> animates those lengths with scroll timelines (<code>animation-timeline: scroll(self y)</code> and <code>scroll(self inline)</code>). Where scroll timelines are unsupported, <code>@supports not</code> removes the mask, so the content is fully visible. A box that does not overflow shows no fade.</li>\n<li>Horizontal fades follow the inline direction, so they flip in right-to-left layouts (<code>dir=&quot;rtl&quot;</code>).</li>\n<li>Convention: the scrollbar slot rules are unlayered, like style.css&#39;s hook rules, because they must beat the stock scrollbar&#39;s <code>transition-colors</code> utility.</li>\n<li>No new custom properties or class names: the knobs are shadcn&#39;s.</li>\n</ul>\n",
+    "agentsMd": "# Scrollbars\n\nStatus: personalised\n\nRules on the stock Scroll Area's slots (`scroll-area-scrollbar`, `scroll-area-thumb`, `scroll-area-viewport`), plus the `scroll-fade` utility. Installing Scroll Area brings this piece. It uses the motion tiers (`--spring-*`).\n\nWhen to use:\n- Scroll Area: nothing to do. The custom scrollbar is hidden at rest, fades in on the fast tier while the pointer is over the area or the user scrolls, and keeps the thickness the stock style sets.\n- `scroll-fade`: add it to a scroll container (a ScrollArea viewport or any `overflow: auto` box) to fade the content at an edge only where more content continues beyond it, on both axes. Set `--scroll-fade-size` to change how far the fade reaches (shadcn's knob; `min(12%, 2.5rem)` by default) and `--scroll-fade-reveal` for the scroll distance it ramps in over (6rem by default).\nWhen not to: a container that is not scrollable (it just shows normally), or a box whose focus ring or outside shadow must stay visible at the edge, because a mask clips outside the box.\n\nNotes:\n- On touch (`@media (pointer: coarse)`) the custom scrollbar is not displayed and the viewport uses native scrolling and its native scrollbar.\n- The attributes come from Base UI: `data-hovering` and `data-scrolling` on the scrollbar. Dragging the thumb keeps it visible.\n- shadcn's `tailwind.css` (imported by `primitives.css`) already ships `scroll-fade-y`, `scroll-fade-x`, `scroll-fade-t` and friends, with their registered lengths `--scroll-fade-t`, `-b`, `-s`, `-e` and keyframes. Its plain `scroll-fade` is vertical only and fades both ends where scroll timelines are missing. This piece overrides `scroll-fade` alone (in `@layer utilities`, after Tailwind's own) to do both axes and to show no mask without timelines; the other shadcn classes are untouched, so use them for a single axis or edge.\n- `scroll-fade` animates those lengths with scroll timelines (`animation-timeline: scroll(self y)` and `scroll(self inline)`). Where scroll timelines are unsupported, `@supports not` removes the mask, so the content is fully visible. A box that does not overflow shows no fade.\n- Horizontal fades follow the inline direction, so they flip in right-to-left layouts (`dir=\"rtl\"`).\n- Convention: the scrollbar slot rules are unlayered, like style.css's hook rules, because they must beat the stock scrollbar's `transition-colors` utility.\n- No new custom properties or class names: the knobs are shadcn's.\n",
+    "examples": [
+      {
+        "name": "Scrollbar",
+        "title": "Scrollbar",
+        "code": "export function Scrollbar() {\n  return (\n    <div data-scroll-example>\n      <Area />\n    </div>\n  )\n}"
+      },
+      {
+        "name": "ScrollAreaFade",
+        "title": "Scroll Area Fade",
+        "code": "export function ScrollAreaFade() {\n  return (\n    <div data-scroll-example>\n      <Area fade />\n    </div>\n  )\n}"
+      },
+      {
+        "name": "FadeVertical",
+        "title": "Fade Vertical",
+        "code": "export function FadeVertical() {\n  return (\n    <ul data-fade className=\"scroll-fade h-40 w-56 overflow-auto rounded-lg border p-3 text-sm\">\n      {items.map((item) => (\n        <li key={item} className=\"py-1\">{item}</li>\n      ))}\n    </ul>\n  )\n}"
+      },
+      {
+        "name": "FadeHorizontal",
+        "title": "Fade Horizontal",
+        "code": "export function FadeHorizontal() {\n  return (\n    <ul data-fade className=\"scroll-fade flex w-56 gap-2 overflow-auto rounded-lg border p-3 text-sm\">\n      {items.map((item) => (\n        <li key={item} className=\"shrink-0 rounded-md border px-3 py-1\">{item}</li>\n      ))}\n    </ul>\n  )\n}"
+      }
+    ],
+    "prev": "reveal",
     "next": "sizes"
   },
   "sizes": {
@@ -157,7 +195,7 @@ export const pieces: Record<string, PieceDoc> = {
         "code": "export function ControlHeights() {\n  return (\n    <div className=\"flex items-end gap-6\">\n      {([\"default\", \"compact\"] as const).map((size) => (\n        <SizeProvider key={size} size={size}>\n          <div data-region={size} className=\"flex flex-col items-start gap-2\">\n            <code className=\"text-xs text-muted-foreground\">{size}</code>\n            <div\n              className=\"flex items-center rounded border bg-muted px-(--px)\"\n              style={{ height: \"var(--control)\", fontSize: \"var(--fs-body)\" }}\n            >\n              {size} control\n            </div>\n          </div>\n        </SizeProvider>\n      ))}\n    </div>\n  )\n}"
       }
     ],
-    "prev": "reveal",
+    "prev": "scrollbars",
     "next": "surfaces"
   },
   "surfaces": {
@@ -3071,7 +3109,8 @@ export const pieces: Record<string, PieceDoc> = {
     },
     "figmaUrl": null,
     "registryDeps": [
-      "utils"
+      "utils",
+      "scrollbars"
     ],
     "agentsHtml": "<h1>Scroll Area</h1>\n<p>Status: stock</p>\n<p>Imported from shadcn/ui (Base UI) at 055aa6b. Change <code>status</code> in meta.json when you edit it.</p>\n<h2>Links</h2>\n<ul>\n<li>docs: <a href=\"https://ui.shadcn.com/docs/components/base/scroll-area\">https://ui.shadcn.com/docs/components/base/scroll-area</a></li>\n<li>examples: <a href=\"https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/scroll-area-example.tsx\">https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/scroll-area-example.tsx</a></li>\n<li>api: <a href=\"https://base-ui.com/react/components/scroll-area.md\">https://base-ui.com/react/components/scroll-area.md</a></li>\n</ul>\n",
     "agentsMd": "# Scroll Area\n\nStatus: stock\n\nImported from shadcn/ui (Base UI) at 055aa6b. Change `status` in meta.json when you edit it.\n\n## Links\n\n- docs: https://ui.shadcn.com/docs/components/base/scroll-area\n- examples: https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/scroll-area-example.tsx\n- api: https://base-ui.com/react/components/scroll-area.md\n",
@@ -4034,6 +4073,7 @@ export const order: string[] = [
   "highlighter",
   "motion",
   "reveal",
+  "scrollbars",
   "sizes",
   "surfaces",
   "tokens",
@@ -4130,6 +4170,11 @@ export const nav: NavGroup[] = [
       {
         "name": "reveal",
         "title": "Reveal",
+        "status": "personalised"
+      },
+      {
+        "name": "scrollbars",
+        "title": "Scrollbars",
         "status": "personalised"
       },
       {

@@ -5,6 +5,7 @@
 @import "../../../system/typography/typography.css";
 @import "../../../system/sizes/sizes.css";
 @import "../../../system/surfaces/surfaces.css";
+@import "../../../system/scrollbars/scrollbars.css";
 @import "../../../system/tokens/style.css";
 
 /* Font choices for the Styler: each import is only @font-face rules, and a file downloads once its family is used. */

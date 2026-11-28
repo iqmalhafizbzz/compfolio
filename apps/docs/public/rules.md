@@ -127,6 +127,7 @@ How anything in the library moves. One sentence plus its reason per rule. These 
 - Stagger on landing pages in steps of at most 100ms; in the app use 30 to 80ms with a total under 300ms, because longer sequences make a tool feel slow.
 - Scroll reveal is CSS-only, using view timelines, so it costs no JavaScript.
 - Use the `reveal` piece's classes for entrances: `reveal-landing` and `reveal-product` on scroll, `reveal-items` for a staggered list, and `reveal-swap` so a skeleton only shows after a 160ms grace and the content fades in; they keep content visible where view timelines are missing.
+- Scroll Area scrollbars show only on hover or scroll (the `scrollbars` piece) and give way to native scrolling on touch; add `scroll-fade` to a scroll container to fade an edge only where more content continues.
 
 ### Reduced motion
 

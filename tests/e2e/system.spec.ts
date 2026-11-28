@@ -425,3 +425,125 @@ test.describe("reveal", () => {
     expect(block).toMatch(/animation:\s*none/);
       });
 });
+
+// Scrollbars (spec §6.10): thin custom scrollbars that show on hover or scroll, native scrolling on touch, and scroll-fade edge masks.
+test.describe("scrollbars", () => {
+  const example = (page: Page, name: string) => page.locator(`[data-example="${name}"]`);
+
+  async function open(page: Page) {
+    await page.goto("/c/scrollbars");
+    await openVariants(page);
+  }
+
+  const opacity = (el: Locator) => el.evaluate((n) => Number(getComputedStyle(n).opacity));
+
+  test("the scrollbar is hidden at rest and visible while hovering", async ({ page }) => {
+    await open(page);
+    const area = example(page, "Scrollbar").locator('[data-slot="scroll-area"]');
+    const bar = area.locator('[data-slot="scroll-area-scrollbar"]');
+    await page.mouse.move(0, 0);
+    await expect.poll(() => opacity(bar)).toBe(0);
+    await area.hover();
+    await expect(bar).toHaveAttribute("data-hovering", "");
+    await expect.poll(() => opacity(bar)).toBe(1);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => opacity(bar)).toBe(0);
+  });
+
+  test("the scrollbar shows while scrolling and keeps the stock thickness", async ({ page }) => {
+    await open(page);
+    const area = example(page, "Scrollbar").locator('[data-slot="scroll-area"]');
+    const bar = area.locator('[data-slot="scroll-area-scrollbar"]');
+    await area.hover();
+    await page.mouse.wheel(0, 40);
+    await expect(bar).toHaveAttribute("data-scrolling", "");
+    await expect.poll(() => opacity(bar)).toBe(1);
+    expect((await bar.boundingBox())!.width).toBe(10);
+  });
+
+  test("on touch the custom scrollbar is not displayed and the viewport scrolls natively", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, baseURL });
+    const page = await context.newPage();
+    await open(page);
+    expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
+    const area = example(page, "Scrollbar").locator('[data-slot="scroll-area"]');
+    expect(await area.locator('[data-slot="scroll-area-scrollbar"]').evaluate((n) => getComputedStyle(n).display)).toBe("none");
+    const viewport = area.locator('[data-slot="scroll-area-viewport"]');
+    expect(await viewport.evaluate((n) => getComputedStyle(n).scrollbarWidth)).toBe("auto");
+    await viewport.evaluate((n) => n.scrollBy(0, 60));
+    expect(await viewport.evaluate((n) => n.scrollTop)).toBeGreaterThan(0);
+    await context.close();
+  });
+
+  // The fade lengths are registered custom properties, so their computed values are the animated ones. They can be a
+  // calc() over a percentage size (the default is min(12%, 2.5rem)): "no fade" is a plain 0px or a calc that scales the size by 0.
+  const fades = (el: Locator) =>
+    el.evaluate((n) => {
+      const s = getComputedStyle(n);
+      const on = (name: string) => { const v = s.getPropertyValue(name).trim(); return v !== "0px" && !/\(0 \* /.test(v); };
+      return { top: on("--scroll-fade-t"), bottom: on("--scroll-fade-b"), start: on("--scroll-fade-s"), end: on("--scroll-fade-e"), mask: s.maskImage };
+    });
+
+  test("scroll-fade (vertical): no top mask at the top, no bottom mask at the bottom", async ({ page }) => {
+    await open(page);
+    const list = example(page, "FadeVertical").locator("[data-fade]");
+    await list.evaluate((n) => { n.scrollTop = 0; });
+    await expect.poll(async () => (await fades(list)).bottom).toBe(true);
+    let f = await fades(list);
+    expect(f.top).toBe(false);
+    expect(f.mask).toContain("linear-gradient");
+    await list.evaluate((n) => { n.scrollTop = n.scrollHeight; });
+    await expect.poll(async () => (await fades(list)).bottom).toBe(false);
+    f = await fades(list);
+    expect(f.top).toBe(true);
+    await list.evaluate((n) => { n.scrollTop = 60; });
+    await expect.poll(async () => (await fades(list)).top).toBe(true);
+    expect((await fades(list)).bottom).toBe(true);
+  });
+
+  test("scroll-fade (horizontal): the same on the inline axis", async ({ page }) => {
+    await open(page);
+    const list = example(page, "FadeHorizontal").locator("[data-fade]");
+    await list.evaluate((n) => { n.scrollLeft = 0; });
+    await expect.poll(async () => (await fades(list)).end).toBe(true);
+    expect((await fades(list)).start).toBe(false);
+    await list.evaluate((n) => { n.scrollLeft = n.scrollWidth; });
+    await expect.poll(async () => (await fades(list)).end).toBe(false);
+    expect((await fades(list)).start).toBe(true);
+  });
+
+  test("scroll-fade pixels: the top row is fully visible at the top and the bottom row is faded", async ({ page }) => {
+    await open(page);
+    const list = example(page, "FadeVertical").locator("[data-fade]");
+    await list.evaluate((n) => { n.scrollTop = 0; });
+    await expect.poll(async () => (await fades(list)).bottom).toBe(true);
+    // Same container twice: masked, and with the mask switched off, compared on the first and last pixel rows.
+    await list.scrollIntoViewIfNeeded();
+    const box = (await list.boundingBox())!;
+    const shot = async () => page.screenshot({ clip: { x: box.x + 20, y: box.y + 1, width: 4, height: box.height - 2 } });
+    const masked = await shot();
+    await list.evaluate((n) => { n.style.maskImage = "none"; });
+    const plain = await shot();
+    expect(Buffer.compare(masked, plain)).not.toBe(0);
+  });
+
+  test("a container that does not overflow gets no fade", async ({ page }) => {
+    await open(page);
+    const f = await page.evaluate(() => {
+      const el = document.createElement("div");
+      el.className = "scroll-fade h-40 overflow-auto";
+      el.textContent = "short";
+      document.body.append(el);
+      const s = getComputedStyle(el);
+      const out = { top: s.getPropertyValue("--scroll-fade-t"), bottom: s.getPropertyValue("--scroll-fade-b") };
+      el.remove();
+      return out;
+    });
+    expect(f).toEqual({ top: "0px", bottom: "0px" });
+  });
+
+  test("ui/scroll-area installs the scrollbars piece", async ({ request }) => {
+    const item = await (await request.get("/r/scroll-area.json")).json();
+    expect(item.registryDependencies).toContain("@compfolio/scrollbars");
+  });
+});

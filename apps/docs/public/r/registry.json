@@ -120,6 +120,34 @@
       ]
     },
     {
+      "name": "scrollbars",
+      "type": "registry:lib",
+      "title": "Scrollbars",
+      "description": "Thin custom scrollbars that show on hover or scroll and give way to native scrolling on touch, plus a scroll-fade utility for edge masks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@compfolio/motion",
+        "@compfolio/compfolio-rules",
+        "@compfolio/tokens"
+      ],
+      "meta": {
+        "layer": "system",
+        "status": "personalised"
+      },
+      "files": [
+        {
+          "path": "system/scrollbars/scrollbars.css",
+          "type": "registry:style",
+          "target": "styles/scrollbars.css"
+        },
+        {
+          "path": "system/scrollbars/AGENTS.md",
+          "type": "registry:file",
+          "target": ".compfolio/library/scrollbars.md"
+        }
+      ]
+    },
+    {
       "name": "sizes",
       "type": "registry:lib",
       "title": "Sizes",
@@ -1802,6 +1830,7 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/scrollbars",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],

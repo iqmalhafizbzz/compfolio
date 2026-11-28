@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "@compfolio/utils",
+    "@compfolio/scrollbars",
     "@compfolio/compfolio-rules",
     "@compfolio/tokens"
   ],

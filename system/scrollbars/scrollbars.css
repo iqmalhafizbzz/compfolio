@@ -1,0 +1,75 @@
+/*
+ * Scrollbars: rules on the stock Scroll Area slots, and the scroll-fade utility. Timings come from the --spring-* and --ease-* tokens in motion.css.
+ * Layers: the slot rules are unlayered on purpose. They share the unlayered cascade with style.css's hook rules (which only
+ * set size and border, so nothing collides), and they must beat the stock slot's own `transition-colors` utility, which would
+ * otherwise replace the opacity transition. scroll-fade is a utility override and sits in @layer utilities (see below).
+ */
+
+/* Base UI sets these data attributes on the scrollbar: data-hovering (pointer over the scroll area) and data-scrolling (the user is scrolling). */
+[data-slot="scroll-area-scrollbar"] {
+  opacity: 0;
+  transition: opacity var(--spring-fast-duration) var(--ease-out);
+}
+
+[data-slot="scroll-area-scrollbar"]:is([data-hovering], [data-scrolling], :active) {
+  opacity: 1;
+}
+
+/* Touch: no custom scrollbar. Base UI hides the native one with a class rule; the extra parent selector wins that tie. */
+@media (pointer: coarse) {
+  [data-slot="scroll-area-scrollbar"] {
+    display: none;
+  }
+
+  [data-slot="scroll-area"] > [data-slot="scroll-area-viewport"] {
+    scrollbar-width: auto;
+  }
+
+  [data-slot="scroll-area"] > [data-slot="scroll-area-viewport"]::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+/*
+ * Scroll fade. shadcn's tailwind.css (imported by primitives.css) already ships scroll-fade-y and scroll-fade-x, with their
+ * registered lengths --scroll-fade-t/-b/-s/-e, their keyframes and the knobs --scroll-fade-size (how far the fade reaches)
+ * and --scroll-fade-reveal (the scroll distance it ramps over). Its plain `scroll-fade` is vertical only and fades both
+ * ends when scroll timelines are missing. This overrides `scroll-fade` alone to do both axes and to show no mask without
+ * scroll timelines. It sits in @layer utilities after Tailwind's own utilities, so it wins that tie, while another utility
+ * on the element (scroll-fade-x, a mask) still follows the usual cascade.
+ */
+@layer utilities {
+  .scroll-fade {
+    --scroll-fade-block: linear-gradient(to bottom, transparent 0, var(--foreground) var(--scroll-fade-t, 0px), var(--foreground) calc(100% - var(--scroll-fade-b, 0px)), transparent 100%);
+    --scroll-fade-inline: linear-gradient(to right, transparent 0, var(--foreground) var(--scroll-fade-s, 0px), var(--foreground) calc(100% - var(--scroll-fade-e, 0px)), transparent 100%);
+    -webkit-mask-image: var(--scroll-fade-block), var(--scroll-fade-inline);
+    mask-image: var(--scroll-fade-block), var(--scroll-fade-inline);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    &:where([dir="rtl"], [dir="rtl"] *) {
+      --scroll-fade-inline: linear-gradient(to left, transparent 0, var(--foreground) var(--scroll-fade-s, 0px), var(--foreground) calc(100% - var(--scroll-fade-e, 0px)), transparent 100%);
+    }
+
+    /* Only the alpha of the gradient colour matters in a mask. Each edge's length follows the scroll position, so only an edge with more content beyond it fades. A box that does not overflow has no active timeline, so nothing fades. */
+    @supports (animation-timeline: scroll()) {
+      animation-name: scroll-fade-reveal-t, scroll-fade-reveal-b, scroll-fade-reveal-s, scroll-fade-reveal-e;
+      animation-timing-function: var(--ease-out);
+      animation-timeline: scroll(self y), scroll(self y), scroll(self inline), scroll(self inline);
+      animation-range:
+        0 var(--scroll-fade-reveal, calc(var(--spacing) * 24)),
+        calc(100% - var(--scroll-fade-reveal, calc(var(--spacing) * 24))) 100%,
+        0 var(--scroll-fade-reveal, calc(var(--spacing) * 24)),
+        calc(100% - var(--scroll-fade-reveal, calc(var(--spacing) * 24))) 100%;
+      animation-fill-mode: both;
+    }
+
+    /* No scroll timelines: no mask, so the content is fully visible. */
+    @supports not (animation-timeline: scroll()) {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+}

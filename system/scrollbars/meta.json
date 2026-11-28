@@ -1,0 +1,15 @@
+{
+  "name": "scrollbars",
+  "layer": "system",
+  "status": "personalised",
+  "description": "Thin custom scrollbars that show on hover or scroll and give way to native scrolling on touch, plus a scroll-fade utility for edge masks.",
+  "deps": [],
+  "registryDeps": ["motion"],
+  "upstream": null,
+  "files": [
+    { "path": "scrollbars.css", "type": "registry:style", "target": "styles/scrollbars.css" }
+  ],
+  "lintExempt": [],
+  "figmaUrl": null,
+  "codeConnect": null
+}

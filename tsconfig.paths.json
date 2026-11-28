@@ -16,6 +16,9 @@
       "@/styles/reveal": [
         "./system/reveal/reveal.css"
       ],
+      "@/styles/scrollbars": [
+        "./system/scrollbars/scrollbars.css"
+      ],
       "@/lib/size-context": [
         "./system/sizes/size-context.tsx"
       ],

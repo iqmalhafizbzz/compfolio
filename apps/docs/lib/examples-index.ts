@@ -59,6 +59,7 @@ export const examples: Record<string, ExampleEntry> = {
   "resizable": { layer: "ui", status: "stock", load: () => import("../../../ui/resizable/resizable.examples") },
   "reveal": { layer: "system", status: "personalised", load: () => import("../../../system/reveal/reveal.examples") },
   "scroll-area": { layer: "ui", status: "stock", load: () => import("../../../ui/scroll-area/scroll-area.examples") },
+  "scrollbars": { layer: "system", status: "personalised", load: () => import("../../../system/scrollbars/scrollbars.examples") },
   "select": { layer: "ui", status: "stock", load: () => import("../../../ui/select/select.examples") },
   "separator": { layer: "ui", status: "stock", load: () => import("../../../ui/separator/separator.examples") },
   "sheet": { layer: "ui", status: "stock", load: () => import("../../../ui/sheet/sheet.examples") },
