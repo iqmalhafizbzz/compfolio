@@ -679,7 +679,7 @@ Notes:
 - `scroll-fade` is a superset of shadcn's vertical `scroll-fade` and keeps its hooks: `scroll-fade-none` switches it off, and `--scroll-fade-t-size`, `-b-size`, `-s-size`, `-e-size` set one edge. Without scroll timelines the whole family (`scroll-fade`, `-x`, `-y`, `-t`, `-b`, `-l`, `-r`, `-s`, `-e`) gets `--scroll-fade-mask: none`, where shadcn alone would fade the ends.
 - The mask colour is an opaque black (the private `--_scroll-fade-opaque`, the piece's one literal colour, with a stylelint exception): only its alpha matters, so it must not follow the theme.
 - Horizontal fades follow the inline direction, so they flip in right-to-left layouts (`dir="rtl"`).
-- Convention: the scrollbar slot rules are unlayered, like style.css's hook rules, because they must beat the stock scrollbar's `transition-colors` utility (the `transition` shorthand replaces it). So a utility such as `opacity-100` on the scrollbar will not force it visible; an "always show" option would need a data attribute and an unlayered rule.
+- Convention: the scrollbar slot rules are unlayered so that they beat the stock scrollbar's `transition-colors` utility (the `transition` shorthand replaces it). So a utility such as `opacity-100` on the scrollbar will not force it visible; an "always show" option would need a data attribute and an unlayered rule.
 - No new custom properties or class names: the knobs are shadcn's.
 
 # Sizes

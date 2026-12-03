@@ -1,7 +1,6 @@
 /*
  * Scrollbars: rules on the stock Scroll Area slots, and the scroll-fade utility. Timings come from the --spring-* and --ease-* tokens in motion.css.
- * Layers: the slot rules are unlayered on purpose. They share the unlayered cascade with style.css's hook rules (which only
- * set size and border, so nothing collides), and they must beat the stock slot's own `transition-colors` utility, which would
+ * Layers: the slot rules are unlayered on purpose, so they beat the stock slot's own `transition-colors` utility, which would
  * otherwise replace the opacity transition. scroll-fade is a utility override and sits in @layer utilities (see below).
  */
 

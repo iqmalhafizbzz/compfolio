@@ -23,4 +23,9 @@ describe("style map", () => {
     expect(layered.indexOf("@utility")).toBeLessThan(layered.indexOf("@layer components"));
     expect(layered.indexOf(".cn-button-size-default")).toBeGreaterThan(layered.indexOf("@layer components"));
   });
+  it("refuses a style.css whose hook rules hold a directive Tailwind cannot nest in a layer", () => {
+    for (const d of ["@custom-variant dark (&:is(.dark *));", "@utility foo {\n}", '@import "x";']) {
+      expect(() => genLayeredStyle(`/* head */\n\n/* MARK: A */\n.cn-a {}\n${d}\n`)).toThrow(/cannot sit inside @layer components/);
+    }
+  });
 });
