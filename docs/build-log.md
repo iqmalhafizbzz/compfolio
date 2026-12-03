@@ -8,6 +8,11 @@ The durable record of each phase: what landed, the decisions taken on your behal
 2. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (moved into `.superpowers/icloud-duplicates/`; one even blocked the dev server once). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
 3. **Phase 4c (personalising components) waits for you.** I'll show each batch in light/dark × default/compact for you to pick from.
 
+### Decided (2026-12-04)
+
+- **ui-sdk:** researched (Vercel Labs' headless behaviour library, beta; now a shadcn base). Stay on Base UI for now; revisit when it leaves beta. Not the foundation for the chat builder.
+- **Your own sidebar sections + semantic search:** written into the design doc (§8.2). Sections are labels (shadcn's `categories`), not folders; System and Components stay fixed; only your own components move; a new piece's layer is worked out from its imports (no default to composites). Search: keywords + fuzzy first (exact names win), a "describe what you need" box later. Its own small phase after 4c.
+
 ### Answered (2026-11-28)
 
 - **Backdrop colour:** keep shadcn's literal `bg-black/10` (and the slider thumb's `bg-white`) as documented exceptions — no new token.

@@ -413,6 +413,25 @@ Four regions: **top bar**, **left sidebar**, **centre page**, **right panel**.
 
 **Icons:** today every stock component imports `lucide-react` directly (64 files). shadcn's convention for choosing a library per project is `iconLibrary` in `components.json` plus source written with shadcn's `<IconPlaceholder lucide=… phosphor=… …>` element, which the CLI rewrites on install (checked in shadcn 4.23.0: it only rewrites `IconPlaceholder`; direct `lucide-react` imports pass through unchanged). Decided 2026-11-28: Lucide only (shadcn's default); per-project icon libraries (re-importing with the placeholder form kept) only if a project needs one. The library is an install-time choice, not a live Styler switch (that would bundle every library into the docs).
 
+### 8.2 Your own sidebar sections and semantic search (decided 2026-12-04)
+
+**Sections are labels, not folders.** The folders (`system/`, `ui/`, `composites/`) stay architecture: they decide what a piece may import (lint layer rules), where its files install (`meta.json` targets), and how the registry, MCP server and docs find it. Sidebar sections are presentation on top:
+
+- Each piece's `meta.json` gets shadcn's `categories` field (the section it shows under). A small sections file in the repo holds the list and order of user sections (until auth; then per user).
+- Moving a component to another section changes its label only. Nothing moves on disk, so imports, lint, the registry and git history are untouched. Consumers see the same categories through the registry.
+- Two fixed, locked sections hold the library: **System** and **Components** (shadcn's wording). Library pieces stay there, so shadcn updates stay predictable. User sections sit below them; only components the user made can be moved between sections.
+- Not "Primitives": that word already means Tailwind's raw values in our tokens (`primitives.css`), and Base UI uses it for unstyled parts.
+- **Layer is derived, not chosen.** A new piece's layer follows from its imports: nothing from `ui` → `system`; System only → `ui`; imports `ui` pieces → `composite`. The build reports it and lint keeps it honest; no "default to composites".
+- Creating, renaming and moving sections from the docs writes files, so it is a local (development-only) feature first, like Edit's "Apply"; Claude can do the same through the MCP server. The hosted site shows the result read-only.
+
+**Search finds by meaning, but exact names win.**
+
+1. **First: keywords + fuzzy matching.** Each piece lists alternative names under shadcn's free-form `meta` field in `meta.json` (e.g. Badge: pill, tag, chip; Tabs: segmented, view switcher). Search matches names, keywords and descriptions; exact name matches rank first, related pieces follow under "Related" (searching "switch" shows Switch, then Tabs and Toggle Group). Works offline and on the hosted static site.
+2. **Later: a "describe what you need" box**, separate from search: a plain-language need ("choose one of a few views") returns a few pieces, each with one sentence on when to use it. Backed by Claude (Haiku) over the catalog through a small server function (a Cloudflare Worker next to the hosted site); it reuses what the MCP server knows, and the MCP server gains a matching `search_components` tool so agents get the same answers.
+3. Embedding search is not planned: it still needs a model at query time and a third-party embeddings provider; revisit only if keywords + the describe box fall short.
+
+Sequencing: a small docs-site phase of its own, after Phase 4c (or before it if wanted sooner); it does not depend on the styling pass.
+
 ## 9. Registry
 
 `build-registry.ts` writes a shadcn-compatible `registry.json` and `public/r/<name>.json`, served by the docs app. Each item carries: source files, npm deps, `registryDependencies` (from `meta.json`), and the rules file (§7.2). The token files and style file ship as their own items that every component depends on. Namespace: `@compfolio`. Private and local for now, served from the local docs server. Public hosting later.
@@ -472,7 +491,7 @@ The Figma MCP needs authorising (`/mcp`) before these phases.
 - **Themes per project** (shadcn's term, `registry:theme`): a project gets its own theme file, holding only the tokens it overrides on top of the base theme (radius, brand, default size, …). Components are identical across projects; only the theme file differs. Stored as files in the repo (`themes/<project>.json`) until auth exists.
 - **Updates follow shadcn's copy-in model:** a project re-runs `shadcn add … --overwrite` to take library changes. No runtime sync.
 - **"Make it yours" exports** a theme file (installable as a `registry:theme` item). The same theme file also generates the Figma variables (Phase 6).
-- **Categories:** `meta.json` gains shadcn's `categories` field for sidebar grouping; the layers (system / ui / composites) still decide imports. New creations default to the composites layer.
+- **Categories:** `meta.json` gains shadcn's `categories` field for sidebar grouping; the layers (system / ui / composites) still decide imports. Superseded 2026-12-04 by §8.2: user-defined sections on top of categories, and a new piece's layer is derived from its imports (no default to composites).
 - **Creating components:** Figma link first (Phase 7). Pasted code and AI chat are deferred. If added, pasted code is reference only (rebuilt from library components, never kept), and creation runs through Claude Code + the Compfolio MCP server before any in-app chat.
 - **Figma ↔ Compfolio goes through the agent** (2026-11-26): the Compfolio MCP server and Figma's own MCP server are both connected to Claude; MCP servers don't call each other. Figma → code (Phase 7): the agent reads a frame through Figma's MCP and asks Compfolio's MCP which components, tokens and rules to use. Code → Figma (Phase 6): the agent reads tokens/components from Compfolio's MCP and writes variables/components through Figma's MCP; Code Connect (`meta.json` `codeConnect`) links them back.
 - **Figma access confirmed** (2026-11-25): the official Figma MCP server is connected in Claude Code with a Full seat on two teams, so reading from and writing into Figma both work for files those teams own.
