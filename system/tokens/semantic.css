@@ -132,9 +132,9 @@
   :root,
   .light,
   .dark {
-    --chart-2: oklch(from var(--primary) clamp(0.3, calc(l + 0.1), 0.9) min(c, 0.1) h);
-    --chart-3: oklch(from var(--primary) clamp(0.3, calc(l + 0.2), 0.9) min(c, 0.1) h);
-    --chart-4: oklch(from var(--primary) clamp(0.3, calc(l + 0.3), 0.9) min(c, 0.1) h);
-    --chart-5: oklch(from var(--primary) clamp(0.3, calc(l + 0.4), 0.9) min(c, 0.1) h);
+    --chart-2: oklch(from var(--primary) 0.35 min(c, 0.1) h);
+    --chart-3: oklch(from var(--primary) 0.5 min(c, 0.1) h);
+    --chart-4: oklch(from var(--primary) 0.65 min(c, 0.1) h);
+    --chart-5: oklch(from var(--primary) 0.8 min(c, 0.1) h);
   }
 }

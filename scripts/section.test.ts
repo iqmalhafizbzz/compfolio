@@ -1,8 +1,8 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
-import { addSection, moveToSection, removeSection, renameSection } from "./section";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { addSection, main, moveToSection, removeSection, renameSection } from "./section";
 import { checkCategories, checkSections, readSections } from "./lib/sections";
 import { listPieceDirs, readMeta } from "./lib/meta";
 
@@ -157,5 +157,48 @@ describe("move", () => {
     expect(() => moveToSection(root, "button", "none")).toThrow(/library piece/);
     expect(read(root, "composites/hero/meta.json")).toBe(HERO_META);
     expect(listPieceDirs(root).map((d) => readMeta(d).categories)).toEqual([undefined, undefined]);
+  });
+});
+
+describe("move: formatting and refusals", () => {
+  it("edits and removes a compactly formatted categories entry", () => {
+    const compact = HERO_META.replace('  "lintExempt"', '  "categories":["forms"],\n  "lintExempt"');
+    const root = fixture(FORMS, compact);
+    moveToSection(root, "hero", "forms");
+    expect(readMeta(join(root, "composites/hero")).categories).toEqual(["forms"]);
+    moveToSection(root, "hero", "none");
+    expect(read(root, "composites/hero/meta.json")).toBe(HERO_META);
+  });
+
+  it("refuses a meta.json holding two categories keys, writing nothing", () => {
+    const twice = HERO_META.replace('  "lintExempt"', '  "categories": ["forms"],\n  "categories": ["forms"],\n  "lintExempt"');
+    const root = fixture(FORMS, twice);
+    expect(() => moveToSection(root, "hero", "forms")).toThrow(/more than one "categories" key; edit it by hand/);
+    expect(read(root, "composites/hero/meta.json")).toBe(twice);
+  });
+
+  it("says plainly that library pieces can't move to a user section", () => {
+    const root = fixture(FORMS);
+    expect(() => moveToSection(root, "button", "forms")).toThrow(/System and Components pieces can't move to a user section/);
+    expect(() => moveToSection(root, "button", "forms")).not.toThrow(/Remove "categories"/);
+  });
+});
+
+describe("main: a failed gen after a good edit", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    process.exitCode = undefined;
+  });
+
+  it("prints one clean line and exits non-zero, with the edit kept", () => {
+    const root = fixture();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    main(["add", "forms", "Forms"], root, () => {
+      throw new Error("Command failed: pnpm gen\n    at stack");
+    });
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledWith("saved; `pnpm gen` failed — fix the error above and re-run `pnpm gen`");
+    expect(process.exitCode).toBe(1);
+    expect(readSections(root)).toEqual([{ id: "forms", label: "Forms" }]);
   });
 });

@@ -56,7 +56,8 @@ export function removeSection(root: string, id: string) {
   writeSections(root, sections.filter((s) => s.id !== id));
 }
 
-const CATEGORIES_VALUE = /"categories": \[[^\]]*\]/;
+const CATEGORIES_VALUE = /"categories"\s*:\s*\[[^\]]*\]/;
+const CATEGORIES_KEY = /"categories"\s*:/g;
 
 /** Edit the text of a meta.json, touching only the top-level `categories` entry. */
 export function setCategoriesText(text: string, category: string | null): string {
@@ -69,19 +70,25 @@ export function setCategoriesText(text: string, category: string | null): string
     return `${text.slice(0, end.index)},\n  "categories": ${value}${text.slice(end.index)}`;
   }
   if (!present) return text;
-  const withoutLast = text.replace(/,\n {2}"categories": \[[^\]]*\](?=\n\})/, "");
+  const withoutLast = text.replace(new RegExp(`,\\n {2}${CATEGORIES_VALUE.source}(?=\\n\\})`), "");
   if (withoutLast !== text) return withoutLast;
-  return text.replace(/\n {2}"categories": \[[^\]]*\],(?=\n)/, "");
+  return text.replace(new RegExp(`\\n {2}${CATEGORIES_VALUE.source},(?=\\n)`), "");
 }
 
 export function moveToSection(root: string, piece: string, target: string) {
   const found = piecesIn(root).find(({ meta }) => meta.name === piece);
   if (!found) throw new Error(`no piece named "${piece}"`);
+  if (found.meta.layer !== "composite") {
+    throw new Error(`${piece} is a library piece (layer "${found.meta.layer}"); System and Components pieces can't move to a user section, they stay in their fixed sidebar section`);
+  }
   const category = target === "none" ? null : target;
   const problems = checkCategories({ name: piece, layer: found.meta.layer, categories: category === null ? [] : [category] }, readSections(root).map((s) => s.id));
   if (problems.length > 0) throw new Error(problems.join("\n"));
   const file = join(found.dir, "meta.json");
   const before = readFileSync(file, "utf8");
+  if ((before.match(CATEGORIES_KEY) ?? []).length > 1) {
+    throw new Error(`could not edit ${file}: it holds more than one "categories" key; edit it by hand`);
+  }
   const after = setCategoriesText(before, category);
   // Nothing but `categories` may differ from what was there.
   const { categories: _was, ...was } = JSON.parse(before);
@@ -98,8 +105,7 @@ const USAGE = `Usage:
   pnpm section remove <id>
   pnpm section move <piece> <id|none>`;
 
-function main(argv: string[]) {
-  const root = resolve(fileURLToPath(import.meta.url), "../..");
+export function main(argv: string[], root = resolve(fileURLToPath(import.meta.url), "../.."), gen: () => void = () => void execFileSync("pnpm", ["gen"], { cwd: root, stdio: "inherit" })) {
   const [command, a, b] = argv;
   try {
     if (command === "add" && a && b) addSection(root, a, b);
@@ -116,7 +122,12 @@ function main(argv: string[]) {
     process.exitCode = 1;
     return;
   }
-  execFileSync("pnpm", ["gen"], { cwd: root, stdio: "inherit" });
+  try {
+    gen();
+  } catch {
+    console.error("saved; `pnpm gen` failed — fix the error above and re-run `pnpm gen`");
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

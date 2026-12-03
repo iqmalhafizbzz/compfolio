@@ -322,7 +322,7 @@ export const pieces: Record<string, PieceDoc> = {
       "type scale",
       "font",
       "font size",
-      "text",
+      "typeface",
       "headings"
     ],
     "links": {},
@@ -3742,8 +3742,7 @@ export const pieces: Record<string, PieceDoc> = {
     "keywords": [
       "placeholder",
       "shimmer",
-      "loading placeholder",
-      "ghost"
+      "loading placeholder"
     ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/skeleton",
@@ -4413,8 +4412,7 @@ export const pieces: Record<string, PieceDoc> = {
     "keywords": [
       "hint",
       "info tip",
-      "help text",
-      "title"
+      "help text"
     ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/tooltip",

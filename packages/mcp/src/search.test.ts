@@ -38,9 +38,20 @@ describe("searchPieces", () => {
   });
 
   it("keyword hits rank above description hits", () => {
-    const related = names(searchPieces("switch", entries).related);
+    const withDesc: SearchEntry[] = [...entries.filter((e) => e.name !== "sizes"), { name: "sizes", title: "Sizes", layer: "system", description: "Density you switch by data-size.", keywords: ["density"] }];
+    const related = names(searchPieces("switch", withDesc).related);
+    expect(related).toContain("sizes");
     expect(related.indexOf("sizes")).toBeGreaterThan(related.indexOf("tabs"));
-    expect(searchPieces("switch", entries).related.find((h) => h.name === "sizes")?.why).toBe("description: switched");
+  });
+
+  it("description matches are whole words: \"switch\" does not list Sizes via \"switched\"", () => {
+    expect(names(searchPieces("switch", entries).related)).not.toContain("sizes");
+    expect(searchPieces("switched", entries).related.find((h) => h.name === "sizes")?.why).toBe("description: switched");
+  });
+
+  it("equal-score hits list the shorter name first: \"tab\" gives Tabs before Table", () => {
+    const withTable = [...entries, entry("table", "Table", ["grid"])];
+    expect(names(searchPieces("tab", withTable).matches)).toEqual(["tabs", "table"]);
   });
 
   it('"pill" finds Badge by keyword', () => {
@@ -56,7 +67,7 @@ describe("searchPieces", () => {
   });
 
   it('"modal" finds Dialog (and Alert Dialog) by keyword', () => {
-    expect(names(searchPieces("modal", entries).related)).toEqual(["alert-dialog", "dialog"]);
+    expect(names(searchPieces("modal", entries).related)).toEqual(["dialog", "alert-dialog"]);
   });
 
   it('a typo, "dailog", still finds Dialog first', () => {

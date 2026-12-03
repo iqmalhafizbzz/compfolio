@@ -23,12 +23,12 @@ function chartShade(k: number): string {
   return `oklch(from var(--primary) ${l} min(c, ${chartChroma}) h)`
 }
 
-/** For browsers without `mod()` in calc(): fixed lightness offsets, so the series never become invalid. */
+/** Lightness of chart-2..5 where `mod()` is unavailable: fixed and well apart, so the four series never collapse together. */
+export const chartFallbackLightness = [0.35, 0.5, 0.65, 0.8];
+
+/** For browsers without `mod()` in calc(): the brand's hue and capped chroma at fixed absolute lightnesses. */
 export const chartFallback: Record<string, string> = Object.fromEntries(
-  [1, 2, 3, 4].map((k) => [
-    `chart-${k + 1}`,
-    `oklch(from var(--primary) clamp(${chartLo}, calc(l + ${+(k * 0.1).toFixed(2)}), ${chartHi}) min(c, ${chartChroma}) h)`,
-  ]),
+  chartFallbackLightness.map((l, i) => [`chart-${i + 2}`, `oklch(from var(--primary) ${l} min(c, ${chartChroma}) h)`]),
 )
 
 const lightSurfaces = ["#fafafa", "#fcfcfc", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"]

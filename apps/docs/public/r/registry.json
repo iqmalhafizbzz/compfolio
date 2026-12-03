@@ -343,7 +343,7 @@
           "type scale",
           "font",
           "font size",
-          "text",
+          "typeface",
           "headings"
         ],
         "layer": "system",
@@ -2387,8 +2387,7 @@
         "keywords": [
           "placeholder",
           "shimmer",
-          "loading placeholder",
-          "ghost"
+          "loading placeholder"
         ],
         "layer": "ui",
         "status": "stock"
@@ -2786,8 +2785,7 @@
         "keywords": [
           "hint",
           "info tip",
-          "help text",
-          "title"
+          "help text"
         ],
         "layer": "ui",
         "status": "stock"

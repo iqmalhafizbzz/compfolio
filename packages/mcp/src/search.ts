@@ -10,7 +10,7 @@
  *   4 keyword prefix (or a keyword word's prefix) -> Related
  *   5 description words            -> Related
  *   6 fuzzy, only when nothing above matched: a name word or keyword within a small edit distance -> Related
- * Within a tier: smaller edit distance first (tier 6), then by name.
+ * Within a tier: smaller edit distance first (tier 6), then the shorter name ("tab" lists Tabs before Table), then by name.
  */
 
 export type SearchEntry = { name: string; title: string; layer: string; description: string; keywords: string[] };
@@ -60,9 +60,9 @@ function direct(q: string, qWords: string[], p: Prepared): Score | null {
     if (prefix) return { tier: 4, distance: 0, why: `keyword: ${prefix.raw}` };
   }
 
-  // Every query word (3+ letters) must start a description word.
+  // Every query word (3+ letters) must be a whole description word ("switch" does not match "switched").
   if (qWords.every((w) => w.length >= 3)) {
-    const found = qWords.map((t) => p.descWords.find((w) => w.startsWith(t)));
+    const found = qWords.map((t) => p.descWords.find((w) => w === t));
     if (found.every(Boolean)) return { tier: 5, distance: 0, why: `description: ${found.join(" ")}` };
   }
   return null;
@@ -116,7 +116,7 @@ export function searchPieces(query: string, entries: SearchEntry[]): SearchResul
   let scored = score((p) => direct(q, qWords, p));
   if (scored.length === 0) scored = score((p) => fuzzy(q, p));
 
-  scored.sort((a, b) => a.tier - b.tier || a.distance - b.distance || (a.hit.name < b.hit.name ? -1 : a.hit.name > b.hit.name ? 1 : 0));
+  scored.sort((a, b) => a.tier - b.tier || a.distance - b.distance || a.hit.name.length - b.hit.name.length || (a.hit.name < b.hit.name ? -1 : a.hit.name > b.hit.name ? 1 : 0));
   return {
     matches: scored.filter((s) => s.tier < MATCH_TIERS).map((s) => s.hit),
     related: scored.filter((s) => s.tier >= MATCH_TIERS).map((s) => s.hit),

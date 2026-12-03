@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { extractSections, mergeRules } from "./merge";
-import { searchPieces, type SearchHit } from "./search";
+import { editDistance, searchPieces, type SearchHit } from "./search";
 import type { ContentSource, PieceContent, PieceSummary, RuleLayer, TokensDoc } from "./sources/types";
 
 const TOKEN_SECTIONS = ["Sizes", "Tokens and colour", "Surfaces and shadows", "Borders", "Focus"];
@@ -19,23 +19,13 @@ const fenced = (code: string, lang = "") => {
 const LANG: Record<string, string> = { ts: "ts", tsx: "tsx", css: "css", json: "json", md: "md" };
 const langOf = (path: string) => LANG[path.split(".").pop() ?? ""] ?? "";
 
-function distance(a: string, b: string): number {
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    prev = row;
-  }
-  return prev[b.length];
-}
-
 /** Up to five names near `query`: prefix or substring matches first, then the smallest edit distance. */
 export function closeNames(query: string, names: string[], limit = 5): string[] {
   const q = query.toLowerCase();
   const related = names.filter((n) => n.startsWith(q) || n.includes(q) || (q.length > 2 && q.includes(n)));
   const byDistance = names
     .filter((n) => !related.includes(n))
-    .map((n) => ({ n, d: distance(q, n) }))
+    .map((n) => ({ n, d: editDistance(q, n) }))
     .filter(({ d }) => d <= Math.max(2, Math.floor(q.length / 3)))
     .sort((x, y) => x.d - y.d || x.n.localeCompare(y.n))
     .map(({ n }) => n);
