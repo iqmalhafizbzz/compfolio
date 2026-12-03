@@ -10,6 +10,9 @@ An MCP server that gives an agent what it needs to use Compfolio components corr
 | `get_component` | One component by `name`: the merged rules (labelled), then meta, source files and examples. A wrong name returns the closest names. |
 | `get_tokens` | Semantic colour tokens (light, dark, what each maps to), radius and z-index, plus the rules on which to use when. |
 | `get_rules` | The library-wide rules (global and motion) merged with your global overrides. |
+| `search_components` | Pieces matching a `query`, ranked: name hits under **Matches**, then keyword, description and typo hits under **Related**, each row with name, title, layer and why it matched (`exact name`, `keyword: pill`, `close to: dialog`). The fifth tool, added by spec §8.2. |
+
+`search_components` uses the same ranking as the docs site's ⌘K menu (`src/search.ts`, pure and shared by both): exact name or title, name prefix, a later word of the name, exact keyword, keyword prefix, description words, then (only when nothing else matched) a small typo tolerance. Keywords are the alternative names in each piece's `meta.json` under shadcn's free-form `meta` field (`"meta": { "keywords": ["pill", "tag"] }`). Repo mode reads them from `meta.json`; consumer mode reads them from each registry item's `meta.keywords`. With the registry unreachable, consumer mode searches the names in `.compfolio/library/` only.
 
 `get_component` merges rules in this order, each under a heading that names its source file. Later layers win:
 

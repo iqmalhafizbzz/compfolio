@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildDocsData, type DocsData } from "../../../../scripts/gen-docs-data";
+import { buildDocsData, kebabTitle, type DocsData } from "../../../../scripts/gen-docs-data";
 import { listPieceDirs, readMeta } from "../../../../scripts/lib/meta";
 import { brand, brandColors, colors, radius, zIndex } from "../../../../system/tokens/token-values";
 import type { ContentSource, PieceContent, PieceSummary, RuleLayer, TokensDoc } from "./types";
@@ -35,8 +35,8 @@ export function createRepoSource({ root = findRepoRoot(), cwd = process.cwd() }:
   return {
     list(): PieceSummary[] {
       return [...dirs.values()].map((dir) => {
-        const { name, layer, status, description } = readMeta(dir);
-        return { name, layer, status, description };
+        const { name, layer, status, description, meta } = readMeta(dir);
+        return { name, title: kebabTitle(name), layer, status, description, keywords: meta?.keywords ?? [] };
       });
     },
 
@@ -47,9 +47,11 @@ export function createRepoSource({ root = findRepoRoot(), cwd = process.cwd() }:
       const rel = posix(relative(root, dir));
       return {
         name: meta.name,
+        title: kebabTitle(meta.name),
         layer: meta.layer,
         status: meta.status,
         description: meta.description,
+        keywords: meta.meta?.keywords ?? [],
         registryDeps: meta.registryDeps,
         agents: layerFrom(`Component rules: ${name}`, join(dir, "AGENTS.md"), `${rel}/AGENTS.md`)[0] ?? null,
         meta,

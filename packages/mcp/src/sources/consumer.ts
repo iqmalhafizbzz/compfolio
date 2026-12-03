@@ -19,7 +19,7 @@ type RegistryItem = {
   description?: string;
   dependencies?: string[];
   registryDependencies?: string[];
-  meta?: { layer?: Layer; status?: string };
+  meta?: { layer?: Layer; status?: string; keywords?: unknown };
   files?: RegistryFile[];
 };
 
@@ -30,6 +30,9 @@ const isItem = (value: unknown) => {
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
 const RULES_ITEM = "compfolio-rules";
 const LAYER_BY_TYPE: Record<string, Layer> = { "registry:ui": "ui", "registry:block": "composite", "registry:lib": "system" };
+
+/** The registry item's `meta.keywords`, keeping only strings (the registry is remote data). */
+const keywordsOf = (value: unknown): string[] => (Array.isArray(value) ? value.filter((k): k is string => typeof k === "string") : []);
 
 /** Top-level comma split of `a, b` (commas inside parentheses stay). */
 function splitPair(value: string): [string, string] | null {
@@ -110,15 +113,24 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
 
   const summary = (item: RegistryItem): PieceSummary => ({
     name: item.name,
+    title: item.title ?? item.name,
     layer: item.meta?.layer ?? LAYER_BY_TYPE[item.type] ?? "ui",
     status: item.meta?.status ?? "unknown",
     description: item.description ?? "",
+    keywords: keywordsOf(item.meta?.keywords),
   });
 
   async function list(): Promise<PieceSummary[]> {
     const res = await index();
     if (typeof res === "string") {
-      return localNames().map((name) => ({ name, layer: "ui" as const, status: "unknown", description: "(registry not reachable: layer, status and description unknown)" }));
+      return localNames().map((name) => ({
+        name,
+        title: name,
+        layer: "ui" as const,
+        status: "unknown",
+        description: "(registry not reachable: layer, status and description unknown)",
+        keywords: [],
+      }));
     }
     return res.items.filter((i) => i.type !== "registry:file" && i.name !== RULES_ITEM).map(summary);
   }
@@ -146,9 +158,11 @@ export function createConsumerSource({ cwd, registry, timeoutMs = 3000 }: Consum
       if (typeof item === "string") {
         return {
           name,
+          title: name,
           layer: "ui",
           status: "unknown",
           description: "",
+          keywords: [],
           registryDeps: [],
           agents,
           meta: {},

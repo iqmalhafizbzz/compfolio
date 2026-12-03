@@ -2,9 +2,13 @@ export type Layer = "system" | "ui" | "composite";
 
 export type PieceSummary = {
   name: string;
+  /** Display title, e.g. "Toggle Group"; the name when the source cannot tell. */
+  title: string;
   layer: Layer;
   status: string;
   description: string;
+  /** Alternative names for search (meta.json's shadcn `meta.keywords`); empty when unknown. */
+  keywords: string[];
 };
 
 /** One labelled block of rule Markdown. `source` is the path it came from, shown in the merged heading. */

@@ -34,9 +34,9 @@ const order = (text: string, needles: string[]) => needles.map((n) => text.index
 const ascending = (xs: number[]) => xs.every((x, i) => x >= 0 && (i === 0 || x > xs[i - 1]));
 
 describe("tools", () => {
-  it("exposes exactly the four spec tools, each with a description", async () => {
+  it("exposes the four spec tools plus search_components (spec 8.2), each with a description", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["get_component", "get_rules", "get_tokens", "list_components"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["get_component", "get_rules", "get_tokens", "list_components", "search_components"]);
     for (const t of tools) expect(t.description).toBeTruthy();
   });
 
@@ -101,6 +101,30 @@ describe("tools", () => {
     const { text, isError } = await call("get_component", { name: "buton" });
     expect(isError).toBe(true);
     expect(text).toContain("button");
+  });
+
+  it('search_components "switch": Switch first under Matches, Tabs and Toggle Group under Related', async () => {
+    const { text, isError } = await call("search_components", { query: "switch" });
+    expect(isError).toBe(false);
+    expect(ascending(order(text, ["## Matches", "| switch | Switch | ui | exact name |", "## Related"]))).toBe(true);
+    const related = text.slice(text.indexOf("## Related"));
+    expect(related).toContain("| tabs | Tabs | ui | keyword: view switcher |");
+    expect(related).toContain("| toggle-group | Toggle Group | ui | keyword: view switcher |");
+  });
+
+  it("search_components finds pieces by keyword and by a typo", async () => {
+    expect((await call("search_components", { query: "pill" })).text).toContain("| badge | Badge | ui | keyword: pill |");
+    const toast = await call("search_components", { query: "toast" });
+    expect(ascending(order(toast.text, ["| toast | Toast | ui | exact name |", "## Related", "| sonner | Sonner | ui | keyword: toast |"]))).toBe(true);
+    expect((await call("search_components", { query: "modal" })).text).toContain("| dialog | Dialog | ui | keyword: modal |");
+    expect((await call("search_components", { query: "dailog" })).text).toMatch(/## Related\n\n\| Name[^\n]*\n[^\n]*\n\| dialog \| Dialog \| ui \| close to: dialog \|/);
+  });
+
+  it("search_components with no match says so without an error", async () => {
+    const { text, isError } = await call("search_components", { query: "zzqx" });
+    expect(isError).toBe(false);
+    expect(text).toContain('No components match "zzqx"');
+    expect(text).not.toContain("## Matches");
   });
 
   it("get_tokens lists semantic tokens with primitives, and the what-to-use sections", async () => {

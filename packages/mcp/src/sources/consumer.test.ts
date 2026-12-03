@@ -9,6 +9,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer } from "../server";
 import { createConsumerSource } from "./consumer";
+import { createRepoSource } from "./repo";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../../../..");
 const publicDir = join(root, "apps/docs/public");
@@ -157,6 +158,24 @@ describe("consumer source with the registry up", () => {
     expect(requests.filter((r) => r !== "/r/registry.json")).toEqual([]);
   });
 
+  it("search_components reads keywords from the registry items' meta and ranks exactly as repo mode does", async () => {
+    const call = await connect(registry);
+    const [c, s] = InMemoryTransport.createLinkedPair();
+    await createServer(createRepoSource({ root, cwd: project })).connect(s);
+    const repoClient = new Client({ name: "repo", version: "0.0.0" });
+    await repoClient.connect(c);
+    const repoCall = async (query: string) => ((await repoClient.callTool({ name: "search_components", arguments: { query } })).content as { text: string }[])[0].text;
+
+    const pill = await call("search_components", { query: "pill" });
+    expect(pill.isError).toBe(false);
+    expect(pill.text).toContain("| badge | Badge | ui | keyword: pill |");
+    const sw = await call("search_components", { query: "switch" });
+    expect(ascending(sw.text, ["## Matches", "| switch | Switch | ui | exact name |", "## Related", "| tabs | Tabs | ui | keyword: view switcher |"])).toBe(true);
+    for (const query of ["switch", "pill", "toast", "modal", "dailog", "menu", "zzqx"]) {
+      expect((await call("search_components", { query })).text, query).toBe(await repoCall(query));
+    }
+  });
+
   it("caches registry responses for the server's lifetime", async () => {
     const call = await connect(registry);
     await call("get_component", { name: "button" });
@@ -189,6 +208,17 @@ describe("consumer source with the registry down", () => {
 
     const missing = await call("get_component", { name: "nonesuch" });
     expect(missing.isError).toBe(true);
+  });
+
+  it("search_components falls back to names only when the registry is down, with the notice", async () => {
+    const call = await connect(registry);
+    const sw = await call("search_components", { query: "switch" });
+    expect(sw.isError).toBe(false);
+    expect(sw.text).toContain("not reachable");
+    expect(sw.text).toContain("No components match");
+    const button = await call("search_components", { query: "button" });
+    expect(button.text).toContain("| button | button | ui | exact name |");
+    expect((await call("search_components", { query: "pill" })).text).toContain('No components match "pill"');
   });
 
   it("get_tokens says where its values came from when the registry is down", async () => {

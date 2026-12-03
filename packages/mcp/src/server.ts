@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { extractSections, mergeRules } from "./merge";
+import { searchPieces, type SearchHit } from "./search";
 import type { ContentSource, PieceContent, PieceSummary, RuleLayer, TokensDoc } from "./sources/types";
 
 const TOKEN_SECTIONS = ["Sizes", "Tokens and colour", "Surfaces and shadows", "Borders", "Focus"];
@@ -123,6 +124,17 @@ function listText(pieces: PieceSummary[], notice: string | null): string {
   return [`${note}${pieces.length} components`, "", "| Name | Layer | Status | Description |", "| --- | --- | --- | --- |", ...rows].join("\n");
 }
 
+function searchText(query: string, pieces: PieceSummary[], notice: string | null): string {
+  const note = notice ? `> ${notice}\n\n` : "";
+  const { matches, related } = searchPieces(query, pieces);
+  if (matches.length + related.length === 0) return `${note}No components match "${query}". Use list_components to see every name.`;
+  const table = (heading: string, hits: SearchHit[]) =>
+    hits.length === 0
+      ? []
+      : [`## ${heading}`, ["| Name | Title | Layer | Why |", "| --- | --- | --- | --- |", ...hits.map((h) => `| ${h.name} | ${h.title} | ${h.layer} | ${h.why.replace(/\|/g, "\\|")} |`)].join("\n")];
+  return [`${note}# Search: "${query}"`, ...table("Matches", matches), ...table("Related", related)].join("\n\n");
+}
+
 export function createServer(source: ContentSource): McpServer {
   const server = new McpServer({ name: "compfolio", version: "0.0.0" });
 
@@ -137,6 +149,16 @@ export function createServer(source: ContentSource): McpServer {
     },
     async ({ layer, status }) =>
       text(listText((await source.list()).filter((p) => (!layer || p.layer === layer) && (!status || p.status === status)), (await source.notice?.()) ?? null)),
+  );
+
+  server.registerTool(
+    "search_components",
+    {
+      description:
+        "Find components by name, alternative name (keyword) or description, with small typo tolerance. Name hits come first under Matches; keyword, description and typo hits follow under Related, each with why it matched.",
+      inputSchema: { query: z.string().describe('What to look for, e.g. "switch", "pill" or "modal".') },
+    },
+    async ({ query }) => text(searchText(query, await source.list(), (await source.notice?.()) ?? null)),
   );
 
   server.registerTool(
