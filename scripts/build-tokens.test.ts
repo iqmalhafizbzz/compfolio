@@ -34,8 +34,8 @@ describe("buildSemanticCss", () => {
   });
   it("derives chart-1..5 as lightness steps of the brand with no colour literals, exposed to Tailwind", () => {
     expect(css).toContain("--chart-1: var(--primary);");
-    expect(css).toMatch(/--chart-2: oklch\(from var\(--primary\) calc\([^;]*\) c h\);/);
-    expect(css).toMatch(/--chart-5: oklch\(from var\(--primary\) calc\([^;]*\) c h\);/);
+    for (let i = 2; i <= 5; i++) expect(css).toMatch(new RegExp(`--chart-${i}: oklch\\(from var\\(--primary\\) calc\\([^;]*mod\\([^;]*\\) [^;]*h\\);`));
+    expect(css).toMatch(/@supports not \(width: mod\(1px, 1px\)\) \{[^@]*--chart-2: oklch\(from var\(--primary\) clamp\([^@]*--chart-5:/);
     for (let i = 1; i <= 5; i++) expect(css).toContain(`--color-chart-${i}: var(--chart-${i});`);
     expect(rootBlock).not.toContain("--chart");
   });

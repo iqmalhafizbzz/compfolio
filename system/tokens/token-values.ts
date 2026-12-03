@@ -6,15 +6,30 @@ export const brand = "#6B97FF"
 
 const same = (v: string): ColorPair => ({ light: v, dark: v })
 
+/** Chart series 2..5 sit between these lightnesses (readable on both page backgrounds), chroma capped so every hue stays in gamut. */
+const chartLo = 0.3
+const chartHi = 0.9
+const chartChroma = 0.1
+const chartStep = (chartHi - chartLo) / 5
+
 /**
- * A lightness step of the brand: `l + step`, folded back into [0.2, 0.95]
- * (reflected at each end, not clamped) so a very light or very dark brand still
- * gets five distinct shades. Chroma and hue stay the brand's own.
+ * Series `k` (1..4) of the chart palette: the brand's own hue, with its lightness
+ * moved k equal steps round a cycle through [lo, hi]. The brand's lightness is
+ * clamped into the cycle first, so for any brand the five series (the brand
+ * itself plus these four) are at least one step apart in lightness.
  */
-function chartShade(step: number): string {
-  const x = `l ${step < 0 ? "-" : "+"} ${Math.abs(step)}`
-  return `oklch(from var(--primary) calc(0.2 + abs(0.95 - abs(0.95 - (${x})) - 0.2)) c h)`
+function chartShade(k: number): string {
+  const l = `calc(${chartLo} + mod(clamp(${chartLo}, l, ${chartHi - 0.0001}) - ${chartLo} + ${+(k * chartStep).toFixed(4)}, ${+(chartHi - chartLo).toFixed(4)}))`
+  return `oklch(from var(--primary) ${l} min(c, ${chartChroma}) h)`
 }
+
+/** For browsers without `mod()` in calc(): fixed lightness offsets, so the series never become invalid. */
+export const chartFallback: Record<string, string> = Object.fromEntries(
+  [1, 2, 3, 4].map((k) => [
+    `chart-${k + 1}`,
+    `oklch(from var(--primary) clamp(${chartLo}, calc(l + ${+(k * 0.1).toFixed(2)}), ${chartHi}) min(c, ${chartChroma}) h)`,
+  ]),
+)
 
 const lightSurfaces = ["#fafafa", "#fcfcfc", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"]
 const darkSurfaces = ["#171717", "#1e1e1e", "#252525", "#2c2c2c", "#333333", "#3a3a3a", "#414141", "#484848"]
@@ -52,13 +67,13 @@ export const colors: Record<string, ColorPair> = {
   "sidebar-accent-foreground": same("var(--accent-foreground)"),
   "sidebar-border": same("var(--border)"),
   "sidebar-ring": same("var(--ring)"),
-  // Interim chart palette, derived from the brand; tune in Phase 4. Hue steps of 72 degrees spread five series
-  // around the wheel. They read `--primary` from `:root`, which `.light`/`.dark` islands inherit.
+  // Chart palette: five lightness shades of the brand (chart-1 is the brand itself). They read `--primary`
+  // from `:root`, which `.light`/`.dark` islands inherit.
   "chart-1": same("var(--primary)"),
-  "chart-2": same(chartShade(0.1)),
-  "chart-3": same(chartShade(-0.34)),
-  "chart-4": same(chartShade(0.2)),
-  "chart-5": same(chartShade(-0.44)),
+  "chart-2": same(chartShade(1)),
+  "chart-3": same(chartShade(2)),
+  "chart-4": same(chartShade(3)),
+  "chart-5": same(chartShade(4)),
   hover: { light: "rgb(0 0 0 / 4%)", dark: "rgb(255 255 255 / 6%)" },
   selected: { light: "rgb(0 0 0 / 7%)", dark: "rgb(255 255 255 / 10%)" },
 }

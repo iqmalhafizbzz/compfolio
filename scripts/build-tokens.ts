@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildMotionCss } from "./lib/spring-css";
 import { buildSurfacesCss } from "./lib/surfaces-css";
 import { buildTypographyCss } from "./lib/typography-css";
-import { brandColors, radius, zIndex, type ColorPair } from "../system/tokens/token-values";
+import { brandColors, chartFallback, radius, zIndex, type ColorPair } from "../system/tokens/token-values";
 
 /** Tailwind's default font stacks. */
 const FONT_SANS = 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
@@ -56,6 +56,12 @@ export function buildSemanticCss(values: TokenValues): string {
     "}",
     "",
     ...utilities.flatMap((u) => [u, ""]),
+    "@supports not (width: mod(1px, 1px)) {",
+    "  :root,\n  .light,\n  .dark {",
+    ...Object.entries(chartFallback).map(([n, v]) => `    --${n}: ${v};`),
+    "  }",
+    "}",
+    "",
   ].join("\n");
 }
 
