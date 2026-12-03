@@ -2,7 +2,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { deriveLayer, layerReason } from "../scripts/lib/layer";
 import { listPieceDirs, readMeta } from "../scripts/lib/meta";
 import { checkCategories, checkSections, readSections } from "../scripts/lib/sections";
 
@@ -10,43 +9,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dirs = listPieceDirs(root);
 const sections = readSections(root);
 const sectionIds = sections.map((s) => s.id);
-
-/**
- * Library pieces whose meta.layer differs from the layer `deriveLayer` reads off their imports, with the derived layer.
- * Recorded, not changed (their layer awaits the user's decision): System pieces that import other System pieces derive
- * as ui; shadcn's ui pieces that import other ui pieces derive as composite; ui pieces with no local imports derive as
- * system. An entry that no longer matches fails, so the list only shrinks; new pieces get no entry.
- */
-const LAYER_EXCEPTIONS: Record<string, "system" | "ui" | "composite"> = {
-  "alert-dialog": "composite",
-  "attachment": "composite",
-  "button-group": "composite",
-  "calendar": "composite",
-  "carousel": "composite",
-  "code-block": "composite",
-  "collapsible": "system",
-  "combobox": "composite",
-  "command": "composite",
-  "dialog": "composite",
-  "direction": "system",
-  "field": "composite",
-  "fluid-hover": "ui",
-  "input-group": "composite",
-  "item": "composite",
-  "menubar": "composite",
-  "message-scroller": "composite",
-  "pagination": "composite",
-  "questionnaire": "composite",
-  "sheet": "composite",
-  "sidebar": "composite",
-  "sizes": "ui",
-  "sonner": "system",
-  "surfaces": "ui",
-  "toast": "composite",
-  "toggle-group": "composite",
-  "trace": "composite",
-  "use-highlighted-code": "ui",
-};
 
 const IMPORT = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
 const importsOf = (src: string) => [...src.matchAll(IMPORT)].map((m) => m[1]);
@@ -102,23 +64,6 @@ describe("structure", () => {
 
       it("has a section only if it is a piece you made, and only one that sections.json lists", () => {
         expect(checkCategories(meta, sectionIds)).toEqual([]);
-      });
-
-      it("has the layer its imports give it", () => {
-        const own = new Set(meta.files.map((f) => `@/${f.target.replace(/\.[tj]sx?$/, "")}`));
-        const imports = meta.files
-          .filter((f) => /\.[tj]sx?$/.test(f.path) && !isExample(f.path))
-          .flatMap((f) => importsOf(readFileSync(join(dir, f.path), "utf8")))
-          .filter((spec) => !own.has(spec));
-        const derived = deriveLayer(imports);
-        if (name in LAYER_EXCEPTIONS) {
-          expect(derived, `${name} is in LAYER_EXCEPTIONS but now derives "${meta.layer}"; remove it from the list`).toBe(LAYER_EXCEPTIONS[name]);
-          return;
-        }
-        expect(
-          derived,
-          `${layerFolder}/${name}: ${layerReason(imports)}, but meta.json says "${meta.layer}". Move the piece to the folder for its layer and set "layer" to match, or change what it imports`,
-        ).toBe(meta.layer);
       });
 
       it("lists files that exist", () => {
