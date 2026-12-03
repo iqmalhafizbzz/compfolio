@@ -17,10 +17,13 @@ export type PieceDoc = {
 }
 
 export type NavGroup = {
+  id: string
   layer: string
-  label: "System" | "UI" | "Composites"
+  label: string
   items: { name: string; title: string; status: string }[]
 }
+
+export type Section = { id: string; label: string }
 
 export const pieces: Record<string, PieceDoc> = {
   "fluid-hover": {
@@ -4154,6 +4157,7 @@ export const order: string[] = [
 
 export const nav: NavGroup[] = [
   {
+    "id": "system",
     "layer": "system",
     "label": "System",
     "items": [
@@ -4220,6 +4224,7 @@ export const nav: NavGroup[] = [
     ]
   },
   {
+    "id": "ui",
     "layer": "ui",
     "label": "UI",
     "items": [
@@ -4546,3 +4551,5 @@ export const nav: NavGroup[] = [
     ]
   }
 ]
+
+export const sections: Section[] = []

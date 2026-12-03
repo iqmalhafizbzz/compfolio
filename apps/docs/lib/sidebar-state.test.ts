@@ -20,4 +20,15 @@ describe("readOpenSections", () => {
   it("ignores non-boolean values", () => {
     expect(readOpenSections('{"system":"no","ui":0}')).toEqual(ALL_OPEN);
   });
+  it("includes user sections, open unless saved as false, next to the saved fixed ones", () => {
+    expect(readOpenSections('{"system":false,"forms":false}', ["forms", "app-shell"])).toEqual({
+      ...ALL_OPEN,
+      system: false,
+      forms: false,
+      "app-shell": true,
+    });
+  });
+  it("drops saved ids that are no longer sections", () => {
+    expect(readOpenSections('{"gone":false}', ["forms"])).toEqual({ ...ALL_OPEN, forms: true });
+  });
 });

@@ -149,6 +149,25 @@ test.describe("top bar and collapsible sidebar", () => {
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
 
+  test("user sections sit after Components in file order, empty ones hidden, then Composites; their state persists", async ({ page }) => {
+    // Test-only route: made-up composites and sections, grouped by the generator's buildNav (no composite exists yet).
+    await page.goto("/sections-fixture");
+    const nav = page.locator(`[data-testid="sections-fixture"] ${sidebar}`);
+    const triggers = nav.locator("button[aria-expanded]");
+    await expect(triggers).toHaveText(["Getting started (3)", "System (1)", "Components (1)", "Forms (2)", "Composites (1)"]);
+    await expect(nav.getByText("Empty section")).toHaveCount(0);
+    const forms = triggers.filter({ hasText: "Forms" });
+    const signup = nav.locator('a[href="/c/signup-form"]');
+    await expect(nav.locator('a[href^="/c/"]')).toHaveText([/Utils/, /Button/, /Login Form/, /Signup Form/, /App Header/]);
+    await forms.click();
+    await expect(signup).toBeHidden();
+    expect(JSON.parse((await page.evaluate(() => localStorage.getItem("compfolio-sidebar"))) ?? "{}")).toMatchObject({ forms: false });
+    await page.reload();
+    await expect(forms).toHaveAttribute("aria-expanded", "false");
+    await expect(signup).toBeHidden();
+    await expect(triggers.filter({ hasText: "System" })).toHaveAttribute("aria-expanded", "true");
+  });
+
   test("at 375px the menu sheet has the same sections and search stays reachable", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/");

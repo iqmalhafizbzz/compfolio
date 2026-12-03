@@ -10,7 +10,7 @@ export default function Introduction() {
         the structure; the look comes from Compfolio&apos;s own System. Every page here is generated from the component folders.
       </p>
       {nav.map((group) => (
-        <section key={group.layer} data-layer={group.layer} className="flex flex-col gap-2">
+        <section key={group.id} data-layer={group.layer} className="flex flex-col gap-2">
           <h2 className="text-sm font-medium">
             {group.label} <span className="text-muted-foreground">({group.items.length})</span>
           </h2>

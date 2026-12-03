@@ -7,8 +7,8 @@ import { DOCS_DATA_PATH, buildDocsData, genDocsData, kebabTitle } from "./gen-do
 
 let root: string;
 
-function piece(group: string, name: string, layer: string, agents: string, examples?: string) {
-  const dir = join(root, group, name);
+function piece(group: string, name: string, layer: string, agents: string, examples?: string, categories?: string[], base = root) {
+  const dir = join(base, group, name);
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, "meta.json"),
@@ -25,6 +25,7 @@ function piece(group: string, name: string, layer: string, agents: string, examp
       figmaUrl: null,
       codeConnect: null,
       ...(name === "dropdown-menu" ? { links: { docs: "https://example.com" } } : {}),
+      ...(categories ? { categories } : {}),
     }),
   );
   writeFileSync(join(dir, "AGENTS.md"), agents);
@@ -86,6 +87,46 @@ describe("buildDocsData", () => {
     const { nav } = buildDocsData(root);
     expect(nav.map((g) => g.label)).toEqual(["System", "UI"]);
     expect(nav[1].items.map((i) => i.name)).toEqual(["badge", "dropdown-menu"]);
+  });
+});
+
+describe("user sections", () => {
+  let withSections: string;
+  beforeAll(() => {
+    withSections = mkdtempSync(join(tmpdir(), "docs-data-sections-"));
+    piece("system", "utils", "system", "# Utils\n", undefined, undefined, withSections);
+    piece("ui", "badge", "ui", "# Badge\n", undefined, undefined, withSections);
+    piece("composites", "signup-form", "composite", "# Signup\n", undefined, ["forms"], withSections);
+    piece("composites", "app-header", "composite", "# Header\n", undefined, undefined, withSections);
+    writeFileSync(
+      join(withSections, "sections.json"),
+      JSON.stringify({ sections: [{ id: "empty", label: "Empty" }, { id: "forms", label: "Forms" }] }),
+    );
+  });
+  afterAll(() => rmSync(withSections, { recursive: true, force: true }));
+
+  it("groups composites by section, between UI and the Composites fallback, and hides empty sections", () => {
+    const { nav } = buildDocsData(withSections);
+    expect(nav.map((g) => [g.id, g.label, g.items.map((i) => i.name)])).toEqual([
+      ["system", "System", ["utils"]],
+      ["ui", "UI", ["badge"]],
+      ["forms", "Forms", ["signup-form"]],
+      ["composite", "Composites", ["app-header"]],
+    ]);
+  });
+
+  it("follows the sidebar order for prev/next", () => {
+    const { order, pieces } = buildDocsData(withSections);
+    expect(order).toEqual(["utils", "badge", "signup-form", "app-header"]);
+    expect(pieces["badge"].next).toBe("signup-form");
+  });
+
+  it("carries the sections list in file order", () => {
+    expect(buildDocsData(withSections).sections).toEqual([
+      { id: "empty", label: "Empty" },
+      { id: "forms", label: "Forms" },
+    ]);
+    expect(buildDocsData(root).sections).toEqual([]);
   });
 });
 

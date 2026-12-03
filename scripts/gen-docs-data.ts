@@ -2,8 +2,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { buildNav, type NavGroup } from "../apps/docs/lib/nav-groups";
 import { extractExports } from "./lib/extract-exports";
-import { listPieceDirs, readMeta, type Meta } from "./lib/meta";
+import { listPieceDirs, readMeta } from "./lib/meta";
+import { readSections, type Section } from "./lib/sections";
 
 export const DOCS_DATA_PATH = "apps/docs/lib/generated/docs-data.ts";
 
@@ -23,19 +25,9 @@ export type PieceDoc = {
   next: string | null;
 };
 
-export type NavGroup = {
-  layer: string;
-  label: "System" | "UI" | "Composites";
-  items: { name: string; title: string; status: string }[];
-};
+export type { NavGroup };
 
-export type DocsData = { pieces: Record<string, PieceDoc>; order: string[]; nav: NavGroup[] };
-
-const LAYERS: { layer: Meta["layer"]; label: NavGroup["label"] }[] = [
-  { layer: "system", label: "System" },
-  { layer: "ui", label: "UI" },
-  { layer: "composite", label: "Composites" },
-];
+export type DocsData = { pieces: Record<string, PieceDoc>; order: string[]; nav: NavGroup[]; sections: Section[] };
 
 /** Words that are acronyms in shadcn's own component names. */
 const ACRONYMS: Record<string, string> = { otp: "OTP" };
@@ -51,8 +43,11 @@ export const kebabTitle = (name: string) =>
 const pascalTitle = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2");
 
 export function buildDocsData(root: string): DocsData {
+  const sections = readSections(root);
+  const categories = new Map<string, string[] | undefined>();
   const docs: PieceDoc[] = listPieceDirs(root).map((dir) => {
     const meta = readMeta(dir);
+    categories.set(meta.name, meta.categories);
     const agentsFile = resolve(dir, "AGENTS.md");
     const agentsMd = existsSync(agentsFile) ? readFileSync(agentsFile, "utf8") : "";
     const examplesFile = resolve(dir, `${meta.name}.examples.tsx`);
@@ -80,23 +75,23 @@ export function buildDocsData(root: string): DocsData {
     };
   });
 
-  const rank = (l: string) => LAYERS.findIndex((x) => x.layer === l);
-  docs.sort((a, b) => rank(a.layer) - rank(b.layer) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  docs.forEach((d, i) => {
-    d.prev = docs[i - 1]?.name ?? null;
-    d.next = docs[i + 1]?.name ?? null;
+  // Sidebar order: prev/next walk the pages in the order the sidebar lists them.
+  const nav = buildNav(
+    docs.map((d) => ({ name: d.name, title: d.title, status: d.status, layer: d.layer, categories: categories.get(d.name) })),
+    sections,
+  );
+  const byName = new Map(docs.map((d) => [d.name, d]));
+  const ordered = nav.flatMap((g) => g.items.map((i) => byName.get(i.name)!));
+  ordered.forEach((d, i) => {
+    d.prev = ordered[i - 1]?.name ?? null;
+    d.next = ordered[i + 1]?.name ?? null;
   });
 
-  const nav: NavGroup[] = LAYERS.map(({ layer, label }) => ({
-    layer,
-    label,
-    items: docs.filter((d) => d.layer === layer).map((d) => ({ name: d.name, title: d.title, status: d.status })),
-  })).filter((g) => g.items.length > 0);
-
   return {
-    pieces: Object.fromEntries(docs.map((d) => [d.name, d])),
-    order: docs.map((d) => d.name),
+    pieces: Object.fromEntries(ordered.map((d) => [d.name, d])),
+    order: ordered.map((d) => d.name),
     nav,
+    sections,
   };
 }
 
@@ -117,10 +112,13 @@ const TYPES = `export type PieceDoc = {
 }
 
 export type NavGroup = {
+  id: string
   layer: string
-  label: "System" | "UI" | "Composites"
+  label: string
   items: { name: string; title: string; status: string }[]
 }
+
+export type Section = { id: string; label: string }
 `;
 
 export function genDocsData(data: DocsData): string {
@@ -133,6 +131,8 @@ export function genDocsData(data: DocsData): string {
     `export const order: string[] = ${JSON.stringify(data.order, null, 2)}`,
     "",
     `export const nav: NavGroup[] = ${JSON.stringify(data.nav, null, 2)}`,
+    "",
+    `export const sections: Section[] = ${JSON.stringify(data.sections, null, 2)}`,
     "",
   ].join("\n");
 }

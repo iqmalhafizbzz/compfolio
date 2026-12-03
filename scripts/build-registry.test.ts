@@ -8,7 +8,7 @@ import stylelint from "stylelint";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
 import { createStyleMap } from "shadcn/utils";
-import { LINT_ITEM, HOOK_ALLOW_LIST, RUNTIME_VARS, REGISTRY_DIR, assertRegistryTargets, buildRegistry, hooksIn, pieceFile, registryOutputs, type RegistryItem } from "./build-registry";
+import { LINT_ITEM, HOOK_ALLOW_LIST, categoriesField, RUNTIME_VARS, REGISTRY_DIR, assertRegistryTargets, buildRegistry, hooksIn, pieceFile, registryOutputs, type RegistryItem } from "./build-registry";
 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
 const posixJoin = posix.join;
@@ -115,6 +115,15 @@ describe("buildRegistry", () => {
     expect((reg.items.get("button") as { meta?: unknown }).meta).toEqual({ layer: "ui", status: "stock" });
     expect((reg.items.get("utils") as { meta?: unknown }).meta).toEqual({ layer: "system", status: expect.any(String) });
     expect((reg.items.get("compfolio-rules") as { meta?: unknown }).meta).toBeUndefined();
+  });
+
+  it("a piece's sidebar section ships as shadcn's categories field, and only when set", () => {
+    expect(categoriesField({ categories: ["forms"] })).toEqual({ categories: ["forms"] });
+    expect(categoriesField({ categories: [] })).toEqual({});
+    expect(categoriesField({})).toEqual({});
+    const item = { ...reg.items.get("button")!, type: "registry:block", ...categoriesField({ categories: ["forms"] }) };
+    expect(registryItemSchema.parse(item).categories).toEqual(["forms"]);
+    for (const item of reg.items.values()) expect(item.categories, item.name).toBeUndefined();
   });
 
   it("tokens does not depend on itself; system items skip tokens; rules has no deps", () => {

@@ -15,6 +15,8 @@ export const MetaSchema = z.object({
   figmaUrl: z.string().nullable(),
   codeConnect: z.unknown().nullable(),
   links: z.record(z.string(), z.string()).optional(),
+  /** shadcn's registry-item field: the user section (an id in sections.json) a piece you made shows under. */
+  categories: z.array(z.string()).optional(),
 });
 
 export type Meta = z.infer<typeof MetaSchema>;

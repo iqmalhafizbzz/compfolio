@@ -10,7 +10,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SIDEBAR_KEY, readOpenSections, type SectionId } from "../lib/sidebar-state";
-import { GETTING_STARTED, SECTION_LABELS } from "../lib/nav-labels";
+import { GETTING_STARTED, groupLabel } from "../lib/nav-labels";
 import type { NavSlice } from "./nav-slice";
 
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -27,18 +27,22 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   );
 }
 
-/** Open/closed state per section. Renders all open (as the server does), then applies the saved state after hydration. */
-function useOpenSections() {
-  const [open, setOpen] = React.useState(() => readOpenSections(null));
+/**
+ * Open/closed state per section, fixed and user (`userIds`). Renders all open (as the server does), then applies the
+ * saved state after hydration.
+ */
+function useOpenSections(userIds: string[]) {
+  const key = userIds.join(" ");
+  const [open, setOpen] = React.useState(() => readOpenSections(null, userIds));
   const [ready, setReady] = React.useState(false);
   React.useEffect(() => {
     try {
-      setOpen(readOpenSections(localStorage.getItem(SIDEBAR_KEY)));
+      setOpen(readOpenSections(localStorage.getItem(SIDEBAR_KEY), key ? key.split(" ") : []));
     } catch {
       /* storage unavailable: everything stays open */
     }
     setReady(true);
-  }, []);
+  }, [key]);
   const setSection = React.useCallback(
     (id: SectionId, next: boolean) => {
       const merged = { ...open, [id]: next };
@@ -82,22 +86,23 @@ function Section({
   );
 }
 
-function SidebarNav({ groups }: { groups: NavSlice }) {
+export function SidebarNav({ groups }: { groups: NavSlice }) {
   const pathname = usePathname();
-  const [saved, toggle, ready] = useOpenSections();
+  const shown = groups.filter((group) => group.items.length > 0);
+  const [saved, toggle, ready] = useOpenSections(shown.filter((g) => g.id !== g.layer).map((g) => g.id));
   const currentPiece = pathname.startsWith("/c/") ? pathname.slice(3) : null;
-  const currentLayer = currentPiece ? groups.find((g) => g.items.some((i) => i.name === currentPiece))?.layer : undefined;
-  const currentSection: SectionId | undefined = currentLayer
-    ? (currentLayer as SectionId)
+  const currentGroup = currentPiece ? shown.find((g) => g.items.some((i) => i.name === currentPiece))?.id : undefined;
+  const currentSection: SectionId | undefined = currentGroup
+    ? currentGroup
     : GETTING_STARTED.some((l) => l.href === pathname)
       ? "getting-started"
       : undefined;
   // Navigating into a section opens it; after that the user can collapse it again until the next navigation.
   React.useEffect(() => {
-    if (ready && currentSection && !saved[currentSection]) toggle(currentSection, true);
+    if (ready && currentSection && saved[currentSection] === false) toggle(currentSection, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on navigation only, not on the saved state
   }, [pathname, currentSection, ready]);
-  const isOpen = (id: SectionId) => saved[id];
+  const isOpen = (id: SectionId) => saved[id] !== false;
   return (
     <nav aria-label="Sidebar" className="flex flex-col gap-2 p-4">
       <Section id="getting-started" label="Getting started" count={GETTING_STARTED.length} open={isOpen("getting-started")} onOpenChange={toggle}>
@@ -107,25 +112,23 @@ function SidebarNav({ groups }: { groups: NavSlice }) {
           </NavLink>
         ))}
       </Section>
-      {groups
-        .filter((group) => group.items.length > 0)
-        .map((group) => (
-          <Section
-            key={group.layer}
-            id={group.layer as SectionId}
-            label={SECTION_LABELS[group.layer] ?? group.label}
-            count={group.items.length}
-            open={isOpen(group.layer as SectionId)}
-            onOpenChange={toggle}
-          >
-            {group.items.map((item) => (
-              <NavLink key={item.name} href={`/c/${item.name}`}>
-                {item.title}
-                <Badge variant={item.status === "stock" ? "outline" : "secondary"}>{item.status}</Badge>
-              </NavLink>
-            ))}
-          </Section>
-        ))}
+      {shown.map((group) => (
+        <Section
+          key={group.id}
+          id={group.id}
+          label={groupLabel(group)}
+          count={group.items.length}
+          open={isOpen(group.id)}
+          onOpenChange={toggle}
+        >
+          {group.items.map((item) => (
+            <NavLink key={item.name} href={`/c/${item.name}`}>
+              {item.title}
+              <Badge variant={item.status === "stock" ? "outline" : "secondary"}>{item.status}</Badge>
+            </NavLink>
+          ))}
+        </Section>
+      ))}
     </nav>
   );
 }

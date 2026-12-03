@@ -25,6 +25,7 @@ const RESTORE = `try{var r=document.documentElement,s=null;try{s=JSON.parse(loca
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Server component: only the slice the client components need crosses the boundary.
   const groups = nav.map((g) => ({
+    id: g.id,
     layer: g.layer,
     label: g.label,
     items: g.items.map(({ name, title, status }) => ({ name, title, status })),

@@ -42,6 +42,17 @@ describe("readMeta", () => {
     expect(() => readMeta(dir)).toThrow(/ui[\\/]button/);
   });
 
+  it("accepts optional categories (shadcn's registry-item field)", () => {
+    const { dir } = fixture({ ...valid, layer: "composite", categories: ["forms"] }, "composites/button");
+    expect(readMeta(dir).categories).toEqual(["forms"]);
+    expect(readMeta(fixture(valid).dir).categories).toBeUndefined();
+  });
+
+  it("rejects categories that are not a list of strings", () => {
+    const { dir } = fixture({ ...valid, categories: "forms" });
+    expect(() => readMeta(dir)).toThrow(/categories/);
+  });
+
   it("rejects missing files", () => {
     const { files: _f, ...rest } = valid;
     const { dir } = fixture(rest);

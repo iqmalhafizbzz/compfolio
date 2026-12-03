@@ -366,6 +366,11 @@ function installedStyles(items: Map<string, RegistryItem>): string[] {
   return [...new Set([...items.values()].flatMap((i) => (i.files ?? []).map((f) => f.target?.match(/^styles\/([\w-]+)\.css$/)?.[1]).filter((n): n is string => !!n)))];
 }
 
+/** A piece's sidebar section as shadcn's registry-item `categories`, left out when the piece has none. */
+export function categoriesField(meta: { categories?: string[] }): { categories?: string[] } {
+  return meta.categories && meta.categories.length > 0 ? { categories: meta.categories } : {};
+}
+
 /** The path a `meta.files` entry reads, which must stay inside the piece's own folder. */
 export function pieceFile(dir: string, path: string): string {
   const abs = resolve(dir, path);
@@ -453,6 +458,7 @@ export async function buildRegistry(root: string): Promise<Built> {
       dependencies: meta.deps,
       registryDependencies: [...new Set(registryDependencies)].filter((d) => d !== ns(meta.name)),
       meta: { layer: meta.layer, status: meta.status },
+      ...categoriesField(meta),
       files,
     } as RegistryItem);
 
