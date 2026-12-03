@@ -30,5 +30,13 @@
     "docs": "https://ui.shadcn.com/docs/components/base/menubar",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/menubar-example.tsx",
     "api": "https://base-ui.com/react/components/menubar.md"
+  },
+  "meta": {
+    "keywords": [
+      "menu bar",
+      "app menu",
+      "file menu",
+      "top menu"
+    ]
   }
 }

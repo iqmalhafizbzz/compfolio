@@ -18,6 +18,14 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "command palette",
+      "command menu",
+      "search",
+      "cmd k",
+      "spotlight",
+      "launcher"
+    ],
     "layer": "ui",
     "status": "stock"
   },

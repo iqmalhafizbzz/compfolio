@@ -36,5 +36,14 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/sidebar",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/sidebar-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "side nav",
+      "side navigation",
+      "nav rail",
+      "app shell",
+      "left menu"
+    ]
   }
 }

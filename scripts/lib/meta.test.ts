@@ -53,6 +53,23 @@ describe("readMeta", () => {
     expect(() => readMeta(dir)).toThrow(/categories/);
   });
 
+  it("accepts shadcn's free-form meta with keywords, and keeps other meta fields", () => {
+    const { dir } = fixture({ ...valid, meta: { keywords: ["pill", "tag", "view switcher"], extra: 1 } });
+    expect(readMeta(dir).meta).toEqual({ keywords: ["pill", "tag", "view switcher"], extra: 1 });
+    expect(readMeta(fixture(valid).dir).meta).toBeUndefined();
+  });
+
+  it.each([
+    [["Pill"], /lowercase/],
+    [[" pill"], /trimmed/],
+    [[""], /empty/],
+    [["pill", "pill"], /more than once/],
+    ["pill", /keywords/],
+  ])("rejects bad keywords %j", (keywords, message) => {
+    const { dir } = fixture({ ...valid, meta: { keywords } });
+    expect(() => readMeta(dir)).toThrow(message);
+  });
+
   it("rejects missing files", () => {
     const { files: _f, ...rest } = valid;
     const { dir } = fixture(rest);

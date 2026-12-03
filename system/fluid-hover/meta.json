@@ -11,5 +11,13 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "highlight",
+      "hover",
+      "hover highlight",
+      "list hover"
+    ]
+  }
 }

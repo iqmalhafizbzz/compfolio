@@ -16,6 +16,12 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "dropdown",
+      "picker",
+      "select box",
+      "choose option"
+    ],
     "layer": "ui",
     "status": "stock"
   },

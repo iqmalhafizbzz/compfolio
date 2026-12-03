@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "split pane",
+      "splitter",
+      "resizable panels",
+      "panel divider"
+    ],
     "layer": "ui",
     "status": "stock"
   },

@@ -11,6 +11,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "data table",
+      "grid",
+      "rows",
+      "spreadsheet",
+      "data grid"
+    ],
     "layer": "ui",
     "status": "stock"
   },

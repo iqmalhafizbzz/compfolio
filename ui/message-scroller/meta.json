@@ -26,5 +26,13 @@
   "lintExempt": [],
   "figmaUrl": null,
   "codeConnect": null,
-  "links": {}
+  "links": {},
+  "meta": {
+    "keywords": [
+      "chat scroll",
+      "conversation view",
+      "auto scroll",
+      "scroll to bottom"
+    ]
+  }
 }

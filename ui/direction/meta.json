@@ -25,5 +25,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/direction",
     "api": "https://base-ui.com/react/utils/direction-provider.md"
+  },
+  "meta": {
+    "keywords": [
+      "rtl",
+      "ltr",
+      "right to left",
+      "text direction"
+    ]
   }
 }

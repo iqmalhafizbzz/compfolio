@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "list item",
+      "row",
+      "list row",
+      "media object"
+    ],
     "layer": "ui",
     "status": "stock"
   },

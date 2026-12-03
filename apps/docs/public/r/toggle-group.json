@@ -15,6 +15,11 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "segmented control",
+      "view switcher",
+      "toggle buttons"
+    ],
     "layer": "ui",
     "status": "stock"
   },

@@ -15,6 +15,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "survey",
+      "quiz",
+      "multi-step form",
+      "wizard",
+      "form steps"
+    ],
     "layer": "ui",
     "status": "stock"
   },

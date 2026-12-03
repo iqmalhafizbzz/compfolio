@@ -29,5 +29,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/button-group",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/button-group-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "toolbar",
+      "button bar",
+      "split button",
+      "segmented buttons"
+    ]
   }
 }

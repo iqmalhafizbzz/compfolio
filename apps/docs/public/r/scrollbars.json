@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "scrollbar",
+      "scroll fade",
+      "overflow",
+      "edge fade"
+    ],
     "layer": "system",
     "status": "personalised"
   },

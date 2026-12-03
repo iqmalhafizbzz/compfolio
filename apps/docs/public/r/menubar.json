@@ -17,6 +17,12 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "menu bar",
+      "app menu",
+      "file menu",
+      "top menu"
+    ],
     "layer": "ui",
     "status": "stock"
   },

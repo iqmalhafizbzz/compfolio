@@ -29,5 +29,12 @@
     "docs": "https://ui.shadcn.com/docs/components/base/checkbox",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/checkbox-example.tsx",
     "api": "https://base-ui.com/react/components/checkbox.md"
+  },
+  "meta": {
+    "keywords": [
+      "tick box",
+      "check box",
+      "checkmark"
+    ]
   }
 }

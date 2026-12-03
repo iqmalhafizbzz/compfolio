@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "date picker",
+      "datepicker",
+      "date",
+      "month view"
+    ],
     "layer": "ui",
     "status": "stock"
   },

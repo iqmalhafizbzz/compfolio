@@ -12,6 +12,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "rtl",
+      "ltr",
+      "right to left",
+      "text direction"
+    ],
     "layer": "ui",
     "status": "stock"
   },

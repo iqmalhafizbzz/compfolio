@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "placeholder",
+      "shimmer",
+      "loading placeholder",
+      "ghost"
+    ],
     "layer": "ui",
     "status": "stock"
   },

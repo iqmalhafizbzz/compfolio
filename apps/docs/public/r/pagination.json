@@ -14,6 +14,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "pager",
+      "page numbers",
+      "paging",
+      "next page"
+    ],
     "layer": "ui",
     "status": "stock"
   },

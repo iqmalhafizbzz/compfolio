@@ -14,6 +14,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "confirm",
+      "confirmation",
+      "modal",
+      "destructive action"
+    ],
     "layer": "ui",
     "status": "stock"
   },

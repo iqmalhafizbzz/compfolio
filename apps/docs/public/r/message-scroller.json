@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "chat scroll",
+      "conversation view",
+      "auto scroll",
+      "scroll to bottom"
+    ],
     "layer": "ui",
     "status": "stock"
   },

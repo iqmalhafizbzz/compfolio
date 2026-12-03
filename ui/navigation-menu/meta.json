@@ -30,5 +30,14 @@
     "docs": "https://ui.shadcn.com/docs/components/base/navigation-menu",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/navigation-menu-example.tsx",
     "api": "https://base-ui.com/react/components/navigation-menu.md"
+  },
+  "meta": {
+    "keywords": [
+      "nav",
+      "navbar",
+      "mega menu",
+      "site navigation",
+      "header menu"
+    ]
   }
 }

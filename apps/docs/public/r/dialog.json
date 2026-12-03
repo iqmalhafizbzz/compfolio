@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "modal",
+      "popup",
+      "overlay",
+      "lightbox"
+    ],
     "layer": "ui",
     "status": "stock"
   },

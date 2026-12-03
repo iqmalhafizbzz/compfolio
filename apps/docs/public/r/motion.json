@@ -11,6 +11,13 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "animation",
+      "spring",
+      "easing",
+      "transition",
+      "duration"
+    ],
     "layer": "system",
     "status": "personalised"
   },

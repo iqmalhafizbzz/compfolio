@@ -11,6 +11,12 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "elevation",
+      "shadow",
+      "depth",
+      "layering"
+    ],
     "layer": "system",
     "status": "personalised"
   },

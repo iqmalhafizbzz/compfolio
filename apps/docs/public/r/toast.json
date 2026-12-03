@@ -15,6 +15,11 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "notification",
+      "snackbar",
+      "flash message"
+    ],
     "layer": "ui",
     "status": "stock"
   },

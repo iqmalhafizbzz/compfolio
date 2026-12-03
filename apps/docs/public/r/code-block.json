@@ -16,6 +16,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "code snippet",
+      "syntax highlighting",
+      "pre",
+      "diff",
+      "source code"
+    ],
     "layer": "ui",
     "status": "stock"
   },

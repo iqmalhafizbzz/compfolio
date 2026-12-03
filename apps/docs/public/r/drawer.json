@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "bottom sheet",
+      "off-canvas",
+      "swipe panel",
+      "slide up panel"
+    ],
     "layer": "ui",
     "status": "stock"
   },

@@ -21,5 +21,11 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "syntax highlighting",
+      "code highlighting"
+    ]
+  }
 }

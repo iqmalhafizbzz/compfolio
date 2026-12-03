@@ -11,6 +11,11 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "form label",
+      "field label",
+      "caption"
+    ],
     "layer": "ui",
     "status": "stock"
   },

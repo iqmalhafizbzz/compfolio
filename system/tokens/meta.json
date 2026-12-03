@@ -15,5 +15,15 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "colors",
+      "colours",
+      "design tokens",
+      "theme",
+      "palette",
+      "css variables"
+    ]
+  }
 }

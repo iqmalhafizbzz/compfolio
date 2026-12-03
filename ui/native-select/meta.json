@@ -27,5 +27,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/native-select",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/native-select-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "html select",
+      "system select",
+      "select element",
+      "dropdown"
+    ]
   }
 }

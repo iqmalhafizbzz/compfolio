@@ -8,7 +8,7 @@ import stylelint from "stylelint";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { order, pieces } from "../apps/docs/lib/generated/docs-data";
 import { createStyleMap } from "shadcn/utils";
-import { LINT_ITEM, HOOK_ALLOW_LIST, categoriesField, RUNTIME_VARS, REGISTRY_DIR, assertRegistryTargets, buildRegistry, hooksIn, pieceFile, registryOutputs, type RegistryItem } from "./build-registry";
+import { LINT_ITEM, HOOK_ALLOW_LIST, categoriesField, registryMeta, RUNTIME_VARS, REGISTRY_DIR, assertRegistryTargets, buildRegistry, hooksIn, pieceFile, registryOutputs, type RegistryItem } from "./build-registry";
 
 const repo = resolve(fileURLToPath(import.meta.url), "../..");
 const posixJoin = posix.join;
@@ -112,9 +112,18 @@ describe("buildRegistry", () => {
   });
 
   it("every piece carries its layer and status in meta (the MCP consumer source lists from it)", () => {
-    expect((reg.items.get("button") as { meta?: unknown }).meta).toEqual({ layer: "ui", status: "stock" });
-    expect((reg.items.get("utils") as { meta?: unknown }).meta).toEqual({ layer: "system", status: expect.any(String) });
+    expect((reg.items.get("button") as { meta?: unknown }).meta).toMatchObject({ layer: "ui", status: "stock" });
+    expect((reg.items.get("utils") as { meta?: unknown }).meta).toMatchObject({ layer: "system", status: expect.any(String) });
     expect((reg.items.get("compfolio-rules") as { meta?: unknown }).meta).toBeUndefined();
+  });
+
+  it("a piece's search keywords ship in the same meta object, next to layer and status", () => {
+    expect(registryMeta({ layer: "ui", status: "stock", meta: { keywords: ["pill"], other: true } })).toEqual({ keywords: ["pill"], other: true, layer: "ui", status: "stock" });
+    expect(registryMeta({ layer: "ui", status: "stock", meta: { layer: "system" } })).toEqual({ layer: "ui", status: "stock" });
+    expect(registryMeta({ layer: "ui", status: "stock" })).toEqual({ layer: "ui", status: "stock" });
+    expect((reg.items.get("badge") as { meta?: { keywords?: string[] } }).meta?.keywords).toContain("pill");
+    const badge = registryItemSchema.parse(reg.items.get("badge"));
+    expect(badge.meta).toMatchObject({ layer: "ui", status: "stock", keywords: expect.arrayContaining(["pill"]) });
   });
 
   it("a piece's sidebar section ships as shadcn's categories field, and only when set", () => {

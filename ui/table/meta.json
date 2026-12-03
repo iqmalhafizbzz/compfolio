@@ -25,5 +25,14 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/table",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/table-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "data table",
+      "grid",
+      "rows",
+      "spreadsheet",
+      "data grid"
+    ]
   }
 }

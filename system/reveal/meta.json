@@ -11,5 +11,14 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "entrance",
+      "fade in",
+      "scroll animation",
+      "stagger",
+      "scroll reveal"
+    ]
+  }
 }

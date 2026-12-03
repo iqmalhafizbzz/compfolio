@@ -16,6 +16,12 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "segmented",
+      "view switcher",
+      "tab bar",
+      "tabbed panels"
+    ],
     "layer": "ui",
     "status": "stock"
   },

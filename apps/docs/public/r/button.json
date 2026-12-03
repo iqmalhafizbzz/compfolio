@@ -15,6 +15,12 @@
     "@compfolio/sizes"
   ],
   "meta": {
+    "keywords": [
+      "cta",
+      "call to action",
+      "submit",
+      "action"
+    ],
     "layer": "ui",
     "status": "stock"
   },

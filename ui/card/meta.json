@@ -25,5 +25,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/card",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/card-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "panel",
+      "tile",
+      "container",
+      "box"
+    ]
   }
 }

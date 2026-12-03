@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "hint",
+      "info tip",
+      "help text",
+      "title"
+    ],
     "layer": "ui",
     "status": "stock"
   },

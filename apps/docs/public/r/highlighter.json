@@ -11,6 +11,11 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "syntax highlighting",
+      "code highlighting",
+      "shiki"
+    ],
     "layer": "system",
     "status": "stock"
   },

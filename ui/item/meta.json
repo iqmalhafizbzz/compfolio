@@ -29,5 +29,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/item",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/item-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "list item",
+      "row",
+      "list row",
+      "media object"
+    ]
   }
 }

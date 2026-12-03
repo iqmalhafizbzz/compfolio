@@ -366,6 +366,14 @@ function installedStyles(items: Map<string, RegistryItem>): string[] {
   return [...new Set([...items.values()].flatMap((i) => (i.files ?? []).map((f) => f.target?.match(/^styles\/([\w-]+)\.css$/)?.[1]).filter((n): n is string => !!n)))];
 }
 
+/**
+ * shadcn's free-form registry-item `meta`: the piece's own `meta` (search `keywords`) with `layer` and `status`,
+ * which the MCP consumer source lists from. `layer` and `status` always come from meta.json's top level.
+ */
+export function registryMeta(meta: { layer: string; status: string; meta?: Record<string, unknown> }): Record<string, unknown> {
+  return { ...meta.meta, layer: meta.layer, status: meta.status };
+}
+
 /** A piece's sidebar section as shadcn's registry-item `categories`, left out when the piece has none. */
 export function categoriesField(meta: { categories?: string[] }): { categories?: string[] } {
   return meta.categories && meta.categories.length > 0 ? { categories: meta.categories } : {};
@@ -457,7 +465,7 @@ export async function buildRegistry(root: string): Promise<Built> {
       description: meta.description,
       dependencies: meta.deps,
       registryDependencies: [...new Set(registryDependencies)].filter((d) => d !== ns(meta.name)),
-      meta: { layer: meta.layer, status: meta.status },
+      meta: registryMeta(meta),
       ...categoriesField(meta),
       files,
     } as RegistryItem);

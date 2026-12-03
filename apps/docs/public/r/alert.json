@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "callout",
+      "banner",
+      "notice",
+      "warning"
+    ],
     "layer": "ui",
     "status": "stock"
   },

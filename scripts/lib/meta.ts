@@ -2,6 +2,18 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 
+/** One search keyword: an alternative name people search for, lowercase and trimmed. */
+const Keyword = z
+  .string()
+  .min(1, "a keyword is empty")
+  .refine((k) => k === k.trim(), "a keyword must be trimmed (no leading or trailing spaces)")
+  .refine((k) => k === k.toLowerCase(), "a keyword must be lowercase");
+
+const Keywords = z.array(Keyword).superRefine((list, ctx) => {
+  const twice = list.filter((k, i) => list.indexOf(k) !== i);
+  if (twice.length) ctx.addIssue({ code: "custom", message: `keyword listed more than once: ${[...new Set(twice)].join(", ")}` });
+});
+
 export const MetaSchema = z.object({
   name: z.string(),
   layer: z.enum(["system", "ui", "composite"]),
@@ -17,6 +29,8 @@ export const MetaSchema = z.object({
   links: z.record(z.string(), z.string()).optional(),
   /** shadcn's registry-item field: the user section (an id in sections.json) a piece you made shows under. */
   categories: z.array(z.string()).optional(),
+  /** shadcn's free-form registry-item field. Compfolio reads `keywords` (alternative names for search); other fields pass through. */
+  meta: z.looseObject({ keywords: Keywords.optional() }).optional(),
 });
 
 export type Meta = z.infer<typeof MetaSchema>;

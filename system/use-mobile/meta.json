@@ -19,5 +19,13 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "mobile",
+      "breakpoint",
+      "responsive",
+      "media query"
+    ]
+  }
 }

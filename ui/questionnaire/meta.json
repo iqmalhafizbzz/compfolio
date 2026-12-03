@@ -29,5 +29,14 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/questionnaire",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/questionnaire-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "survey",
+      "quiz",
+      "multi-step form",
+      "wizard",
+      "form steps"
+    ]
   }
 }

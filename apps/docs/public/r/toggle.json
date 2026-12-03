@@ -15,6 +15,11 @@
     "@compfolio/sizes"
   ],
   "meta": {
+    "keywords": [
+      "toggle button",
+      "pressed state",
+      "icon toggle"
+    ],
     "layer": "ui",
     "status": "stock"
   },

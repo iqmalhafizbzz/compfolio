@@ -15,6 +15,12 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "highlight",
+          "hover",
+          "hover highlight",
+          "list hover"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -43,6 +49,11 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "syntax highlighting",
+          "code highlighting",
+          "shiki"
+        ],
         "layer": "system",
         "status": "stock"
       },
@@ -71,6 +82,13 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "animation",
+          "spring",
+          "easing",
+          "transition",
+          "duration"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -103,6 +121,13 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "entrance",
+          "fade in",
+          "scroll animation",
+          "stagger",
+          "scroll reveal"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -131,6 +156,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "scrollbar",
+          "scroll fade",
+          "overflow",
+          "edge fade"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -158,6 +189,11 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "density",
+          "compact",
+          "size"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -191,6 +227,12 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "elevation",
+          "shadow",
+          "depth",
+          "layering"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -243,6 +285,14 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "colors",
+          "colours",
+          "design tokens",
+          "theme",
+          "palette",
+          "css variables"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -289,6 +339,13 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "type scale",
+          "font",
+          "font size",
+          "text",
+          "headings"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -321,6 +378,10 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "syntax highlighting",
+          "code highlighting"
+        ],
         "layer": "system",
         "status": "stock"
       },
@@ -347,6 +408,12 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "mobile",
+          "breakpoint",
+          "responsive",
+          "media query"
+        ],
         "layer": "system",
         "status": "stock"
       },
@@ -376,6 +443,12 @@
         "@compfolio/compfolio-rules"
       ],
       "meta": {
+        "keywords": [
+          "cn",
+          "class names",
+          "clsx",
+          "tailwind merge"
+        ],
         "layer": "system",
         "status": "personalised"
       },
@@ -407,6 +480,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "expandable",
+          "collapse",
+          "faq",
+          "disclosure"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -437,6 +516,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "callout",
+          "banner",
+          "notice",
+          "warning"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -468,6 +553,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "confirm",
+          "confirmation",
+          "modal",
+          "destructive action"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -496,6 +587,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "ratio",
+          "16:9",
+          "responsive embed",
+          "image frame"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -528,6 +625,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "file",
+          "upload",
+          "file preview",
+          "image attachment"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -558,6 +661,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "profile picture",
+          "user image",
+          "initials",
+          "photo"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -589,6 +698,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "pill",
+          "tag",
+          "chip",
+          "label"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -620,6 +735,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "breadcrumbs",
+          "path",
+          "trail",
+          "location"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -651,6 +772,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "chat bubble",
+          "speech bubble",
+          "chat message",
+          "reactions"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -683,6 +810,12 @@
         "@compfolio/sizes"
       ],
       "meta": {
+        "keywords": [
+          "cta",
+          "call to action",
+          "submit",
+          "action"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -715,6 +848,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "toolbar",
+          "button bar",
+          "split button",
+          "segmented buttons"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -747,6 +886,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "date picker",
+          "datepicker",
+          "date",
+          "month view"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -775,6 +920,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "panel",
+          "tile",
+          "container",
+          "box"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -807,6 +958,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "slideshow",
+          "gallery",
+          "image slider",
+          "swipe"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -838,6 +995,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "graph",
+          "plot",
+          "bar chart",
+          "line chart",
+          "data visualization"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -869,6 +1033,11 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "tick box",
+          "check box",
+          "checkmark"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -902,6 +1071,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "code snippet",
+          "syntax highlighting",
+          "pre",
+          "diff",
+          "source code"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -931,6 +1107,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "expand",
+          "collapse",
+          "show more",
+          "disclosure"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -966,6 +1148,12 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "autocomplete",
+          "typeahead",
+          "searchable select",
+          "autosuggest"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1001,6 +1189,14 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "command palette",
+          "command menu",
+          "search",
+          "cmd k",
+          "spotlight",
+          "launcher"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1034,6 +1230,11 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "right click menu",
+          "right-click",
+          "secondary menu"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1066,6 +1267,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "modal",
+          "popup",
+          "overlay",
+          "lightbox"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1095,6 +1302,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "rtl",
+          "ltr",
+          "right to left",
+          "text direction"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1125,6 +1338,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "bottom sheet",
+          "off-canvas",
+          "swipe panel",
+          "slide up panel"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1158,6 +1377,12 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "dropdown",
+          "actions menu",
+          "overflow menu",
+          "kebab menu"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1188,6 +1413,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "empty state",
+          "no results",
+          "zero state",
+          "blank slate"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1220,6 +1451,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "form field",
+          "form row",
+          "fieldset",
+          "validation message"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1250,6 +1487,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "preview card",
+          "profile preview",
+          "link preview",
+          "hover popup"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1282,6 +1525,12 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "text field",
+          "text input",
+          "textbox",
+          "form input"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1315,6 +1564,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "input addon",
+          "prefix",
+          "suffix",
+          "input with icon",
+          "adornment"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1346,6 +1602,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "one-time code",
+          "otp",
+          "pin",
+          "verification code",
+          "2fa"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1378,6 +1641,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "list item",
+          "row",
+          "list row",
+          "media object"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1406,6 +1675,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "keyboard key",
+          "shortcut",
+          "hotkey",
+          "keycap"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1434,6 +1709,11 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "form label",
+          "field label",
+          "caption"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1465,6 +1745,11 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "status line",
+          "inline status",
+          "activity"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1499,6 +1784,12 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "menu bar",
+          "app menu",
+          "file menu",
+          "top menu"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1527,6 +1818,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "chat message",
+          "conversation",
+          "chat",
+          "reply"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1559,6 +1856,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "chat scroll",
+          "conversation view",
+          "auto scroll",
+          "scroll to bottom"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1589,6 +1892,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "html select",
+          "system select",
+          "select element",
+          "dropdown"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1621,6 +1930,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "nav",
+          "navbar",
+          "mega menu",
+          "site navigation",
+          "header menu"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1652,6 +1968,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "pager",
+          "page numbers",
+          "paging",
+          "next page"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1682,6 +2004,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "popup",
+          "floating panel",
+          "flyout",
+          "popper"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1712,6 +2040,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "progress bar",
+          "loading bar",
+          "percentage",
+          "meter"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1744,6 +2078,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "survey",
+          "quiz",
+          "multi-step form",
+          "wizard",
+          "form steps"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1774,6 +2115,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "radio buttons",
+          "radio",
+          "option group",
+          "single choice"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1804,6 +2151,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "split pane",
+          "splitter",
+          "resizable panels",
+          "panel divider"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1835,6 +2188,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "scrollbar",
+          "scroll container",
+          "scrollable",
+          "overflow"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1868,6 +2227,12 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "dropdown",
+          "picker",
+          "select box",
+          "choose option"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1898,6 +2263,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "divider",
+          "rule",
+          "horizontal rule",
+          "hr",
+          "line"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1930,6 +2302,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "drawer",
+          "side panel",
+          "slide out",
+          "off-canvas"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1971,6 +2349,13 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "side nav",
+          "side navigation",
+          "nav rail",
+          "app shell",
+          "left menu"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -1999,6 +2384,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "placeholder",
+          "shimmer",
+          "loading placeholder",
+          "ghost"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2029,6 +2420,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "range",
+          "range slider",
+          "volume control",
+          "track"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2060,6 +2457,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "toast",
+          "notification",
+          "snackbar",
+          "flash message"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2090,6 +2493,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "loader",
+          "loading",
+          "activity indicator",
+          "throbber"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2120,6 +2529,11 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "toggle",
+          "on/off",
+          "toggle switch"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2148,6 +2562,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "data table",
+          "grid",
+          "rows",
+          "spreadsheet",
+          "data grid"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2181,6 +2602,12 @@
         "@compfolio/typography"
       ],
       "meta": {
+        "keywords": [
+          "segmented",
+          "view switcher",
+          "tab bar",
+          "tabbed panels"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2209,6 +2636,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "multiline",
+          "text area",
+          "comment box",
+          "long text"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2241,6 +2674,11 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "notification",
+          "snackbar",
+          "flash message"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2273,6 +2711,11 @@
         "@compfolio/sizes"
       ],
       "meta": {
+        "keywords": [
+          "toggle button",
+          "pressed state",
+          "icon toggle"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2305,6 +2748,11 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "segmented control",
+          "view switcher",
+          "toggle buttons"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2335,6 +2783,12 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "hint",
+          "info tip",
+          "help text",
+          "title"
+        ],
         "layer": "ui",
         "status": "stock"
       },
@@ -2366,6 +2820,13 @@
         "@compfolio/tokens"
       ],
       "meta": {
+        "keywords": [
+          "chain of thought",
+          "reasoning",
+          "tool calls",
+          "activity log",
+          "steps"
+        ],
         "layer": "ui",
         "status": "stock"
       },

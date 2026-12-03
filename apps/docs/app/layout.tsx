@@ -9,7 +9,7 @@ import { ThemeToggle } from "../components/theme-toggle";
 import type { NavSlice } from "../components/nav-slice";
 import { ACCEPTED_VERSIONS, KNOWN_VARS } from "../lib/make-it-yours";
 import { NON_DEFAULT_TABS, PIECE_PATH_PREFIX } from "../lib/piece-tab";
-import { nav } from "../lib/generated/docs-data";
+import { nav, order, pieces } from "../lib/generated/docs-data";
 import "./globals.css";
 
 export const metadata: Metadata = { title: { default: "Compfolio", template: "%s · Compfolio" } };
@@ -30,6 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     label: g.label,
     items: g.items.map(({ name, title, status }) => ({ name, title, status })),
   })) satisfies NavSlice;
+  // What ⌘K ranks over: names, titles, keywords and descriptions, in sidebar order.
+  const searchEntries = order.map((name) => {
+    const { title, layer, description, keywords } = pieces[name];
+    return { name, title, layer, description, keywords };
+  });
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -47,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="flex items-center gap-2 sm:gap-4">
                 <ThemeToggle />
-                <SiteSearch groups={groups} />
+                <SiteSearch groups={groups} entries={searchEntries} />
               </div>
             </header>
             <div className="flex">

@@ -28,5 +28,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/button",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/button-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "cta",
+      "call to action",
+      "submit",
+      "action"
+    ]
   }
 }

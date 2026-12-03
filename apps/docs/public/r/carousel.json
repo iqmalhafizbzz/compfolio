@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "slideshow",
+      "gallery",
+      "image slider",
+      "swipe"
+    ],
     "layer": "ui",
     "status": "stock"
   },

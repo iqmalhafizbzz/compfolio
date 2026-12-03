@@ -26,5 +26,13 @@
   "lintExempt": [],
   "figmaUrl": null,
   "codeConnect": null,
-  "links": {}
+  "links": {},
+  "meta": {
+    "keywords": [
+      "file",
+      "upload",
+      "file preview",
+      "image attachment"
+    ]
+  }
 }

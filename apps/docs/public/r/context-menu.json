@@ -16,6 +16,11 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "right click menu",
+      "right-click",
+      "secondary menu"
+    ],
     "layer": "ui",
     "status": "stock"
   },

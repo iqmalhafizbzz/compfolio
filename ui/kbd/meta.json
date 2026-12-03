@@ -25,5 +25,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/kbd",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/kbd-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "keyboard key",
+      "shortcut",
+      "hotkey",
+      "keycap"
+    ]
   }
 }

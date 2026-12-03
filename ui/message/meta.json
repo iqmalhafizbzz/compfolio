@@ -22,5 +22,13 @@
   "lintExempt": [],
   "figmaUrl": null,
   "codeConnect": null,
-  "links": {}
+  "links": {},
+  "meta": {
+    "keywords": [
+      "chat message",
+      "conversation",
+      "chat",
+      "reply"
+    ]
+  }
 }

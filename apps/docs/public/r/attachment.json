@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "file",
+      "upload",
+      "file preview",
+      "image attachment"
+    ],
     "layer": "ui",
     "status": "stock"
   },

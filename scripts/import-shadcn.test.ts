@@ -124,6 +124,15 @@ describe("importShadcn", () => {
     expect(read("ui/direction/direction.examples.tsx")).toBe(handWritten);
   });
 
+  it("keeps a piece's search keywords (meta.json's shadcn meta field) on re-import", async () => {
+    await importShadcn({ root });
+    const file = join(root, "ui/card/meta.json");
+    writeFileSync(file, JSON.stringify({ ...JSON.parse(read("ui/card/meta.json")), meta: { keywords: ["panel", "tile"] } }, null, 2) + "\n");
+    await importShadcn({ root });
+    expect(JSON.parse(read("ui/card/meta.json")).meta).toEqual({ keywords: ["panel", "tile"] });
+    expect(JSON.parse(read("ui/button/meta.json")).meta).toBeUndefined();
+  });
+
   it("keeps a hand-written AGENTS.md on re-import but replaces the generated stub", async () => {
     await importShadcn({ root });
     expect(read("ui/card/AGENTS.md")).toContain("Imported from shadcn/ui");

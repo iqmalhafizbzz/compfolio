@@ -28,5 +28,14 @@
     "docs": "https://ui.shadcn.com/docs/components/base/separator",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/separator-example.tsx",
     "api": "https://base-ui.com/react/components/separator.md"
+  },
+  "meta": {
+    "keywords": [
+      "divider",
+      "rule",
+      "horizontal rule",
+      "hr",
+      "line"
+    ]
   }
 }

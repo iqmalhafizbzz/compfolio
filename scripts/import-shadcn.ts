@@ -100,6 +100,14 @@ function isStockOrNew(root: string, group: "ui" | "system", name: string): boole
   return !existsSync(join(dir, "meta.json")) || readMeta(dir).status === "stock";
 }
 
+/** Fields of an existing meta.json that are Compfolio's own and survive re-import: shadcn's free-form `meta` (search keywords). */
+function keptFields(root: string, group: "ui" | "system", name: string): Pick<Meta, "meta"> {
+  const dir = join(root, group, name);
+  if (!existsSync(join(dir, "meta.json"))) return {};
+  const { meta } = readMeta(dir);
+  return meta ? { meta } : {};
+}
+
 function agentsStub(name: string, links: Record<string, string>): string {
   const lines = [
     `# ${titleCase(name)}`,
@@ -216,6 +224,7 @@ function supportFolder(s: Support, root: string): Files {
       deps: collectDeps(source),
       registryDeps: deriveRegistryDeps(source, []),
       files: [{ path: file, type: s.kind === "hooks" ? "registry:hook" : "registry:lib", target: `${s.kind}/${file}` }],
+      ...keptFields(root, "system", s.name),
     },
     s.raw,
   );
@@ -271,6 +280,7 @@ export async function importShadcn(opts: {
                 registryDeps: deriveRegistryDeps(source, item.registryDependencies ?? []),
                 links,
                 files: [{ path: `${name}.tsx`, type: "registry:ui", target: `components/ui/${name}.tsx` }],
+                ...keptFields(root, "ui", name),
               },
               raw,
             ),

@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "ratio",
+      "16:9",
+      "responsive embed",
+      "image frame"
+    ],
     "layer": "ui",
     "status": "stock"
   },

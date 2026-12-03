@@ -15,5 +15,13 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "elevation",
+      "shadow",
+      "depth",
+      "layering"
+    ]
+  }
 }

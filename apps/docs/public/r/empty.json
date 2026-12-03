@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "empty state",
+      "no results",
+      "zero state",
+      "blank slate"
+    ],
     "layer": "ui",
     "status": "stock"
   },

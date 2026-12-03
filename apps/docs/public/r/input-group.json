@@ -16,6 +16,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "input addon",
+      "prefix",
+      "suffix",
+      "input with icon",
+      "adornment"
+    ],
     "layer": "ui",
     "status": "stock"
   },

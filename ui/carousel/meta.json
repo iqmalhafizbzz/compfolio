@@ -30,5 +30,13 @@
     "docs": "https://ui.shadcn.com/docs/components/base/carousel",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/carousel-example.tsx",
     "api": "https://www.embla-carousel.com/get-started/react"
+  },
+  "meta": {
+    "keywords": [
+      "slideshow",
+      "gallery",
+      "image slider",
+      "swipe"
+    ]
   }
 }

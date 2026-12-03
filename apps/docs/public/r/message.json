@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "chat message",
+      "conversation",
+      "chat",
+      "reply"
+    ],
     "layer": "ui",
     "status": "stock"
   },

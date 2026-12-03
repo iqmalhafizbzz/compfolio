@@ -11,6 +11,12 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "highlight",
+      "hover",
+      "hover highlight",
+      "list hover"
+    ],
     "layer": "system",
     "status": "personalised"
   },

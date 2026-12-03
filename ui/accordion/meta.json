@@ -29,5 +29,13 @@
     "docs": "https://ui.shadcn.com/docs/components/base/accordion",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/accordion-example.tsx",
     "api": "https://base-ui.com/react/components/accordion.md"
+  },
+  "meta": {
+    "keywords": [
+      "expandable",
+      "collapse",
+      "faq",
+      "disclosure"
+    ]
   }
 }

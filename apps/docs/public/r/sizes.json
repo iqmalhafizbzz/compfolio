@@ -10,6 +10,11 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "density",
+      "compact",
+      "size"
+    ],
     "layer": "system",
     "status": "personalised"
   },

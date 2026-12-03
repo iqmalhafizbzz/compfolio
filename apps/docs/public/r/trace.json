@@ -14,6 +14,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "chain of thought",
+      "reasoning",
+      "tool calls",
+      "activity log",
+      "steps"
+    ],
     "layer": "ui",
     "status": "stock"
   },

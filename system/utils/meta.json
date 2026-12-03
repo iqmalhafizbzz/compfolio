@@ -9,5 +9,13 @@
   "files": [{ "path": "utils.ts", "type": "registry:lib", "target": "lib/utils.ts" }],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "cn",
+      "class names",
+      "clsx",
+      "tailwind merge"
+    ]
+  }
 }

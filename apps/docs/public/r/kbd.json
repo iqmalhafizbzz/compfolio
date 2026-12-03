@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "keyboard key",
+      "shortcut",
+      "hotkey",
+      "keycap"
+    ],
     "layer": "ui",
     "status": "stock"
   },

@@ -15,6 +15,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "toolbar",
+      "button bar",
+      "split button",
+      "segmented buttons"
+    ],
     "layer": "ui",
     "status": "stock"
   },

@@ -15,6 +15,8 @@ export type PieceDoc = {
   layer: "system" | "ui" | "composite";
   status: string;
   description: string;
+  /** Alternative names for search, from meta.json's shadcn `meta.keywords`. */
+  keywords: string[];
   links: Record<string, string>;
   figmaUrl: string | null;
   registryDeps: string[];
@@ -64,6 +66,7 @@ export function buildDocsData(root: string): DocsData {
       layer: meta.layer,
       status: meta.status,
       description: meta.description,
+      keywords: meta.meta?.keywords ?? [],
       links: meta.links ?? {},
       figmaUrl: meta.figmaUrl,
       registryDeps: meta.registryDeps,
@@ -101,6 +104,7 @@ const TYPES = `export type PieceDoc = {
   layer: "system" | "ui" | "composite"
   status: string
   description: string
+  keywords: string[]
   links: Record<string, string>
   figmaUrl: string | null
   registryDeps: string[]

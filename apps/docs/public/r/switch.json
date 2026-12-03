@@ -13,6 +13,11 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "toggle",
+      "on/off",
+      "toggle switch"
+    ],
     "layer": "ui",
     "status": "stock"
   },

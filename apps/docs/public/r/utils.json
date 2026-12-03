@@ -12,6 +12,12 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "cn",
+      "class names",
+      "clsx",
+      "tailwind merge"
+    ],
     "layer": "system",
     "status": "personalised"
   },

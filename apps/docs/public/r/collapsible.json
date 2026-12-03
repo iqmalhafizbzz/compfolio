@@ -12,6 +12,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "expand",
+      "collapse",
+      "show more",
+      "disclosure"
+    ],
     "layer": "ui",
     "status": "stock"
   },

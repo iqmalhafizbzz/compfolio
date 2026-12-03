@@ -12,5 +12,14 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "animation",
+      "spring",
+      "easing",
+      "transition",
+      "duration"
+    ]
+  }
 }

@@ -11,5 +11,13 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "scrollbar",
+      "scroll fade",
+      "overflow",
+      "edge fade"
+    ]
+  }
 }

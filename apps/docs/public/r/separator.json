@@ -13,6 +13,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "divider",
+      "rule",
+      "horizontal rule",
+      "hr",
+      "line"
+    ],
     "layer": "ui",
     "status": "stock"
   },

@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "panel",
+      "tile",
+      "container",
+      "box"
+    ],
     "layer": "ui",
     "status": "stock"
   },

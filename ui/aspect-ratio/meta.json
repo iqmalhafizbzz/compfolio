@@ -25,5 +25,13 @@
   "links": {
     "docs": "https://ui.shadcn.com/docs/components/base/aspect-ratio",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/aspect-ratio-example.tsx"
+  },
+  "meta": {
+    "keywords": [
+      "ratio",
+      "16:9",
+      "responsive embed",
+      "image frame"
+    ]
   }
 }

@@ -10,6 +10,13 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "entrance",
+      "fade in",
+      "scroll animation",
+      "stagger",
+      "scroll reveal"
+    ],
     "layer": "system",
     "status": "personalised"
   },

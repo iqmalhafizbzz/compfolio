@@ -12,5 +12,12 @@
   ],
   "lintExempt": [],
   "figmaUrl": null,
-  "codeConnect": null
+  "codeConnect": null,
+  "meta": {
+    "keywords": [
+      "density",
+      "compact",
+      "size"
+    ]
+  }
 }

@@ -18,6 +18,12 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "autocomplete",
+      "typeahead",
+      "searchable select",
+      "autosuggest"
+    ],
     "layer": "ui",
     "status": "stock"
   },

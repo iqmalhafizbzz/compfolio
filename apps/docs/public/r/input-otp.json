@@ -14,6 +14,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "one-time code",
+      "otp",
+      "pin",
+      "verification code",
+      "2fa"
+    ],
     "layer": "ui",
     "status": "stock"
   },

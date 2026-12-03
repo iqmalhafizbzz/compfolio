@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "radio buttons",
+      "radio",
+      "option group",
+      "single choice"
+    ],
     "layer": "ui",
     "status": "stock"
   },

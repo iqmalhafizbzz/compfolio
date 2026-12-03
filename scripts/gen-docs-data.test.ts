@@ -26,6 +26,7 @@ function piece(group: string, name: string, layer: string, agents: string, examp
       codeConnect: null,
       ...(name === "dropdown-menu" ? { links: { docs: "https://example.com" } } : {}),
       ...(categories ? { categories } : {}),
+      ...(name === "badge" ? { meta: { keywords: ["pill", "tag"] } } : {}),
     }),
   );
   writeFileSync(join(dir, "AGENTS.md"), agents);
@@ -81,6 +82,12 @@ describe("buildDocsData", () => {
     expect(pieces["badge"].links).toEqual({});
     expect(pieces["badge"].examples).toEqual([]);
     expect(pieces["dropdown-menu"].links).toEqual({ docs: "https://example.com" });
+  });
+
+  it("carries search keywords from meta.json's meta field, empty when a piece has none", () => {
+    const { pieces } = buildDocsData(root);
+    expect(pieces["badge"].keywords).toEqual(["pill", "tag"]);
+    expect(pieces["utils"].keywords).toEqual([]);
   });
 
   it("groups nav by layer", () => {

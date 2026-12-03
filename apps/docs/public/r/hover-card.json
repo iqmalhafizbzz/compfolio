@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "preview card",
+      "profile preview",
+      "link preview",
+      "hover popup"
+    ],
     "layer": "ui",
     "status": "stock"
   },

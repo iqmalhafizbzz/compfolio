@@ -26,5 +26,12 @@
     "docs": "https://ui.shadcn.com/docs/components/base/label",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/label-example.tsx",
     "api": "https://base-ui.com/react/components/label.md"
+  },
+  "meta": {
+    "keywords": [
+      "form label",
+      "field label",
+      "caption"
+    ]
   }
 }

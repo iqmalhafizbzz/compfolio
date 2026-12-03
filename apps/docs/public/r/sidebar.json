@@ -24,6 +24,13 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "side nav",
+      "side navigation",
+      "nav rail",
+      "app shell",
+      "left menu"
+    ],
     "layer": "ui",
     "status": "stock"
   },

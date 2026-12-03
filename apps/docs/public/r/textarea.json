@@ -11,6 +11,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "multiline",
+      "text area",
+      "comment box",
+      "long text"
+    ],
     "layer": "ui",
     "status": "stock"
   },

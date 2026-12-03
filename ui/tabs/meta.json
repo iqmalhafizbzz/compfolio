@@ -29,5 +29,13 @@
     "docs": "https://ui.shadcn.com/docs/components/base/tabs",
     "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/tabs-example.tsx",
     "api": "https://base-ui.com/react/components/tabs.md"
+  },
+  "meta": {
+    "keywords": [
+      "segmented",
+      "view switcher",
+      "tab bar",
+      "tabbed panels"
+    ]
   }
 }

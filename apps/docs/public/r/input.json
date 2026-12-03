@@ -15,6 +15,12 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "text field",
+      "text input",
+      "textbox",
+      "form input"
+    ],
     "layer": "ui",
     "status": "stock"
   },

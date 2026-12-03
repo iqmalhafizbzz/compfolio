@@ -9,6 +9,12 @@
     "@compfolio/compfolio-rules"
   ],
   "meta": {
+    "keywords": [
+      "mobile",
+      "breakpoint",
+      "responsive",
+      "media query"
+    ],
     "layer": "system",
     "status": "stock"
   },

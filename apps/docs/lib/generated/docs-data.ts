@@ -6,6 +6,7 @@ export type PieceDoc = {
   layer: "system" | "ui" | "composite"
   status: string
   description: string
+  keywords: string[]
   links: Record<string, string>
   figmaUrl: string | null
   registryDeps: string[]
@@ -32,6 +33,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "One highlight that follows the mouse across a list's items on the fast spring, snaps for keyboard focus, and leaves touch and pen alone.",
+    "keywords": [
+      "highlight",
+      "hover",
+      "hover highlight",
+      "list hover"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -71,6 +78,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "stock",
     "description": "shadcn helper highlighter.",
+    "keywords": [
+      "syntax highlighting",
+      "code highlighting",
+      "shiki"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [],
@@ -92,6 +104,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "Three spring tiers (fast, moderate, slow) for motion, with generated CSS duration and linear() easing variables.",
+    "keywords": [
+      "animation",
+      "spring",
+      "easing",
+      "transition",
+      "duration"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [],
@@ -113,6 +132,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "CSS-only entrance motion: scroll-driven reveal for landing pages and the app, a staggered list entrance, and a skeleton-to-content swap with a grace period.",
+    "keywords": [
+      "entrance",
+      "fade in",
+      "scroll animation",
+      "stagger",
+      "scroll reveal"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -151,6 +177,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "Thin custom scrollbars that show on hover or scroll and give way to native scrolling on touch, plus a scroll-fade utility for edge masks.",
+    "keywords": [
+      "scrollbar",
+      "scroll fade",
+      "overflow",
+      "edge fade"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -189,6 +221,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "Two sizes, default and compact, as CSS variables switched by data-size, plus a React provider and hooks.",
+    "keywords": [
+      "density",
+      "compact",
+      "size"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -212,6 +249,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "Relative surface ladder: Elevated lifts a panel above whatever it sits on, with layered light and dark shadows.",
+    "keywords": [
+      "elevation",
+      "shadow",
+      "depth",
+      "layering"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -241,6 +284,14 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "Tailwind primitives plus shadcn-named semantic colour, radius and z-index tokens, with brand on primary and ring.",
+    "keywords": [
+      "colors",
+      "colours",
+      "design tokens",
+      "theme",
+      "palette",
+      "css variables"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [],
@@ -267,6 +318,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "Six-role type scale with a compact step, exposed as --fs-* and --lh-* variables, plus font weights.",
+    "keywords": [
+      "type scale",
+      "font",
+      "font size",
+      "text",
+      "headings"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [],
@@ -288,6 +346,10 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "stock",
     "description": "shadcn hook use-highlighted-code.",
+    "keywords": [
+      "syntax highlighting",
+      "code highlighting"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -311,6 +373,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "stock",
     "description": "shadcn hook use-mobile.",
+    "keywords": [
+      "mobile",
+      "breakpoint",
+      "responsive",
+      "media query"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [],
@@ -332,6 +400,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "system",
     "status": "personalised",
     "description": "cn(): merge class names with clsx and tailwind-merge.",
+    "keywords": [
+      "cn",
+      "class names",
+      "clsx",
+      "tailwind merge"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [],
@@ -353,6 +427,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Accordion from shadcn/ui (Base UI).",
+    "keywords": [
+      "expandable",
+      "collapse",
+      "faq",
+      "disclosure"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/accordion",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/accordion-example.tsx",
@@ -400,6 +480,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Alert from shadcn/ui (Base UI).",
+    "keywords": [
+      "callout",
+      "banner",
+      "notice",
+      "warning"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/alert",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/alert-example.tsx"
@@ -441,6 +527,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Alert Dialog from shadcn/ui (Base UI).",
+    "keywords": [
+      "confirm",
+      "confirmation",
+      "modal",
+      "destructive action"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/alert-dialog",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/alert-dialog-example.tsx",
@@ -494,6 +586,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Aspect Ratio from shadcn/ui (Base UI).",
+    "keywords": [
+      "ratio",
+      "16:9",
+      "responsive embed",
+      "image frame"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/aspect-ratio",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/aspect-ratio-example.tsx"
@@ -535,6 +633,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Attachment from shadcn/ui (Base UI).",
+    "keywords": [
+      "file",
+      "upload",
+      "file preview",
+      "image attachment"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -594,6 +698,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Avatar from shadcn/ui (Base UI).",
+    "keywords": [
+      "profile picture",
+      "user image",
+      "initials",
+      "photo"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/avatar",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/avatar-example.tsx",
@@ -651,6 +761,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Badge from shadcn/ui (Base UI).",
+    "keywords": [
+      "pill",
+      "tag",
+      "chip",
+      "label"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/badge",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/badge-example.tsx"
@@ -707,6 +823,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Breadcrumb from shadcn/ui (Base UI).",
+    "keywords": [
+      "breadcrumbs",
+      "path",
+      "trail",
+      "location"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/breadcrumb",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/breadcrumb-example.tsx"
@@ -743,6 +865,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Bubble from shadcn/ui (Base UI).",
+    "keywords": [
+      "chat bubble",
+      "speech bubble",
+      "chat message",
+      "reactions"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -801,6 +929,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Button from shadcn/ui (Base UI).",
+    "keywords": [
+      "cta",
+      "call to action",
+      "submit",
+      "action"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/button",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/button-example.tsx"
@@ -852,6 +986,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Button Group from shadcn/ui (Base UI).",
+    "keywords": [
+      "toolbar",
+      "button bar",
+      "split button",
+      "segmented buttons"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/button-group",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/button-group-example.tsx"
@@ -959,6 +1099,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Calendar from shadcn/ui (Base UI).",
+    "keywords": [
+      "date picker",
+      "datepicker",
+      "date",
+      "month view"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/calendar",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/calendar-example.tsx",
@@ -1052,6 +1198,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Card from shadcn/ui (Base UI).",
+    "keywords": [
+      "panel",
+      "tile",
+      "container",
+      "box"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/card",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/card-example.tsx"
@@ -1133,6 +1285,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Carousel from shadcn/ui (Base UI).",
+    "keywords": [
+      "slideshow",
+      "gallery",
+      "image slider",
+      "swipe"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/carousel",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/carousel-example.tsx",
@@ -1171,6 +1329,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Chart from shadcn/ui (Base UI).",
+    "keywords": [
+      "graph",
+      "plot",
+      "bar chart",
+      "line chart",
+      "data visualization"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/chart",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/chart-example.tsx"
@@ -1223,6 +1388,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Checkbox from shadcn/ui (Base UI).",
+    "keywords": [
+      "tick box",
+      "check box",
+      "checkmark"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/checkbox",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/checkbox-example.tsx",
@@ -1280,6 +1450,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Code Block from shadcn/ui (Base UI).",
+    "keywords": [
+      "code snippet",
+      "syntax highlighting",
+      "pre",
+      "diff",
+      "source code"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/code-block",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/code-block-example.tsx"
@@ -1453,6 +1630,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Collapsible from shadcn/ui (Base UI).",
+    "keywords": [
+      "expand",
+      "collapse",
+      "show more",
+      "disclosure"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/collapsible",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/collapsible-example.tsx",
@@ -1483,6 +1666,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Combobox from shadcn/ui (Base UI).",
+    "keywords": [
+      "autocomplete",
+      "typeahead",
+      "searchable select",
+      "autosuggest"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/combobox",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/combobox-example.tsx",
@@ -1607,6 +1796,14 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Command from shadcn/ui (Base UI).",
+    "keywords": [
+      "command palette",
+      "command menu",
+      "search",
+      "cmd k",
+      "spotlight",
+      "launcher"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/command",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/command-example.tsx",
@@ -1656,6 +1853,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Context Menu from shadcn/ui (Base UI).",
+    "keywords": [
+      "right click menu",
+      "right-click",
+      "secondary menu"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/context-menu",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/context-menu-example.tsx",
@@ -1733,6 +1935,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Dialog from shadcn/ui (Base UI).",
+    "keywords": [
+      "modal",
+      "popup",
+      "overlay",
+      "lightbox"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/dialog",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/dialog-example.tsx",
@@ -1781,6 +1989,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Direction from shadcn/ui (Base UI).",
+    "keywords": [
+      "rtl",
+      "ltr",
+      "right to left",
+      "text direction"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/direction",
       "api": "https://base-ui.com/react/utils/direction-provider.md"
@@ -1805,6 +2019,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Drawer from shadcn/ui (Base UI).",
+    "keywords": [
+      "bottom sheet",
+      "off-canvas",
+      "swipe panel",
+      "slide up panel"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/drawer",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/drawer-example.tsx",
@@ -1867,6 +2087,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Dropdown Menu from shadcn/ui (Base UI).",
+    "keywords": [
+      "dropdown",
+      "actions menu",
+      "overflow menu",
+      "kebab menu"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/dropdown-menu",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/dropdown-menu-example.tsx",
@@ -1959,6 +2185,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Empty from shadcn/ui (Base UI).",
+    "keywords": [
+      "empty state",
+      "no results",
+      "zero state",
+      "blank slate"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/empty",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/empty-example.tsx"
@@ -2010,6 +2242,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Field from shadcn/ui (Base UI).",
+    "keywords": [
+      "form field",
+      "form row",
+      "fieldset",
+      "validation message"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/field",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/field-example.tsx"
@@ -2083,6 +2321,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Hover Card from shadcn/ui (Base UI).",
+    "keywords": [
+      "preview card",
+      "profile preview",
+      "link preview",
+      "hover popup"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/hover-card",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/hover-card-example.tsx",
@@ -2115,6 +2359,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Input from shadcn/ui (Base UI).",
+    "keywords": [
+      "text field",
+      "text input",
+      "textbox",
+      "form input"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/input",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/input-example.tsx"
@@ -2186,6 +2436,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Input Group from shadcn/ui (Base UI).",
+    "keywords": [
+      "input addon",
+      "prefix",
+      "suffix",
+      "input with icon",
+      "adornment"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/input-group",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/input-group-example.tsx"
@@ -2240,6 +2497,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Input Otp from shadcn/ui (Base UI).",
+    "keywords": [
+      "one-time code",
+      "otp",
+      "pin",
+      "verification code",
+      "2fa"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/input-otp",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/input-otp-example.tsx",
@@ -2302,6 +2566,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Item from shadcn/ui (Base UI).",
+    "keywords": [
+      "list item",
+      "row",
+      "list row",
+      "media object"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/item",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/item-example.tsx"
@@ -2444,6 +2714,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Kbd from shadcn/ui (Base UI).",
+    "keywords": [
+      "keyboard key",
+      "shortcut",
+      "hotkey",
+      "keycap"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/kbd",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/kbd-example.tsx"
@@ -2510,6 +2786,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Label from shadcn/ui (Base UI).",
+    "keywords": [
+      "form label",
+      "field label",
+      "caption"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/label",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/label-example.tsx",
@@ -2552,6 +2833,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Marker from shadcn/ui (Base UI).",
+    "keywords": [
+      "status line",
+      "inline status",
+      "activity"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -2595,6 +2881,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Menubar from shadcn/ui (Base UI).",
+    "keywords": [
+      "menu bar",
+      "app menu",
+      "file menu",
+      "top menu"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/menubar",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/menubar-example.tsx",
@@ -2678,6 +2970,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Message from shadcn/ui (Base UI).",
+    "keywords": [
+      "chat message",
+      "conversation",
+      "chat",
+      "reply"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -2736,6 +3034,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Message Scroller from shadcn/ui (Base UI).",
+    "keywords": [
+      "chat scroll",
+      "conversation view",
+      "auto scroll",
+      "scroll to bottom"
+    ],
     "links": {},
     "figmaUrl": null,
     "registryDeps": [
@@ -2760,6 +3064,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Native Select from shadcn/ui (Base UI).",
+    "keywords": [
+      "html select",
+      "system select",
+      "select element",
+      "dropdown"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/native-select",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/native-select-example.tsx"
@@ -2811,6 +3121,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Navigation Menu from shadcn/ui (Base UI).",
+    "keywords": [
+      "nav",
+      "navbar",
+      "mega menu",
+      "site navigation",
+      "header menu"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/navigation-menu",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/navigation-menu-example.tsx",
@@ -2838,6 +3155,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Pagination from shadcn/ui (Base UI).",
+    "keywords": [
+      "pager",
+      "page numbers",
+      "paging",
+      "next page"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/pagination",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/pagination-example.tsx"
@@ -2875,6 +3198,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Popover from shadcn/ui (Base UI).",
+    "keywords": [
+      "popup",
+      "floating panel",
+      "flyout",
+      "popper"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/popover",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/popover-example.tsx",
@@ -2922,6 +3251,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Progress from shadcn/ui (Base UI).",
+    "keywords": [
+      "progress bar",
+      "loading bar",
+      "percentage",
+      "meter"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/progress",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/progress-example.tsx",
@@ -2964,6 +3299,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Questionnaire from shadcn/ui (Base UI).",
+    "keywords": [
+      "survey",
+      "quiz",
+      "multi-step form",
+      "wizard",
+      "form steps"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/questionnaire",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/questionnaire-example.tsx"
@@ -3011,6 +3353,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Radio Group from shadcn/ui (Base UI).",
+    "keywords": [
+      "radio buttons",
+      "radio",
+      "option group",
+      "single choice"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/radio-group",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/radio-group-example.tsx",
@@ -3063,6 +3411,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Resizable from shadcn/ui (Base UI).",
+    "keywords": [
+      "split pane",
+      "splitter",
+      "resizable panels",
+      "panel divider"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/resizable",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/resizable-example.tsx",
@@ -3110,6 +3464,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Scroll Area from shadcn/ui (Base UI).",
+    "keywords": [
+      "scrollbar",
+      "scroll container",
+      "scrollable",
+      "overflow"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/scroll-area",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/scroll-area-example.tsx",
@@ -3143,6 +3503,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Select from shadcn/ui (Base UI).",
+    "keywords": [
+      "dropdown",
+      "picker",
+      "select box",
+      "choose option"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/select",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/select-example.tsx",
@@ -3240,6 +3606,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Separator from shadcn/ui (Base UI).",
+    "keywords": [
+      "divider",
+      "rule",
+      "horizontal rule",
+      "hr",
+      "line"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/separator",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/separator-example.tsx",
@@ -3282,6 +3655,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Sheet from shadcn/ui (Base UI).",
+    "keywords": [
+      "drawer",
+      "side panel",
+      "slide out",
+      "off-canvas"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/sheet",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/sheet-example.tsx",
@@ -3320,6 +3699,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Sidebar from shadcn/ui (Base UI).",
+    "keywords": [
+      "side nav",
+      "side navigation",
+      "nav rail",
+      "app shell",
+      "left menu"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/sidebar",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/sidebar-example.tsx"
@@ -3353,6 +3739,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Skeleton from shadcn/ui (Base UI).",
+    "keywords": [
+      "placeholder",
+      "shimmer",
+      "loading placeholder",
+      "ghost"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/skeleton",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/skeleton-example.tsx"
@@ -3399,6 +3791,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Slider from shadcn/ui (Base UI).",
+    "keywords": [
+      "range",
+      "range slider",
+      "volume control",
+      "track"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/slider",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/slider-example.tsx",
@@ -3451,6 +3849,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Sonner from shadcn/ui (Base UI).",
+    "keywords": [
+      "toast",
+      "notification",
+      "snackbar",
+      "flash message"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/sonner",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/sonner-example.tsx",
@@ -3481,6 +3885,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Spinner from shadcn/ui (Base UI).",
+    "keywords": [
+      "loader",
+      "loading",
+      "activity indicator",
+      "throbber"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/spinner",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/spinner-example.tsx"
@@ -3527,6 +3937,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Switch from shadcn/ui (Base UI).",
+    "keywords": [
+      "toggle",
+      "on/off",
+      "toggle switch"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/switch",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/switch-example.tsx",
@@ -3574,6 +3989,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Table from shadcn/ui (Base UI).",
+    "keywords": [
+      "data table",
+      "grid",
+      "rows",
+      "spreadsheet",
+      "data grid"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/table",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/table-example.tsx"
@@ -3630,6 +4052,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Tabs from shadcn/ui (Base UI).",
+    "keywords": [
+      "segmented",
+      "view switcher",
+      "tab bar",
+      "tabbed panels"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/tabs",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/tabs-example.tsx",
@@ -3717,6 +4145,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Textarea from shadcn/ui (Base UI).",
+    "keywords": [
+      "multiline",
+      "text area",
+      "comment box",
+      "long text"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/textarea",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/textarea-example.tsx"
@@ -3763,6 +4197,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Toast from shadcn/ui (Base UI).",
+    "keywords": [
+      "notification",
+      "snackbar",
+      "flash message"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/toast",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/toast-example.tsx",
@@ -3801,6 +4240,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Toggle from shadcn/ui (Base UI).",
+    "keywords": [
+      "toggle button",
+      "pressed state",
+      "icon toggle"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/toggle",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/toggle-example.tsx",
@@ -3863,6 +4307,11 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Toggle Group from shadcn/ui (Base UI).",
+    "keywords": [
+      "segmented control",
+      "view switcher",
+      "toggle buttons"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/toggle-group",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/toggle-group-example.tsx",
@@ -3961,6 +4410,12 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Tooltip from shadcn/ui (Base UI).",
+    "keywords": [
+      "hint",
+      "info tip",
+      "help text",
+      "title"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/tooltip",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/tooltip-example.tsx",
@@ -4023,6 +4478,13 @@ export const pieces: Record<string, PieceDoc> = {
     "layer": "ui",
     "status": "stock",
     "description": "Trace from shadcn/ui (Base UI).",
+    "keywords": [
+      "chain of thought",
+      "reasoning",
+      "tool calls",
+      "activity log",
+      "steps"
+    ],
     "links": {
       "docs": "https://ui.shadcn.com/docs/components/base/trace",
       "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/trace-example.tsx"

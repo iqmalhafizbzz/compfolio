@@ -48,10 +48,55 @@ test.describe("docs shell", () => {
     const dialog = page.getByRole("dialog");
     await page.keyboard.type("rules");
     await expect(dialog.getByRole("option", { name: "Rules" })).toBeVisible();
-    await page.keyboard.press("Control+a");
+    // An exact page name comes first, like an exact component name.
+    await expect(dialog.getByRole("option").first()).toHaveText("Rules");
+    // ControlOrMeta: on macOS Control+A only moves the caret to the start, so the query was never cleared.
+    await page.keyboard.press("ControlOrMeta+a");
     await page.keyboard.press("Backspace");
     await expect(dialog.getByRole("group", { name: "Components" })).toBeVisible();
     await expect(dialog.getByRole("group", { name: "UI", exact: true })).toHaveCount(0);
+  });
+
+  test.describe("keyword search", () => {
+    const openSearch = async (page: import("@playwright/test").Page) => {
+      await page.goto("/");
+      await expect(page.getByRole("button", { name: /search/i })).toHaveAttribute("data-ready", "true");
+      await page.keyboard.press("Control+k");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    test('"switch": Switch is the first result, Tabs and Toggle Group are Related; arrows and Enter work', async ({ page }) => {
+      const dialog = await openSearch(page);
+      await page.keyboard.type("switch");
+      await expect(dialog.getByRole("option").first()).toHaveText("Switch");
+      await expect(dialog.getByRole("option").first()).toHaveAttribute("aria-selected", "true");
+      await expect(dialog.getByRole("group", { name: "Matches" }).getByRole("option", { name: "Switch" })).toBeVisible();
+      const related = dialog.getByRole("group", { name: "Related" });
+      await expect(related.getByRole("option", { name: /^Tabs/ })).toBeVisible();
+      await expect(related.getByRole("option", { name: /^Toggle Group/ })).toBeVisible();
+      await expect(related.getByRole("option", { name: /^Tabs/ })).toContainText("view switcher");
+      await page.keyboard.press("ArrowDown");
+      await expect(dialog.getByRole("option").nth(1)).toHaveAttribute("aria-selected", "true");
+      await page.keyboard.press("ArrowUp");
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(/\/c\/switch$/);
+    });
+
+    test('"pill" lists Badge under Related', async ({ page }) => {
+      const dialog = await openSearch(page);
+      await page.keyboard.type("pill");
+      await expect(dialog.getByRole("group", { name: "Related" }).getByRole("option", { name: /^Badge/ })).toBeVisible();
+      await expect(dialog.getByRole("option").first()).toContainText("Badge");
+    });
+
+    test("a query with no match shows the empty state", async ({ page }) => {
+      const dialog = await openSearch(page);
+      await page.keyboard.type("zzqx");
+      await expect(dialog.getByText('No results for "zzqx".')).toBeVisible();
+      await expect(dialog.getByRole("option")).toHaveCount(0);
+    });
   });
 
   test("changelog renders", async ({ page }) => {

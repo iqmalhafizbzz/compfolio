@@ -16,6 +16,12 @@
     "@compfolio/typography"
   ],
   "meta": {
+    "keywords": [
+      "dropdown",
+      "actions menu",
+      "overflow menu",
+      "kebab menu"
+    ],
     "layer": "ui",
     "status": "stock"
   },

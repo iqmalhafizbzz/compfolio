@@ -15,6 +15,13 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "nav",
+      "navbar",
+      "mega menu",
+      "site navigation",
+      "header menu"
+    ],
     "layer": "ui",
     "status": "stock"
   },

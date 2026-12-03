@@ -13,6 +13,12 @@
     "@compfolio/tokens"
   ],
   "meta": {
+    "keywords": [
+      "profile picture",
+      "user image",
+      "initials",
+      "photo"
+    ],
     "layer": "ui",
     "status": "stock"
   },

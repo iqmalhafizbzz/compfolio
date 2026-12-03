@@ -25,5 +25,12 @@
   "lintExempt": [],
   "figmaUrl": null,
   "codeConnect": null,
-  "links": {}
+  "links": {},
+  "meta": {
+    "keywords": [
+      "status line",
+      "inline status",
+      "activity"
+    ]
+  }
 }
