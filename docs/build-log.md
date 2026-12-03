@@ -6,6 +6,8 @@ The durable record of each phase: what landed, the decisions taken on your behal
 
 You asked me to work through everything pending overnight. Doing now (plan `docs/superpowers/plans/2026-12-04-sections-and-search.md`, branch `sections-search`, from `phase-4b`): the two 4c items you already decided (brand-shade charts, docs loading `style.css` like installs), your own sidebar sections, keyword search + `search_components` for agents. Not doing (needs you): 4c styling, 4d, merging, the "describe what you need" box (spends API credit), and where your own components live on disk when they aren't composites. Everything is on GitHub (`iqmalhafizbzz/compfolio`), pushed after each finished item.
 
+- **Brand-shade chart colours (done, `5721de4`, `17fe642`).** `chart-1` is your brand; `chart-2…5` are your brand's hue at four more lightnesses spaced evenly around it (between L 0.30 and 0.90, slightly less saturated so strong reds/magentas still spread). Checked across 1,296 brand colours: every one gives five clearly different series, none of them lost against the page background. Older browsers get a simpler fallback. Note: if your brand itself is extremely light or dark, `chart-1` (the brand) can be hard to see on the matching theme — that's the "chart-1 = brand" choice. Review found the first formula failed for most brands; replaced.
+
 ## Open questions for you
 
 1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` → `phase-5` → `phase-4a` → `phase-4b` (so `phase-4b` contains everything). Nothing has been merged or pushed.
