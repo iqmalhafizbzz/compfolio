@@ -74,6 +74,7 @@ test.describe("fluid hover", () => {
   test("moving the mouse to the next item slides the highlight on a transform transition", async ({ page }) => {
     await open(page);
     const list = example(page, "VerticalList");
+    await list.scrollIntoViewIfNeeded(); // the third item must be inside the viewport for the mouse to reach it
     const highlight = highlightOf(list);
     const item2 = list.getByRole("button", { name: "Billing" });
     const item3 = list.getByRole("button", { name: "Team" });
@@ -132,6 +133,7 @@ test.describe("fluid hover", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page);
     const list = example(page, "VerticalList");
+    await list.scrollIntoViewIfNeeded(); // the third item must be inside the viewport for the mouse to reach it
     const highlight = highlightOf(list);
     const p2 = await center(list.getByRole("button", { name: "Billing" }));
     await page.mouse.move(p2.x, p2.y);

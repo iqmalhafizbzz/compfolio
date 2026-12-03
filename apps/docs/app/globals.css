@@ -6,7 +6,9 @@
 @import "../../../system/sizes/sizes.css";
 @import "../../../system/surfaces/surfaces.css";
 @import "../../../system/scrollbars/scrollbars.css";
-@import "../../../system/tokens/style.css";
+/* style.css with its hook rules in @layer components (generated, see scripts/gen-style-map.ts). An install bakes the hook
+   classes into the component and cn() lets its own utilities win; here the layer order gives the docs the same result. */
+@import "../lib/generated/style-layered.css";
 
 /* Font choices for the Styler: each import is only @font-face rules, and a file downloads once its family is used. */
 @import "@fontsource-variable/inter";

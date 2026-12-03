@@ -197,6 +197,42 @@ test("Elevated's shadow-surface class resolves to a box-shadow", async ({ page }
   expect(shadow).not.toBe("");
 });
 
+test.describe("style.css cascade", () => {
+  // Installed projects bake the hook's classes into the component and cn() lets the component's own utilities win. The
+  // docs load style.css in @layer components, so a utility beats a hook rule the same way.
+  test("the combobox popup takes its max height and min width from the component's own utilities", async ({ page }) => {
+    await page.goto("/c/combobox");
+    await openVariants(page);
+    await page.locator("[data-example] input").first().click();
+    const popup = page.locator('[data-slot="combobox-content"]').first();
+    await expect(popup).toBeVisible();
+    const { maxHeight, available, minWidth, anchor } = await popup.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        maxHeight: s.maxHeight,
+        available: s.getPropertyValue("--available-height").trim(),
+        minWidth: parseFloat(s.minWidth),
+        anchor: parseFloat(s.getPropertyValue("--anchor-width")),
+      };
+    });
+    // The hook's max-h-72 is 288px; the component's max-h-(--available-height) is the space left in the viewport.
+    expect(maxHeight).toBe(available);
+    // The hook's min-w-36 is 144px; the component's is the anchor's width plus 7 spacing units (28px).
+    expect(minWidth).toBeCloseTo(anchor + 28, 0);
+  });
+
+  test("the navigation menu's positioner transitions over 0.35s, as its own utility says", async ({ page }) => {
+    await page.goto("/c/navigation-menu");
+    await openVariants(page);
+    await page.locator("[data-example]").getByRole("button", { name: "Getting started" }).first().click();
+    const positioner = page.locator(".cn-navigation-menu-positioner").first();
+    await expect(positioner).toBeAttached();
+    const duration = await positioner.evaluate((el) => getComputedStyle(el).transitionDuration);
+    // The hook's duration-300 would give 0.3s.
+    expect(duration).toBe("0.35s");
+  });
+});
+
 test.describe("style.css", () => {
   test("a default-size button is 36px tall and 28px in compact, without a reload", async ({ page }) => {
     await page.goto("/c/button");
