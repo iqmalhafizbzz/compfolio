@@ -32,10 +32,10 @@ describe("buildSemanticCss", () => {
       expect(css).toContain(`--color-${n}: var(--${n});`);
     expect(rootBlock).not.toContain("--sidebar");
   });
-  it("derives chart-1..5 from the brand with no colour literals, exposed to Tailwind", () => {
+  it("derives chart-1..5 as lightness steps of the brand with no colour literals, exposed to Tailwind", () => {
     expect(css).toContain("--chart-1: var(--primary);");
-    expect(css).toContain("--chart-2: oklch(from var(--primary) l c calc(h + 72));");
-    expect(css).toContain("--chart-5: oklch(from var(--primary) l c calc(h + 288));");
+    expect(css).toMatch(/--chart-2: oklch\(from var\(--primary\) calc\([^;]*\) c h\);/);
+    expect(css).toMatch(/--chart-5: oklch\(from var\(--primary\) calc\([^;]*\) c h\);/);
     for (let i = 1; i <= 5; i++) expect(css).toContain(`--color-chart-${i}: var(--chart-${i});`);
     expect(rootBlock).not.toContain("--chart");
   });

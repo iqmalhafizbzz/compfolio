@@ -81,7 +81,7 @@ test.describe("tokens", () => {
       expect(probe[key], key).toMatch(/^(rgb|oklch|oklab|lab|lch|color)\(/);
     }
     expect(probe.lightForeground).not.toBe(probe.darkForeground);
-    expect(probe.lightChart3).not.toBe(probe.lightChart1); // hue-rotated from the brand, not a copy of it
+    expect(probe.lightChart3).not.toBe(probe.lightChart1); // a lightness step of the brand, not a copy of it
     expect(probe.lightBg).toBe("rgb(250, 250, 250)"); // #fafafa
     expect(probe.lightPrimary).toBe("rgb(107, 151, 255)"); // #6B97FF
     expect(probe.ring).toBe("rgb(107, 151, 255)");

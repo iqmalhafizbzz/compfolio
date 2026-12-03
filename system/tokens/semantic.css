@@ -35,10 +35,10 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   --chart-1: var(--primary);
-  --chart-2: oklch(from var(--primary) l c calc(h + 72));
-  --chart-3: oklch(from var(--primary) l c calc(h + 144));
-  --chart-4: oklch(from var(--primary) l c calc(h + 216));
-  --chart-5: oklch(from var(--primary) l c calc(h + 288));
+  --chart-2: oklch(from var(--primary) calc(0.2 + abs(0.95 - abs(0.95 - (l + 0.1)) - 0.2)) c h);
+  --chart-3: oklch(from var(--primary) calc(0.2 + abs(0.95 - abs(0.95 - (l - 0.34)) - 0.2)) c h);
+  --chart-4: oklch(from var(--primary) calc(0.2 + abs(0.95 - abs(0.95 - (l + 0.2)) - 0.2)) c h);
+  --chart-5: oklch(from var(--primary) calc(0.2 + abs(0.95 - abs(0.95 - (l - 0.44)) - 0.2)) c h);
   --hover: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%));
   --selected: light-dark(rgb(0 0 0 / 7%), rgb(255 255 255 / 10%));
 }

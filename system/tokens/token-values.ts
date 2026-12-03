@@ -6,6 +6,16 @@ export const brand = "#6B97FF"
 
 const same = (v: string): ColorPair => ({ light: v, dark: v })
 
+/**
+ * A lightness step of the brand: `l + step`, folded back into [0.2, 0.95]
+ * (reflected at each end, not clamped) so a very light or very dark brand still
+ * gets five distinct shades. Chroma and hue stay the brand's own.
+ */
+function chartShade(step: number): string {
+  const x = `l ${step < 0 ? "-" : "+"} ${Math.abs(step)}`
+  return `oklch(from var(--primary) calc(0.2 + abs(0.95 - abs(0.95 - (${x})) - 0.2)) c h)`
+}
+
 const lightSurfaces = ["#fafafa", "#fcfcfc", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"]
 const darkSurfaces = ["#171717", "#1e1e1e", "#252525", "#2c2c2c", "#333333", "#3a3a3a", "#414141", "#484848"]
 
@@ -45,10 +55,10 @@ export const colors: Record<string, ColorPair> = {
   // Interim chart palette, derived from the brand; tune in Phase 4. Hue steps of 72 degrees spread five series
   // around the wheel. They read `--primary` from `:root`, which `.light`/`.dark` islands inherit.
   "chart-1": same("var(--primary)"),
-  "chart-2": same("oklch(from var(--primary) l c calc(h + 72))"),
-  "chart-3": same("oklch(from var(--primary) l c calc(h + 144))"),
-  "chart-4": same("oklch(from var(--primary) l c calc(h + 216))"),
-  "chart-5": same("oklch(from var(--primary) l c calc(h + 288))"),
+  "chart-2": same(chartShade(0.1)),
+  "chart-3": same(chartShade(-0.34)),
+  "chart-4": same(chartShade(0.2)),
+  "chart-5": same(chartShade(-0.44)),
   hover: { light: "rgb(0 0 0 / 4%)", dark: "rgb(255 255 255 / 6%)" },
   selected: { light: "rgb(0 0 0 / 7%)", dark: "rgb(255 255 255 / 10%)" },
 }
