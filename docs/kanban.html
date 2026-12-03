@@ -73,7 +73,7 @@
 </div>
 
 <script>
-  const UPDATED = "2026-12-04, sections + semantic search designed; 4c waits for you";
+  const UPDATED = "2026-12-04, working overnight: charts, sections, search";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
@@ -125,7 +125,12 @@
     { col: "done", title: "4b Task 4 · Scrollbars", note: "Scrollbar on hover/scroll, native on touch; scroll-fade both ways, keeps shadcn's hooks and the focus ring. One fix round.", tag: "Phase 4b" },
     { col: "done", title: "Phase 4b final review", note: "One fix wave (gap clicks on inputs, scroll-area seam); redeployed. Phase 4b complete.", tag: "Review" },
     { col: "next", title: "Phase 4c · Personalise components (you direct)", note: "Batches previewed in light/dark × default/compact; backdrop token, chart palette, hook layering, icon library.", tag: "Phase 4" },
-    { col: "later", title: "Sections + semantic search", note: "Your own sidebar sections (labels, not folders); search by meaning with exact names first; a describe-what-you-need box later. Design doc §8.2.", tag: "Later" },
+    { col: "done", title: "GitHub", note: "All branches pushed to iqmalhafizbzz/compfolio; pushed after each finished item.", tag: "Deploy" },
+    { col: "doing", title: "Night · Brand-shade charts", note: "chart-1…5 as lightness steps of your brand.", tag: "Night" },
+    { col: "next", title: "Night · Docs match installs", note: "style.css in the components layer in the docs.", tag: "Night" },
+    { col: "next", title: "Night · Sidebar sections", note: "categories + sections file; fixed System/Components; derived-layer check.", tag: "Night" },
+    { col: "next", title: "Night · Section commands", note: "pnpm section add/rename/remove/move.", tag: "Night" },
+    { col: "next", title: "Night · Keyword search", note: "Exact names first, Related below; search_components for agents.", tag: "Night" },
     { col: "later", title: "Phase 4d · Edit inspector", note: "Token-bound Edit tab writing patches to style hooks.", tag: "Phase 4" },
     { col: "later", title: "Phase 6 · Code → Figma", note: "Variables, components, Code Connect. Spike first.", tag: "Phase 6" },
     { col: "later", title: "Phase 7 · Figma → code", note: "Create composites from a Figma link.", tag: "Phase 7" },
@@ -156,9 +161,9 @@
     col.appendChild(list);
     board.appendChild(col);
   }
-  const p1 = cards.filter(k => k.tag === "Phase 4b");
+  const p1 = cards.filter(k => k.tag === "Night");
   const p1done = p1.filter(k => k.col === "done").length;
-  document.getElementById("pct").textContent = `Phase 4b: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("pct").textContent = `Tonight: ${p1done} of ${p1.length} tasks done`;
   document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
   document.getElementById("updated").textContent = `Updated ${UPDATED}`;
 </script>

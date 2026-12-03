@@ -2,6 +2,10 @@
 
 The durable record of each phase: what landed, the decisions taken on your behalf, and the open questions waiting for you. (The detailed per-task ledger lives in `.superpowers/sdd/<plan>/progress.md`, which git ignores.)
 
+## Working overnight (2026-12-04)
+
+You asked me to work through everything pending overnight. Doing now (plan `docs/superpowers/plans/2026-12-04-sections-and-search.md`, branch `sections-search`, from `phase-4b`): the two 4c items you already decided (brand-shade charts, docs loading `style.css` like installs), your own sidebar sections, keyword search + `search_components` for agents. Not doing (needs you): 4c styling, 4d, merging, the "describe what you need" box (spends API credit), and where your own components live on disk when they aren't composites. Everything is on GitHub (`iqmalhafizbzz/compfolio`), pushed after each finished item.
+
 ## Open questions for you
 
 1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` → `phase-5` → `phase-4a` → `phase-4b` (so `phase-4b` contains everything). Nothing has been merged or pushed.
