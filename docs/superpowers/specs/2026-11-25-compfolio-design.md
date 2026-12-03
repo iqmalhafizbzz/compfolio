@@ -422,12 +422,12 @@ Four regions: **top bar**, **left sidebar**, **centre page**, **right panel**.
 - Two fixed, locked sections hold the library: **System** and **Components** (shadcn's wording). Library pieces stay there, so shadcn updates stay predictable. User sections sit below them; only components the user made can be moved between sections.
 - Not "Primitives": that word already means Tailwind's raw values in our tokens (`primitives.css`), and Base UI uses it for unstyled parts.
 - **Layer: corrected 2026-12-04.** The earlier idea that a piece's layer can be derived from its imports doesn't hold: shadcn's `ui` pieces import each other, and imports can't tell `system` from `ui` (28 of 76 current pieces would "derive" differently). Imports only give a minimum layer (importing `ui` → at least `ui`; importing a composite → `composite`), which the lint layer rules already enforce. Which layer (and so which folder) a user-made piece gets is an open question for the user; there is still no "default to composites".
-- Creating, renaming and moving sections from the docs writes files, so it is a local (development-only) feature first, like Edit's "Apply"; Claude can do the same through the MCP server. The hosted site shows the result read-only.
+- Sections are managed with `pnpm section add | rename | remove | move` (built 2026-12-04), which Claude can run; editing from inside the docs is a later local (development-only) feature, like Edit's "Apply". The hosted site shows the result read-only.
 
 **Search finds by meaning, but exact names win.**
 
 1. **First: keywords + fuzzy matching.** Each piece lists alternative names under shadcn's free-form `meta` field in `meta.json` (e.g. Badge: pill, tag, chip; Tabs: segmented, view switcher). Search matches names, keywords and descriptions; exact name matches rank first, related pieces follow under "Related" (searching "switch" shows Switch, then Tabs and Toggle Group). Works offline and on the hosted static site.
-2. **Later: a "describe what you need" box**, separate from search: a plain-language need ("choose one of a few views") returns a few pieces, each with one sentence on when to use it. Backed by Claude (Haiku) over the catalog through a small server function (a Cloudflare Worker next to the hosted site); it reuses what the MCP server knows, and the MCP server gains a matching `search_components` tool so agents get the same answers.
+2. **Later: a "describe what you need" box**, separate from search: a plain-language need ("choose one of a few views") returns a few pieces, each with one sentence on when to use it. Backed by Claude (Haiku) over the catalog through a small server function (a Cloudflare Worker next to the hosted site); it reuses what the MCP server knows. (The MCP server's `search_components` tool already exists for keyword search — built 2026-12-04 — and would gain the describe mode then.)
 3. Embedding search is not planned: it still needs a model at query time and a third-party embeddings provider; revisit only if keywords + the describe box fall short.
 
 Sequencing: a small docs-site phase of its own, after Phase 4c (or before it if wanted sooner); it does not depend on the styling pass.
@@ -447,6 +447,7 @@ Tools:
 - `get_component(name)` → merged rules (global → system deps → component → overrides, labelled) + source + examples + meta
 - `get_tokens()` → semantic tokens with their primitive mappings and the "what to use" tables (e.g. §6.6 borders)
 - `get_rules()` → merged global rules including overrides
+- `search_components({ query })` → keyword search with exact names first (added 2026-12-04, §8.2)
 - later: `check_component(code)` → runs the §7.3 checks on a snippet
 
 ## 11. Figma (later phases)
