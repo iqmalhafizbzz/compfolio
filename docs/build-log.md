@@ -13,6 +13,7 @@ You asked me to work through everything pending overnight. Doing now (plan `docs
 
 1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` → `phase-5` → `phase-4a` → `phase-4b` (so `phase-4b` contains everything). Nothing has been merged or pushed.
 2. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (moved into `.superpowers/icloud-duplicates/`; one even blocked the dev server once). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
+4. **Which layer do your own components get?** I wrote in the design doc that a new piece's layer could be worked out from its imports — that was wrong (shadcn's own components import each other, and imports can't tell System from Components). Options: you pick it when creating (System / Components / Composites), or all your own components share one folder and layer. Until then, sections work for any piece with layer `composite`.
 3. **Phase 4c (personalising components) waits for you.** I'll show each batch in light/dark × default/compact for you to pick from.
 
 ### Decided (2026-12-04)

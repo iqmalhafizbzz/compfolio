@@ -421,7 +421,7 @@ Four regions: **top bar**, **left sidebar**, **centre page**, **right panel**.
 - Moving a component to another section changes its label only. Nothing moves on disk, so imports, lint, the registry and git history are untouched. Consumers see the same categories through the registry.
 - Two fixed, locked sections hold the library: **System** and **Components** (shadcn's wording). Library pieces stay there, so shadcn updates stay predictable. User sections sit below them; only components the user made can be moved between sections.
 - Not "Primitives": that word already means Tailwind's raw values in our tokens (`primitives.css`), and Base UI uses it for unstyled parts.
-- **Layer is derived, not chosen.** A new piece's layer follows from its imports: nothing from `ui` → `system`; System only → `ui`; imports `ui` pieces → `composite`. The build reports it and lint keeps it honest; no "default to composites".
+- **Layer: corrected 2026-12-04.** The earlier idea that a piece's layer can be derived from its imports doesn't hold: shadcn's `ui` pieces import each other, and imports can't tell `system` from `ui` (28 of 76 current pieces would "derive" differently). Imports only give a minimum layer (importing `ui` → at least `ui`; importing a composite → `composite`), which the lint layer rules already enforce. Which layer (and so which folder) a user-made piece gets is an open question for the user; there is still no "default to composites".
 - Creating, renaming and moving sections from the docs writes files, so it is a local (development-only) feature first, like Edit's "Apply"; Claude can do the same through the MCP server. The hosted site shows the result read-only.
 
 **Search finds by meaning, but exact names win.**
