@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { ESLint } from "eslint";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { compfolioConfig, consumerConfig } from "./index";
+import { EXEMPTABLE_RULES, TWINS } from "./exempt";
 
 let root: string;
 const CARD = `import { Card } from "@/ui/card/card";\nexport const A = () => <Card className="border" />;\n`;
@@ -68,9 +69,41 @@ describe("lintExempt", () => {
     expect(() => compfolioConfig(root)).toThrow(/ui\/bad.*compfolio\/nope.*not a known rule/s);
     rmSync(join(root, "ui/bad"), { recursive: true });
   });
+  it("exempts a file with glob characters exactly", async () => {
+    write("ui/glob/meta.json", meta("glob", "personalised", [{ file: "[id].tsx", rule: "compfolio/motion", reason: "x" }]));
+    write("ui/glob/[id].tsx", MOTION);
+    write("ui/glob/i.tsx", MOTION);
+    expect(await ids("ui/glob/[id].tsx", MOTION)).not.toContain("compfolio/motion");
+    expect(await ids("ui/glob/i.tsx", MOTION)).toContain("compfolio/motion");
+  });
+  it.each([["/etc/passwd"], ["../mine/a.tsx"], ["sub/../a.tsx"]])("rejects the path %s", (file) => {
+    write("ui/bad/meta.json", meta("bad", "personalised", [{ file, rule: "compfolio/motion", reason: "x" }]));
+    expect(() => compfolioConfig(root)).toThrow(/ui\/bad.*inside the piece/s);
+    rmSync(join(root, "ui/bad"), { recursive: true });
+  });
+  it("rejects a directory", () => {
+    write("ui/bad/meta.json", meta("bad", "personalised", [{ file: "sub", rule: "compfolio/motion", reason: "x" }]));
+    write("ui/bad/sub/x.tsx", "export {};\n");
+    expect(() => compfolioConfig(root)).toThrow(/is not a file/);
+    rmSync(join(root, "ui/bad"), { recursive: true });
+  });
   it("names the fix for a file that is not in the piece", () => {
     write("ui/bad/meta.json", meta("bad", "personalised", [{ file: "gone.tsx", rule: "compfolio/motion", reason: "x" }]));
-    expect(() => compfolioConfig(root)).toThrow(/ui\/bad.*gone\.tsx.*does not exist/s);
+    expect(() => compfolioConfig(root)).toThrow(/ui\/bad.*gone\.tsx.*is not a file/s);
     rmSync(join(root, "ui/bad"), { recursive: true });
+  });
+});
+
+// Base rules (js, typescript-eslint, jsx-a11y, react-hooks, boundaries) are intentionally not exemptable: they are not Compfolio's own rules.
+const NOT_EXEMPTABLE = (id: string) => !/^(?:compfolio|better-tailwindcss(?:-examples)?)\//.test(id);
+describe("drift guard", () => {
+  it("every Compfolio rule the config sets is exemptable, and every examples twin has a TWINS entry", () => {
+    const ids = new Set<string>();
+    for (const c of compfolioConfig(root)) for (const id of Object.keys(c.rules ?? {})) ids.add(id);
+    const own = [...ids].filter((id) => !NOT_EXEMPTABLE(id));
+    const twins = own.filter((id) => id.startsWith("better-tailwindcss-examples/"));
+    const direct = own.filter((id) => !twins.includes(id));
+    expect(direct.filter((id) => !EXEMPTABLE_RULES.includes(id))).toEqual([]);
+    expect(twins.filter((id) => !Object.values(TWINS).includes(id))).toEqual([]);
   });
 });

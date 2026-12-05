@@ -10,7 +10,7 @@ const tester = new RuleTester({
   languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
 });
 
-const withCard = (jsx: string) => `import { Card } from "@/ui/card/card";\nexport const A = () => (${jsx});`;
+const withCard = (jsx: string) => `import { Card, CardHeader } from "@/ui/card/card";\nexport const A = () => (${jsx});`;
 const err = { messageId: "doubleEdge" };
 
 tester.run("compfolio/card-border", cardBorder, {
@@ -21,6 +21,9 @@ tester.run("compfolio/card-border", cardBorder, {
     withCard(`<Card className={cn("flex", open && "gap-(--gap)")} />`),
     withCard(`<Card className="ring-offset-2 ring-ring border-spacing-2" />`),
     withCard(`<Card className="border-transparent" />`),
+    withCard(`<Card className="border-t-0 border-x-0 border-[0px]" />`),
+    withCard(`<Card className="focus-visible:ring-1 hover:ring-2 data-[state=open]:ring-1 aria-invalid:ring-1" />`),
+    withCard(`<CardHeader className="border-b" />`),
     // not a Card, no card hook: borders are fine
     withCard(`<div className="border border-border" />`),
     `export const A = () => <Card className="border" />;`, // a Card that is not the card piece's
@@ -32,6 +35,7 @@ tester.run("compfolio/card-border", cardBorder, {
     { code: withCard(`<Card className="border-2 border-border" />`), errors: [err, err] },
     { code: withCard(`<Card className="border-t" />`), errors: [err] },
     { code: withCard(`<Card className="ring-1 ring-border" />`), errors: [err] },
+    { code: withCard(`<Card className="ring-[3px]" />`), errors: [err] },
     { code: withCard(`<Card className="hover:border" />`), errors: [err] },
     { code: withCard(`<Card className={cn("flex", open && "border")} />`), errors: [err] },
     { code: withCard(`<Card className={\`flex border-border\`} />`), errors: [err] },

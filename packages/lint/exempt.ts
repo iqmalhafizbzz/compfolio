@@ -1,5 +1,5 @@
-import { existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { statSync } from "node:fs";
+import { isAbsolute, join, relative } from "node:path";
 import type { Linter } from "eslint";
 import { listPieceDirs, readMeta } from "../../scripts/lib/meta";
 
@@ -13,7 +13,17 @@ export const EXEMPTABLE_RULES = [
 ];
 
 /** Rules that are registered a second time for `*.examples.tsx`; exempting the rule exempts both. */
-const TWINS: Record<string, string> = { "better-tailwindcss/no-restricted-classes": "better-tailwindcss-examples/no-restricted-classes" };
+export const TWINS: Record<string, string> = { "better-tailwindcss/no-restricted-classes": "better-tailwindcss-examples/no-restricted-classes" };
+
+const isFile = (path: string) => {
+  try {
+    return statSync(path).isFile();
+  } catch {
+    return false;
+  }
+};
+/** Backslash-escape glob metacharacters so a name like `[id].tsx` matches only itself. */
+const globEscape = (path: string) => path.replace(/[\\*?[\]{}()!+@|]/g, "\\$&");
 
 /**
  * Flat-config entries built from every piece's `meta.json.lintExempt`: each turns exactly one rule off for exactly one file
@@ -27,12 +37,16 @@ export function lintExemptions(root: string): Linter.Config[] {
       if (!EXEMPTABLE_RULES.includes(rule)) {
         throw new Error(`${piece}/meta.json: lintExempt rule \`${rule}\` is not a known rule. Use one of: ${EXEMPTABLE_RULES.join(", ")}.`);
       }
-      if (!existsSync(join(dir, file))) {
-        throw new Error(`${piece}/meta.json: lintExempt file \`${file}\` does not exist in the piece. Use a path relative to ${piece}/, or remove the entry.`);
+      const norm = file.split("\\").join("/");
+      if (isAbsolute(file) || norm.startsWith("/") || norm.split("/").includes("..")) {
+        throw new Error(`${piece}/meta.json: lintExempt file \`${file}\` must be a path inside the piece (no absolute path, no \`..\`). Use a path relative to ${piece}/.`);
+      }
+      if (!isFile(join(dir, file))) {
+        throw new Error(`${piece}/meta.json: lintExempt file \`${file}\` is not a file in the piece. Use a path relative to ${piece}/, or remove the entry.`);
       }
       const rules: Linter.RulesRecord = { [rule]: "off" };
       if (TWINS[rule]) rules[TWINS[rule]] = "off";
-      out.push({ files: [`${piece}/${file.split("\\").join("/")}`], rules });
+      out.push({ files: [`${globEscape(piece)}/${globEscape(norm)}`], rules });
     }
   }
   return out;
