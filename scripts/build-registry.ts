@@ -84,7 +84,7 @@ The install also writes the CSS files under \`styles/\`. Import them from your g
 
 ## Lint
 
-You need \`eslint\` 9, \`typescript\`, \`stylelint\` and \`tailwindcss\` installed in your project (the lint config uses them as peers). Installing \`@compfolio/lint\` writes the lint config to \`.compfolio/library/lint/\` (Compfolio overwrites it on update). It checks your own files for the class rules, the motion rule and accessibility, all as errors.
+You need \`eslint\` 9, \`typescript\`, \`stylelint\` and \`tailwindcss\` installed in your project (the lint config uses them as peers). Installing \`@compfolio/lint\` writes the lint config to \`.compfolio/library/lint/\` (Compfolio overwrites it on update). It checks your own files for the class rules, the motion rule, the Card border rule and accessibility, all as errors.
 
 Add it to your \`eslint.config.mjs\`, after your own entries:
 
@@ -256,7 +256,7 @@ const ns = (name: string) => `${NAMESPACE}/${name}`;
 
 const LINT_DIR = "packages/lint";
 /** Files of `@compfolio/lint` a consumer needs at runtime (relative to packages/lint). */
-const LINT_FILES = ["consumer.ts", "tailwind.ts", "class-rules.ts", "rules/motion.ts", "library-files.ts", "stylelint.config.js", "stylelint.consumer.js"];
+const LINT_FILES = ["consumer.ts", "tailwind.ts", "class-rules.ts", "rules/motion.ts", "rules/card-border.ts", "library-files.ts", "stylelint.config.js", "stylelint.consumer.js"];
 /** Plain `.mjs` loads under any Node and any project `type`, so the consumer's config needs no TypeScript loader. */
 const lintTarget = (file: string) => `${LIBRARY}/lint/${file.replace(/\.[tj]s$/, ".mjs")}`;
 
@@ -302,7 +302,7 @@ function lintItem(root: string, items: Map<string, RegistryItem>): RegistryItem 
     name: LINT_ITEM,
     type: "registry:file",
     title: "Compfolio Lint",
-    description: "ESLint and Stylelint config for your own files: the class rules, the motion rule and accessibility, all as errors.",
+    description: "ESLint and Stylelint config for your own files: the class rules, the motion rule, the Card border rule and accessibility, all as errors.",
     dependencies,
     registryDependencies: [ns(RULES_ITEM)],
     files: LINT_FILES.map((file) => ({

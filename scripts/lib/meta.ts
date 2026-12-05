@@ -14,6 +14,14 @@ const Keywords = z.array(Keyword).superRefine((list, ctx) => {
   if (twice.length) ctx.addIssue({ code: "custom", message: `keyword listed more than once: ${[...new Set(twice)].join(", ")}` });
 });
 
+/** One lint exemption: turns `rule` off for `file` (a path inside the piece) only. The reason is required so it can be reviewed. */
+export const LintExemptSchema = z.object({
+  file: z.string().min(1, "lintExempt `file` is empty"),
+  rule: z.string().min(1, "lintExempt `rule` is empty"),
+  reason: z.string().trim().min(1, "lintExempt `reason` is required: say why this file may break the rule"),
+});
+export type LintExempt = z.infer<typeof LintExemptSchema>;
+
 export const MetaSchema = z.object({
   name: z.string(),
   layer: z.enum(["system", "ui", "composite"]),
@@ -23,7 +31,7 @@ export const MetaSchema = z.object({
   registryDeps: z.array(z.string()),
   upstream: z.object({ source: z.literal("shadcn"), version: z.string(), hash: z.string() }).nullable(),
   files: z.array(z.object({ path: z.string(), type: z.string(), target: z.string() })),
-  lintExempt: z.array(z.string()),
+  lintExempt: z.array(LintExemptSchema),
   figmaUrl: z.string().nullable(),
   codeConnect: z.unknown().nullable(),
   links: z.record(z.string(), z.string()).optional(),

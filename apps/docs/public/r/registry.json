@@ -2886,7 +2886,7 @@
       "name": "lint",
       "type": "registry:file",
       "title": "Compfolio Lint",
-      "description": "ESLint and Stylelint config for your own files: the class rules, the motion rule and accessibility, all as errors.",
+      "description": "ESLint and Stylelint config for your own files: the class rules, the motion rule, the Card border rule and accessibility, all as errors.",
       "dependencies": [
         "eslint-plugin-better-tailwindcss@^4.11.0",
         "eslint-plugin-jsx-a11y@^6.10.2",
@@ -2915,6 +2915,11 @@
           "path": "packages/lint/rules/motion.ts",
           "type": "registry:file",
           "target": ".compfolio/library/lint/rules/motion.mjs"
+        },
+        {
+          "path": "packages/lint/rules/card-border.ts",
+          "type": "registry:file",
+          "target": ".compfolio/library/lint/rules/card-border.mjs"
         },
         {
           "path": "packages/lint/library-files.ts",

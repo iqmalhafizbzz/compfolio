@@ -5,6 +5,7 @@ import { isAbsolute, join } from "node:path";
 import { classRules, toRestrict } from "./class-rules";
 import { libraryFiles } from "./library-files";
 import { motion } from "./rules/motion";
+import { cardBorder } from "./rules/card-border";
 import { tailwindPlugin } from "./tailwind";
 
 export interface ConsumerOptions {
@@ -21,7 +22,7 @@ export interface ConsumerOptions {
 const SOURCE = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
 /**
- * Compfolio's lint rules for a project that installed Compfolio pieces: the class rules, the motion rule and
+ * Compfolio's lint rules for a project that installed Compfolio pieces: the class rules, the motion rule, the Card border rule and
  * accessibility, all as errors, for your own source files. There are no layer rules and no piece status.
  * Spread it into your own `eslint.config.*`; to turn a rule down or off, add a later entry that sets it.
  */
@@ -41,7 +42,7 @@ export function consumerConfig(options: ConsumerOptions = {}): Linter.Config[] {
         "better-tailwindcss/no-restricted-classes": ["error", { restrict: toRestrict(classRules) }],
       },
     },
-    { files, plugins: { compfolio: { rules: { motion } } }, rules: { "compfolio/motion": "error" } },
+    { files, plugins: { compfolio: { rules: { motion, "card-border": cardBorder } } }, rules: { "compfolio/motion": "error", "compfolio/card-border": "error" } },
   ];
 }
 

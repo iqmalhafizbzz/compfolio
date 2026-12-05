@@ -11,12 +11,16 @@ import betterTailwind from "eslint-plugin-better-tailwindcss";
 import { tailwindPlugin } from "./tailwind";
 import { classRules, surfaceClassRule, toRestrict, type ClassRule } from "./class-rules";
 import { motion } from "./rules/motion";
+import { cardBorder } from "./rules/card-border";
+import { lintExemptions } from "./exempt";
 import { lintScope } from "./scope";
 
 export { lintScope } from "./scope";
 export type { LintScope } from "./scope";
 export { classRules, surfaceClassRule } from "./class-rules";
 export { motion } from "./rules/motion";
+export { cardBorder } from "./rules/card-border";
+export { lintExemptions, EXEMPTABLE_RULES } from "./exempt";
 export { consumerConfig } from "./consumer";
 /** The plugins the config composes, so the docs can list their rule sets by name. */
 export { jsxA11y, reactHooks };
@@ -93,11 +97,11 @@ export function compfolioConfig(root: string): Linter.Config[] {
     examples(["ui/**/*.examples.tsx"], [...classRules, surfaceClassRule]),
   ];
 
-  // Motion (spec §6.1–6.2): spring tiers only, no ease-in, no `transition-all`.
+  // Motion (spec §6.1–6.2): spring tiers only, no ease-in, no `transition-all`. Card border (§6.6): Card already has its edge.
   const motionBlock: Linter.Config = {
     files: ["system/**", "ui/**", "composites/**", "apps/docs/**"],
-    plugins: { compfolio: { rules: { motion } } },
-    rules: { "compfolio/motion": "error" },
+    plugins: { compfolio: { rules: { motion, "card-border": cardBorder } } },
+    rules: { "compfolio/motion": "error", "compfolio/card-border": "error" },
   };
 
   return [
@@ -151,6 +155,8 @@ export function compfolioConfig(root: string): Linter.Config[] {
     motionBlock,
     // Stock pieces: every rule above reports as a warning (a config with no stock piece has nothing to add).
     ...(scope.stock.length ? [{ ...asWarnings([...base, ...classBlocks, motionBlock]), files: scope.stock }] : []),
+    // `lintExempt` in a piece's meta.json: one rule off for one file, last so it beats every block above.
+    ...lintExemptions(root),
   ];
 }
 

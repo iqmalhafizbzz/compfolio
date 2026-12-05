@@ -32,6 +32,17 @@ describe("readMeta", () => {
     expect(readMeta(dir).name).toBe("button");
   });
 
+  it("accepts lintExempt entries with file, rule and reason", () => {
+    const entry = { file: "a.tsx", rule: "compfolio/motion", reason: "third-party motion" };
+    const { dir } = fixture({ ...valid, lintExempt: [entry] });
+    expect(readMeta(dir).lintExempt).toEqual([entry]);
+  });
+
+  it("rejects a lintExempt entry without a reason", () => {
+    const { dir } = fixture({ ...valid, lintExempt: [{ file: "a.tsx", rule: "compfolio/motion", reason: " " }] });
+    expect(() => readMeta(dir)).toThrow(/reason/);
+  });
+
   it("accepts optional links and null upstream", () => {
     const { dir } = fixture({ ...valid, upstream: null, links: { docs: "https://x.y" } });
     expect(readMeta(dir).links).toEqual({ docs: "https://x.y" });
