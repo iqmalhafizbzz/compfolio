@@ -38,7 +38,9 @@ describe("SizeProvider", () => {
 
   it("gives default values outside any provider", () => {
     render(<Probe />);
-    expect(read()).toMatchObject({ variant: "default", control: 36, px: 12, itemPx: 8, gap: 8, icon: 16, attr: "default" });
+    expect(read()).toMatchObject({ variant: "default", control: 36, px: 12, itemPx: 8, gap: 8, icon: 16 });
+    // Popups spread useSizeAttr(); in the default size they stay unmarked, so stock markup is unchanged.
+    expect(read().attr).toBeUndefined();
   });
 
   it("exposes literal type classes from the type scale", () => {

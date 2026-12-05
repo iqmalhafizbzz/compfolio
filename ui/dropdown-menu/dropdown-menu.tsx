@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "@/lib/utils"
+import { useSizeAttr } from "@/lib/size-context"
+import { SurfaceProvider } from "@/lib/surface-context"
 
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 
@@ -30,6 +32,7 @@ function DropdownMenuContent({
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const sizeAttr = useSizeAttr()
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -39,14 +42,17 @@ function DropdownMenuContent({
         side={side}
         sideOffset={sideOffset}
       >
-        <MenuPrimitive.Popup
-          data-slot="dropdown-menu-content"
-          className={cn(
-            "cn-dropdown-menu-content cn-dropdown-menu-content-logical cn-menu-target cn-menu-translucent z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
-            className
-          )}
-          {...props}
-        />
+        <SurfaceProvider offset={2}>
+          <MenuPrimitive.Popup
+            data-slot="dropdown-menu-content"
+            className={cn(
+              "cn-dropdown-menu-content cn-dropdown-menu-content-logical cn-menu-target cn-menu-translucent z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
+              className
+            )}
+            {...sizeAttr}
+            {...props}
+          />
+        </SurfaceProvider>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   )

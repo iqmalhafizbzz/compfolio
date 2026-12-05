@@ -549,6 +549,7 @@
       "registryDependencies": [
         "@compfolio/button",
         "@compfolio/utils",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -1142,9 +1143,10 @@
         "@compfolio/button",
         "@compfolio/input-group",
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens",
-        "@compfolio/sizes",
         "@compfolio/typography"
       ],
       "meta": {
@@ -1224,9 +1226,10 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens",
-        "@compfolio/sizes",
         "@compfolio/typography"
       ],
       "meta": {
@@ -1263,6 +1266,8 @@
       "registryDependencies": [
         "@compfolio/button",
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -1334,6 +1339,8 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -1371,9 +1378,10 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens",
-        "@compfolio/sizes",
         "@compfolio/typography"
       ],
       "meta": {
@@ -1483,6 +1491,8 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -1926,6 +1936,7 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -2000,6 +2011,8 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -2221,9 +2234,10 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens",
-        "@compfolio/sizes",
         "@compfolio/typography"
       ],
       "meta": {
@@ -2298,6 +2312,8 @@
       "registryDependencies": [
         "@compfolio/button",
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],
@@ -2778,6 +2794,8 @@
       ],
       "registryDependencies": [
         "@compfolio/utils",
+        "@compfolio/sizes",
+        "@compfolio/surfaces",
         "@compfolio/compfolio-rules",
         "@compfolio/tokens"
       ],

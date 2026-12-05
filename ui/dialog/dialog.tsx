@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
+import { useSizeAttr } from "@/lib/size-context"
+import { SurfaceProvider } from "@/lib/surface-context"
 
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
@@ -44,6 +46,7 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
+  const sizeAttr = useSizeAttr()
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -53,9 +56,10 @@ function DialogContent({
           "cn-dialog-content fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
           className
         )}
+        {...sizeAttr}
         {...props}
       >
-        {children}
+        <SurfaceProvider offset={4}>{children}</SurfaceProvider>
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"

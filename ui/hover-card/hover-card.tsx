@@ -2,6 +2,8 @@
 
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 import { cn } from "@/lib/utils"
+import { useSizeAttr } from "@/lib/size-context"
+import { SurfaceProvider } from "@/lib/surface-context"
 
 function HoverCard({ ...props }: PreviewCardPrimitive.Root.Props) {
   return <PreviewCardPrimitive.Root data-slot="hover-card" {...props} />
@@ -25,6 +27,7 @@ function HoverCardContent({
     PreviewCardPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const sizeAttr = useSizeAttr()
   return (
     <PreviewCardPrimitive.Portal data-slot="hover-card-portal">
       <PreviewCardPrimitive.Positioner
@@ -34,14 +37,17 @@ function HoverCardContent({
         sideOffset={sideOffset}
         className="isolate z-50"
       >
-        <PreviewCardPrimitive.Popup
-          data-slot="hover-card-content"
-          className={cn(
-            "cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden",
-            className
-          )}
-          {...props}
-        />
+        <SurfaceProvider offset={2}>
+          <PreviewCardPrimitive.Popup
+            data-slot="hover-card-content"
+            className={cn(
+              "cn-hover-card-content cn-hover-card-content-logical z-50 origin-(--transform-origin) outline-hidden",
+              className
+            )}
+            {...sizeAttr}
+            {...props}
+          />
+        </SurfaceProvider>
       </PreviewCardPrimitive.Positioner>
     </PreviewCardPrimitive.Portal>
   )

@@ -56,13 +56,14 @@ Status: stock
 Elevation is relative. A surface never says "I am level 5"; it says "I sit N levels above what I'm on". `Elevated` reads the current level with `useSurface()` (1 on the bare page), adds its `offset`, caps at 8, and re-provides the result, so the same menu looks right on a page, a card or a dialog.
 
 API:
-- `<SurfaceProvider value>` / `useSurface()`: the level context, default 1.
+- `<SurfaceProvider value>` / `<SurfaceProvider offset>` / `useSurface()`: the level context, default 1. `value` sets a fixed level; `offset` lifts from the current level (capped at 8) without rendering an element, which is how stock popups and overlays re-provide their level while their own looks stay stock.
 - `<Elevated offset shadowLevel? className? ...divProps>`: a div with `bg-surface-N` and `shadow-surface-M`. `shadowLevel` overrides the shadow only (default: same as the background). It also sets a transparent 1px outline so the edge survives forced-colours mode.
 - `surfaceClasses(bgLevel, shadowLevel?)`: the class string; both levels clamp to 1..8. Class names are literal lookups, never built with template strings, or Tailwind won't generate them.
 - `nestedRadius(outer, inset, border?)`: concentric inner radius, floored at 0.
 
 Rules:
 - Menus, popovers and dropdowns use `offset={2}`; dialogs and sheets use `offset={4}`. A menu inside a dialog lands at level 7.
+- Every popup provides its level to its contents: menus, popovers, hover cards, tooltips, selects, comboboxes and navigation-menu content `offset={2}`; dialogs, alert dialogs, sheets and drawers `offset={4}`. React context crosses portals, so the level follows the anchor.
 - Never hard-code a surface level in a component. Use `Elevated` or `useSurface()` plus an offset.
 - The ladder stops at 8. Past that, extra nesting repeats level 8.
 

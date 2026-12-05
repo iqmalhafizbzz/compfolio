@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
+import { useSizeAttr } from "@/lib/size-context"
+import { SurfaceProvider } from "@/lib/surface-context"
 
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
@@ -46,6 +48,7 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const sizeAttr = useSizeAttr()
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -56,9 +59,10 @@ function SheetContent({
           "cn-sheet-content data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]",
           className
         )}
+        {...sizeAttr}
         {...props}
       >
-        {children}
+        <SurfaceProvider offset={4}>{children}</SurfaceProvider>
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"

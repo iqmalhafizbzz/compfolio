@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "@/lib/utils"
+import { useSizeAttr } from "@/lib/size-context"
+import { SurfaceProvider } from "@/lib/surface-context"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
@@ -24,6 +26,7 @@ function PopoverContent({
     PopoverPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const sizeAttr = useSizeAttr()
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
@@ -33,14 +36,17 @@ function PopoverContent({
         sideOffset={sideOffset}
         className="isolate z-50"
       >
-        <PopoverPrimitive.Popup
-          data-slot="popover-content"
-          className={cn(
-            "cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden",
-            className
-          )}
-          {...props}
-        />
+        <SurfaceProvider offset={2}>
+          <PopoverPrimitive.Popup
+            data-slot="popover-content"
+            className={cn(
+              "cn-popover-content cn-popover-content-logical z-50 w-72 origin-(--transform-origin) outline-hidden",
+              className
+            )}
+            {...sizeAttr}
+            {...props}
+          />
+        </SurfaceProvider>
       </PopoverPrimitive.Positioner>
     </PopoverPrimitive.Portal>
   )

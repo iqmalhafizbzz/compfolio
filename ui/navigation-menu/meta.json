@@ -9,7 +9,8 @@
     "lucide-react"
   ],
   "registryDeps": [
-    "utils"
+    "utils",
+    "surfaces"
   ],
   "upstream": {
     "source": "shadcn",

@@ -3,6 +3,8 @@
 import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
 import { cn } from "@/lib/utils"
+import { useSizeAttr } from "@/lib/size-context"
+import { SurfaceProvider } from "@/lib/surface-context"
 
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 
@@ -41,6 +43,7 @@ function ContextMenuContent({
     ContextMenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const sizeAttr = useSizeAttr()
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Positioner
@@ -50,14 +53,17 @@ function ContextMenuContent({
         side={side}
         sideOffset={sideOffset}
       >
-        <ContextMenuPrimitive.Popup
-          data-slot="context-menu-content"
-          className={cn(
-            "cn-context-menu-content cn-context-menu-content-logical cn-menu-target cn-menu-translucent z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
-            className
-          )}
-          {...props}
-        />
+        <SurfaceProvider offset={2}>
+          <ContextMenuPrimitive.Popup
+            data-slot="context-menu-content"
+            className={cn(
+              "cn-context-menu-content cn-context-menu-content-logical cn-menu-target cn-menu-translucent z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
+              className
+            )}
+            {...sizeAttr}
+            {...props}
+          />
+        </SurfaceProvider>
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPrimitive.Portal>
   )

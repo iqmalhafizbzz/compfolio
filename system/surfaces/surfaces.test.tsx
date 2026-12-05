@@ -85,6 +85,35 @@ describe("Elevated", () => {
   });
 });
 
+describe("SurfaceProvider offset", () => {
+  function Level() {
+    return <output data-testid="lvl">{useSurface()}</output>;
+  }
+  it("lifts from the current level without rendering an element", () => {
+    const { container } = render(
+      <SurfaceProvider value={5}>
+        <SurfaceProvider offset={2}>
+          <Level />
+        </SurfaceProvider>
+      </SurfaceProvider>,
+    );
+    expect(screen.getByTestId("lvl").textContent).toBe("7");
+    expect(container.innerHTML).toBe('<output data-testid="lvl">7</output>');
+  });
+  it("lifts from the page (level 1) and caps at 8", () => {
+    render(
+      <SurfaceProvider offset={2}>
+        <SurfaceProvider offset={4}>
+          <SurfaceProvider offset={4}>
+            <Level />
+          </SurfaceProvider>
+        </SurfaceProvider>
+      </SurfaceProvider>,
+    );
+    expect(screen.getByTestId("lvl").textContent).toBe("8");
+  });
+});
+
 describe("surfaceClasses", () => {
   it("clamps both levels to 1..8", () => {
     expect(surfaceClasses(0)).toBe("bg-surface-1 shadow-surface-1");

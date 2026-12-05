@@ -61,7 +61,11 @@ export function useSize(): SizeValues & { variant: SizeVariant; type: Record<Typ
   return { variant: size, ...sizeValues[size], type: typeClasses }
 }
 
-/** Spread onto portalled popups, which render outside the provider's wrapper div. */
-export function useSizeAttr(): { "data-size": SizeVariant } {
-  return { "data-size": useSizeContext().size }
+/**
+ * Spread onto portalled popups, which render outside the provider's wrapper div. Only `compact` is
+ * forwarded: a popup portals to the page, where the default size already applies, so in the default
+ * size the popup stays unmarked and its markup is unchanged.
+ */
+export function useSizeAttr(): { "data-size"?: "compact" } {
+  return useSizeContext().size === "compact" ? { "data-size": "compact" } : {}
 }

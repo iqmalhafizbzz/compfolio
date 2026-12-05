@@ -9,7 +9,9 @@
   ],
   "registryDeps": [
     "button",
-    "utils"
+    "utils",
+    "sizes",
+    "surfaces"
   ],
   "upstream": {
     "source": "shadcn",

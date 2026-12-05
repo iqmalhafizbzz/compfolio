@@ -156,6 +156,30 @@ test.describe("nested sizes", () => {
   });
 });
 
+test.describe("popups forward size", () => {
+  // The popover portals to <body>, outside the size provider's wrapper, so only its own data-size can make it compact.
+  test("a popover opened in compact is compact; in default it is unmarked", async ({ page }) => {
+    await page.goto("/c/popover");
+    await openVariants(page);
+    const trigger = page.locator('[data-example="PopoverBasic"]').getByRole("button", { name: "Open Popover" });
+    const popup = page.locator('[data-slot="popover-content"]');
+    const control = () => popup.evaluate((el) => getComputedStyle(el).getPropertyValue("--control").trim());
+
+    await page.locator('[data-size-option="compact"]').click();
+    await trigger.click();
+    await expect(popup).toHaveAttribute("data-size", "compact");
+    expect(await control()).toBe("28px");
+    await page.keyboard.press("Escape");
+    await expect(popup).toHaveCount(0);
+
+    await page.locator('[data-size-option="default"]').click();
+    await trigger.click();
+    await expect(popup).toBeVisible();
+    await expect(popup).not.toHaveAttribute("data-size");
+    expect(await control()).toBe("36px");
+  });
+});
+
 test.describe("surfaces", () => {
   // Shadows hold both themes' layers via light-dark(), so they follow forced-theme subtrees like colours do.
   const shadowIn = (page: import("@playwright/test").Page, boxClass: string) =>
