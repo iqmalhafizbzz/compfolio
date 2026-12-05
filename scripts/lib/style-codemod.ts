@@ -205,8 +205,39 @@ function foldIntoApply(css: string): string {
   return out;
 }
 
-export function buildStyleCss(vega: string): { css: string; report: string } {
-  const unwrapped = unwrapStyle(vega);
+export type PieceSheet = { source: string; css: string };
+
+/**
+ * Applies per-piece hook CSS: each `.cn-*` rule in a piece sheet replaces Vega's rule for that hook, in place.
+ * Same shape as style.css itself: bare single-class rules made only of `@apply`. A hook Vega doesn't have is an
+ * error (new hooks are a separate decision), and so is one hook set by two sheets.
+ */
+export function applyPieceSheets(css: string, sheets: PieceSheet[]): string {
+  const seen = new Map<string, string>();
+  let out = css;
+  for (const { source, css: raw } of sheets) {
+    const text = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const m of text.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      const prelude = m[1].trim();
+      const decls = m[2].split(";").map((d) => d.trim()).filter(Boolean);
+      if (!/^\.cn-[a-z0-9-]+$/.test(prelude)) throw new Error(`${source}: "${prelude.replace(/\s+/g, " ")}" is not a bare single-class .cn-* rule`);
+      if (decls.length === 0) throw new Error(`${source}: ${prelude} is empty`);
+      const bad = decls.find((d) => !d.startsWith("@apply "));
+      if (bad) throw new Error(`${source}: ${prelude} may hold only @apply, found "${bad}"`);
+      const hook = prelude.slice(1);
+      if (seen.has(hook)) throw new Error(`${hook} is set by both ${seen.get(hook)} and ${source}`);
+      seen.set(hook, source);
+      const rule = new RegExp(`^\\.${hook} \\{[^}]*\\}`, "m");
+      if (!rule.test(out)) throw new Error(`${source}: ${prelude} is not a hook in the Vega style (new hooks are not supported yet)`);
+      out = out.replace(rule, () => `${prelude} {\n${decls.map((d) => `  ${d};`).join("\n")}\n}`);
+    }
+    if (text.replace(/([^{}]*)\{([^{}]*)\}/g, "").trim()) throw new Error(`${source}: unexpected content outside rules`);
+  }
+  return out;
+}
+
+export function buildStyleCss(vega: string, sheets: PieceSheet[] = []): { css: string; report: string } {
+  const unwrapped = applyPieceSheets(unwrapStyle(vega), sheets);
   const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, LISTED_HOOKS);
   const extras = Object.entries(DEFINED_UTILITIES).map(([name, { css }]) => `@utility ${name} {\n${css}\n}`);
   const css = [

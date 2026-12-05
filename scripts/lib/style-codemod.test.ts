@@ -205,3 +205,33 @@ describe("committed style.css", () => {
     expect(read("../../system/tokens/style-report.md")).toBe(generated.report);
   });
 });
+
+describe("per-piece hook CSS", () => {
+  const vega = readFileSync(new URL("../fixtures/style-vega.css", import.meta.url), "utf8");
+  const base = buildStyleCss(vega);
+  const badge = (css: string) => css.match(/\.cn-badge \{[^}]*\}/)![0];
+
+  it("with no piece CSS the output is byte-identical", () => {
+    expect(buildStyleCss(vega, [])).toEqual(base);
+  });
+
+  it("replaces exactly one hook, in place, and leaves every other rule alone", () => {
+    const out = buildStyleCss(vega, [{ source: "ui/badge/badge.css", css: "/* mine */\n.cn-badge {\n  @apply h-6 rounded-full;\n}\n" }]).css;
+    expect(badge(out)).toBe(".cn-badge {\n  @apply h-6 rounded-full;\n}");
+    expect(out.replace(badge(out), badge(base.css))).toBe(base.css);
+  });
+
+  it("names an unknown hook and its file", () => {
+    expect(() => buildStyleCss(vega, [{ source: "ui/badge/badge.css", css: ".cn-nope { @apply h-6; }" }])).toThrow(/cn-nope.*ui\/badge\/badge\.css|ui\/badge\/badge\.css.*cn-nope/);
+  });
+
+  it("rejects anything but a bare single-class @apply rule", () => {
+    for (const css of [".cn-badge:hover { @apply h-6; }", ".cn-badge { color: red; }", ".cn-badge { }", ".cn-badge { @apply h-6; & > a { @apply h-1; } }", ".foo { @apply h-6; }", ".cn-badge .x { @apply h-6; }"])
+      expect(() => buildStyleCss(vega, [{ source: "ui/badge/badge.css", css }]), css).toThrow(/ui\/badge\/badge\.css/);
+  });
+
+  it("rejects a hook set by two sheets", () => {
+    const sheet = { source: "a.css", css: ".cn-badge { @apply h-6; }" };
+    expect(() => buildStyleCss(vega, [sheet, { ...sheet, source: "b.css" }])).toThrow(/cn-badge/);
+  });
+});
