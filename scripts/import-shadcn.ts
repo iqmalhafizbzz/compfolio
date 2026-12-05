@@ -100,6 +100,20 @@ function isStockOrNew(root: string, group: "ui" | "system", name: string): boole
   return !existsSync(join(dir, "meta.json")) || readMeta(dir).status === "stock";
 }
 
+/**
+ * A stock piece whose source no longer matches `upstream.hash` (the sha256 of the source the importer wrote) has been
+ * edited by hand without flipping its status. Re-importing would silently drop those edits, so it is left alone and
+ * reported for a manual merge.
+ */
+export function isLocallyModified(root: string, group: "ui" | "system", name: string): boolean {
+  const dir = join(root, group, name);
+  if (!existsSync(join(dir, "meta.json"))) return false;
+  const meta = readMeta(dir);
+  const file = meta.files[0] && join(dir, meta.files[0].path);
+  if (meta.status !== "stock" || !meta.upstream || !file || !existsSync(file)) return false;
+  return sha256(readFileSync(file, "utf8")) !== meta.upstream.hash;
+}
+
 /** Fields of an existing meta.json that are Compfolio's own and survive re-import: shadcn's free-form `meta` (search keywords). */
 function keptFields(root: string, group: "ui" | "system", name: string): Pick<Meta, "meta"> {
   const dir = join(root, group, name);
@@ -133,6 +147,7 @@ function agentsFor(root: string, group: "ui" | "system", name: string, stub: str
   return stub;
 }
 
+/** `source` is the file as written (after the import transforms), so `upstream.hash` can tell a hand-edited stock piece. */
 function buildMeta(m: Partial<Meta> & Pick<Meta, "name" | "layer" | "files">, source: string): string {
   const meta = MetaSchema.parse({
     description: "",
@@ -226,7 +241,7 @@ function supportFolder(s: Support, root: string): Files {
       files: [{ path: file, type: s.kind === "hooks" ? "registry:hook" : "registry:lib", target: `${s.kind}/${file}` }],
       ...keptFields(root, "system", s.name),
     },
-    s.raw,
+    source,
   );
   return new Map([
     [file, source],
@@ -239,7 +254,7 @@ function supportFolder(s: Support, root: string): Files {
 export async function importShadcn(opts: {
   root: string;
   only?: string[];
-}): Promise<{ written: string[]; skipped: string[] }> {
+}): Promise<{ written: string[]; skipped: string[]; modified: string[] }> {
   const { root, only } = opts;
   const items = parseRegistry(await fetchShadcn(`${SHADCN_BASE}/ui/_registry.ts`)).filter(
     (i) => i.type === "registry:ui" && (!only || only.includes(i.name)),
@@ -248,6 +263,7 @@ export async function importShadcn(opts: {
   const entries = new Map<string, Files>();
   const written: string[] = [];
   const skipped: string[] = [];
+  const modified: string[] = [];
   const support = new Map<string, Support>();
 
   await Promise.all(
@@ -255,6 +271,10 @@ export async function importShadcn(opts: {
       const { name } = item;
       if (!item.files?.length || !isStockOrNew(root, "ui", name)) {
         skipped.push(name);
+        return;
+      }
+      if (isLocallyModified(root, "ui", name)) {
+        modified.push(name);
         return;
       }
       const [raw, example] = await Promise.all([
@@ -282,7 +302,7 @@ export async function importShadcn(opts: {
                 files: [{ path: `${name}.tsx`, type: "registry:ui", target: `components/ui/${name}.tsx` }],
                 ...keptFields(root, "ui", name),
               },
-              raw,
+              source,
             ),
           ],
           ["AGENTS.md", agentsFor(root, "ui", name, agentsStub(name, links))],
@@ -293,22 +313,26 @@ export async function importShadcn(opts: {
   );
 
   for (const s of support.values()) {
-    if (isStockOrNew(root, "system", s.name)) entries.set(`system/${s.name}`, supportFolder(s, root));
-    else skipped.push(s.name);
+    if (!isStockOrNew(root, "system", s.name)) skipped.push(s.name);
+    else if (isLocallyModified(root, "system", s.name)) modified.push(s.name);
+    else entries.set(`system/${s.name}`, supportFolder(s, root));
   }
 
   writeDirsAtomically(entries, root);
   const order = items.map((i) => i.name);
   const byRegistry = (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
-  return { written: written.sort(byRegistry), skipped: skipped.sort(byRegistry) };
+  return { written: written.sort(byRegistry), skipped: skipped.sort(byRegistry), modified: modified.sort(byRegistry) };
 }
 
 async function main() {
   const root = resolve(fileURLToPath(import.meta.url), "../..");
   const only = process.argv.slice(2);
-  const { written, skipped } = await importShadcn({ root, only: only.length ? only : undefined });
-  console.log(`import:shadcn @ ${SHADCN_SHA.slice(0, 7)}: ${written.length} written, ${skipped.length} skipped`);
+  const { written, skipped, modified } = await importShadcn({ root, only: only.length ? only : undefined });
+  console.log(
+    `import:shadcn @ ${SHADCN_SHA.slice(0, 7)}: ${written.length} written, ${skipped.length} skipped, ${modified.length} locally modified`,
+  );
   if (skipped.length) console.log(`skipped: ${skipped.join(", ")}`);
+  if (modified.length) console.log(`locally modified — merge by hand: ${modified.join(", ")}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

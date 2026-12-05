@@ -36,6 +36,17 @@ describe("PopoverContent forwards size and surface", () => {
     expect((await content()).getAttribute("data-size")).toBe("compact")
   })
 
+  it("adds no data-size when opened from a default region nested in a compact one", async () => {
+    render(
+      <SizeProvider size="compact">
+        <SizeProvider size="default">
+          <Example />
+        </SizeProvider>
+      </SizeProvider>,
+    )
+    expect((await content()).hasAttribute("data-size")).toBe(false)
+  })
+
   it("sits two levels above a dialog (1 + 4 + 2)", async () => {
     render(
       <Dialog defaultOpen>

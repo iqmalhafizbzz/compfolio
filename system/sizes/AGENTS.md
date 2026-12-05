@@ -1,6 +1,6 @@
 # Sizes
 
-Status: stock
+Status: personalised
 
 Two sizes only: `default` and `compact`. `sizes.css` (hand-written) defines `--control`, `--px`, `--item-px`, `--gap`, `--icon` on `:root` and swaps them under `[data-size="compact"]`, only for fine pointers. On touch devices the default size always applies, matching typography.
 

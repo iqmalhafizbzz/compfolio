@@ -1,6 +1,6 @@
 # Surfaces
 
-Status: stock
+Status: personalised
 
 Elevation is relative. A surface never says "I am level 5"; it says "I sit N levels above what I'm on". `Elevated` reads the current level with `useSurface()` (1 on the bare page), adds its `offset`, caps at 8, and re-provides the result, so the same menu looks right on a page, a card or a dialog.
 
@@ -12,7 +12,7 @@ API:
 
 Rules:
 - Menus, popovers and dropdowns use `offset={2}`; dialogs and sheets use `offset={4}`. A menu inside a dialog lands at level 7.
-- Every popup provides its level to its contents: menus, popovers, hover cards, tooltips, selects, comboboxes and navigation-menu content `offset={2}`; dialogs, alert dialogs, sheets and drawers `offset={4}`. React context crosses portals, so the level follows the anchor.
+- Every popup provides its level to its contents: menus, popovers, hover cards, tooltips, selects, comboboxes and navigation-menu content `offset={2}`; dialogs, alert dialogs, sheets and drawers `offset={4}`. React context crosses portals, so the level follows the anchor. Phase 4 note: placement differs today. Pieces whose Popup is self-closing (dropdown-menu, context-menu, popover, hover-card, combobox, alert-dialog, navigation-menu content) wrap the Popup element; pieces that render their own `children` (tooltip, select, dialog, sheet, drawer) wrap only the children. Both give the contents the same level. Settle on one when each piece is personalised and adopts `Elevated`.
 - Never hard-code a surface level in a component. Use `Elevated` or `useSurface()` plus an offset.
 - The ladder stops at 8. Past that, extra nesting repeats level 8.
 

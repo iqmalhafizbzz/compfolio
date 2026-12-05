@@ -51,7 +51,7 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 describe("importShadcn", () => {
   it("writes a folder per ui item with transformed sources and meta", async () => {
     const result = await importShadcn({ root });
-    expect(result).toEqual({ written: ["button", "card"], skipped: [] });
+    expect(result).toEqual({ written: ["button", "card"], skipped: [], modified: [] });
 
     expect(read("ui/card/card.tsx")).toContain('from "@/lib/utils"');
     expect(read("ui/card/card.tsx")).toContain('from "@/components/ui/button"');
@@ -66,7 +66,8 @@ describe("importShadcn", () => {
       registryDeps: ["button", "utils"],
       links: { docs: "https://ui.shadcn.com/docs/components/base/card" },
       files: [{ path: "card.tsx", type: "registry:ui", target: "components/ui/card.tsx" }],
-      upstream: { source: "shadcn", version: SHADCN_SHA, hash: createHash("sha256").update(CARD_SRC).digest("hex") },
+      // The hash is of the file as written (after the import transforms), so a later hand edit shows.
+      upstream: { source: "shadcn", version: SHADCN_SHA, hash: createHash("sha256").update(read("ui/card/card.tsx")).digest("hex") },
     });
     expect(meta.deps).toEqual([]);
   });
@@ -94,6 +95,27 @@ describe("importShadcn", () => {
     expect(result.written).toEqual(["card"]);
     expect(read("ui/button/button.tsx")).toBe("// mine\n");
     expect(read("ui/button/meta.json")).toBe(meta);
+  });
+
+  it("re-imports an unedited stock piece", async () => {
+    await importShadcn({ root });
+    files["ui/card.tsx"] = CARD_SRC.replace('"a"', '"b"');
+    const result = await importShadcn({ root });
+    expect(result).toEqual({ written: ["button", "card"], skipped: [], modified: [] });
+    expect(read("ui/card/card.tsx")).toContain('cn("b")');
+  });
+
+  it("does not overwrite a stock piece edited by hand and reports it as locally modified", async () => {
+    await importShadcn({ root });
+    const edited = read("ui/card/card.tsx") + "// local edit\n";
+    writeFileSync(join(root, "ui/card/card.tsx"), edited);
+    const meta = read("ui/card/meta.json");
+    files["ui/card.tsx"] = CARD_SRC.replace('"a"', '"b"');
+
+    const result = await importShadcn({ root });
+    expect(result).toEqual({ written: ["button"], skipped: [], modified: ["card"] });
+    expect(read("ui/card/card.tsx")).toBe(edited);
+    expect(read("ui/card/meta.json")).toBe(meta);
   });
 
   it("rejects on a missing upstream example and leaves ui/ unchanged", async () => {
