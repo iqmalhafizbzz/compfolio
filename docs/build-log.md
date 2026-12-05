@@ -16,6 +16,8 @@ You asked me to work through everything pending overnight. **All done**: 1,140+ 
 
 - None open right now. Phase 4c plan: `docs/superpowers/plans/2026-12-05-phase-4c-personalise.md` (branch `phase-4c`). Running Batch 0 (groundwork, no visual change) and building the Batch 1 options board; when it's up I'll ask for your picks.
 
+- **4c Batch 0 — per-piece styles (done, `9451132`, `8c46cb2`).** A component can now hold its own style rules in `ui/<name>/<name>.css`; each rule replaces shadcn's rule for that hook in the generated `style.css` (so the registry and docs pick it up). Rules are kept exactly as written; on the size-token hooks a raw size stops the build with the token to use. Nothing uses it yet, so nothing looks different.
+
 ### Answered (2026-12-05)
 
 - **Merge:** `main` fast-forwarded to `sections-search` and pushed — GitHub's default branch now shows the whole project; the phase branches stay as history. New work branches from `main`.
