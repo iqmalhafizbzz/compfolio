@@ -15,7 +15,8 @@ export const VEGA_FIXTURE = resolve(root, "scripts/fixtures/style-vega.css");
  * that shipped file, not hook CSS, and is skipped.
  */
 export function collectPieceCss(from: string): PieceSheet[] {
-  return listPieceDirs(from).flatMap((dir) => {
+  // Only ui/ and composites/: system pieces ship their own CSS through meta `files`.
+  return listPieceDirs(from).filter((d) => !relative(from, d).startsWith("system")).flatMap((dir) => {
     const name = dir.split("/").pop()!;
     const file = join(dir, `${name}.css`);
     if (!existsSync(file) || readMeta(dir).files.some((f) => f.path === `${name}.css`)) return [];

@@ -212,20 +212,24 @@ export type PieceSheet = { source: string; css: string };
  * Same shape as style.css itself: bare single-class rules made only of `@apply`. A hook Vega doesn't have is an
  * error (new hooks are a separate decision), and so is one hook set by two sheets.
  */
-export function applyPieceSheets(css: string, sheets: PieceSheet[]): string {
+export function applyPieceSheets(css: string, sheets: PieceSheet[], hooks: Record<string, HookKind> = {}): { css: string; overrides: [string, string][] } {
   const seen = new Map<string, string>();
   let out = css;
   for (const { source, css: raw } of sheets) {
     const text = raw.replace(/\/\*[\s\S]*?\*\//g, "");
     for (const m of text.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
       const prelude = m[1].trim();
-      const decls = m[2].split(";").map((d) => d.trim()).filter(Boolean);
+      const decls = splitDecls(m[2]);
       if (!/^\.cn-[a-z0-9-]+$/.test(prelude)) throw new Error(`${source}: "${prelude.replace(/\s+/g, " ")}" is not a bare single-class .cn-* rule`);
       if (decls.length === 0) throw new Error(`${source}: ${prelude} is empty`);
       const bad = decls.find((d) => !d.startsWith("@apply "));
       if (bad) throw new Error(`${source}: ${prelude} may hold only @apply, found "${bad}"`);
       const hook = prelude.slice(1);
       if (seen.has(hook)) throw new Error(`${hook} is set by both ${seen.get(hook)} and ${source}`);
+      if (hooks[hook]) {
+        const raw = decls.flatMap((d) => d.slice("@apply ".length).trim().split(/\s+/)).find(isRawSize);
+        if (raw) throw new Error(`${source}: ${prelude} is size-mapped; write the size token instead of raw \`${raw}\` (e.g. h-(--control), px-(--px), gap-(--gap), size-(--icon), text-(length:--fs-body))`);
+      }
       seen.set(hook, source);
       const rule = new RegExp(`^\\.${hook} \\{[^}]*\\}`, "m");
       if (!rule.test(out)) throw new Error(`${source}: ${prelude} is not a hook in the Vega style (new hooks are not supported yet)`);
@@ -233,12 +237,35 @@ export function applyPieceSheets(css: string, sheets: PieceSheet[]): string {
     }
     if (text.replace(/([^{}]*)\{([^{}]*)\}/g, "").trim()) throw new Error(`${source}: unexpected content outside rules`);
   }
-  return out;
+  return { css: out, overrides: [...seen].map(([h, f]) => [h, f] as [string, string]) };
+}
+
+/** Splits declarations on `;` outside brackets and parentheses, so `bg-[url(a;b)]` stays whole. */
+function splitDecls(body: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let cur = "";
+  for (const c of body) {
+    if (c === "[" || c === "(") depth++;
+    else if (c === "]" || c === ")") depth--;
+    if (c === ";" && depth === 0) {
+      parts.push(cur);
+      cur = "";
+    } else cur += c;
+  }
+  parts.push(cur);
+  return parts.map((d) => d.trim()).filter(Boolean);
+}
+
+/** A size/spacing utility written with a raw scale value (`h-9`, `text-sm`) rather than a token (`h-(--control)`, `py-[calc(...)]`). */
+function isRawSize(token: string): boolean {
+  return sizeKind(token) === "size" && !/\(--|\[/.test(splitVariants(token).utility);
 }
 
 export function buildStyleCss(vega: string, sheets: PieceSheet[] = []): { css: string; report: string } {
-  const unwrapped = applyPieceSheets(unwrapStyle(vega), sheets);
-  const { css: mapped, unmapped } = mapSizeUtilities(unwrapped, LISTED_HOOKS);
+  const { css: sized, unmapped } = mapSizeUtilities(unwrapStyle(vega), LISTED_HOOKS);
+  // Authored piece rules replace Vega's after size mapping, so they pass through as written; the has/touch folds still run on them.
+  const { css: mapped, overrides } = applyPieceSheets(sized, sheets, LISTED_HOOKS);
   const extras = Object.entries(DEFINED_UTILITIES).map(([name, { css }]) => `@utility ${name} {\n${css}\n}`);
   const css = [
     HEADER.trimEnd(),
@@ -280,6 +307,7 @@ export function buildStyleCss(vega: string, sheets: PieceSheet[] = []): { css: s
     "- Folded: Vega's `.cn-card-content:has(> [data-slot=questionnaire-choices])` rule is merged into `.cn-card-content` as `has-[>[data-slot=questionnaire-choices]]:` utilities, because the registry's style map keeps one class per hook and cannot carry a conditional selector.",
     "- Every other variant Vega uses (data-open, data-checked, in-*, group-data-*, supports-*) is built into Tailwind 4.",
     "",
+    ...(overrides.length ? ["## Piece overrides", "", ...overrides.map(([h, f]) => `- \`${h}\` \u2190 \`${f}\``), ""] : []),
     "## Size, spacing and radius utilities left per hook (Phase 4)",
     "",
   ];

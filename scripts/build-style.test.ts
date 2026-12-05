@@ -27,9 +27,10 @@ describe("collectPieceCss", () => {
     const root = tempRoot({ "ui/badge": { "meta.json": meta(), "badge.css": ".cn-badge { @apply h-6; }" } });
     expect(collectPieceCss(root).map((s) => s.source)).toEqual(["ui/badge/badge.css"]);
   });
-  it("skips a css file the piece ships itself (meta files), and dirs with no css", () => {
+  it("skips a css file the piece ships itself (meta files), system pieces, and dirs with no css", () => {
     const root = tempRoot({
-      "system/surfaces": { "meta.json": meta(["surfaces.css"]), "surfaces.css": ".x { color: red; }" },
+      "ui/shipper": { "meta.json": meta(["shipper.css"]), "shipper.css": ".x { color: red; }" },
+      "system/surfaces": { "meta.json": meta(), "surfaces.css": ".x { color: red; }" },
       "ui/button": { "meta.json": meta() },
     });
     expect(collectPieceCss(root)).toEqual([]);
@@ -53,6 +54,11 @@ describe("buildStyle", () => {
     expect(out).toContain(".cn-badge {\n  @apply h-6;\n}");
     expect(out.split("\n").length).toBeLessThan(plain.split("\n").length + 1);
     expect(out.replace(/\.cn-badge \{[^}]*\}/, "")).toBe(plain.replace(/\.cn-badge \{[^}]*\}/, ""));
+  });
+  it("lists piece overrides in the report only when sheets exist", () => {
+    const root = tempRoot({ "ui/badge": { "meta.json": meta(), "badge.css": ".cn-badge { @apply h-6; }" } });
+    expect(buildStyle(root, vega).report).toContain("## Piece overrides\n\n- `cn-badge` \u2190 `ui/badge/badge.css`");
+    expect(buildStyle(tempRoot({}), vega).report).not.toContain("Piece overrides");
   });
   it("an unknown hook in a piece CSS fails naming the hook", () => {
     const root = tempRoot({ "ui/badge": { "meta.json": meta(), "badge.css": ".cn-new { @apply h-6; }" } });

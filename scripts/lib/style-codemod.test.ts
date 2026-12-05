@@ -234,4 +234,19 @@ describe("per-piece hook CSS", () => {
     const sheet = { source: "a.css", css: ".cn-badge { @apply h-6; }" };
     expect(() => buildStyleCss(vega, [sheet, { ...sheet, source: "b.css" }])).toThrow(/cn-badge/);
   });
+
+  it("splits declarations only outside brackets", () => {
+    const out = buildStyleCss(vega, [{ source: "x.css", css: ".cn-badge { @apply bg-[url(a;b)] h-6; }" }]).css;
+    expect(badge(out)).toBe(".cn-badge {\n  @apply bg-[url(a;b)] h-6;\n}");
+  });
+
+  it("passes a token-written rule on a size-mapped hook through verbatim, then still folds the touch variant", () => {
+    const out = buildStyleCss(vega, [{ source: "x.css", css: ".cn-input { @apply h-(--control) px-(--px); }" }]).css;
+    expect(out).toMatch(/\.cn-input \{\n {2}@apply h-\(--control\) px-\(--px\) pointer-coarse:text-\[16px\];\n\}/);
+  });
+
+  it("rejects raw sizes on a size-mapped hook, telling the author the token", () => {
+    expect(() => buildStyleCss(vega, [{ source: "x.css", css: ".cn-input { @apply h-9 px-3; }" }])).toThrow(/h-9.*h-\(--control\)/);
+    expect(() => buildStyleCss(vega, [{ source: "x.css", css: ".cn-input { @apply text-sm; }" }])).toThrow(/text-sm/);
+  });
 });
