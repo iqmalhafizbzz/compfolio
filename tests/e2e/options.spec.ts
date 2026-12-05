@@ -9,9 +9,9 @@ const batch = optionBatches["1"];
 const out = join(process.cwd(), "apps/docs/out");
 
 test.describe("options board for batch 1", () => {
-  test("lists 5-8 decisions, each with an id, a question, a source and 2-3 variants", () => {
+  test("lists 5-12 decisions, each with an id, a question, a source and 2-3 variants", () => {
     expect(batch.decisions.length).toBeGreaterThanOrEqual(5);
-    expect(batch.decisions.length).toBeLessThanOrEqual(8);
+    expect(batch.decisions.length).toBeLessThanOrEqual(12);
     for (const d of batch.decisions) {
       expect(d.id).toMatch(/^B1-[a-z-]+$/);
       expect(d.question.length).toBeGreaterThan(0);
@@ -29,12 +29,14 @@ test.describe("options board for batch 1", () => {
     // The reply format, with real ids.
     await expect(page.getByTestId("options-instructions")).toContainText("B1-");
     await expect(page.getByTestId("options-instructions")).toContainText(/stays? (as )?stock/);
+    await expect(page.getByRole("main")).toContainText("Compact needs a mouse; on touch it shows default.");
     for (const d of batch.decisions) {
       const section = page.locator(`section[data-decision="${d.id}"]`);
       await expect(section).toBeVisible();
       await expect(section.getByRole("heading", { level: 2 })).toContainText(d.id);
       await expect(section).toContainText(d.question);
       await expect(section).toContainText(d.source);
+      await expect(section.getByTestId("no-reply")).toContainText(`No reply: ${d.status === "confirm" ? "b" : "a"}`);
       for (const v of d.variants) {
         const cells = section.locator(`[data-option="${d.id}"][data-variant="${v.id}"]`);
         await expect(cells).toHaveCount(4);
@@ -61,17 +63,45 @@ test.describe("options board for batch 1", () => {
       for (const v of d.variants) {
         const probe = page
           .locator(`[data-option="${d.id}"][data-variant="${v.id}"][data-theme="light"][data-cell-size="compact"]`)
-          .locator(d.probe.selector)
-          .first();
-        await expect(probe).toBeAttached();
+          .locator(d.probe.selector);
+        await expect(probe.first()).toBeAttached();
         values.push(
-          await probe.evaluate(
-            (el, props) => props.map((p) => getComputedStyle(el).getPropertyValue(p)).join(" | "),
+          await probe.evaluateAll(
+            (els, props) => els.map((el) => props.map((p) => getComputedStyle(el).getPropertyValue(p)).join(" | ")).join(" ; "),
             d.probe.properties,
           ),
         );
       }
       expect(new Set(values).size, `${d.id}: ${values.join(" // ")}`).toBe(d.variants.length);
+    }
+  });
+
+  test("each cell resolves its own size: --control is 36px default, 28px compact (fine pointer)", async ({ page }) => {
+    await page.goto("/options/1");
+    await expect(page.locator("section[data-decision]").first()).toBeVisible();
+    const controls = await page.locator("[data-option]").evaluateAll((cells) =>
+      cells.map((cell) => {
+        const region = cell.querySelector("[data-size]")!;
+        return `${(cell as HTMLElement).dataset.cellSize}=${getComputedStyle(region).getPropertyValue("--control").trim()}`;
+      }),
+    );
+    expect(controls.length).toBeGreaterThan(0);
+    for (const c of controls) expect(["default=36px", "compact=28px"]).toContain(c);
+    // A real control follows it.
+    const compactButton = page.locator("[data-option='B1-weight'][data-cell-size='compact'] [data-slot='button']").first();
+    expect((await compactButton.boundingBox())!.height).toBe(28);
+  });
+
+  test("a light cell stays light while the page is dark, and a dark cell stays dark in a light page", async ({ page }) => {
+    for (const colorScheme of ["dark", "light"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/options/1");
+      await expect(page.locator("html")).toHaveClass(colorScheme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/);
+      const bg = (theme: string) =>
+        page.locator(`[data-option][data-theme="${theme}"]`).first().evaluate((el) => getComputedStyle(el).backgroundColor);
+      // surface-1: #fafafa light, #171717 dark.
+      expect(await bg("light")).toBe("rgb(250, 250, 250)");
+      expect(await bg("dark")).toBe("rgb(23, 23, 23)");
     }
   });
 

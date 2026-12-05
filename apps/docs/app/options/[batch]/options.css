@@ -130,13 +130,14 @@
   box-shadow: none;
 }
 
-/* B1-chip */
-[data-option="B1-chip"][data-variant="b"] :is(.cn-badge, .cn-kbd) {
+/* B1-chip: b scales badges only (decided), c scales keys too */
+[data-option="B1-chip"][data-variant="b"] .cn-badge,
+[data-option="B1-chip"][data-variant="c"] :is(.cn-badge, .cn-kbd) {
   height: var(--lh-body);
   font-size: var(--fs-caption);
 }
 
-[data-option="B1-chip"][data-variant="b"] .cn-kbd {
+[data-option="B1-chip"][data-variant="c"] .cn-kbd {
   min-width: var(--lh-body);
 }
 
@@ -146,7 +147,25 @@
   background-image: linear-gradient(var(--selected), var(--selected));
 }
 
-[data-option="B1-toggle-on"][data-variant="c"] :is(.cn-toggle, .cn-toggle-group-item)[aria-pressed="true"] {
-  background-color: var(--accent);
-  color: var(--accent-foreground);
+/* B1-toggle-press: same feedback as B1-press b, on toggles */
+[data-option="B1-toggle-press"][data-variant="b"] .cn-toggle {
+  transition-property: color, box-shadow, transform;
+  transition-duration: var(--spring-fast-duration);
+  transition-timing-function: var(--spring-fast-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-option="B1-toggle-press"][data-variant="b"] .cn-toggle:active {
+    transform: scale(0.97);
+  }
+}
+
+[data-option="B1-toggle-press"][data-variant="b"] .cn-toggle[data-demo="press"] {
+  transform: scale(0.97);
+}
+
+/* B1-text */
+[data-option="B1-text"][data-variant="b"] :is(.cn-button, .cn-toggle, .cn-button-group-text) {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }

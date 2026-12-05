@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SizeProvider } from "@/lib/size-context";
 import { Badge } from "@/components/ui/badge";
 import { OptionDemo } from "../../../components/option-demos";
-import { optionBatches, type OptionDecision } from "../../../lib/options";
+import { noReplyVariant, optionBatches, type OptionDecision } from "../../../lib/options";
 import "./options.css";
 
 export const dynamicParams = false;
@@ -36,6 +36,10 @@ function Decision({ decision }: { decision: OptionDecision }) {
         <p className="text-muted-foreground">
           Source: {decision.source}. Pieces: {decision.pieces.join(", ")}.
         </p>
+        <p data-testid="no-reply">
+          No reply: <code className="bg-muted rounded px-1">{noReplyVariant(decision)}</code>
+          {decision.status === "confirm" ? " (decided in the spec)" : " (stock)"}.
+        </p>
       </div>
       {decision.variants.map((variant) => (
         <div key={variant.id} className="flex flex-col gap-2">
@@ -59,7 +63,7 @@ function Decision({ decision }: { decision: OptionDecision }) {
                   </span>
                   <SizeProvider size={size}>
                     <div className="flex flex-col gap-2">
-                      <OptionDemo kind={decision.demo} />
+                      <OptionDemo kind={decision.demo} variant={variant.id} />
                     </div>
                   </SizeProvider>
                 </div>
@@ -68,6 +72,7 @@ function Decision({ decision }: { decision: OptionDecision }) {
           </div>
         </div>
       ))}
+      {decision.note ? <p className="text-muted-foreground">{decision.note}</p> : null}
     </section>
   );
 }
@@ -81,7 +86,9 @@ export default async function OptionsPage({ params }: { params: Promise<{ batch:
     <main className="flex flex-col gap-8 p-6 text-sm">
       <header className="flex flex-col gap-3">
         <h1 className="text-2xl font-semibold">{board.title} options</h1>
-        <p className="text-muted-foreground">Pieces: {board.pieces.join(", ")}.</p>
+        <p className="text-muted-foreground">
+          Pieces: {board.pieces.join(", ")}. Compact needs a mouse; on touch it shows default.
+        </p>
         <div data-testid="options-instructions" className="bg-muted flex flex-col gap-2 rounded-lg p-4">
           <p>
             Reply with your picks, one per decision, like{" "}
