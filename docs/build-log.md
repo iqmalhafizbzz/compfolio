@@ -14,10 +14,14 @@ You asked me to work through everything pending overnight. **All done**: 1,140+ 
 
 ## Open questions for you
 
-1. **Merge into `main`?** Each phase is on its own branch, stacked: `phase-1` → `phase-2` → `phase-3` → `phase-5` → `phase-4a` → `phase-4b` → `sections-search` (so `sections-search` contains everything). All branches are pushed to GitHub; nothing is merged.
-2. **Move the repo out of iCloud.** iCloud keeps creating `file 2.ext` conflict copies (moved into `.superpowers/icloud-duplicates/`; one even blocked the dev server once). Moving the folder out of `~/Documents` (or renaming it to end in `.nosync`) stops it.
-3. **Which layer do your own components get?** I wrote in the design doc that a new piece's layer could be worked out from its imports — that was wrong (shadcn's own components import each other, and imports can't tell System from Components). Options: you pick it when creating (System / Components / Composites), or all your own components share one folder and layer. Until then, sections work for any piece with layer `composite`.
-4. **Phase 4c (personalising components) waits for you.** I'll show each batch in light/dark × default/compact for you to pick from.
+- None open right now. Phase 4c plan: `docs/superpowers/plans/2026-12-05-phase-4c-personalise.md` (branch `phase-4c`). Running Batch 0 (groundwork, no visual change) and building the Batch 1 options board; when it's up I'll ask for your picks.
+
+### Answered (2026-12-05)
+
+- **Merge:** `main` fast-forwarded to `sections-search` and pushed — GitHub's default branch now shows the whole project; the phase branches stay as history. New work branches from `main`.
+- **iCloud:** you'll move the folder out of `~/Documents` yourself (e.g. to `~/Code/Compfolio`) and reopen it. After moving: run `pnpm install` once; Claude's saved notes for this project are keyed to the folder path, so copy `~/.claude/projects/<old-path>/memory/` to the new project's folder (or ask me to rewrite them).
+- **Your own components' layer:** they default to Composites (`composites/<name>/`); say "make this a Component" or "make this System" when one is really a building block. Lint enforces what each layer may import.
+- **Phase 4c:** plan the batches; each batch shows you options in light/dark × default/compact before anything is styled.
 
 ### Decided (2026-12-04)
 

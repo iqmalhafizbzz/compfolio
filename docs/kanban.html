@@ -73,7 +73,7 @@
 </div>
 
 <script>
-  const UPDATED = "2026-12-05, overnight work complete; 4c waits for you";
+  const UPDATED = "2026-12-05, Phase 4c Batch 0 in progress";
   const columns = [
     { id: "done", title: "Done", color: "var(--done)" },
     { id: "doing", title: "Working on", color: "var(--doing)" },
@@ -124,7 +124,12 @@
     { col: "done", title: "4b Task 3 · Reveal", note: "CSS-only scroll reveals, stagger and skeleton grace; never hides content; yields to children's own animations. One fix round.", tag: "Phase 4b" },
     { col: "done", title: "4b Task 4 · Scrollbars", note: "Scrollbar on hover/scroll, native on touch; scroll-fade both ways, keeps shadcn's hooks and the focus ring. One fix round.", tag: "Phase 4b" },
     { col: "done", title: "Phase 4b final review", note: "One fix wave (gap clicks on inputs, scroll-area seam); redeployed. Phase 4b complete.", tag: "Review" },
-    { col: "next", title: "Phase 4c · Personalise components (you direct)", note: "Batches previewed in light/dark × default/compact; backdrop token, chart palette, hook layering, icon library.", tag: "Phase 4" },
+    { col: "done", title: "Open questions answered", note: "main fast-forwarded + pushed; you'll move out of iCloud; your components default to Composites; 4c planned.", tag: "Planning" },
+    { col: "doing", title: "4c Batch 0 · Per-piece hook CSS", note: "A piece's own .cn-* rules replace Vega's in style.css.", tag: "Phase 4c" },
+    { col: "next", title: "4c Batch 0 · Popups forward size/surface", note: "Menus/popovers keep the trigger's size and sit a level up.", tag: "Phase 4c" },
+    { col: "next", title: "4c Batch 0 · lintExempt + Card border rule", note: "Narrow lint exemptions; no border on Card.", tag: "Phase 4c" },
+    { col: "next", title: "4c Batch 1 · Options board", note: "Buttons & toggles: variants to pick from, light/dark × default/compact.", tag: "Phase 4c" },
+    { col: "later", title: "4c Batches 2–6 + final", note: "Form fields, menus, overlays, layout, content; then remove Tailwind defaults.", tag: "Phase 4" },
     { col: "done", title: "GitHub", note: "All branches pushed to iqmalhafizbzz/compfolio; pushed after each finished item.", tag: "Deploy" },
     { col: "done", title: "Night · Brand-shade charts", note: "Brand + four evenly spaced lightnesses; distinct for all 1,296 brands tested. One fix round.", tag: "Night" },
     { col: "done", title: "Night · Docs match installs", note: "Component classes win in the docs, as in installs; 6 listed exceptions guarded by a test. Please eyeball the docs. One fix round.", tag: "Night" },
@@ -162,9 +167,9 @@
     col.appendChild(list);
     board.appendChild(col);
   }
-  const p1 = cards.filter(k => k.tag === "Night");
+  const p1 = cards.filter(k => k.tag === "Phase 4c");
   const p1done = p1.filter(k => k.col === "done").length;
-  document.getElementById("pct").textContent = `Tonight: ${p1done} of ${p1.length} tasks done`;
+  document.getElementById("pct").textContent = `Phase 4c: ${p1done} of ${p1.length} tasks done`;
   document.getElementById("fill").style.width = (p1.length ? (p1done / p1.length) * 100 : 0) + "%";
   document.getElementById("updated").textContent = `Updated ${UPDATED}`;
 </script>
