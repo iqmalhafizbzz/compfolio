@@ -17,6 +17,7 @@ You asked me to work through everything pending overnight. **All done**: 1,140+ 
 - None open right now. Phase 4c plan: `docs/superpowers/plans/2026-12-05-phase-4c-personalise.md` (branch `phase-4c`). Running Batch 0 (groundwork, no visual change) and building the Batch 1 options board; when it's up I'll ask for your picks.
 
 - **4c Batch 0 — per-piece styles (done, `9451132`, `8c46cb2`).** A component can now hold its own style rules in `ui/<name>/<name>.css`; each rule replaces shadcn's rule for that hook in the generated `style.css` (so the registry and docs pick it up). Rules are kept exactly as written; on the size-token hooks a raw size stops the build with the token to use. Nothing uses it yet, so nothing looks different.
+- **4c Batch 0 — popups keep size and surface (done, `65efe2e`, `d18ecc0`).** Menus, popovers, tooltips, select/combobox lists, dialogs, sheets and drawers now keep the size of where they were opened (a menu from a compact area is compact) and sit one surface step above it (+2 popups, +4 dialogs, capped at 8). Nothing looks different by default. Not yet: navigation-menu's size (menus batch) and alert-dialog's size (overlays batch). Re-running the shadcn importer now skips any component edited since import and lists it ("locally modified — merge by hand"), so these edits can't be wiped.
 
 ### Answered (2026-12-05)
 
