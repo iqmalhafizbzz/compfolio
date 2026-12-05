@@ -14,11 +14,28 @@ You asked me to work through everything pending overnight. **All done**: 1,140+ 
 
 ## Open questions for you
 
-- None open right now. Phase 4c plan: `docs/superpowers/plans/2026-12-05-phase-4c-personalise.md` (branch `phase-4c`). Running Batch 0 (groundwork, no visual change) and building the Batch 1 options board; when it's up I'll ask for your picks.
+- **Your picks for Batch 1 (buttons & toggles).** Open the options board: https://compfolio-docs.compfolio-docs.workers.dev/options/1 — each decision shows its variants in light/dark × default/compact (compact needs a mouse). Reply with picks like `B1-corners: b, B1-hover: a`. Anything you don't mention: **open** ones stay stock (a), **confirm** ones take the decided look (b).
+
+| Id | Kind | Question | Variants |
+|---|---|---|---|
+| `B1-corners` | open | Corner shape for buttons, toggles, badges | a stock (badges pill) · b badges use Kbd's small corner · c pill everywhere |
+| `B1-hover` | open | How buttons/toggles show hover | a stock colour shade · b the `--hover` overlay tint |
+| `B1-press` | confirm | Button press | a stock 1px nudge · b scale 0.97 on the fast tier (decided) |
+| `B1-toggle-press` | open | Should toggles get press feedback too? | a none · b scale 0.97 |
+| `B1-weight` | open | Label weight | a 500 · b 550 · c 600 |
+| `B1-text` | confirm | Label size | a stock 14px · b body role 13/12px (decided) |
+| `B1-glyph` | confirm | Icons/spinner follow size | a 16px always · b 16/14px (decided) |
+| `B1-outline` | open | Outline button/toggle edge | a stock border + small shadow · b border only · c level-2 shadow on surface-2 |
+| `B1-group-spacing` | open | Toggle groups gapped or joined | a gapped · b joined |
+| `B1-chip` | confirm + open | Badges scale with size (decided); should Kbd too? | a stock · b badges scale, Kbd stays · c both scale |
+| `B1-toggle-on` | confirm | Pressed toggle look | a stock muted fill · b `--selected` overlay (decided) |
+
 
 - **4c Batch 0 — per-piece styles (done, `9451132`, `8c46cb2`).** A component can now hold its own style rules in `ui/<name>/<name>.css`; each rule replaces shadcn's rule for that hook in the generated `style.css` (so the registry and docs pick it up). Rules are kept exactly as written; on the size-token hooks a raw size stops the build with the token to use. Nothing uses it yet, so nothing looks different.
 - **4c Batch 0 — popups keep size and surface (done, `65efe2e`, `d18ecc0`).** Menus, popovers, tooltips, select/combobox lists, dialogs, sheets and drawers now keep the size of where they were opened (a menu from a compact area is compact) and sit one surface step above it (+2 popups, +4 dialogs, capped at 8). Nothing looks different by default. Not yet: navigation-menu's size (menus batch) and alert-dialog's size (overlays batch). Re-running the shadcn importer now skips any component edited since import and lists it ("locally modified — merge by hand"), so these edits can't be wiped.
 - **4c Batch 0 — lint exemptions + Card border rule (done, `6cd9042`, `d8d9421`).** `lintExempt` in a component's `meta.json` turns off one named rule for one named file, with a required reason — nothing wider. New rule `compfolio/card-border` flags a border or static ring added to a `<Card>` ("Card already has its edge"); removing an edge (`border-t-0`) and focus/hover rings are fine. It ships to your projects in `@compfolio/lint` too. Lint still 0 errors.
+- **4c Batch 1 options board (done, `f0ead22`, `a5493b9`)** — live at `/options/1` (not in the sidebar or search). **Plus a site-wide fix (`e029838`):** shadcn sets every border's default colour to the border token, and we'd never had that rule — so plain borders across the docs drew in the text colour. Restored (it ships to your projects too, harmless if they already have it). Borders on the docs now look lighter: header, sidebar, right panel, example frames, and stock pieces like Alert, Item, Menubar, Table rows and Trace.
+- **Waiting for you:** Batch 1 picks (table above). Batch 1 styling starts once you reply.
 
 ### Answered (2026-12-05)
 
