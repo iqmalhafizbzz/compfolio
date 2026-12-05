@@ -1,0 +1,152 @@
+/* Options board previews (see lib/options.ts). Each rule is scoped to one decision's variant cells
+   ([data-option][data-variant]) and only restyles the real components inside them; the components never change.
+   These rules are unlayered, so they win over the hook rules (@layer components) and utilities without !important.
+   Variant a is the stock look and needs no rule, except where a frozen copy ([data-demo]) shows a hover or held state. */
+
+/* B1-corners */
+[data-option="B1-corners"][data-variant="b"] .cn-badge {
+  border-radius: var(--radius-sm, calc(var(--radius) * 0.6));
+}
+
+[data-option="B1-corners"][data-variant="c"] :is(.cn-button, .cn-toggle, .cn-badge) {
+  border-radius: 9999px;
+}
+
+[data-option="B1-corners"][data-variant="c"] [data-slot="button-group"] > .cn-button {
+  border-radius: 0;
+}
+
+[data-option="B1-corners"][data-variant="c"] [data-slot="button-group"] > .cn-button:first-child {
+  border-start-start-radius: 9999px;
+  border-end-start-radius: 9999px;
+}
+
+[data-option="B1-corners"][data-variant="c"] [data-slot="button-group"] > .cn-button:last-child {
+  border-start-end-radius: 9999px;
+  border-end-end-radius: 9999px;
+}
+
+/* B1-hover: a, frozen copies of the stock hover */
+[data-option="B1-hover"][data-variant="a"] .cn-button-variant-default[data-demo="hover"] {
+  background-color: color-mix(in oklab, var(--primary) 80%, transparent);
+}
+
+[data-option="B1-hover"][data-variant="a"] :is(.cn-button-variant-outline, .cn-button-variant-ghost, .cn-toggle)[data-demo="hover"] {
+  background-color: var(--muted);
+}
+
+[data-option="B1-hover"][data-variant="a"][data-theme="dark"] .cn-button-variant-outline[data-demo="hover"] {
+  background-color: color-mix(in oklab, var(--input) 50%, transparent);
+}
+
+[data-option="B1-hover"][data-variant="a"][data-theme="dark"] .cn-button-variant-ghost[data-demo="hover"] {
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+/* B1-hover: b, the rest colour stays and the --hover tint goes on top */
+[data-option="B1-hover"][data-variant="b"] :is(.cn-button, .cn-toggle:not([aria-pressed="true"])):is(:hover, [data-demo="hover"]) {
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+
+[data-option="B1-hover"][data-variant="b"] .cn-button-variant-default:is(:hover, [data-demo="hover"]) {
+  background-color: var(--primary);
+}
+
+[data-option="B1-hover"][data-variant="b"] .cn-button-variant-outline:is(:hover, [data-demo="hover"]) {
+  background-color: var(--background);
+}
+
+[data-option="B1-hover"][data-variant="b"][data-theme="dark"] .cn-button-variant-outline:is(:hover, [data-demo="hover"]) {
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+[data-option="B1-hover"][data-variant="b"] :is(.cn-button-variant-ghost, .cn-toggle:not([aria-pressed="true"])):is(:hover, [data-demo="hover"]) {
+  background-color: transparent;
+}
+
+/* B1-press */
+[data-option="B1-press"][data-variant="a"] .cn-button[data-demo="press"] {
+  translate: 0 1px;
+}
+
+[data-option="B1-press"][data-variant="b"] .cn-button {
+  transition-duration: var(--spring-fast-duration);
+  transition-timing-function: var(--spring-fast-ease);
+}
+
+[data-option="B1-press"][data-variant="b"] .cn-button:active:not([aria-haspopup]) {
+  translate: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-option="B1-press"][data-variant="b"] .cn-button:active:not([aria-haspopup]) {
+    transform: scale(0.97);
+  }
+}
+
+[data-option="B1-press"][data-variant="b"] .cn-button[data-demo="press"] {
+  translate: none;
+  transform: scale(0.97);
+}
+
+/* B1-weight */
+[data-option="B1-weight"][data-variant="b"] :is(.cn-button, .cn-toggle, .cn-badge, .cn-kbd, .cn-button-group-text) {
+  font-weight: 550;
+}
+
+[data-option="B1-weight"][data-variant="c"] :is(.cn-button, .cn-toggle, .cn-badge, .cn-kbd, .cn-button-group-text) {
+  font-weight: 600;
+}
+
+/* B1-glyph */
+[data-option="B1-glyph"][data-variant="b"] :is(.cn-button, .cn-toggle) svg:not([class*="size-"]),
+[data-option="B1-glyph"][data-variant="b"] [data-slot="spinner"] {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+/* B1-outline. Focus rings are box-shadows too, so focused controls keep the stock ring. */
+[data-option="B1-outline"][data-variant="b"] :is(.cn-button-variant-outline, .cn-toggle-variant-outline, .cn-toggle-group):not(:focus-visible) {
+  box-shadow: none;
+}
+
+[data-option="B1-outline"][data-variant="b"][data-theme="dark"] .cn-button-variant-outline:not(:hover) {
+  background-color: transparent;
+}
+
+[data-option="B1-outline"][data-variant="c"] :is(.cn-button-variant-outline, .cn-toggle-variant-outline) {
+  border-color: transparent;
+}
+
+[data-option="B1-outline"][data-variant="c"] :is(.cn-button-variant-outline, .cn-toggle-variant-outline):not(:focus-visible) {
+  box-shadow: var(--shadow-2);
+}
+
+[data-option="B1-outline"][data-variant="c"] :is(.cn-button-variant-outline, .cn-toggle-variant-outline):not(:hover, [aria-pressed="true"]) {
+  background-color: var(--surface-2);
+}
+
+[data-option="B1-outline"][data-variant="c"] .cn-toggle-group {
+  box-shadow: none;
+}
+
+/* B1-chip */
+[data-option="B1-chip"][data-variant="b"] :is(.cn-badge, .cn-kbd) {
+  height: var(--lh-body);
+  font-size: var(--fs-caption);
+}
+
+[data-option="B1-chip"][data-variant="b"] .cn-kbd {
+  min-width: var(--lh-body);
+}
+
+/* B1-toggle-on */
+[data-option="B1-toggle-on"][data-variant="b"] :is(.cn-toggle, .cn-toggle-group-item)[aria-pressed="true"] {
+  background-color: transparent;
+  background-image: linear-gradient(var(--selected), var(--selected));
+}
+
+[data-option="B1-toggle-on"][data-variant="c"] :is(.cn-toggle, .cn-toggle-group-item)[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
