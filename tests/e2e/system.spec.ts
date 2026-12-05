@@ -670,3 +670,26 @@ test.describe("scrollbars", () => {
     expect(item.registryDependencies).toContain("@compfolio/scrollbars");
   });
 });
+
+test.describe("shadcn base border colour", () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`a plain border uses --border, not currentColor, in ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/");
+      // After hydration, so React doesn't throw the probes away.
+      await expect(page.getByRole("button", { name: /search/i })).toHaveAttribute("data-ready", "true");
+      const [border, token, text] = await page.evaluate(() => {
+        const plain = document.createElement("div");
+        plain.className = "border";
+        const ref = document.createElement("div");
+        ref.style.color = "var(--border)";
+        document.body.append(plain, ref);
+        return [getComputedStyle(plain).borderTopColor, getComputedStyle(ref).color, getComputedStyle(plain).color];
+      });
+      expect(border).toBe(token);
+      expect(border).not.toBe(text);
+      // The site header's plain border-b follows it too.
+      expect(await page.locator("header").first().evaluate((el) => getComputedStyle(el).borderBottomColor)).toBe(token);
+    });
+  }
+});

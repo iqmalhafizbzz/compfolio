@@ -13,3 +13,11 @@
 .dark {
   color-scheme: dark;
 }
+
+/* shadcn's base rule (as `shadcn init` writes it): a plain `border` or `outline` uses the theme tokens instead of
+   currentColor. A second copy from your own globals.css is harmless. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}

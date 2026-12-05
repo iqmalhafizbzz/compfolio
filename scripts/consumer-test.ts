@@ -237,6 +237,7 @@ async function cssCheck(project: string) {
   try {
     const out = await compileGlobalCss(project);
     check("compiled button CSS uses var(--control)", out.includes("var(--control"));
+    check("compiled CSS has shadcn's base border colour (a plain border uses --border)", /\*\s*\{\s*border-color:\s*var\(--border\)/.test(out));
     for (const v of ["--control", "--px", "--gap", "--item-px", "--icon", "--fs-body", "--lh-body"]) {
       check(`compiled CSS defines ${v} wherever it reads it`, !out.includes(`var(${v}`) || new RegExp(`${v}\\s*:`).test(out));
     }
